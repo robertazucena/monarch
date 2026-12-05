@@ -69,7 +69,7 @@
   /* send: multipart POST with everything, the file included; the card seals once the service says yes */
   const sendIt = async () => {
     const url = form.dataset.endpoint;
-    if (!url) { err.textContent = "Sending isn’t connected yet. Write to hello@monarch.studio for now."; return; }
+    if (!url) { err.textContent = "Sending isn’t connected yet. Write to robertazucena@gmail.com for now."; return; }
     const id = "ML-26-" + String(Math.floor(1000 + Math.random() * 9000));
     form.elements.reference.value = id;
     form.elements.services.value = picked().join(", ");
@@ -83,7 +83,7 @@
       state.textContent = "Sent"; card.classList.add("sealed");
       go(LAST);
     } catch (e) {
-      err.textContent = "The brief didn’t go through. Check your connection and try again, or write to hello@monarch.studio.";
+      err.textContent = "The brief didn’t go through. Check your connection and try again, or write to robertazucena@gmail.com.";
     } finally {
       sending = false; next.disabled = back.disabled = false; form.classList.remove("busy"); label();
     }
@@ -121,4 +121,15 @@
   /* focus moves with the steps only once the visitor has used the form (no phone keyboard popping up on its own) */
   ["pointerdown", "keydown", "focusin"].forEach(t => form.addEventListener(t, () => { touched = true; }));
   go(0);
+
+  /* "Start a brief" in the Write to us card: the contact view is already open, so scroll its panel back up to the
+     brief and put the cursor in the current step's first field */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-to-brief]"); if (!a) return;
+    e.preventDefault();
+    const sc = form.closest("main") || document.scrollingElement;
+    sc.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    touched = true;
+    setTimeout(() => go(at), still ? 0 : 600);   /* go() focuses the current step's field once touched */
+  });
 })();
