@@ -2,6 +2,16 @@
    Enter moves on, Back goes back, a missing answer gets one plain sentence. Each answer is written into the brief
    card beside the form as you go. The last question sends the brief (and the attached file, if any) straight to
    the form service in the form's data-endpoint, as a multipart POST; the page never opens a mail app. */
+/* WhatsApp: phones keep api.whatsapp.com/send, which opens the app on the chat; on a computer that address stops on
+   WhatsApp's "Continue to chat" page, so there the link goes straight to the chat in WhatsApp Web instead */
+(() => {
+  const phone = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  if (phone) return;
+  document.querySelectorAll('a[href^="https://api.whatsapp.com/send"]').forEach(a => {
+    a.href = "https://web.whatsapp.com/send" + new URL(a.href).search;
+  });
+})();
+
 (() => {
   "use strict";
   const form = document.querySelector("[data-bf]");
