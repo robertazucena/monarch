@@ -79,7 +79,7 @@
   /* send: multipart POST with everything, the file included; the card seals once the service says yes */
   const sendIt = async () => {
     const url = form.dataset.endpoint;
-    if (!url) { err.textContent = "Sending isn’t connected yet. Write to robertazucena@gmail.com for now."; return; }
+    if (!url) { err.textContent = "Sending isn’t connected yet. Write to hey@mnrch-studio.com for now."; return; }
     const id = "ML-26-" + String(Math.floor(1000 + Math.random() * 9000));
     form.elements.reference.value = id;
     form.elements.services.value = picked().join(", ");
@@ -93,7 +93,7 @@
       state.textContent = "Sent"; card.classList.add("sealed");
       go(LAST);
     } catch (e) {
-      err.textContent = "The brief didn’t go through. Check your connection and try again, or write to robertazucena@gmail.com.";
+      err.textContent = "The brief didn’t go through. Check your connection and try again, or write to hey@mnrch-studio.com.";
     } finally {
       sending = false; next.disabled = back.disabled = false; form.classList.remove("busy"); label();
     }
