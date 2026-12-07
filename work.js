@@ -4,13 +4,29 @@
    category opens on that photo: the service name, its line, an index, then each project.
    The tabs, or "Next service" at the end, switch category with a crossfade; Back, the X, Escape or the browser's
    Back button zoom out into the word again, on whichever service was open.
-   Projects: Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
+   Projects: Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
    four-phase approach, what we built). A project opens in two columns: its live HTML prototype
    (prototype/<id>/) on the left with four more screens (work/<id>-n.webp) below it, and the study on the right in its
    own scroll; picking a screen loads that page in the prototype. */
 (() => {
   "use strict";
   const S = {
+    halyard: { name: "Halyard", field: "Web design · Freight forwarding, Singapore", status: "Concept · 2026",
+      title: "A freight forwarder’s website where every shipment flies a flag, from the quote to the door.",
+      caps: ["Brand", "Web design", "Shipper portal", "3D data visualisation", "Prototype"],
+      pages: [["Home", "index.html"], ["Sea freight", "index.html#service/sea"], ["Tracking", "index.html#track/HLY-24117"], ["Sign in", "index.html#portal"], ["Dashboard", "index.html#portal/overview"], ["Booking", "index.html#portal/book"]],
+      overview: "Halyard is a concept freight forwarder out of Singapore, moving sea, air and road freight from its own warehouse at Penjuru, with customs and bonded storage alongside. The site is built around the line that hoists a ship’s flags: six signals from the International Code of Signals become the status of every shipment, from Booked to Delivered. Visitors can price a lane in a minute on the home page, read five services with their lanes, rates and cut-offs, and follow any shipment by its reference without an account. Shippers sign in to a portal that holds the rest: what needs them today, a four-step booking, a 3D tracking disc for each shipment, documents, invoices paid by PayNow, and messages with their coordinator.",
+      story: ["Forwarders’ sites stop at a contact form and their portals read like spreadsheets, so a small importer can’t tell what a lane costs or where a box is without emailing someone.",
+        "Shippers don’t want more data. They want <em>to see at a glance where their cargo is and what it needs from them</em>.",
+        "Give every shipment a flag that means one thing, put the price, the cut-off and the position in plain sight, and keep one coordinator a message away."],
+      steps: [["Research", "Mapped how Singapore businesses ship: LCL and full boxes out of Pasir Panjang and Tuas, air from Changi, trucks over the Causeway, TradeNet permits, GST and the cut-offs that decide a week."],
+        ["Direction", "Light surfaces, navy for the ship and one signal red, with a voyage bar that carries a sample shipment along the page as you scroll."],
+        ["Brand", "A halyard of real code flags as the mark, the preloader and the status system, set in Hanken Grotesk with JetBrains Mono for references and times."],
+        ["Build", "Hand-built in HTML, CSS and JavaScript as one hash-routed site that opens from a file, with SVG 3D maps drawn by a small projection and no libraries."]],
+      built: [["Quote desk", "Pick a port, a mode and a volume to get an all-in range, the transit time and the next cut-off counting down, then book it in one click."],
+        ["Lanes disc", "A tilted 3D disc with Singapore at its hub and every port as far out as the trip takes; drag it to turn, hover to lean it."],
+        ["Public tracking", "Any reference opens its route, its stages and the flag it is flying, with no account needed."],
+        ["Shipper portal", "An overview of what needs you, booking, a 3D tracking disc with distance and stages, documents, PayNow invoices and messages, behind one sign-in."]] },
     "helion-energy": { name: "Helio Energy", field: "Web design · Solar energy, Philippines", status: "Concept · 2026",
       title: "A solar website that follows one day of sunlight, from the panel on the roof to the peso saved.",
       caps: ["Brand refresh", "Web design", "3D illustration", "Interactive tools", "Prototype"],
@@ -190,11 +206,11 @@
   };
   /* the four approach steps, Monarch's phases */
   /* the four screens under the prototype (indexes into pages; the prototype opens on page 0) */
-  const FOUR = { "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
+  const FOUR = { halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
   const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
-  const BY = [["helion-energy", "cipher", "nowhere"], ["capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["capture", "howely", "steady", "nowhere"]];
+  const BY = [["helion-energy", "cipher", "nowhere"], ["halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["capture", "howely", "steady", "nowhere"]];
 
   const root = document.documentElement, work = document.getElementById("work");
   if (!work) return;
@@ -260,7 +276,7 @@
     </article>`;
   };
   /* the service page shows its projects as blocks; a block opens that project */
-  const CARD = { "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
+  const CARD = { halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
   const cardHTML = (id, j) => {
     const d = S[id], c = CARD[id];
     const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`

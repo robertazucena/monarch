@@ -11,7 +11,7 @@ styles.css          Site styles      studio.css  Inner-page styles
 preload.js          Preloader        hero.js     Reel, menu, scroll steps
 work.js             Work view: projects by service   studio.js / contact.js  Inner pages
 work/               Project screens (WebP)
-prototype/<id>/     Live project prototypes (DOST, Sentron, DepEd, Howely, DFA, Nowhere, Courtly, Steady)
+prototype/<id>/     Live project prototypes (Halyard, Helio Energy, DOST, Sentron, DepEd, Howely, DFA, Nowhere, Courtly, Steady)
 favicon.svg
 ```
 
