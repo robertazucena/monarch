@@ -4,13 +4,29 @@
    category opens on that photo: the service name, its line, an index, then each project.
    The tabs, or "Next service" at the end, switch category with a crossfade; Back, the X, Escape or the browser's
    Back button zoom out into the word again, on whichever service was open.
-   Projects: Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
+   Projects: The American Club Singapore, Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
    four-phase approach, what we built). A project opens in two columns: its live HTML prototype
    (prototype/<id>/) on the left with four more screens (work/<id>-n.webp) below it, and the study on the right in its
    own scroll; picking a screen loads that page in the prototype. */
 (() => {
   "use strict";
   const S = {
+    "american-club": { name: "The American Club Singapore", field: "Web design · Private members’ club, Singapore", status: "Concept · 2026",
+      title: "A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.",
+      caps: ["Art direction", "Web design", "13 pages, desktop and phone", "Prototype"],
+      pages: [["Home", "index.html"], ["This week", "index.html#whats-on"], ["The Club index", "index.html#club"], ["Membership", "pages/membership.html"], ["Reciprocal clubs", "pages/membership.html#reciprocal"], ["Membership finder", "pages/membership.html#fit"]],
+      overview: "A concept redesign of The American Club Singapore’s website, written for the family deciding whether to join. The home page walks through seven rooms of the Club inside three arches that also read as its eagle, with 1948 split across them. Every page shares that hero and rhythm, from dining and fitness to a membership page that sells the week before the paperwork, with the Club’s real fees and categories and a tour form that takes a minute.",
+      story: ["Club websites tend to speak to the people already inside. A family deciding whether to join has to dig to picture what a week there is like.",
+        "People join a club for <em>next Tuesday evening</em>, not for the fee table.",
+        "One welcoming front door that shows the week first and the paperwork after."],
+      steps: [["Research", "Mapped the Club into seven rooms, from the clubhouse and dining to the pool, the spa and the kids’ Quad, and checked its real categories and fees."],
+        ["Direction", "Heritage editorial: navy and red, an italic serif, arches drawn from the eagle, and 1948 cut out of a photo of the clubhouse."],
+        ["Story", "Led every page with the life inside, then the facts: hours, menus, fees and steps, under the same hero so the site feels like one place."],
+        ["Build", "Hand-built in HTML, CSS and JavaScript, working straight from the file system, with live clocks, filters and forms, and accessibility checks clean on desktop and phone."]],
+      built: [["Rooms in arches", "Seven rooms take turns in three arches, with a pause button and a short film in the centre arch on desktop."],
+        ["This week", "A poster reel of nine events across seven days, each ready to add to a calendar."],
+        ["Membership finder", "The Club’s real categories and fees, filtered by who you are, with a tour booked in one form."],
+        ["Reciprocal clubs and sign-in", "150+ reciprocal clubs abroad, each with its local time, and a member sign-in with inline errors, a Caps Lock warning and a reset step."]] },
     halyard: { name: "Halyard", field: "Web design · Freight forwarding, Singapore", status: "Concept · 2026",
       title: "A freight forwarder’s website where every shipment flies a flag, from the quote to the door.",
       caps: ["Brand", "Web design", "Shipper portal", "3D data visualisation", "Prototype"],
@@ -206,11 +222,11 @@
   };
   /* the four approach steps, Monarch's phases */
   /* the four screens under the prototype (indexes into pages; the prototype opens on page 0) */
-  const FOUR = { halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
+  const FOUR = { "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
   const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
-  const BY = [["helion-energy", "cipher", "nowhere"], ["halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["capture", "howely", "steady", "nowhere"]];
+  const BY = [["helion-energy", "cipher", "nowhere"], ["american-club", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "capture", "howely", "steady", "nowhere"]];
 
   const root = document.documentElement, work = document.getElementById("work");
   if (!work) return;
@@ -276,7 +292,7 @@
     </article>`;
   };
   /* the service page shows its projects as blocks; a block opens that project */
-  const CARD = { halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
+  const CARD = { "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
   const cardHTML = (id, j) => {
     const d = S[id], c = CARD[id];
     const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`
