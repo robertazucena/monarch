@@ -4,13 +4,29 @@
    category opens on that photo: the service name, its line, an index, then each project.
    The tabs, or "Next service" at the end, switch category with a crossfade; Back, the X, Escape or the browser's
    Back button zoom out into the word again, on whichever service was open.
-   Projects: The American Club Singapore, Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
+   Projects: Pelorus, The American Club Singapore, Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
    four-phase approach, what we built). A project opens in two columns: its live HTML prototype
    (prototype/<id>/) on the left with four more screens (work/<id>-n.webp) below it, and the study on the right in its
    own scroll; picking a screen loads that page in the prototype. */
 (() => {
   "use strict";
   const S = {
+    pelorus: { name: "Pelorus", field: "Product design · Freight forwarding, Singapore", status: "Concept · 2026",
+      title: "A freight forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.",
+      caps: ["Brand", "Conversational product design", "Web design", "Prototype"],
+      pages: [["Home", "index.html"], ["Ask Pelorus", "index.html#/ask"], ["Sectors", "index.html#/sectors"], ["Track", "index.html#/track?ref=PLR-4471"], ["Pricing", "index.html#/pricing"], ["The desk", "index.html#/desk"]],
+      overview: "Pelorus is a concept freight forwarder out of Singapore where the whole service is a conversation. A shipper writes what’s moving the way they’d tell a colleague, and Pelorus reads the cargo, the lane and the deadline, prices it across 41 carriers and books the best fit, then files the permits and keeps every update in the same thread on the web, WhatsApp or email. The name is the sighting compass on a ship’s bridge, so the site takes bearings from Singapore: every shipment sits on a dial by its real direction and distance, from the hero to tracking. Behind the assistant, nine coordinators pick up anything it isn’t sure about.",
+      story: ["Booking freight still means forms, quote requests and a wait for someone to email back, and a small importer loses a day before they even know the price.",
+        "Shippers already describe a shipment in one sentence. <em>That sentence is the booking</em>; everything else is the forwarder’s job.",
+        "Make the message the product: one thread that quotes, books, files and tracks, with a real desk a reply away."],
+      steps: [["Research", "Mapped how Singapore businesses ship: LCL and full boxes from Tuas and Pasir Panjang, air from Changi, trucks over the Causeway, reefers from Batam, and the TradeNet permits each one needs."],
+        ["Direction", "A pelorus as the idea: bearings and distances from Singapore, a dark sea and a cool paper, with one yellow for the shipment you’re looking at."],
+        ["Conversation", "Wrote the threads first: how a request is read back, how options are offered, what the assistant hands to a person, and what it says when it isn’t sure."],
+        ["Build", "Hand-built in HTML, CSS and JavaScript as one hash-routed site that opens from a file, with a sentence parser, live quotes and SVG bearing plots, no libraries."]],
+      built: [["Ask Pelorus", "A working chat that reads a sentence into cargo, lane and date, prices three options, books one and carries the shipment through its stages."],
+        ["Bearing plot", "Every shipment on a dial by its real bearing and distance from Singapore, beside a summary of the cargo, the route, the documents and the coordinator."],
+        ["Tracking without login", "Any reference opens its route on a bearing map, its stages with times, and the documents still open."],
+        ["Pricing and the desk", "A calculator that prices a lane as you change it, and a page for the nine coordinators who read every thread the assistant hands over."]] },
     "american-club": { name: "The American Club Singapore", field: "Web design · Private members’ club, Singapore", status: "Concept · 2026",
       title: "A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.",
       caps: ["Art direction", "Web design", "13 pages, desktop and phone", "Prototype"],
@@ -222,11 +238,11 @@
   };
   /* the four approach steps, Monarch's phases */
   /* the four screens under the prototype (indexes into pages; the prototype opens on page 0) */
-  const FOUR = { "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
+  const FOUR = { pelorus: [1, 2, 3, 5], "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
   const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
-  const BY = [["helion-energy", "cipher", "nowhere"], ["american-club", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "capture", "howely", "steady", "nowhere"]];
+  const BY = [["helion-energy", "cipher", "nowhere"], ["pelorus", "american-club", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["pelorus", "halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "capture", "howely", "steady", "nowhere"]];
 
   const root = document.documentElement, work = document.getElementById("work");
   if (!work) return;
@@ -292,7 +308,7 @@
     </article>`;
   };
   /* the service page shows its projects as blocks; a block opens that project */
-  const CARD = { "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
+  const CARD = { pelorus: ["pelorus-0", 0, "Pelorus freight website home page with a container ship under its bearing dial"], "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
   const cardHTML = (id, j) => {
     const d = S[id], c = CARD[id];
     const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`

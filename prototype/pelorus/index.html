@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="frame-top.js"></script>
+<title>Pelorus · Book freight in one message</title>
+<meta name="description" content="Pelorus is a freight platform you talk to. Say what's moving and where; it prices 41 carriers, books the best one, files the permits and keeps you posted in the same thread.">
+<meta property="og:title" content="Pelorus · Book freight in one message">
+<meta property="og:description" content="Freight by conversation, out of Singapore. Quote, book and track in one thread.">
+<meta property="og:image" content="media/hero-1400.webp">
+<meta name="theme-color" content="#EFF3F7">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/hero-1400.webp" imagesrcset="media/hero-1400.webp 1400w, media/hero.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js','is-loading')</script>
+</head>
+<body>
+
+<!-- Preloader: the needle takes a bearing, settles on north, then the panel lifts -->
+<div class="loader is-on" data-loader aria-hidden="true">
+  <div class="loader__dial">
+    <svg viewBox="-60 -60 120 120">
+      <circle class="loader__ring" r="50"/>
+      <circle class="loader__ring loader__ring--in" r="34"/>
+      <g class="loader__ticks"><line y1="-50" y2="-41"/><line x1="50" x2="43"/><line y1="50" y2="43"/><line x1="-50" x2="-43"/></g>
+      <g class="loader__needle"><line class="loader__n-n" y1="0" y2="-40"/><line class="loader__n-s" y1="0" y2="18"/><circle r="3.6"/></g>
+    </svg>
+    <span class="loader__north mono">N</span>
+  </div>
+  <p class="loader__lbl mono"><span data-loader-deg>000°</span><i></i><span data-loader-to>Pelorus</span></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M10 7v19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="13.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M17 4.2v3" stroke="#FFC83D" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M19 11.5l-7.1 7.1a4.5 4.5 0 0 1-6.4-6.4l7.4-7.4a3 3 0 0 1 4.2 4.2l-7.3 7.3a1.5 1.5 0 0 1-2.1-2.1l6.7-6.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z M14 3.5V8h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15V11h12v4M9 11V7h5v4"/></g></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v5.6l7.5 4.4v2l-7.5-2.3v4.6l2.2 1.7v1.5L12 20l-3.7 1v-1.5l2.2-1.7v-4.6L3 15.5v-2l7.5-4.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.2v3.3h-7z"/><circle cx="7" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></g></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.2c.2 2.6 3 5.3 5.6 5.6l1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7.5 20M16.5 4 15 20M4.5 9h16M3.5 15h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="Pelorus, home"><svg class="brand__mark" viewBox="0 0 32 32"><use href="#mark"/></svg><span>Pelorus</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="home">Platform</a>
+    <a href="#/ask" data-nav="ask">Ask Pelorus</a>
+    <a href="#/sectors" data-nav="sectors">Sectors</a>
+    <a href="#/track" data-nav="track">Track</a>
+    <a href="#/pricing" data-nav="pricing">Pricing</a>
+  </nav>
+  <div class="top__r">
+    <span class="live"><i></i><b class="mono" data-live-count>214</b> shipments on bearing</span>
+    <a class="btn btn--light" href="#/ask">Open Pelorus <svg><use href="#i-ne"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home" aria-label="Pelorus platform">
+
+  <div class="hero">
+    <div class="hero__frame">
+      <picture>
+        <img class="hero__img" src="media/hero-1400.webp" srcset="media/hero-1400.webp 1400w, media/hero.webp 2400w" sizes="100vw" alt="A container ship seen from directly above, crossing deep blue water">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <!-- Bearing rings, centred on the ship -->
+      <div class="bearing" aria-hidden="true">
+        <svg viewBox="-500 -500 1000 1000">
+          <g class="bearing__rings">
+            <circle r="150"/><circle r="290"/><circle r="470"/>
+          </g>
+          <g class="bearing__ticks" data-ticks></g>
+          <g class="bearing__labels">
+            <text y="-300" text-anchor="middle">000</text>
+            <text x="304" y="4" text-anchor="start">090</text>
+            <text y="312" text-anchor="middle">180</text>
+            <text x="-304" y="4" text-anchor="end">270</text>
+          </g>
+          <path class="bearing__sweep" d="M0 0 L0 -470 A470 470 0 0 1 332 -332 Z"/>
+          <line class="bearing__heading" x1="0" y1="0" x2="-470" y2="0"/>
+        </svg>
+      </div>
+      <i class="hair hair--x" aria-hidden="true"></i><i class="hair hair--y" aria-hidden="true"></i>
+
+      <div class="hero__tag" aria-hidden="true">
+        <span class="hero__tagdot"></span>
+        <span class="mono">PLR-4471</span>
+        <span>Sea LCL to Jakarta</span>
+        <span class="mono hero__tagsub">161° · 482 nm · lands Thu</span>
+      </div>
+
+      <div class="hero__copy">
+        <p class="eyebrow mono">Freight by conversation · Singapore 1°16′N 103°50′E</p>
+        <h1 class="display">Book freight<br>in one message.</h1>
+      </div>
+      <p class="hero__lede">Tell Pelorus what's moving and where. It prices 41 carriers, books the best one, files the permits and keeps you posted in the same thread, on the web, WhatsApp or email.</p>
+
+      <form class="composer composer--hero" data-composer action="#/ask">
+        <div class="composer__row">
+          <svg class="composer__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+          <label class="sr" for="hero-ask">Tell Pelorus what you're shipping</label>
+          <input id="hero-ask" name="q" autocomplete="off" placeholder="6 pallets of skincare, Tuas to Jakarta, before the 18th" data-typer>
+          <button class="send" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-ask="Quote 2 x 40ft from Singapore to Rotterdam, early January">2 × 40′ to Rotterdam</button>
+          <button type="button" class="chip" data-ask="Where is PLR-4471?">Where is PLR-4471?</button>
+          <button type="button" class="chip" data-ask="12 pallets of frozen seafood from Batam to Jurong at -18°C, Friday">Frozen, Batam → Jurong</button>
+        </div>
+      </form>
+
+      <dl class="hero__stats">
+        <div><dt>Average quote</dt><dd class="cond">38<small>s</small></dd></div>
+        <div><dt>Carriers, one thread</dt><dd class="cond">41</dd></div>
+        <div><dt>A person on the desk</dt><dd class="cond">24/7</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Thread demo -->
+  <section class="sec thread" data-reveal>
+    <div class="wrap thread__grid">
+      <div class="thread__copy">
+        <p class="kicker mono"><span>01</span> The thread</p>
+        <h2 class="h2">No portal to learn. <span class="soft">One conversation per shipment.</span></h2>
+        <p class="lede">Most freight software asks you to fill in forty fields. Pelorus asks what you're sending. Everything after that, the quote, the booking, the permit, the proof of delivery, lands in the same thread you started.</p>
+        <ul class="points">
+          <li><b>Prices that answer back.</b> Ask "anything faster?" or "what if it's 8 pallets?" and the options redraw in seconds.</li>
+          <li><b>Paperwork it already filled in.</b> Commercial invoice, packing list and TradeNet permit drafted from what you said. You check, it files.</li>
+          <li><b>A person when you want one.</b> Type "call me" and a coordinator on our Jurong desk picks the thread up with everything in front of them.</li>
+        </ul>
+      </div>
+
+      <div class="demo" aria-label="Example conversation">
+        <div class="demo__bar"><span class="mono">PLR-4471</span><span>Tuas → Jakarta</span><span class="pill pill--ok">On bearing</span></div>
+        <div class="demo__body" data-demo>
+          <div class="msg msg--me" style="--d:0"><p>6 pallets of skincare, Tuas to Jakarta. Has to land before the 18th.</p></div>
+          <div class="msg msg--bot" style="--d:1">
+            <p>About 7.2 cbm and 1.8 t. Three ways to make the 18th:</p>
+            <div class="opts">
+              <div class="opt opt--best"><svg><use href="#i-ship"/></svg><span><b>Sea LCL</b><small>Lands Tue 16 Dec</small></span><b class="opt__p">S$ 486</b></div>
+              <div class="opt"><svg><use href="#i-ship"/></svg><span><b>Sea express</b><small>Lands Sat 13 Dec</small></span><b class="opt__p">S$ 620</b></div>
+              <div class="opt"><svg><use href="#i-plane"/></svg><span><b>Air</b><small>Lands Thu 11 Dec</small></span><b class="opt__p">S$ 2,140</b></div>
+            </div>
+          </div>
+          <div class="msg msg--me" style="--d:2"><p>Sea LCL. Book it.</p></div>
+          <div class="msg msg--bot" style="--d:3">
+            <p>Booked as <b class="mono">PLR-4471</b>. Pickup Wed 10 Dec, 9 to 12 at Tuas. I've drafted the invoice and the BPOM permit; just confirm the HS codes.</p>
+            <div class="docs"><span class="doc"><svg><use href="#i-doc"/></svg>Commercial invoice</span><span class="doc"><svg><use href="#i-doc"/></svg>BPOM permit</span><span class="doc doc--todo"><svg><use href="#i-doc"/></svg>HS codes · 2 to confirm</span></div>
+          </div>
+        </div>
+        <a class="demo__go" href="#/ask">Try it yourself <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letter chapter -->
+  <section class="sec" data-reveal>
+    <div class="wrap">
+      <div class="chapter">
+        <div class="chapter__panel">
+          <span class="chapter__letter" aria-hidden="true">P</span>
+          <div class="chapter__text">
+            <p class="kicker mono"><span>02</span> The desk</p>
+            <h2 class="chapter__h">Behind the chat,<br>a real desk.</h2>
+          </div>
+          <dl class="chapter__meta">
+            <div><dt>Desk</dt><dd>Jurong East, Singapore</dd></div>
+            <div><dt>Licensed</dt><dd>Customs agent · IATA</dd></div>
+          </dl>
+          <a class="go" href="#/desk">Meet the desk <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chapter__photo">
+          <video data-bgvideo autoplay muted loop playsinline preload="metadata" poster="media/desk-poster.webp" aria-hidden="true"><source src="media/desk.mp4" type="video/mp4"></video>
+          <div class="chapter__over">
+            <p>Pelorus isn't a chatbot bolted onto a website. It's a forwarder that answers in sentences: our own contracts with 41 carriers, our own customs licence, and nine coordinators who read every thread the assistant isn't sure about.</p>
+            <dl class="chapter__nums">
+              <div><dt>Lanes priced live</dt><dd class="cond">212</dd></div>
+              <div><dt>Handled without a human</dt><dd class="cond">86%</dd></div>
+              <div><dt>Median human reply</dt><dd class="cond">4 min</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="sec" data-reveal>
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="kicker mono"><span>03</span> What moves</p>
+        <h2 class="h2">Every kind of cargo, <span class="soft">one way of asking.</span></h2>
+      </div>
+      <div class="panels" data-panels>
+        <a class="panel is-on" href="#/ask?q=Two%2040ft%20containers%20to%20Rotterdam%2C%20first%20week%20of%20January" style="--img:url(media/sea.webp)">
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Sea</span><span class="panel__t">Full boxes and shared LCL</span>
+          <span class="panel__q">"Two 40-footers to Rotterdam, first week of January."</span>
+        </a>
+        <a class="panel" href="#/ask?q=180%20kg%20of%20spare%20parts%20by%20air%20to%20Sydney%2C%20urgent" style="--img:url(media/air.webp)">
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Air</span><span class="panel__t">Next-flight-out and consolidated</span>
+          <span class="panel__q">"180 kg of spare parts to Sydney. Urgent."</span>
+        </a>
+        <a class="panel" href="#/ask?q=10%20pallets%20by%20truck%20from%20Tuas%20to%20Kuala%20Lumpur%20on%20Thursday" style="--img:url(media/road.webp)">
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Road</span><span class="panel__t">Cross-border to Malaysia and Thailand</span>
+          <span class="panel__q">"10 pallets by truck to KL on Thursday."</span>
+        </a>
+        <a class="panel" href="#/ask?q=12%20pallets%20of%20frozen%20seafood%20from%20Batam%20to%20Jurong%20at%20-18%C2%B0C%2C%20Friday" style="--img:url(media/cold.webp)">
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Cold chain</span><span class="panel__t">Reefers logged every five minutes</span>
+          <span class="panel__q">"Frozen seafood, Batam to Jurong, −18°C."</span>
+        </a>
+        <a class="panel" href="#/ask?q=What%20permits%20do%20I%20need%20to%20send%20cosmetics%20to%20Indonesia%3F" style="--img:url(media/port.webp)">
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Customs</span><span class="panel__t">Permits, HS codes and duties</span>
+          <span class="panel__q">"Which permits for cosmetics to Indonesia?"</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channels -->
+  <section class="sec sec--tight" data-reveal>
+    <div class="wrap channels">
+      <div>
+        <p class="kicker mono"><span>04</span> Where you ask</p>
+        <h2 class="h3">The same thread, wherever you already work.</h2>
+      </div>
+      <ul class="channels__list">
+        <li><svg><use href="#i-web"/></svg><b>Web</b><span>pelorus.sg</span></li>
+        <li><svg><use href="#i-wa"/></svg><b>WhatsApp</b><span>+65 6100 4471</span></li>
+        <li><svg><use href="#i-mail"/></svg><b>Email</b><span>ship@pelorus.sg</span></li>
+        <li><svg><use href="#i-hash"/></svg><b>Slack &amp; Teams</b><span>/pelorus</span></li>
+        <li><svg><use href="#i-code"/></svg><b>API</b><span>For your ERP</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec" data-reveal>
+    <div class="wrap">
+      <div class="cta">
+        <video class="cta__video" data-bgvideo autoplay muted loop playsinline preload="metadata" poster="media/horizon-poster.webp" aria-hidden="true">
+          <source src="media/horizon.mp4" type="video/mp4">
+        </video>
+        <div class="cta__shade" aria-hidden="true"></div>
+        <p class="kicker mono"><span>05</span> Start</p>
+        <h2 class="h2">Your next shipment <span class="soft">is one message away.</span></h2>
+        <form class="composer composer--cta" data-composer action="#/ask">
+          <div class="composer__row">
+            <svg class="composer__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+            <label class="sr" for="cta-ask">Tell Pelorus what you're shipping</label>
+            <input id="cta-ask" name="q" autocomplete="off" placeholder="What's moving, from where, to where?">
+            <button class="send" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+          </div>
+        </form>
+        <p class="cta__small">No account needed for a quote. Book once and the thread is yours.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ASK ============ -->
+<section class="view" data-view="ask" aria-label="Ask Pelorus" hidden>
+  <div class="app">
+    <aside class="threads" aria-label="Shipments">
+      <div class="threads__head">
+        <h2>Shipments</h2>
+        <button class="btn btn--ink btn--sm" type="button" data-new><svg><use href="#i-plus"/></svg>New</button>
+      </div>
+      <label class="search"><svg><use href="#i-search"/></svg><span class="sr">Search shipments</span><input placeholder="Search ref or port" data-search></label>
+      <ul class="threads__list" data-threads></ul>
+      <div class="threads__foot">
+        <span class="avatar">LT</span><span><b>Lim Trading Pte Ltd</b><small>Rachel Lim · Team plan</small></span>
+      </div>
+    </aside>
+
+    <section class="chat" aria-label="Conversation">
+      <div class="chat__head" data-chathead></div>
+      <div class="chat__log" data-log aria-live="polite"></div>
+      <form class="composer composer--app" data-appcomposer>
+        <div class="chips chips--app" data-suggest></div>
+        <div class="composer__row">
+          <button class="iconbtn" type="button" aria-label="Attach a file" data-attach><svg><use href="#i-clip"/></svg></button>
+          <label class="sr" for="app-ask">Message Pelorus</label>
+          <input id="app-ask" autocomplete="off" placeholder="Ask about a shipment, or start a new one">
+          <button class="send" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+        </div>
+        <p class="composer__note">Pelorus prices and books on live contracts. A coordinator checks anything it isn't sure about.</p>
+      </form>
+    </section>
+
+    <aside class="side" aria-label="Shipment details">
+      <div class="radar">
+        <div class="radar__head"><b>Bearing from Singapore</b><span class="mono" data-radar-read>—</span></div>
+        <svg class="radar__svg" viewBox="-200 -200 400 400" data-radar role="img" aria-label="Your shipments plotted by bearing and distance from Singapore">
+          <g class="radar__rings"><circle r="60"/><circle r="120"/><circle r="180"/></g>
+          <g class="radar__cross"><line x1="-190" x2="190"/><line y1="-190" y2="190"/></g>
+          <g class="radar__lbl"><text y="-186" text-anchor="middle">N</text><text x="188" y="4">E</text><text y="196" text-anchor="middle">S</text><text x="-188" y="4" text-anchor="end">W</text>
+            <text x="57" y="-5" text-anchor="end">200 nm</text><text x="117" y="-5" text-anchor="end">1,400</text><text x="177" y="-5" text-anchor="end">9,000</text></g>
+          <path class="radar__sweep" d="M0 0 L0 -180 A180 180 0 0 1 127 -127 Z"/>
+          <g data-blips></g>
+          <circle class="radar__home" r="4"/>
+        </svg>
+      </div>
+      <div class="detail" data-detail></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ SECTORS ============ -->
+<section class="view" data-view="sectors" aria-label="Sectors" hidden>
+  <div class="wrap sectors">
+    <div class="sectors__rail">
+      <p class="kicker mono"><span>S</span> Sectors</p>
+      <h1 class="h1">What moves through Pelorus</h1>
+      <ul class="sectors__list" data-sector-list></ul>
+    </div>
+    <div class="sectors__stage" data-sector-stage></div>
+  </div>
+  <div class="wrap sector-detail" data-sector-detail></div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="view" data-view="pricing" aria-label="Pricing" hidden>
+  <div class="wrap pricing">
+    <div class="pricing__head">
+      <p class="kicker mono"><span>$</span> Pricing</p>
+      <h1 class="h1">Pay for freight, <span class="soft">not for seats.</span></h1>
+      <p class="lede">Every quote is the all-in price: freight, handling, customs filing and the coordinator who answers. The plans only change how many people can ask and where.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h2>Open</h2><p class="plan__p"><b class="cond">S$ 0</b><span>/ month</span></p>
+        <p>For a shipment now and then. Quote without an account; book with one.</p>
+        <ul><li>Web and WhatsApp threads</li><li>Live quotes on 212 lanes</li><li>Permits filed for you</li><li>One user</li></ul>
+        <a class="btn btn--line" href="#/ask">Start a thread</a>
+      </article>
+      <article class="plan plan--on">
+        <span class="plan__flag mono">Most teams</span>
+        <h2>Team</h2><p class="plan__p"><b class="cond">S$ 290</b><span>/ month</span></p>
+        <p>For companies shipping every week, with more than one person asking.</p>
+        <ul><li>Everything in Open</li><li>Unlimited users and approvals</li><li>Slack, Teams and shared inbox</li><li>Contract rates after 20 boxes</li><li>Named coordinator</li></ul>
+        <a class="btn btn--acc" href="#/ask?q=I%27d%20like%20to%20set%20up%20a%20Team%20account">Talk to Pelorus</a>
+      </article>
+      <article class="plan">
+        <h2>Network</h2><p class="plan__p"><b class="cond">Custom</b></p>
+        <p>For distributors and brands running their own supply chain on top.</p>
+        <ul><li>Everything in Team</li><li>API and ERP connectors</li><li>Bonded storage at Jurong</li><li>Quarterly lane reviews</li><li>SLA on every reply</li></ul>
+        <a class="btn btn--line" href="#/ask?q=Can%20someone%20call%20me%20about%20the%20Network%20plan%3F">Ask for a call</a>
+      </article>
+    </div>
+
+    <div class="calc" data-calc>
+      <div class="calc__l">
+        <h2 class="h3">What does a sentence cost?</h2>
+        <p>Pick a lane and a size. This is the same engine the assistant uses, with this week's sample rates.</p>
+        <div class="calc__f">
+          <label>To<select data-c-to></select></label>
+          <label>Pallets<input type="range" min="1" max="24" value="6" data-c-qty><output class="mono" data-c-qtyv>6</output></label>
+        </div>
+      </div>
+      <div class="calc__r" data-c-out></div>
+    </div>
+
+    <div class="faq">
+      <h2 class="h3">Fair questions</h2>
+      <details><summary>Is the assistant actually booking, or just collecting a request?</summary><p>Booking. Quotes come from our live carrier contracts and the space is held when you say yes. If a rate can't be guaranteed, it says so and a coordinator confirms within the hour.</p></details>
+      <details><summary>What happens when it gets something wrong?</summary><p>Anything outside its confidence (dangerous goods, unusual HS codes, oversized cargo) goes to a person before it's filed. You'll see "checking with the desk" in the thread when that happens.</p></details>
+      <details><summary>Can I still call someone?</summary><p>Always. Type "call me" in any thread, or ring +65 6100 4471. The coordinator sees the full thread before they pick up.</p></details>
+      <details><summary>Who owns the data?</summary><p>You do. Export every thread, document and invoice as a CSV or PDF at any time. Data stays in Singapore.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TRACK ============ -->
+<section class="view" data-view="track" aria-label="Track a shipment" hidden>
+  <div class="wrap page">
+    <div class="page__head">
+      <p class="kicker mono"><span>T</span> Track</p>
+      <h1 class="h1">Where is it now? <span class="soft">One reference, no login.</span></h1>
+      <form class="track__form" data-track-form>
+        <div class="composer__row">
+          <svg class="composer__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr" for="track-ref">Shipment reference</label>
+          <input id="track-ref" name="ref" autocomplete="off" spellcheck="false" placeholder="Reference, like PLR-4471">
+          <button class="send" type="submit" aria-label="Track"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="chips chips--light">
+          <button type="button" class="chip" data-track="PLR-4471">PLR-4471 · Jakarta</button>
+          <button type="button" class="chip" data-track="PLR-4462">PLR-4462 · Rotterdam</button>
+          <button type="button" class="chip" data-track="PLR-4450">PLR-4450 · Sydney</button>
+          <button type="button" class="chip" data-track="PLR-4458">PLR-4458 · Batam</button>
+        </div>
+      </form>
+    </div>
+    <div class="track__out" data-track-out aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ THE DESK ============ -->
+<section class="view" data-view="desk" aria-label="The desk" hidden>
+  <div class="wrap page">
+    <div class="page__head">
+      <p class="kicker mono"><span>D</span> The desk</p>
+      <h1 class="h1">Nine people <span class="soft">reading every thread.</span></h1>
+      <p class="lede">The assistant handles the routine: quotes, bookings, permits and updates. When it isn't sure, a coordinator in Jurong East takes the thread with the whole conversation in front of them. You never repeat yourself.</p>
+    </div>
+    <ol class="handoff">
+      <li><span class="mono">01</span><h2>You ask</h2><p>In a sentence, on the web, WhatsApp, Slack or email. No forms, no portal.</p></li>
+      <li><span class="mono">02</span><h2>The assistant answers</h2><p>Most messages end here: prices from 41 carriers, bookings, permits and tracking, in under a minute.</p><b class="cond">86%</b></li>
+      <li><span class="mono">03</span><h2>Or the desk does</h2><p>Dangerous goods, unusual HS codes, out-of-gauge cargo or anything it's unsure of goes to a person first.</p><b class="cond">4 min</b></li>
+    </ol>
+
+    <div class="sec__in" data-reveal>
+      <div class="split-head">
+        <h2 class="h2">Who's on the desk</h2>
+        <p class="lede">Three shifts, so someone who knows your lane is always awake. Each thread has a named coordinator you can ask for.</p>
+      </div>
+      <ul class="crew">
+        <li><span class="avatar">MT</span><b>Mei Lin Tan</b><span>Head of desk · Indonesia</span><small>English, Bahasa, Mandarin</small></li>
+        <li><span class="avatar">AP</span><b>Arjun Pillai</b><span>Air freight · Changi</span><small>English, Tamil</small></li>
+        <li><span class="avatar">SR</span><b>Siti Rahman</b><span>Cold chain · Batam ferries</span><small>English, Malay</small></li>
+        <li><span class="avatar">DO</span><b>Daniel Ong</b><span>Europe and the Suez route</span><small>English, Mandarin</small></li>
+        <li><span class="avatar">NA</span><b>Nur Aisyah</b><span>Customs and permits</span><small>English, Malay</small></li>
+        <li><span class="avatar">KW</span><b>Kenji Watanabe</b><span>Japan and Korea</span><small>English, Japanese</small></li>
+        <li><span class="avatar">PM</span><b>Priya Menon</b><span>Australia and New Zealand</span><small>English, Malayalam</small></li>
+        <li><span class="avatar">MR</span><b>Marco Reyes</b><span>Road · Malaysia and Thailand</span><small>English, Filipino</small></li>
+        <li><span class="avatar">HL</span><b>Hui Wen Lim</b><span>Nights · 22:00 to 06:00</span><small>English, Mandarin, Hokkien</small></li>
+      </ul>
+    </div>
+
+    <div class="sec__in" data-reveal>
+      <dl class="facts">
+        <div><dt>Declaring agent</dt><dd>Registered with Singapore Customs</dd></div>
+        <div><dt>Air cargo</dt><dd>IATA cargo agent at Changi</dd></div>
+        <div><dt>Storage</dt><dd>Bonded warehouse in Jurong</dd></div>
+        <div><dt>Your data</dt><dd>Stored in Singapore, exportable any time</dd></div>
+      </dl>
+      <div class="office">
+        <div>
+          <p class="kicker mono kicker--light"><span>1°20′N</span> 103°44′E</p>
+          <h2 class="h2">Come and see the desk.</h2>
+          <p>21 Jurong Gateway Road, #08-02, Singapore 608546. Ten minutes from Jurong East MRT. Drop in Monday to Friday, 9:00 to 18:00.</p>
+        </div>
+        <a class="btn btn--acc" href="#/contact">Plan a visit <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" data-view="contact" aria-label="Contact" hidden>
+  <div class="wrap page">
+    <div class="page__head">
+      <p class="kicker mono"><span>C</span> Contact</p>
+      <h1 class="h1">Talk to a person, <span class="soft">or just start the thread.</span></h1>
+      <p class="lede">The fastest answer is a message to Pelorus. If you'd rather talk, the desk picks up around the clock.</p>
+    </div>
+    <div class="contact">
+      <ul class="ways">
+        <li><svg><use href="#mark"/></svg><div><h2>Start a thread</h2><p>Fastest. A priced quote in under a minute.</p></div><a class="btn btn--acc btn--sm" href="#/ask">Ask Pelorus</a></li>
+        <li><svg><use href="#i-phone"/></svg><div><h2>Call the desk</h2><p><a href="tel:+6561004471" class="mono">+65 6100 4471</a> · 24/7, three shifts</p></div></li>
+        <li><svg><use href="#i-wa"/></svg><div><h2>WhatsApp</h2><p><a href="https://wa.me/6581004471" class="mono">+65 8100 4471</a> · the same thread as the web</p></div></li>
+        <li><svg><use href="#i-pin"/></svg><div><h2>Visit</h2><p>21 Jurong Gateway Road, #08-02, Singapore 608546 · Mon to Fri, 9:00 to 18:00</p></div></li>
+      </ul>
+      <form class="note-form" data-note-form>
+        <h2 class="h3">Send the desk a note</h2>
+        <div class="note-form__row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Company<input name="company" autocomplete="organization"></label>
+        </div>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>About
+          <select name="topic">
+            <option>A new quote</option><option>A shipment I've booked</option><option>Team or Network plan</option><option>Partnerships</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Message<textarea name="msg" rows="4" required></textarea></label>
+        <div class="note-form__foot">
+          <button class="btn btn--acc" type="submit">Send to the desk <svg><use href="#i-send"/></svg></button>
+          <small>A coordinator replies within the hour, day or night.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEGAL ============ -->
+<section class="view" data-view="legal" aria-label="Terms and privacy" hidden>
+  <div class="wrap page">
+    <div class="page__head">
+      <p class="kicker mono"><span>§</span> Legal</p>
+      <h1 class="h1">The small print, <span class="soft">in plain words.</span></h1>
+      <p class="legal__flag mono">Concept placeholder. Pelorus is a fictional company and these are not real terms.</p>
+    </div>
+    <div class="legal">
+      <nav class="legal__nav" aria-label="On this page"><a href="#/terms" data-legal="terms">Terms of service</a><a href="#/privacy" data-legal="privacy">Privacy</a></nav>
+      <div class="legal__body">
+        <article id="terms">
+          <h2 class="h3">Terms of service</h2>
+          <p class="mono legal__date">Last updated 1 December 2026</p>
+          <h3>Quotes and bookings</h3>
+          <p>A quote in a thread is valid for 48 hours unless it says otherwise. Space is held when you say yes, and the booking is confirmed in the same thread with a PLR reference.</p>
+          <h3>What we handle</h3>
+          <p>We arrange carriage, customs filing and delivery through our carrier partners, acting as your freight forwarder and declaring agent. Carriage is subject to the carrier's own conditions, which we send with every booking.</p>
+          <h3>Changes and cancellations</h3>
+          <p>Cancel free of charge before pickup. After pickup, you pay the costs already incurred, which we list line by line before charging anything.</p>
+          <h3>Liability</h3>
+          <p>Our liability follows the Singapore Logistics Association standard conditions. Cargo insurance is offered on every quote and is yours to accept or decline.</p>
+        </article>
+        <article id="privacy">
+          <h2 class="h3">Privacy</h2>
+          <p class="mono legal__date">Last updated 1 December 2026</p>
+          <h3>What we keep</h3>
+          <p>Your threads, shipment documents, and the contact details you give us. We use them to move your freight, file permits and answer you, and nothing else.</p>
+          <h3>Who sees it</h3>
+          <p>The coordinators on the desk, and the carriers and customs authorities that need it for a specific shipment. We don't sell data or use it for advertising.</p>
+          <h3>Where it lives</h3>
+          <p>On servers in Singapore, under the Personal Data Protection Act. Export everything as CSV or PDF at any time, or ask us to delete it once the legal retention period for trade documents has passed.</p>
+          <h3>Questions</h3>
+          <p>Write to the desk from the <a href="#/contact">contact page</a> and our data protection officer will reply.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand brand--ink" href="#/"><svg class="brand__mark" viewBox="0 0 32 32"><use href="#mark"/></svg><span>Pelorus</span></a>
+        <p>Freight by conversation. 21 Jurong Gateway Road, Singapore 608546.</p>
+        <a class="btn btn--acc btn--sm" href="#/ask">Open Pelorus <svg><use href="#i-ne"/></svg></a>
+      </div>
+      <nav aria-label="Product"><h2>Product</h2><a href="#/">Platform</a><a href="#/ask">Ask Pelorus</a><a href="#/track">Track</a><a href="#/sectors">Sectors</a><a href="#/pricing">Pricing</a></nav>
+      <nav aria-label="Company"><h2>Company</h2><a href="#/desk">The desk</a><a href="#/contact">Contact</a><a href="tel:+6561004471">+65 6100 4471</a></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></nav>
+    </div>
+    <div class="foot__bar"><p>© 2026 Pelorus Freight Pte. Ltd.</p><p class="mono foot__small">Concept by Monarch Labs · Fictional company</p></div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-toaster></div>
+
+<script src="app.js"></script>
+</body>
+</html>
