@@ -12,13 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
 <script>/* the view from the hash (#studio, #capabilities, #contact; anything else is #home), set before the first paint */
 (function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,contact:1}[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="studio.css?v=3">
 </head>
 <body>
-<!-- preloader: the service photos flick across the whole panel as the page syncs, the white Wings on top, the name decodes, the percentage counts up (preload.js) -->
+<!-- preloader: the service photos flick through the Wings as the page syncs, the name decodes, the percentage counts up (preload.js) -->
 <div class="pre" id="pre" aria-hidden="true">
-  <div class="pre-bg"></div>
   <div class="pre-core">
     <div class="pre-wings"></div>
     <p class="pre-name" data-w="MONARCH LABS"><i>M</i><i>O</i><i>N</i><i>A</i><i>R</i><i>C</i><i>H</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>S</i></p>
@@ -402,10 +401,10 @@
     <div class="work-scroll" tabindex="-1"><div class="work-in"></div></div>
   </div>
 </section>
-<script src="preload.js" defer></script>
-<script src="hero.js" defer></script>
-<script src="work.js" defer></script>
-<script src="studio.js" defer></script>
-<script src="contact.js" defer></script>
+<script src="preload.js?v=3" defer></script>
+<script src="hero.js?v=3" defer></script>
+<script src="work.js?v=3" defer></script>
+<script src="studio.js?v=3" defer></script>
+<script src="contact.js?v=3" defer></script>
 </body>
 </html>
