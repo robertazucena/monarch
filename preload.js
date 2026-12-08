@@ -177,10 +177,10 @@
   });
   window.MLPre = { cover };
 
-  /* the views: one page, #studio, #capabilities and #contact (#home, and anything else, #work-… included, is home). A link to
+  /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
      another view wipes the panel in from the left, swaps the view under it, then wipes off, as between pages. New
      tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
-  const TITLES = { home: document.title, studio: "Studio — Monarch Labs", capabilities: "Capabilities — Monarch Labs", contact: "Contact — Monarch Labs" };
+  const TITLES = { home: document.title, studio: "Studio — Monarch Labs", capabilities: "Capabilities — Monarch Labs", logistics: "Websites for Singapore logistics — Monarch Labs", contact: "Contact — Monarch Labs" };
   const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
   let view = "";
   const setView = v => {

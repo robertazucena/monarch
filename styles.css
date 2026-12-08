@@ -12,9 +12,9 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-/* one page, four views: html.v-home / .v-studio / .v-capabilities / .v-contact (set from the hash in the head, then by
+/* one page, four views: html.v-home / .v-studio / .v-capabilities / .v-logistics / .v-contact (set from the hash in the head, then by
    preload.js) shows only the [data-v] blocks of that view */
-html:not(.v-home) [data-v="home"],html:not(.v-studio) [data-v="studio"],html:not(.v-capabilities) [data-v="capabilities"],html:not(.v-contact) [data-v="contact"]{display:none!important}
+html:not(.v-home) [data-v="home"],html:not(.v-studio) [data-v="studio"],html:not(.v-capabilities) [data-v="capabilities"],html:not(.v-logistics) [data-v="logistics"],html:not(.v-contact) [data-v="contact"]{display:none!important}
 html{height:100%;overflow:hidden;background:#e6e6e6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:linear-gradient(155deg,#f3f3f3 0%,#e7e7e7 48%,#d9d9d9 100%) fixed;color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;height:100%;overflow:hidden}  /* one screen, no scroll */
 h1,p,ol{margin:0}

@@ -1,4 +1,4 @@
-/* Monarch Labs — content pages (Studio, Capabilities, Contact). Sits on the same glass frame, hairline columns, bar and edge labels as the hero
+/* Monarch Labs — content pages (Studio, Capabilities, Logistics, Contact). Sits on the same glass frame, hairline columns, bar and edge labels as the hero
    (styles.css); only the content scrolls, inside the frame under the bar. Everything is laid on the hero's
    six columns: the edges are the same left and right lines as the word, button and scroll circle. */
 
@@ -268,6 +268,31 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .ct-places a{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule);transition:text-decoration-color .25s ease}
 .ct-places a:hover{text-decoration-color:var(--fg)}
 .ct-links{display:flex;gap:20px}
+
+/* logistics: the four concepts as screenshot cards two per row (each opens its prototype), a quiet note that they are
+   concepts, the six inclusions in the services grid, and the owners' questions as hairline disclosures */
+.lg-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,1.6vw,28px);margin:clamp(48px,7vh,80px) 0 0;padding:0;list-style:none}
+.lg-card{display:block;color:inherit;text-decoration:none}
+.lg-shot{display:block;overflow:hidden;margin-bottom:24px;border:1px solid rgba(255,255,255,.85);border-radius:calc(var(--radius) - 8px);background:rgba(255,255,255,.42);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.lg-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:scale .9s var(--ease)}
+.lg-card:hover .lg-shot img,.lg-card:focus-visible .lg-shot img{scale:1.03}
+.lg-card:focus-visible{outline:1.5px solid var(--fg);outline-offset:8px;border-radius:calc(var(--radius) - 4px)}
+.lg-card>small{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.lg-card>small span{color:var(--muted);letter-spacing:.06em}
+.studio .lg-card p{max-width:32em}
+.lg-card small span{transition:color .3s ease}
+.lg-card:hover small span{color:var(--fg)}
+.studio .lg-note{grid-column:1/5;margin:clamp(40px,6vh,64px) 0 0;font:400 14px/1.55 var(--sans);color:var(--muted)}
+.lg-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,1.6vw,28px);align-items:start}
+.lg-faq details{border-top:1px solid var(--rule)}
+.lg-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;list-style:none;cursor:pointer;font:600 clamp(19px,1.5vw,24px)/1.25 var(--display);letter-spacing:-.02em}
+.lg-faq summary::-webkit-details-marker{display:none}
+.lg-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;font:400 18px/1 var(--sans);transition:rotate .4s var(--ease),background-color .3s ease,color .3s ease}
+.lg-faq details[open] summary::after{rotate:45deg;background:#111;border-color:#111;color:var(--lime)}
+.lg-faq summary:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:6px}
+.lg-faq details p{margin:0;padding:0 48px 26px 0;font:400 16px/1.55 var(--sans);color:#3d3d3d;max-width:34em}
+.st-foot a{color:inherit}
+@media (max-width:900px){.lg-work,.lg-faq{grid-template-columns:1fr}.studio .lg-note{grid-column:1/-1}}
 
 /* reveal: each block rises in as it enters the scroller (studio.js adds .in); without the script all stays visible */
 .js .studio .rv{opacity:0;translate:0 28px;transition:opacity .9s ease var(--d,0s),translate 1.1s var(--ease) var(--d,0s)}

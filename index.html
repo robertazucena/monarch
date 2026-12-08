@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
-<script>/* the view from the hash (#studio, #capabilities, #contact; anything else is #home), set before the first paint */
-(function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,contact:1}[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="studio.css?v=5">
+<script>/* the view from the hash (#studio, #capabilities, #logistics, #contact; anything else is #home), set before the first paint */
+(function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,logistics:1,contact:1}[v]?v:"home"))})();</script>
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="studio.css?v=6">
 </head>
 <body>
 <!-- preloader: the service photos flick through the Wings as the page syncs, the name decodes, the percentage counts up (preload.js) -->
@@ -36,6 +36,7 @@
     <a href="#home">Labs</a>
     <a href="#studio">Studio</a>
     <a href="#capabilities">Capabilities</a>
+    <a href="#logistics">Logistics</a>
     <a href="#contact">Contact</a>
   </nav>
   <a class="btn dark" href="#contact">Start a project <i aria-hidden="true">↗</i></a>
@@ -129,7 +130,7 @@
     <h2 class="st-label rv" id="h-method"><small>03</small>Working method</h2>
     <div class="st-method-head">
       <p class="st-big rv">Four moves. No black box.</p>
-      <p class="st-text rv">We make progress visible, invite the right friction early, and leave teams with a system they can own.</p>
+      <p class="st-text rv">We make progress visible, invite the right friction early, and leave teams with a system they can own. A website moves through all four in 3–4 weeks; the times below are for larger products.</p>
     </div>
     <ol class="st-steps">
       <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17V8h9M31 8h9v9M40 31v9h-9M17 40H8v-9" pathLength="1"/><rect x="17" y="17" width="14" height="14" rx="1" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>1–2 weeks</span></small><h3>Frame</h3><p>Define the consequential problem, users, evidence and a measurable definition of useful.</p></li>
@@ -233,7 +234,7 @@
             <p class="tm-name"><b>Melanie Nickelsen</b>Head of Product, Steady</p>
             <p class="tm-proj">Health and wellness · 2026</p>
           </div>
-          <div class="tm-person" data-tm-i="2">1
+          <div class="tm-person" data-tm-i="2">
             <img class="tm-photo" src="img/ryan-ang.jpg" alt="" width="88" height="88" loading="lazy">
             <p class="tm-name"><b>Ryan Ang</b>Founder, Nowhere</p>
             <p class="tm-proj">Singapore property · 2026</p>
@@ -263,6 +264,97 @@
     <footer class="st-foot">
       <span>© Monarch Labs 2026 · Manila / Singapore</span>
       <span>PHT / SGT · UTC +8</span>
+    </footer>
+  </section>
+
+</main>
+
+<!-- ============ #logistics ============ -->
+<p class="side side-l" data-v="logistics" aria-hidden="true">Logistics — Singapore</p>
+<div class="side side-r" data-v="logistics" aria-hidden="true">
+  <span class="count"><b>01</b></span>
+  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">Logistics</span>
+</div>
+
+<!-- For the Singapore logistics outreach (freight forwarders, 3PLs, movers): the four logistics concepts, what every
+     site comes with, the free-sample offer with a starting price, and the questions owners ask. Prices from the
+     studio's package sheet: Launch S$2,500 is the lowest. The concepts are labelled as concepts. -->
+<main class="studio" data-v="logistics" tabindex="-1">
+
+  <section class="st-intro" data-sec>
+    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Websites for logistics <span>/</span> Freight forwarders <span>/</span> 3PL <span>/</span> Movers <span>/</span> Singapore</p>
+    <h1 class="st-title rv">Websites that win the quote, for Singapore freight and logistics.</h1>
+    <div class="st-under">
+      <p class="cp-list rv"><span>Free homepage sample first</span><span>From S$2,500</span><span>Live in 3–4 weeks</span></p>
+      <p class="st-lede rv">Most shippers check you out on their phone before they ever call. We build sites that look as established as your business, take a quote request in a minute, and put it in your WhatsApp. See a sample of your own homepage before you pay anything.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-lg-work">
+    <h2 class="st-label rv" id="h-lg-work"><small>01</small>Logistics work</h2>
+    <p class="st-big rv">Four ways a freight business can look online.</p>
+    <ol class="lg-work">
+      <li class="rv"><a class="lg-card" href="prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="lg-shot"><img src="work/halyard-0.webp" alt="Halyard freight website home page with its quote desk" width="1200" height="750" loading="lazy"></span><small>Freight forwarder <span>Concept · Open ↗</span></small><h3>Halyard</h3><p>A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</p></a></li>
+      <li class="rv"><a class="lg-card" href="prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="lg-shot"><img src="work/howely-0.webp" alt="Howely logistics website home page" width="1200" height="750" loading="lazy"></span><small>3PL and warehousing <span>Concept · Open ↗</span></small><h3>Howely</h3><p>A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</p></a></li>
+      <li class="rv"><a class="lg-card" href="prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="lg-shot"><img src="work/pelorus-0.webp" alt="Pelorus freight website home page with a container ship under its bearing dial" width="1200" height="750" loading="lazy"></span><small>Freight platform with AI <span>Concept · Open ↗</span></small><h3>Pelorus</h3><p>A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</p></a></li>
+      <li class="rv"><a class="lg-card" href="prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="lg-shot"><img src="work/sentron-0.webp" alt="Sentron Ops overview with delivery metrics and live charts" width="1200" height="750" loading="lazy"></span><small>Operations dashboard <span>Concept · Open ↗</span></small><h3>Sentron Ops</h3><p>An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</p></a></li>
+    </ol>
+    <p class="lg-note rv">These are concept studies for fictional Singapore companies, built to the standard we build for clients. Each opens as a working prototype.</p>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-in">
+    <h2 class="st-label rv" id="h-lg-in"><small>02</small>Every site comes with</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">Built to bring in the enquiry, not just look the part.</p>
+      <p class="st-text rv">The things shippers look for first, on the phone they look with.</p>
+    </div>
+    <ol class="cp-svc">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4" pathLength="1"/><path d="M21 38h6" pathLength="1"/><circle class="a" cx="24" cy="12" r="2"/></svg></span><small>01</small><h3>Phone first</h3><p>Designed for the phone and fast on Singapore mobile data, then made to look just as good on a desktop.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 10h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" pathLength="1"/><path d="M15 20h18M15 26h11" pathLength="1"/><circle class="a" cx="36" cy="16" r="2.4"/></svg></span><small>02</small><h3>WhatsApp on every page</h3><p>One tap opens a chat with your sales team, with the page they were reading already in the message.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" pathLength="1"/><path d="M15 15h18M15 23h18M15 31h10" pathLength="1"/><circle class="a" cx="33" cy="31" r="2.4"/></svg></span><small>03</small><h3>Step-by-step quote form</h3><p>Sea, air, road or warehousing; from, to, cargo, weight and ready date, one question at a time. It lands in your email and WhatsApp.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><circle cx="24" cy="19" r="5" pathLength="1"/><circle class="a" cx="24" cy="19" r="2"/></svg></span><small>04</small><h3>Tracking</h3><p>A reference lookup or a link to your carrier’s tracking, so customers stop calling to ask where their box is.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" pathLength="1"/><path d="M30 30l10 10" pathLength="1"/><circle class="a" cx="21" cy="21" r="2.4"/></svg></span><small>05</small><h3>Found on Google</h3><p>Pages written around what shippers search for, your Google Business profile set up, and redirects so your old pages keep their ranking.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" pathLength="1"/><circle cx="24" cy="24" r="6" pathLength="1"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>06 <span>Optional</span></small><h3>An AI assistant</h3><p>Answers questions about your lanes, cut-offs and services out of hours, collects the quote details and hands them to your team.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-how">
+    <h2 class="st-label rv" id="h-lg-how"><small>03</small>How it works</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">See it first. Pay when you like it.</p>
+      <p class="st-text rv">Websites from S$2,500, at a fixed price agreed before we start. No call needed: everything can happen by email or WhatsApp.</p>
+    </div>
+    <ol class="st-steps">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M17 20l5 5 9-9" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>01 <span>Today</span></small><h3>Say yes</h3><p>Tell us your company name, or just reply “yes” to our email. Nothing to fill in.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><small>02 <span>A few days</span></small><h3>Free sample</h3><p>A new homepage for your company, designed with your services. Free, and yours to keep thinking about.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>Fixed quote</h3><p>Pages, features and price in writing. 50% to start, 50% at launch, two rounds of changes.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 7v34" pathLength="1"/><path d="M12 33l8-8 6 5 12-14" pathLength="1"/><circle class="a" cx="20" cy="25" r="2.4"/></svg></span><small>04 <span>3–4 weeks</span></small><h3>Live</h3><p>Your site goes live on your domain, with HTTPS, and your old pages pointing to the new ones.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-lg-faq">
+    <h2 class="st-label rv" id="h-lg-faq"><small>04</small>Questions owners ask</h2>
+    <div class="lg-faq">
+      <details class="rv"><summary>Is the sample really free?</summary><p>Yes. We design your homepage first so you can judge the work, not a pitch. If it isn’t right for you, you owe nothing.</p></details>
+      <details class="rv"><summary>Do we own the website?</summary><p>Yes. The site, the domain and the content are yours. If you ever move on, we hand everything over.</p></details>
+      <details class="rv"><summary>Can our team change things ourselves?</summary><p>Small edits are included in the care plan, sent by WhatsApp or email. If your team would rather edit pages themselves, tell us and we’ll set the site up for it.</p></details>
+      <details class="rv"><summary>What does it cost to keep running?</summary><p>The optional care plan is S$120 a month: hosting, domain, HTTPS, updates, backups and small text and photo edits. The AI assistant, if you add it, has its own monthly fee for usage and upkeep.</p></details>
+      <details class="rv"><summary>Will we lose our Google ranking?</summary><p>No. When we replace a site, every old page is redirected to its new address, so the ranking it earned carries over.</p></details>
+      <details class="rv"><summary>What about customer data and the PDPA?</summary><p>Quote forms and the AI assistant carry a consent line under Singapore’s PDPA, and enquiries go only to your own email and WhatsApp.</p></details>
+    </div>
+  </section>
+
+  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-logistics">
+    <h2 class="st-label rv" id="h-cta-logistics"><small>05</small>Your free sample</h2>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener">See your company’s new homepage, free.</a></p>
+    <div class="st-cta-row rv">
+      <p class="st-text">Send us your company name on WhatsApp, or start a brief. We reply within 24 hours. <span>Singapore / Taking new sites for Jan—Mar 2027</span></p>
+      <a class="see ct-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener" aria-label="Ask for a free sample on WhatsApp, +65 8927 5568 (opens WhatsApp)">Ask on WhatsApp <i aria-hidden="true">→</i></a>
+    </div>
+    <footer class="st-foot">
+      <span>© Monarch Labs 2026 · Manila / Singapore</span>
+      <span><a href="#contact">Start a brief instead</a></span>
     </footer>
   </section>
 
@@ -373,8 +465,8 @@
     <h2 class="st-label rv" id="h-next"><small>03</small>What happens next</h2>
     <ol class="st-principles">
       <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><path d="M24 13v11l7 5" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>Within 24 hours</span></small><h3>We reply</h3><p>A person from the studio, not an auto-responder, with the questions that matter.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M16 18h16M16 24h10" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>02 <span>30 minutes</span></small><h3>We talk</h3><p>A short call to hear the problem in your words and meet the people who would do the work.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>Within a week</span></small><h3>We frame it</h3><p>A written frame: the problem, the evidence, a measurable definition of useful, and a first plan.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M16 18h16M16 24h10" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>02 <span>Within days</span></small><h3>We show you</h3><p>For a website, a free sample of your homepage; for a bigger problem, a short written take. A call only if you want one.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>A fixed quote</h3><p>Scope, price and timeline in writing, before any work you pay for begins.</p></li>
     </ol>
     <footer class="st-foot">
       <span>© Monarch Labs 2026 · Manila / Singapore</span>
@@ -401,10 +493,10 @@
     <div class="work-scroll" tabindex="-1"><div class="work-in"></div></div>
   </div>
 </section>
-<script src="preload.js?v=5" defer></script>
-<script src="hero.js?v=5" defer></script>
-<script src="work.js?v=5" defer></script>
-<script src="studio.js?v=5" defer></script>
-<script src="contact.js?v=5" defer></script>
+<script src="preload.js?v=6" defer></script>
+<script src="hero.js?v=6" defer></script>
+<script src="work.js?v=6" defer></script>
+<script src="studio.js?v=6" defer></script>
+<script src="contact.js?v=6" defer></script>
 </body>
 </html>
