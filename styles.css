@@ -140,12 +140,17 @@ ol{padding:0;list-style:none}
 .pre.leave .pre-core{transition:opacity .5s ease .45s,transform .8s cubic-bezier(.2,.7,.2,1) .45s}
 .pre-core{z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s ease,transform .8s cubic-bezier(.76,0,.24,1)}
 .pre.done .pre-core{opacity:0;transform:translateY(-24px)}
-/* the Wings, about twice the bar's, so the photos read inside them, cut out of the service photos: the same images as the hero's letters
+/* the Wings, half again the bar's, cut out of the service photos: the same images as the hero's letters
    flick through inside the shape, much faster (preload.js), each drifting a little as it shows. Ink underneath, so
    the mark reads before any photo has arrived */
-.pre-wings{position:relative;width:122px;height:101px;overflow:hidden;background:#161616;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pre-wings{position:relative;width:78px;height:65px;overflow:hidden;background:#161616;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
 .pre-wings i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;opacity:0;scale:1.25;transition:opacity .22s ease,scale 0s linear .25s}
 .pre-wings i.on{opacity:1;scale:1;transition:opacity .22s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+/* the Wings on their way to the bar (preload.js fly): sized as the bar's mark, drawn from the panel's centre by a transform */
+.pre-fly{position:fixed;z-index:60;pointer-events:none;overflow:hidden;transform-origin:0 0;background:currentColor;
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.pre-fly i{position:absolute;inset:0;background:var(--img) center/cover no-repeat}
+html.mark-wait .bar .mark .sym{opacity:0}
 .pre-name{margin:0;font:500 12px/1 var(--sans);white-space:pre}
 .pre-name i{display:inline-block;width:1.4em;text-align:center;font-style:normal}  /* fixed slots: the decode never shifts the line */
 .pre-name b{font-weight:500;color:#9a9a9a}
@@ -155,9 +160,9 @@ ol{padding:0;list-style:none}
    comes in as the reveal sweeps past it, left to right. The delay (--in) is worked out from each element's
    own position, so the order is always the screen's order. Uses the separate translate / scale properties so
    the elements' own transforms (rotated side label, centred counter) are untouched. */
-.pre-intro :is(.mark,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0;translate:0 16px}
+.pre-intro :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0;translate:0 16px}
 .pre-intro .cols i{scale:1 0;transform-origin:50% 0}
-.pre-intro.in :is(.mark,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:1;translate:0 0;
+.pre-intro.in :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:1;translate:0 0;
   transition:opacity .8s ease var(--in,0s),translate 1s cubic-bezier(.2,.7,.2,1) var(--in,0s)}
 .pre-intro.in .cols i{scale:1 1;transition:scale 1.2s cubic-bezier(.65,0,.25,1) var(--in,0s)}
 

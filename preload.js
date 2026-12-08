@@ -52,13 +52,13 @@
       .then(() => setTimeout(lift, still ? 0 : 250));
   }
   if (!still && !direct) {
-    root.classList.add("pre-intro");
-    setTimeout(() => { if (!root.classList.contains("in")) root.classList.remove("pre-intro"); }, 7000);   /* never leave the hero hidden */
+    root.classList.add("pre-intro", "mark-wait");
+    setTimeout(() => { root.classList.remove("mark-wait"); if (!root.classList.contains("in")) root.classList.remove("pre-intro"); }, 7000);   /* never leave the hero hidden */
   }
   const intro = () => {
     if (still) return;
     const W = innerWidth;
-    const els = [...document.querySelectorAll(".cols i,.mark,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see")];
+    const els = [...document.querySelectorAll(".cols i,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see")];
     let last = 0;
     els.forEach(el => {
       const r = el.getBoundingClientRect();
@@ -73,6 +73,29 @@
       root.classList.remove("pre-intro", "in");
       els.forEach(el => el.style.removeProperty("--in"));
     }, (last + 1.3) * 1000);
+  };
+
+  /* once loaded, the Wings leave the panel and glide into the bar's mark at the top left, shrinking on the way while
+     the photo inside fades to the mark's ink; the real mark (held hidden by html.mark-wait) takes over as it lands */
+  const fly = () => {
+    const sym = document.querySelector(".bar .mark .sym");
+    if (still || !sym) { root.classList.remove("mark-wait"); return; }
+    const a = wings.getBoundingClientRect(), z = sym.getBoundingClientRect();
+    if (!z.width || !a.width) { root.classList.remove("mark-wait"); return; }
+    const cs = getComputedStyle(wings), mask = cs.maskImage && cs.maskImage !== "none" ? cs.maskImage : cs.webkitMaskImage;
+    const f = document.createElement("div");
+    f.className = "pre-fly";
+    const on = wings.querySelector("i.on");
+    if (on) f.innerHTML = `<i style="--img:${on.style.getPropertyValue("--img").replace(/"/g, "'")}"></i>`;
+    Object.assign(f.style, { left: z.left + "px", top: z.top + "px", width: z.width + "px", height: z.height + "px",
+      color: getComputedStyle(sym).color, maskImage: mask, webkitMaskImage: mask });
+    document.body.appendChild(f);
+    wings.style.visibility = "hidden";
+    const dur = 1100, ease = "cubic-bezier(.76,0,.24,1)";
+    f.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px) scale(${a.width / z.width})` }, { transform: "none" }],
+      { duration: dur, easing: ease, fill: "both" });
+    if (f.firstChild) f.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * 0.6, delay: dur * 0.3, easing: "ease", fill: "both" });
+    setTimeout(() => { root.classList.remove("mark-wait"); f.remove(); wings.style.visibility = ""; }, dur + 40);
   };
 
   let loaded = false;
@@ -105,6 +128,7 @@
     if (shown < 1) { requestAnimationFrame(tick); return; }
     if (!still) decode(1);
     setTimeout(() => {
+      fly();
       pre.classList.add("done");
       intro();
       ready();
