@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chua Bros Transportation · Container haulage in Singapore since 1974</title>
+<meta name="description" content="Homepage concept for Chua Bros Transportation, prepared by Monarch Studio.">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{ --lap:90px;
+  --ink:#121821; --ink-2:#4A5462; --ink-3:#7C8592;
+  --paper:#F3F5F8; --card:#FFFFFF; --line:#E1E5EB;
+  --steel:#2E5C8A; --steel-2:#DCE7F2; --red:#D33A2C;
+  --r:22px; --shadow:0 1px 2px rgba(18,24,33,.05),0 12px 40px -12px rgba(18,24,33,.18);
+  --head:"Archivo",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-stretch:80%;font-weight:750;letter-spacing:-.01em;line-height:1.02}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+
+/* concept ribbon */
+.ribbon{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.ribbon a{color:#fff;text-underline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,245,248,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.scrolled{border-bottom-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;mix-blend-mode:multiply}
+.brand b{display:block;font-family:var(--head);font-stretch:85%;font-size:18px;line-height:1.05}
+.brand span{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 10px}
+.status i{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 3px rgba(31,164,99,.18)}
+.status.closed i{background:#C7CDD5;box-shadow:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 20px;font:600 15px var(--body);cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#26303d}
+.btn-wa{background:#1FA463;color:#fff}
+.btn-wa:hover{background:#178a52}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;padding:44px 0 0;z-index:2}
+.mesh{position:absolute;inset:0 0 var(--lap) 0;z-index:0;background:
+  radial-gradient(60% 70% at 8% 10%,#FFFFFF 0,rgba(255,255,255,0) 60%),
+  radial-gradient(50% 60% at 40% 100%,#E4ECF5 0,rgba(228,236,245,0) 70%),
+  radial-gradient(40% 50% at 30% 40%,#FBE9E6 0,rgba(251,233,230,0) 70%),
+  var(--paper)}
+.hero-photo{position:absolute;z-index:0;top:0;right:0;width:56%;height:calc(100% - var(--lap));object-fit:cover;object-position:70% 60%;filter:saturate(.82) brightness(1.06);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 50%),linear-gradient(0deg,transparent 0,#000 30%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 50%),linear-gradient(0deg,transparent 0,#000 30%);mask-composite:intersect;opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.since{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);margin-bottom:22px}
+.since .stripe{width:28px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--steel) 0 60%,var(--red) 60%)}
+.hero h1{font-size:clamp(40px,4.7vw,68px);max-width:none}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--steel)}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:31em;margin:20px 0 28px}
+.cn{font-size:14px;color:var(--ink-3);letter-spacing:.12em}
+
+/* booking card */
+.book{position:relative;z-index:2;background:#fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:28px;box-shadow:var(--shadow);padding:26px;max-width:880px}
+.book-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.book-head h2{font-size:24px}
+.steps{display:flex;gap:6px}
+.steps span{width:26px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.steps span.on{background:var(--steel)}
+.pane{display:none}
+.pane.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.label{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+
+/* container picker: silhouettes drawn to scale */
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.box{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.box:hover{transform:translateY(-2px)}
+.box[aria-pressed=true]{border-color:var(--steel);box-shadow:0 0 0 4px var(--steel-2)}
+.box svg{height:34px;width:100%;margin-bottom:12px}
+.box b{display:block;font-family:var(--head);font-stretch:85%;font-size:17px}
+.box small{color:var(--ink-3);font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;color:var(--ink-3)}
+.field input,.field select{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus{border-color:var(--steel);box-shadow:0 0 0 4px var(--steel-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:13px var(--body);cursor:pointer;color:var(--ink-2)}
+.chip:hover{border-color:var(--steel);color:var(--steel)}
+.book-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.summary{font-size:14px;color:var(--ink-2)}
+.summary b{color:var(--ink)}
+.back{background:none;border:0;font:500 15px var(--body);color:var(--ink-3);cursor:pointer;padding:10px}
+.wa-preview{background:#E7F6EE;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.5;white-space:pre-line;color:#14382A;border:1px solid #CBEBD9}
+.note{font-size:13px;color:var(--ink-3);margin-top:10px}
+
+/* stat strip */
+.stats{background:var(--ink);color:#fff;padding:calc(var(--lap) + 56px) 0 56px;margin-top:calc(-1 * var(--lap))}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat b{display:block;font-family:var(--head);font-stretch:78%;font-size:clamp(24px,3.2vw,42px);line-height:1;white-space:nowrap}
+.stat span{display:block;color:#AEB7C3;font-size:14px;margin-top:8px;max-width:16em}
+
+/* sections */
+section{padding:110px 0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-3);margin-bottom:16px}
+.kicker::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--red)}
+h2.big{font-size:clamp(34px,4.6vw,60px);max-width:13em}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.intro p{color:var(--ink-2);font-size:18px}
+
+/* services: each row has a bar drawn to the container length */
+.svc{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:70px 1.2fr 1.6fr 140px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.svc-row .n{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.svc-row h3{font-size:28px}
+.svc-row p{color:var(--ink-2)}
+.svc-row .tag{justify-self:end;font-size:13px;color:var(--steel);background:var(--steel-2);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sizes span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink-2);background:#fff}
+
+/* R.I.S.E. */
+.rise{background:#fff;border-radius:36px;margin:0 20px;padding:100px 0}
+.rise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rise-card{border:1px solid var(--line);border-radius:var(--r);padding:28px 24px 26px;background:var(--paper);position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.rise-card .L{position:absolute;top:-14px;right:10px;font-family:var(--head);font-stretch:75%;font-weight:800;font-size:170px;line-height:1;color:var(--steel-2)}
+.rise-card h3{font-size:24px;position:relative}
+.rise-card p{color:var(--ink-2);font-size:15px;margin-top:8px;position:relative}
+.rise-card:nth-child(4) .L{color:#F8DCD8}
+
+/* history */
+.history{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.years{position:relative;padding-left:26px}
+.years::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--steel),var(--red))}
+.yr{position:relative;padding:0 0 34px}
+.yr::before{content:"";position:absolute;left:-26px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--steel)}
+.yr:last-child{padding-bottom:0}
+.yr:last-child::before{border-color:var(--red);background:var(--red)}
+.yr b{font-family:var(--head);font-stretch:80%;font-size:30px;display:block;line-height:1.1}
+.yr p{color:var(--ink-2)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.who span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px}
+
+/* contact */
+.contact{background:linear-gradient(90deg,rgba(18,24,33,.05) 0,rgba(18,24,33,.35) 40%,rgba(18,24,33,.85) 62%),linear-gradient(180deg,rgba(18,24,33,.25),rgba(18,24,33,.1) 40%,rgba(18,24,33,.7)),url(media/cranes.webp) 20% 50%/cover,var(--ink);color:#fff;border-radius:36px;margin:0 20px 20px;padding:110px 0;overflow:hidden}
+.contact h2{color:#fff}
+.contact-in{margin-left:auto;max-width:640px}
+.contact-in h2.big{font-size:clamp(30px,4vw,54px);max-width:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:44px}
+.contact-grid>div:first-child{grid-column:1/-1}
+.contact-grid h3{font-family:var(--body);font-size:13px;font-weight:500;color:#AEB7C3;margin-bottom:10px;letter-spacing:.02em}
+.contact-grid p,.contact-grid a{font-size:18px;color:#fff;text-decoration:none;line-height:1.5}
+.contact-grid a:hover{text-decoration:underline;text-underline-offset:4px}
+.contact .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.contact .btn-light{background:#fff;color:var(--ink)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* sticky mobile WhatsApp */
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:none;width:58px;height:58px;border-radius:50%;background:#1FA463;color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(31,164,99,.7)}
+.fab svg{width:28px;height:28px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pane.on{animation:none}}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .boxes{grid-template-columns:repeat(3,1fr)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .intro,.history{grid-template-columns:1fr;gap:28px}
+  .svc-row{grid-template-columns:44px 1fr;gap:6px 16px}
+  .svc-row p,.svc-row .tag{grid-column:2}
+  .svc-row .tag{justify-self:start}
+  .rise-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .bar .wrap{height:62px}
+  .status,.bar .btn{display:none}
+  .fab{display:flex}
+  .hero{padding-top:28px}
+  .hero h1 .ln{display:inline;white-space:normal}
+  .hero-photo{position:relative;width:100%;height:240px;margin-top:-10px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
+  .book{padding:20px;border-radius:24px}
+  .boxes{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr}
+  .rise{margin:0 10px;padding:70px 0}
+  .rise-grid{grid-template-columns:1fr}
+  .rise-card{min-height:200px}
+  .contact{margin:0 10px 10px;padding:260px 0 60px;background:linear-gradient(180deg,rgba(18,24,33,.1) 0,rgba(18,24,33,.2) 25%,rgba(18,24,33,.92) 48%),url(media/cranes.webp) 18% 0/auto 520px no-repeat,var(--ink)}
+  .contact-grid{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">A homepage concept for Chua Bros Transportation by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Studio</a>. Not the live site.</div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="media/mark.png" alt="">
+      <div><b>Chua Bros Transportation</b><span>蔡兄弟通运 · SINCE 1974</span></div>
+    </a>
+    <nav class="nav"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="status" id="status"><i></i><span>Dispatch open</span></div>
+    <a class="btn btn-dark" href="#book">Book a truck</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="mesh"></div>
+    <img class="hero-photo" src="media/yard.webp" alt="Containers stacked in a yard with a loaded trailer in front" fetchpriority="high">
+    <div class="wrap">
+      <div class="since"><span class="stripe"></span>Container haulage · Singapore · Since 1974</div>
+      <h1><span class="ln">Your containers, moved across</span> <span class="ln">Singapore <em>since 1974.</em></span></h1>
+      <p class="lede">20ft, 40ft, 45ft, tank and reefer containers, hauled by our own fleet. Plus customs paperwork, warehousing and freight forwarding, from one team.</p>
+
+      <div class="book" id="book">
+        <div class="book-head">
+          <h2 id="book-title">Book a container move</h2>
+          <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+        </div>
+
+        <div class="pane on" data-step="1">
+          <div class="label">1 · What are we moving?</div>
+          <div class="boxes" id="boxes"></div>
+          <div class="book-foot">
+            <div class="summary" id="sum1">Pick a container to start.</div>
+            <button class="btn btn-dark" id="next1" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="pane" data-step="2">
+          <div class="label">2 · From where, to where, and when?</div>
+          <div class="row">
+            <div class="field"><label for="from">Pick up</label><input id="from" placeholder="e.g. Pasir Panjang Terminal" autocomplete="off">
+              <div class="chips" data-for="from"><button class="chip">Pasir Panjang</button><button class="chip">Tuas Port</button><button class="chip">Jurong Port</button><button class="chip">Keppel</button></div></div>
+            <div class="field"><label for="to">Deliver to</label><input id="to" placeholder="Address or postal code" autocomplete="off">
+              <div class="chips" data-for="to"><button class="chip">Jurong Island</button><button class="chip">Tuas</button><button class="chip">Changi</button><button class="chip">Woodlands</button></div></div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+            <div class="field"><label for="qty">How many containers</label><select id="qty"><option>1</option><option>2</option><option>3–5</option><option>6–10</option><option>More than 10</option></select></div>
+          </div>
+          <div class="book-foot">
+            <button class="back" data-back>Back</button>
+            <button class="btn btn-dark" id="next2">Next</button>
+          </div>
+        </div>
+
+        <div class="pane" data-step="3">
+          <div class="label">3 · Check it and send it to our dispatch desk</div>
+          <div class="wa-preview" id="msg"></div>
+          <p class="note">On the live site this opens WhatsApp with the message ready, so dispatch can reply with a rate and a slot.</p>
+          <div class="book-foot">
+            <button class="back" data-back>Back</button>
+            <button class="btn btn-wa" id="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Send on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat reveal"><b id="yrs">50+</b><span>hauling containers in Singapore, since 1974</span></div>
+      <div class="stat reveal"><b>5 types</b><span>20ft, 40ft, 45ft, tank and refrigerated containers</span></div>
+      <div class="stat reveal"><b>Own fleet</b><span>We own and run our trucks, so we control the schedule</span></div>
+      <div class="stat reveal"><b>MNCs to SMEs</b><span>One standard of service, whatever the size of the job</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="intro reveal">
+        <div><div class="kicker">What we do</div><h2 class="big">Everything between the port and your loading bay.</h2></div>
+        <p>Most customers start with a container move and stay for the rest. One call covers the truck, the permit, the storage and the onward freight.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-row reveal"><span class="n">01</span><div><h3>Local container trucking</h3><div class="sizes"><span>20'</span><span>40'</span><span>45'</span><span>Tank</span><span>Reefer</span></div></div><p>Port to warehouse, warehouse to port, and depot moves, on ISO-standard trailers driven by our own team.</p><span class="tag">Core service</span></div>
+        <div class="svc-row reveal"><span class="n">02</span><h3>Local delivery</h3><p>Loose cargo and palletised goods delivered across the island, booked alongside your container moves.</p><span class="tag">Island-wide</span></div>
+        <div class="svc-row reveal"><span class="n">03</span><h3>Customs documentation</h3><p>Permits and clearance handled before the truck arrives, so your cargo doesn't wait at the gate.</p><span class="tag">Permits</span></div>
+        <div class="svc-row reveal"><span class="n">04</span><h3>Warehousing &amp; storage</h3><p>Short or long-term storage for cargo between moves, with pick-up and delivery from the same team.</p><span class="tag">Storage</span></div>
+        <div class="svc-row reveal"><span class="n">05</span><h3>International freight forwarding</h3><p>Sea and air freight in and out of Singapore, arranged by the people already moving your containers.</p><span class="tag">Sea &amp; air</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rise">
+    <div class="wrap">
+      <div class="intro reveal">
+        <div><div class="kicker">How we work</div><h2 class="big">We R.I.S.E. to expectations.</h2></div>
+        <p>Four promises we've held ourselves to for five decades, and keep improving our processes, efficiency and safety to meet.</p>
+      </div>
+      <div class="rise-grid">
+        <div class="rise-card reveal"><span class="L">R</span><h3>Reliability</h3><p>The truck turns up when we said it would. Your schedule is ours.</p></div>
+        <div class="rise-card reveal"><span class="L">I</span><h3>Integrity</h3><p>Clear rates and straight answers, even when plans change.</p></div>
+        <div class="rise-card reveal"><span class="L">S</span><h3>Safety</h3><p>Trained drivers, maintained trucks and secured loads on every move.</p></div>
+        <div class="rise-card reveal"><span class="L">E</span><h3>Excellent service</h3><p>A dispatch desk that picks up and follows through until it's delivered.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap history">
+      <div class="reveal">
+        <div class="kicker">Our story</div>
+        <h2 class="big">A family name on the road for five decades.</h2>
+        <p style="color:var(--ink-2);font-size:18px;margin-top:20px">Chua Bros Transportation was incorporated in Singapore in 1974. We've grown from a haulage company into a sizeable fleet owner and operator, adding warehousing, customs and freight forwarding along the way.</p>
+        <div class="who"><span>Manufacturers</span><span>Importers &amp; exporters</span><span>Freight forwarders</span><span>Multinationals</span><span>SMEs</span></div>
+      </div>
+      <div class="years reveal">
+        <div class="yr"><b>1974</b><p>Chua Bros Transportation is incorporated in Singapore.</p></div>
+        <div class="yr"><b>Growing the fleet</b><p>From haulage to a sizeable fleet owner and operator.</p></div>
+        <div class="yr"><b>More than trucks</b><p>Warehousing, customs documentation and international freight forwarding join the services.</p></div>
+        <div class="yr"><b>Today</b><p>Serving multinationals and local businesses across Singapore, from Tradehub 21.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wrap"><div class="contact-in">
+      <div class="kicker" style="color:#AEB7C3">Contact</div>
+      <h2 class="big"><span style="white-space:nowrap">Need a truck this week?</span><br><span style="white-space:nowrap">Talk to dispatch.</span></h2>
+      <div class="ctas">
+        <a class="btn btn-light" href="#book">Book a container move</a>
+        <a class="btn btn-wa" href="#book">WhatsApp dispatch</a>
+      </div>
+      <div class="contact-grid">
+        <div><h3>Office</h3><p>18 Boon Lay Way, #10-121<br>Tradehub 21, Singapore 609966</p></div>
+        <div><h3>Call</h3><a href="tel:+6564724277">+65 6472 4277</a><br><a href="tel:+6564794168">+65 6479 4168</a></div>
+        <div><h3>Email</h3><a href="mailto:enquiry@chuabros.com.sg">enquiry@chuabros.com.sg</a></div>
+      </div>
+    </div></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© Chua Bros Transportation Pte Ltd · 蔡兄弟通运私人有限公司</span><span>Concept by Monarch Studio · mnrch-studio.com</span></div></footer>
+
+<a class="fab" href="#book" aria-label="Book on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+// containers drawn to scale: 20ft = 6.1m, 40/45ft = 12.2/13.7m
+const TYPES=[
+  {id:'20',name:"20ft",sub:'General cargo',len:6.1},
+  {id:'40',name:"40ft",sub:'General cargo',len:12.2},
+  {id:'45',name:"45ft",sub:'High cube',len:13.7},
+  {id:'tank',name:'Tank',sub:'ISO tank, 20ft',len:6.1,tank:true},
+  {id:'reefer',name:'Reefer',sub:'Refrigerated',len:12.2,reefer:true}
+];
+const W=140,max=13.7;
+function svg(t){
+  const w=Math.round(t.len/max*(W-8)),x=W-w-4;
+  if(t.tank) return `<svg viewBox="0 0 ${W} 34"><rect x="${x}" y="4" width="${w}" height="24" rx="2" fill="none" stroke="#2E5C8A" stroke-width="2"/><rect x="${x+5}" y="8" width="${w-10}" height="16" rx="8" fill="#DCE7F2" stroke="#2E5C8A" stroke-width="1.5"/></svg>`;
+  let ribs='';for(let i=x+6;i<x+w-4;i+=6)ribs+=`<line x1="${i}" y1="8" x2="${i}" y2="24" stroke="${t.reefer?'#D33A2C':'#2E5C8A'}" stroke-opacity=".35"/>`;
+  return `<svg viewBox="0 0 ${W} 34"><rect x="${x}" y="4" width="${w}" height="24" rx="2" fill="${t.reefer?'#FBE9E6':'#DCE7F2'}" stroke="${t.reefer?'#D33A2C':'#2E5C8A'}" stroke-width="2"/>${ribs}${t.reefer?`<rect x="${x+w-10}" y="8" width="6" height="16" fill="#D33A2C"/>`:''}</svg>`;
+}
+const state={type:null};
+const boxes=document.getElementById('boxes');
+TYPES.forEach(t=>{
+  const b=document.createElement('button');b.className='box';b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML=svg(t)+`<b>${t.name}</b><small>${t.sub}</small>`;
+  b.onclick=()=>{boxes.querySelectorAll('.box').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');state.type=t;
+    document.getElementById('sum1').innerHTML=`<b>${t.name}</b> · ${t.sub}`;document.getElementById('next1').disabled=false};
+  boxes.appendChild(b);
+});
+const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps span')];
+function go(n){panes.forEach(p=>p.classList.toggle('on',+p.dataset.step===n));bars.forEach((s,i)=>s.classList.toggle('on',i<n));}
+document.getElementById('next1').onclick=()=>go(2);
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(+b.closest('.pane').dataset.step-1));
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{if(e.target.matches('.chip')){document.getElementById(c.dataset.for).value=e.target.textContent}}));
+const d=document.getElementById('date');const t=new Date();t.setDate(t.getDate()+1);d.value=t.toISOString().slice(0,10);
+document.getElementById('next2').onclick=()=>{
+  const from=document.getElementById('from').value||'(pick-up)',to=document.getElementById('to').value||'(delivery address)';
+  const when=new Date(d.value).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'});
+  document.getElementById('msg').textContent=`Hi Chua Bros, I'd like a rate for:\n• ${document.getElementById('qty').value} × ${state.type.name} (${state.type.sub})\n• From ${from} to ${to}\n• On ${when}\nThanks!`;
+  go(3)};
+document.getElementById('send').onclick=e=>{e.currentTarget.textContent='Sent to dispatch ✓';e.currentTarget.disabled=true};
+
+// dispatch status, Singapore time, Mon–Sat 8am–6pm
+(function(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Singapore'}));const h=now.getHours(),day=now.getDay();
+  const open=day!==0&&h>=8&&h<18;const s=document.getElementById('status');if(!open){s.classList.add('closed');s.querySelector('span').textContent='Dispatch opens 8am'}})();
+document.getElementById('yrs').textContent=(new Date().getFullYear()-1974)+' years';
+
+const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
