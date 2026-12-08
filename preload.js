@@ -2,7 +2,7 @@
    Real progress where it can be had (fonts, then the window load: the word photos are CSS backgrounds, so
    they count), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
    once everything is in. Shown for at least MIN ms so the sync reads, never longer than MAX.
-   As it fills: the service photos flick through inside the Wings, the name decodes left to right, the percentage counts up under it.
+   As it fills: the service letters' photos flick across the whole panel under the white Wings, the name decodes left to right, the percentage counts up under it.
    Then the panel is wiped away from left to right, the hero assembles left to right behind the sweep, and
    "ml:ready" tells hero.js to start the cycle.
    Reduced motion: no decoding, no wipe; a short fade.
@@ -14,19 +14,19 @@
   const ready = () => { window.MLReady = true; document.dispatchEvent(new CustomEvent("ml:ready")); };
   if (!pre) { ready(); return; }
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wings = pre.querySelector(".pre-wings"), num = pre.querySelector(".pre-num"), name = pre.querySelector(".pre-name");
+  const bg = pre.querySelector(".pre-bg"), num = pre.querySelector(".pre-num"), name = pre.querySelector(".pre-name");
   const WORD = name.dataset.w || name.textContent, GLYPHS = "ABCDEFGHJKMNPQRSTUVWXYZ0123456789/<>_+";
   const direct = /^#work-\w/.test(location.hash);
   const MIN = still ? 300 : 1800, MAX = 4200, t0 = performance.now();
 
-  /* the Wings: the hero's service photos (Unsplash, same URLs, so they also warm the cache for the letters)
-     take turns inside the mark every 160ms while the panel is up */
+  /* the panel: the hero's service-letter photos (Unsplash, same URLs, so they also warm the cache for the letters)
+     take turns full-bleed every 350ms while the panel is up (no faster: whole-screen changes stay under 3 a second) */
   const PHOTOS = "1636690598773-c50645a47aeb 1694205116354-e2b3c9df820b 1636690619068-eb3849be82d1 1688141585058-50787735e064 1565502233712-f0c4a3343877 1674305281997-b6538532f388 1741447096121-e114354ef053 1665186096440-ebf0fad65c79 1652654223242-102cfbcdc6f5 1674371602318-5ee3e7ba28f8 1690382285917-73dfd2a22d07 1636690636968-4568d7e94fe7".split(" ");
   let shots = [];
   const build = () => { if (!shots.length) shots = PHOTOS.map(id => {
     const el = document.createElement("i");
     el.style.setProperty("--img", `url('https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${matchMedia("(max-width:820px)").matches ? 1000 : 1400}&q=60')`);
-    wings.appendChild(el); return el;
+    bg.appendChild(el); return el;
   }); };
   let flk = 0, fi = 0;
   const flick = () => {
@@ -34,7 +34,7 @@
     if (still) return;
     build();
     const step = () => { shots.forEach((el, k) => el.classList.toggle("on", k === fi)); fi = (fi + 1) % shots.length; };
-    step(); flk = setInterval(() => { if (pre.classList.contains("done") && !pre.classList.contains("leave")) { clearInterval(flk); return; } step(); }, 160);
+    step(); flk = setInterval(() => { if (pre.classList.contains("done") && !pre.classList.contains("leave")) { clearInterval(flk); return; } step(); }, 350);
   };
   if (!direct) flick();
 
@@ -43,6 +43,7 @@
   if (direct) {
     root.classList.add("direct");
     name.textContent = WORD; num.hidden = true;
+    build(); shots[0].classList.add("on");          /* no flicking: the first service photo holds still behind the mark */
     const lift = () => {
       pre.classList.add("done");
       ready();
