@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planet Logistics · Air and sea freight from Singapore since 1994</title>
+<meta name="description" content="Homepage concept for Planet Logistics, prepared by Monarch Studio.">
+<meta name="theme-color" content="#EEF3F8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B2D;--ink-2:#46536A;--ink-3:#8290A5;--sky:#EEF3F8;--line:#CFD9E5;--orange:#F2652A;--orange-2:#FDE6DB;--blue:#2C6CDF;--blue-2:#DCE8FB;--night:#0B1424;--amber:#FFB547;
+--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 var(--body);color:var(--ink);background:var(--sky);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.03em;line-height:.98}
+.mono{font-family:var(--mono)}
+.ribbon{background:var(--orange);color:#fff;font:500 12px var(--mono);text-align:center;padding:7px 16px;letter-spacing:.04em}.ribbon a{color:#fff}
+
+/* flight strip header */
+.strip{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:1px solid var(--ink)}
+.strip .wrap{display:flex;align-items:stretch;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:-.02em;padding-right:24px;border-right:1px solid var(--line)}
+.orb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB089,var(--orange) 55%,#C9461A);position:relative}
+.orb::after{content:"";position:absolute;inset:9px -5px;border:2px solid var(--ink);border-radius:50%;transform:rotate(-18deg)}
+.strip nav{display:flex;margin-left:8px}
+.strip nav a{display:flex;align-items:center;gap:6px;padding:0 18px;font:500 12px var(--mono);letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border-right:1px solid var(--line)}
+.strip nav a span{color:var(--orange)}
+.strip nav a:hover{background:#fff;color:var(--ink)}
+.clock{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 20px;font:500 12px var(--mono);color:var(--ink-2)}
+.clock b{color:var(--ink);font-size:15px}
+.tab{display:flex;align-items:center;background:var(--orange);color:#fff;text-decoration:none;font:700 13px var(--mono);letter-spacing:.06em;padding:0 22px}
+.tab:hover{background:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:min(78vh,720px);min-height:520px;overflow:hidden;background:var(--night)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,20,36,.92) 0,rgba(11,20,36,.55) 40%,rgba(11,20,36,0) 75%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px;color:#fff}
+.hero .ref{font:500 12px var(--mono);letter-spacing:.08em;color:#C4D0E0;background:rgba(11,20,36,.6);align-self:flex-start;padding:6px 10px;margin-bottom:18px;display:flex;gap:18px;flex-wrap:wrap}
+.hero .ref b{color:var(--amber);font-weight:500}
+.hero h1{font-size:clamp(50px,7.6vw,118px);color:#fff}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .under{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero .under p{max-width:30em;color:#D5DEEA;font-size:17px}
+.go{display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--ink);text-decoration:none;font:700 14px var(--mono);letter-spacing:.06em;padding:16px 18px 16px 22px}
+.go i{width:28px;height:28px;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;transition:transform .2s}
+.go:hover i{transform:translateX(4px)}
+
+/* departures board */
+.board{background:var(--night);color:#fff;padding:0 0 26px}
+.board .wrap{border-top:1px solid #22324B}
+.brow{display:grid;grid-template-columns:110px 1.4fr 1fr 1fr 150px;gap:16px;padding:12px 0;border-bottom:1px solid #1A2840;font:500 14px var(--mono);align-items:center}
+.brow.h{font-size:11px;color:#6F819C;letter-spacing:.08em}
+.flap{display:inline-flex;gap:2px}
+.flap s{text-decoration:none;display:inline-block;min-width:.72em;text-align:center;background:#16243A;color:var(--amber);padding:2px 0;border-radius:2px}
+.st{color:#7FD99A}.st.b{color:var(--amber)}
+
+/* boarding pass checker */
+.sec{padding:110px 0 0}
+.label{font:500 12px var(--mono);letter-spacing:.08em;color:var(--orange);margin-bottom:14px}
+.label::before{content:"→ "}
+h2.big{font-size:clamp(38px,5vw,68px);max-width:14em}
+.pass{margin-top:40px;display:grid;grid-template-columns:1.35fr 1fr;background:#fff;position:relative;filter:drop-shadow(0 24px 40px rgba(15,27,45,.14))}
+.pass::before,.pass::after{content:"";position:absolute;left:57.4%;width:34px;height:34px;border-radius:50%;background:var(--sky);transform:translateX(-50%)}
+.pass::before{top:-17px}.pass::after{bottom:-17px}
+.stub{padding:34px 38px}
+.stub+.stub{border-left:2px dashed var(--line);background:linear-gradient(#fff,#fff)}
+.ph{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-3);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.ph b{color:var(--ink)}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.cell{padding:10px 12px;border-right:1px solid var(--line)}
+.cell:last-child{border-right:0}
+.cell label{display:block;font:500 10px var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.cell input{font:700 24px var(--mono);border:0;outline:none;width:100%;color:var(--ink);background:transparent;padding:2px 0}
+.cell:focus-within{background:var(--blue-2)}
+.opts{display:flex;gap:18px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.opts label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.opts input[type=checkbox]{width:17px;height:17px;accent-color:var(--orange)}
+.opts .qty{margin-left:auto;display:inline-flex;gap:8px;align-items:center}
+.opts .qty input{width:60px;font:700 15px var(--mono);border:1px solid var(--line);padding:6px 8px}
+.pre{margin-top:26px}
+.pre small{font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.pre div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border:1px solid var(--line)}
+.pre button:nth-child(3){border-right:0}.pre button:nth-child(-n+3){border-bottom:1px solid var(--line)}
+.lanes{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}.lanes b{font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-3);display:block;margin-bottom:6px}
+.pre button{flex:1 1 30%;border:0;border-right:1px solid var(--line);background:#fff;padding:12px 14px;font:500 13px var(--body);color:var(--ink-2);cursor:pointer}
+.pre button:last-child{border-right:0}
+.pre button:hover,.pre button.on{background:var(--ink);color:#fff}
+.mode{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1}
+.mode small{display:block;font:500 14px var(--body);color:var(--ink-2);letter-spacing:0;margin-top:8px}
+.chip{display:inline-block;margin-top:14px;font:700 11px var(--mono);letter-spacing:.06em;padding:5px 9px;background:var(--orange-2);color:#B4421A}
+.chip.sea{background:var(--blue-2);color:#1D4FA8}
+.hold{margin:16px 0 10px;height:110px}.hold svg{width:100%;height:100%}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:10px 0}
+.nums b{display:block;font:700 18px var(--mono)}
+.nums span{font:500 10px var(--mono);color:var(--ink-3);letter-spacing:.06em}
+.barcode{height:44px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
+.vfoot{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:14px}
+.vfoot small{font-size:12px;color:var(--ink-3);max-width:20em}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font:700 13px var(--mono);letter-spacing:.06em;padding:13px 16px;white-space:nowrap;border:0;cursor:pointer}
+.btn:hover{background:var(--ink)}
+
+/* services as a timetable */
+.tt{margin-top:46px;border-top:2px solid var(--ink)}
+.tr{display:grid;grid-template-columns:90px 1.1fr 2fr 220px;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center;transition:background .2s,padding .2s}
+.tr:hover{background:#fff;padding-inline:18px}
+.tr .code{font:700 22px var(--mono);color:var(--orange)}
+.tr h3{font-size:32px}
+.tr p{color:var(--ink-2)}
+.tr .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tr .tags span{font:500 11px var(--mono);letter-spacing:.04em;border:1px solid var(--line);padding:4px 7px;color:var(--ink-2);background:var(--sky)}
+
+/* radar */
+.radar{margin-top:120px;background:var(--night);color:#fff;padding:100px 0;overflow:hidden}
+.radar .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
+.scope{position:relative;aspect-ratio:1.15;border:1px solid #22324B;background:radial-gradient(circle at 50% 50%,#13223A 0,#0B1424 62%)}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.scope canvas:active{cursor:grabbing}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.scope path{fill:none;stroke:var(--amber);stroke-width:1.4;stroke-dasharray:300;stroke-dashoffset:300;opacity:.9}
+.radar.on .scope path{animation:draw 2.4s ease forwards}
+@media (scripting:none){.scope path{stroke-dashoffset:0}}
+.scope path:nth-child(2){animation-delay:.2s!important}.scope path:nth-child(3){animation-delay:.4s!important}.scope path:nth-child(4){animation-delay:.6s!important}.scope path:nth-child(5){animation-delay:.8s!important}
+@keyframes draw{to{stroke-dashoffset:0}}
+.scope .sg{position:absolute;left:72%;top:58%;width:12px;height:12px;border-radius:50%;background:var(--orange);transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(242,101,42,.25),0 0 0 22px rgba(242,101,42,.08)}
+.scope .lbl{position:absolute;font:500 11px var(--mono);color:#C4D0E0;transform:translate(-50%,-150%);letter-spacing:.06em}
+.scope .corner{position:absolute;font:500 10px var(--mono);color:#6F819C;letter-spacing:.08em}
+.radar h2{color:#fff}
+.radar .label{color:var(--amber)}
+.radar p{color:#B5C1D3;font-size:18px;margin-top:18px}
+.read{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid #22324B}
+.read div{padding:16px 0;border-bottom:1px solid #22324B}
+.read b{display:block;font:700 34px var(--mono);color:var(--amber)}
+.read span{font:500 11px var(--mono);color:#8B9BB4;letter-spacing:.06em}
+
+/* crew */
+.crew{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
+.bigq{font-family:var(--head);font-weight:800;font-size:clamp(44px,6vw,92px);letter-spacing:-.04em;line-height:.95}
+.bigq em{font-style:normal;color:var(--orange)}
+.bigq+span{display:block;font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-2);margin-top:18px}
+.manifest{border:1px solid var(--ink);background:#fff}
+.manifest .mh{background:var(--ink);color:#fff;font:500 11px var(--mono);letter-spacing:.08em;padding:10px 16px;display:flex;justify-content:space-between}
+.mrow{padding:20px 16px;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.mrow .r{font:500 11px var(--mono);color:var(--orange);letter-spacing:.06em}
+.mrow h3{font-size:30px;margin:6px 0}
+.mrow p{color:var(--ink-2);font-size:15px}
+.manifest .note{padding:16px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-2)}
+
+/* air waybill contact */
+.awb{margin-top:46px;border:2px solid var(--ink);background:#fff;display:grid;grid-template-columns:repeat(6,1fr)}
+.awb .c{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px;position:relative}
+.awb .c label,.awb .c h4{display:block;font:500 10px var(--mono);letter-spacing:.08em;color:var(--ink-3);font-weight:500}
+.awb .c input,.awb .c select{font:500 18px var(--body);border:0;outline:none;width:100%;background:transparent;color:var(--ink);padding:6px 0 2px}
+.awb .c:focus-within{background:var(--orange-2)}
+.awb .s2{grid-column:span 2}.awb .s3{grid-column:span 3}.awb .s6{grid-column:span 6}
+.awb .head{grid-column:span 6;display:flex;justify-content:space-between;align-items:center;background:var(--sky);border-bottom:2px solid var(--ink);padding:14px}
+.awb .head b{font-family:var(--head);font-size:24px;letter-spacing:-.02em}
+.awb .head span{font:500 12px var(--mono);color:var(--ink-2)}
+.awb .info p,.awb .info a{font-size:16px;text-decoration:none;display:block;margin-top:6px;line-height:1.45}
+.awb .send{grid-column:span 6;display:flex;justify-content:space-between;align-items:center;padding:16px 14px;gap:16px;flex-wrap:wrap}
+.awb .send small{font-size:13px;color:var(--ink-2)}
+
+footer{padding:90px 0 30px;overflow:hidden}
+.fboard{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:2px solid var(--ink);padding-top:22px}
+.fboard h4{font:500 11px var(--mono);color:var(--ink-3);letter-spacing:.06em;margin-bottom:10px}
+.fboard a,.fboard p{display:block;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.9}
+.fboard a:hover{color:var(--orange)}
+.dep{font:500 13px var(--mono)}
+.dep span{display:inline-block;background:var(--ink);color:#FFB089;padding:0 6px;margin-right:6px}
+.f-end{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.wordmark{font-family:var(--head);font-weight:800;font-size:clamp(80px,19vw,280px);letter-spacing:-.06em;line-height:.8;color:#DCE5EF;margin:50px 0 0;white-space:nowrap;position:relative;display:inline-block;padding-right:.25em}
+.wordmark i{position:absolute;width:.2em;height:.2em;border-radius:50%;background:var(--orange);top:.02em;right:0}
+.f-card{flex:0 0 300px;background:var(--ink);color:#fff;padding:22px;text-decoration:none;margin-bottom:10px}
+.f-card small{font:500 11px var(--mono);color:var(--amber)}
+.f-card b{display:block;font-family:var(--head);font-size:22px;letter-spacing:-.02em;line-height:1.1;margin:8px 0 14px}
+.f-card span{font:700 13px var(--mono)}
+.f-small{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:18px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scope path{stroke-dashoffset:0}}
+@media (max-width:1080px){.strip nav{display:none}}
+@media (max-width:980px){
+  .hero h1 .ln{display:inline;white-space:normal}
+  .pass,.radar .grid,.crew{grid-template-columns:1fr}
+  .pass::before,.pass::after{display:none}
+  .stub+.stub{border-left:0;border-top:2px dashed var(--line)}
+  .tr{grid-template-columns:70px 1fr}.tr p,.tr .tags{grid-column:2}.tr .tags{justify-content:flex-start}
+  .brow{grid-template-columns:80px 1fr 90px}.brow>:nth-child(3),.brow>:nth-child(4){display:none}
+  .awb{grid-template-columns:1fr 1fr}.awb .s2,.awb .s3{grid-column:span 2}.awb .head,.awb .s6,.awb .send{grid-column:span 2}
+  .f-end{flex-direction:column;align-items:stretch}.f-card{flex:none}
+  .fboard{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .clock{display:none}.brand{border-right:0}.strip .tab{margin-left:auto}
+  .stub{padding:24px 20px}
+  .dims{grid-template-columns:1fr 1fr}.cell:nth-child(2){border-right:0}.cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .pre div{flex-direction:column}.pre button{border-right:0;border-bottom:1px solid var(--line);text-align:left}
+  .hero .under{flex-direction:column;align-items:flex-start}
+  .sec{padding-top:80px}.radar{margin-top:80px;padding:70px 0}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">NOTICE · A homepage concept for Planet Logistics by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Studio</a>. Not the live site.</div>
+<header class="strip"><div class="wrap">
+  <a class="brand" href="#top"><span class="orb"></span>Planet Logistics</a>
+  <nav><a href="#fit"><span>01</span>WILL IT FLY?</a><a href="#services"><span>02</span>SERVICES</a><a href="#network"><span>03</span>NETWORK</a><a href="#crew"><span>04</span>CREW</a></nav>
+  <div class="clock">SIN <b id="clock">--:--</b> GMT+8</div>
+  <a class="tab" href="#contact">GET A QUOTE</a>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <img src="media/plane.webp" alt="A plane taking off at dusk over the runway lights" fetchpriority="high">
+    <div class="wrap">
+      <div class="ref"><span>ORIGIN <b>SIN</b></span><span>SINCE <b>1994</b></span><span>DESTINATIONS <b>70+</b></span><span>MODE <b>AIR · SEA · LAND</b></span></div>
+      <h1><span class="ln">If it fits the plane,</span> <span class="ln">it fits <em>Planet.</em></span></h1>
+      <div class="under"><p>Air and sea freight out of Singapore, planned by people who'll pick up the phone. Personalised service, since day one.</p><a class="go" href="#fit">CHECK MY CARGO <i>→</i></a></div>
+    </div>
+  </div>
+  <div class="board" aria-label="Typical lanes from Singapore"><div class="wrap">
+    <div class="brow h"><span>CODE</span><span>DESTINATION</span><span>MODE</span><span>TYPICAL CARGO</span><span>STATUS</span></div>
+    <div class="brow"><span class="flap" data-t="SHA"></span><span>Shanghai</span><span>Sea · FCL</span><span>Machine parts</span><span class="st">Booking</span></div>
+    <div class="brow"><span class="flap" data-t="MAA"></span><span>Chennai</span><span>Air</span><span>Samples</span><span class="st">Booking</span></div>
+    <div class="brow"><span class="flap" data-t="DXB"></span><span>Dubai</span><span>Air</span><span>Exhibition cargo</span><span class="st b">Trade fair</span></div>
+    <div class="brow"><span class="flap" data-t="SYD"></span><span>Sydney</span><span>Sea · LCL</span><span>Personal effects</span><span class="st">Booking</span></div>
+  </div></div>
+
+  <section class="sec" id="fit"><div class="wrap">
+    <div class="label reveal">WILL IT FLY?</div>
+    <h2 class="big reveal">Tell us the size. We'll tell you how it travels.</h2>
+    <div class="pass reveal">
+      <div class="stub">
+        <div class="ph"><span>CARGO PASS · <b>PLANET LOGISTICS</b></span><span>FROM <b>SIN</b></span></div>
+        <div class="dims">
+          <div class="cell"><label for="L">LENGTH CM</label><input id="L" type="number" value="120" min="1"></div>
+          <div class="cell"><label for="W">WIDTH CM</label><input id="W" type="number" value="80" min="1"></div>
+          <div class="cell"><label for="H">HEIGHT CM</label><input id="H" type="number" value="100" min="1"></div>
+          <div class="cell"><label for="KG">WEIGHT KG</label><input id="KG" type="number" value="180" min="1"></div>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="urgent"> It's urgent</label>
+          <label><input type="checkbox" id="fragile"> High value or fragile</label>
+          <span class="qty">Pieces <input id="pcs" type="number" value="1" min="1"></span>
+        </div>
+        <div class="pre"><small>OR PICK A TYPICAL SHIPMENT</small><div>
+          <button type="button" data-v="40,30,30,8,1">Box of samples</button>
+          <button type="button" data-v="120,80,100,180,1" class="on">Pallet of parts</button>
+          <button type="button" data-v="200,120,150,900,1">Machine on a skid</button>
+          <button type="button" data-v="120,100,120,400,12">Household move</button>
+          <button type="button" data-v="150,40,120,60,1" data-f="1">Framed artwork</button>
+          <button type="button" data-v="60,40,40,25,3" id="urg">Urgent spares</button>
+        </div></div>
+        <p class="lanes"><b>POPULAR LANES FROM SINGAPORE</b>Shanghai · Chennai · Dubai · Jakarta · Sydney · Rotterdam · Los Angeles</p>
+      </div>
+      <div class="stub" aria-live="polite">
+        <div class="ph"><span>VERDICT</span><span>GATE <b>CHANGI</b></span></div>
+        <div class="mode" id="mode">Air freight<small id="why">Light enough to fly economically</small></div>
+        <span class="chip" id="chip">Fits a standard pallet</span>
+        <div class="hold"><svg id="holdsvg" viewBox="0 0 300 110"></svg></div>
+        <div class="nums">
+          <div><b id="cbm">0.96</b><span>CBM</span></div>
+          <div><b id="vol">160 kg</b><span>VOLUMETRIC</span></div>
+          <div><b id="chg">180 kg</b><span>CHARGED ON</span></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="vfoot"><small>Rough guide, air formula L×W×H ÷ 6000. We confirm the best option and rate.</small><a class="btn" href="#contact" id="ask">GET IT QUOTED</a></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="services"><div class="wrap">
+    <div class="label reveal">WHAT WE MOVE</div>
+    <h2 class="big reveal">No port of call is too remote from Singapore.</h2>
+    <div class="tt">
+      <div class="tr reveal"><span class="code">AIR</span><h3>Air freight</h3><p>Time-sensitive cargo, perishables, livestock and high-value, low-volume goods, to 70+ countries.</p><div class="tags"><span>EXPRESS</span><span>PERISHABLES</span><span>LIVESTOCK</span></div></div>
+      <div class="tr reveal"><span class="code">SEA</span><h3>Sea freight</h3><p>Containers plus conventional and bulky cargo, from concrete slabs to cars.</p><div class="tags"><span>FCL</span><span>LCL</span><span>RORO</span><span>BULK</span></div></div>
+      <div class="tr reveal"><span class="code">PRJ</span><h3>Projects &amp; artwork</h3><p>Valuable art, luxury goods, charters and personal effects, handled with extra care.</p><div class="tags"><span>CHARTERS</span><span>FINE ART</span></div></div>
+      <div class="tr reveal"><span class="code">EXH</span><h3>Trade fairs</h3><p>Exhibition cargo out to the show and back again, on time for set-up.</p><div class="tags"><span>OUT &amp; RETURN</span></div></div>
+      <div class="tr reveal"><span class="code">DST</span><h3>Distribution</h3><p>Our own trucks, forklifts and despatch vans across Singapore.</p><div class="tags"><span>24/7</span><span>OWN FLEET</span></div></div>
+      <div class="tr reveal"><span class="code">CRR</span><h3>Courier</h3><p>Documents and parcels, collected from your door and delivered wherever they need to be.</p><div class="tags"><span>DOOR TO DOOR</span></div></div>
+    </div>
+  </div></section>
+
+  <div class="radar" id="network"><div class="wrap grid">
+    <div class="scope" aria-hidden="true">
+      <canvas id="globe"></canvas>
+      <span class="corner" style="left:12px;top:10px">NETWORK · LIVE LANES</span><span class="corner" style="right:12px;bottom:10px">1°21′N 103°59′E · DRAG TO SPIN</span>
+    </div>
+    <div class="reveal">
+      <div class="label">OUR NETWORK</div>
+      <h2 class="big">From the world's busiest hub, to anywhere.</h2>
+      <p>We work from Changi Airfreight Centre, with trusted partners across Asia, China, the Indian sub-continent, the Middle East, Europe and the USA.</p>
+      <div class="read">
+        <div><b>70+</b><span>PARTNER COUNTRIES</span></div>
+        <div><b>10,000</b><span>SQ FT WAREHOUSE &amp; CFS</span></div>
+        <div><b>30+</b><span>YEARS IN FREIGHT</span></div>
+        <div><b>24/7</b><span>IN-HOUSE TRUCKING</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <section class="sec" id="crew"><div class="wrap crew">
+    <div class="reveal">
+      <div class="label">WHO WE ARE</div>
+      <p class="bigq">"If it fits the plane, it fits <em>Planet</em> Logistics!"</p>
+      <span>EDDY QUEK · FOUNDING DIRECTOR</span>
+    </div>
+    <div class="manifest reveal">
+      <div class="mh"><span>CREW MANIFEST</span><span>EST. 1994</span></div>
+      <div class="mrow"><span class="r">FOUNDER · 1994</span><h3>Winnie Tan</h3><p>Started Planet after 18 years with multinational freight and courier companies.</p></div>
+      <div class="mrow"><span class="r">FOUNDING DIRECTOR · 1996</span><h3>Eddy Quek</h3><p>Our "can do" transport expert, with a decade at a renowned multinational logistics company.</p></div>
+      <div class="note">We started out handling freight for courier companies. Customers' needs grew, and so did we. The mantra hasn't changed: personalised service.</div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="contact"><div class="wrap">
+    <div class="label reveal">CONTACT</div>
+    <h2 class="big reveal">Something to send overseas? Fill in the waybill.</h2>
+    <form class="awb reveal" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='RECEIVED ✓'">
+      <div class="head"><b>Quote request</b><span>AWB-STYLE · TAKES A MINUTE</span></div>
+      <div class="c s3"><label for="a1">01 · SHIPPER (YOUR COMPANY)</label><input id="a1" placeholder="Company name"></div>
+      <div class="c s3"><label for="a2">02 · CONTACT</label><input id="a2" placeholder="Name, phone or email"></div>
+      <div class="c s2"><label for="a3">03 · FROM</label><input id="a3" value="Singapore"></div>
+      <div class="c s2"><label for="a4">04 · TO</label><input id="a4" placeholder="City, country"></div>
+      <div class="c s2"><label for="a5">05 · MODE</label><select id="a5"><option>Not sure, advise me</option><option>Air</option><option>Sea · FCL</option><option>Sea · LCL</option><option>Courier</option></select></div>
+      <div class="c s3"><label for="a6">06 · NATURE OF GOODS</label><input id="a6" placeholder="e.g. machine parts, artwork, samples"></div>
+      <div class="c s3"><label for="a7">07 · PIECES / WEIGHT</label><input id="a7" placeholder="e.g. 2 pallets, 350 kg"></div>
+      <div class="c s2 info"><h4>OFFICE</h4><p>7 Airline Road, #02-09<br>Cargo Agents Building E<br>Singapore 819834</p></div>
+      <div class="c s2 info"><h4>CUSTOMER SERVICE</h4><a href="tel:+6565460811">+65 6546 0811</a></div>
+      <div class="c s2 info"><h4>EMAIL</h4><a href="mailto:service@planetlogistics.com.sg">service@planetlogistics<br>.com.sg</a></div>
+      <div class="send"><small>A real person replies, usually the same working day.</small><button class="btn" type="submit">SEND FOR A QUOTE →</button></div>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fboard">
+    <div><h4>SERVICES</h4><a href="#services">Air freight</a><a href="#services">Sea freight</a><a href="#services">Projects &amp; artwork</a><a href="#services">Trade fairs</a></div>
+    <div><h4>MORE</h4><a href="#services">Distribution</a><a href="#services">Courier</a><a href="#fit">Will it fly?</a></div>
+    <div><h4>DEPARTING FROM</h4><p class="dep"><span>SIN</span>Changi Airfreight Centre</p><p class="dep"><span>SG</span>Port of Singapore</p></div>
+    <div><h4>TALK TO US</h4><a href="tel:+6565460811">+65 6546 0811</a><a href="mailto:service@planetlogistics.com.sg">service@planetlogistics.com.sg</a></div>
+  </div>
+  <div class="f-end"><div class="wordmark" aria-hidden="true">Planet<i></i></div><a class="f-card" href="#fit"><small>GOT CARGO?</small><b>Find out if it flies, in about 20 seconds.</b><span>CHECK MY CARGO →</span></a></div>
+  <div class="f-small"><span>© Planet Logistics Pte Ltd · Since 1994</span><span>Concept by Monarch Studio · mnrch-studio.com</span></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+// 3D globe: land from world-atlas, lifted great-circle arcs out of Singapore
+(function(){
+  const cv=document.getElementById('globe'),cx=cv.getContext('2d');
+  const SIN=[103.82,1.35],D=[['SHANGHAI',121.5,31.2],['TOKYO',139.7,35.7],['CHENNAI',80.3,13.1],['DUBAI',55.3,25.2],['ROTTERDAM',4.5,51.9],['SYDNEY',151.2,-33.9],['JAKARTA',106.8,-6.2],['LOS ANGELES',-118.2,34]];
+  let W,H,R,dpr,rot=[-95,-12],land=null,drag=null,t0=performance.now();
+  const rad=Math.PI/180;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;R=Math.min(W,H)*.4}
+  function vec(lon,lat){lon*=rad;lat*=rad;return[Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)]}
+  function project(v,lift=1){ // rotate by rot (lambda, phi) then orthographic
+    const l=rot[0]*rad,ph=rot[1]*rad;
+    let [x,y,z]=v;const x1=x*Math.cos(l)-y*Math.sin(l),y1=x*Math.sin(l)+y*Math.cos(l);
+    const x2=x1*Math.cos(ph)-z*Math.sin(ph),z2=x1*Math.sin(ph)+z*Math.cos(ph);
+    return{x:W/2+y1*R*lift,y:H/2-z2*R*lift,depth:x2}}
+  function slerp(a,b,t){const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));const s=Math.sin(d);if(s<1e-6)return a;const k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s;return[a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2]}
+  const sg=vec(...SIN);
+  function draw(now){
+    if(!drag)rot[0]=-95+Math.sin((now-t0)/9000)*55;
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+    // sphere
+    const g=cx.createRadialGradient(W/2-R*.35,H/2-R*.4,R*.1,W/2,H/2,R);g.addColorStop(0,'#1C2E4A');g.addColorStop(1,'#0E1A2E');
+    cx.beginPath();cx.arc(W/2,H/2,R,0,7);cx.fillStyle=g;cx.fill();
+    cx.strokeStyle='rgba(255,181,71,.25)';cx.lineWidth=1;cx.stroke();
+    // graticule dots
+    cx.fillStyle='rgba(140,160,190,.22)';
+    for(let la=-75;la<=75;la+=15)for(let lo=-180;lo<180;lo+=6){const p=project(vec(lo,la));if(p.depth>0){cx.fillRect(p.x-.6,p.y-.6,1.2,1.2)}}
+    // land
+    if(land&&window.d3){const pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate([rot[0],rot[1]]).clipAngle(90);
+      const path=d3.geoPath(pr,cx);cx.beginPath();path(land);cx.fillStyle='rgba(120,150,190,.28)';cx.fill();cx.strokeStyle='rgba(170,195,225,.35)';cx.lineWidth=.6;cx.stroke()}
+    // arcs
+    D.forEach(([n,lo,la],i)=>{const b=vec(lo,la);let prev=null;cx.beginPath();
+      for(let k=0;k<=60;k++){const t=k/60,v=slerp(sg,b,t),p=project(v,1+.22*Math.sin(Math.PI*t));
+        const vis=p.depth>-.15||Math.hypot(p.x-W/2,p.y-H/2)>R;
+        if(vis){prev?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);prev=p}else prev=null}
+      cx.strokeStyle='rgba(255,181,71,.85)';cx.lineWidth=1.4;cx.stroke();
+      // travelling pulse
+      const t=((now/2600)+i*.17)%1,v=slerp(sg,b,t),p=project(v,1+.22*Math.sin(Math.PI*t));
+      if(p.depth>-.15||Math.hypot(p.x-W/2,p.y-H/2)>R){cx.beginPath();cx.arc(p.x,p.y,2.6,0,7);cx.fillStyle='#fff';cx.fill()}
+      const e=project(b);if(e.depth>0){cx.beginPath();cx.arc(e.x,e.y,3,0,7);cx.fillStyle='#FFB547';cx.fill();
+        cx.font='500 10px "JetBrains Mono",monospace';cx.fillStyle='#C4D0E0';cx.fillText(n,e.x+7,e.y+3)}
+    });
+    const s=project(sg);if(s.depth>0){cx.beginPath();cx.arc(s.x,s.y,12+3*Math.sin(now/300),0,7);cx.fillStyle='rgba(242,101,42,.18)';cx.fill();
+      cx.beginPath();cx.arc(s.x,s.y,5,0,7);cx.fillStyle='#F2652A';cx.fill();cx.font='700 11px "JetBrains Mono",monospace';cx.fillStyle='#fff';cx.fillText('SIN',s.x+9,s.y-8)}
+    requestAnimationFrame(draw)}
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:[...rot]};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;rot[0]=drag.r[0]+(e.clientX-drag.x)*.4;rot[1]=Math.max(-60,Math.min(60,drag.r[1]-(e.clientY-drag.y)*.3))});
+  cv.addEventListener('pointerup',()=>{if(drag){t0=performance.now()-Math.asin(Math.max(-1,Math.min(1,(rot[0]+95)/55)))*9000;drag=null}});
+  size();addEventListener('resize',size);requestAnimationFrame(draw);
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(r=>r.json()).then(w=>{if(window.topojson)land=topojson.feature(w,w.objects.land)}).catch(()=>{});
+})();
+const $=id=>document.getElementById(id);
+function calc(){
+  const L=+$('L').value||0,W=+$('W').value||0,H=+$('H').value||0,kg=+$('KG').value||0,n=Math.max(1,+$('pcs').value||1);
+  const cbm=L*W*H/1e6*n,vol=L*W*H/6000*n,gross=kg*n,chg=Math.max(vol,gross);
+  const urgent=$('urgent').checked,fragile=$('fragile').checked;
+  const tooTall=H>160,tooLong=L>300||W>300;
+  let mode,why,chip,sea=false;
+  if(tooLong||H>300){mode='Sea freight';why='Too big for most aircraft doors';sea=true}
+  else if(urgent){mode='Air freight';why=tooTall?'Urgent, on a main-deck freighter':'Urgent, so it flies'}
+  else if(chg<=300||fragile){mode='Air freight';why=fragile?'High value, quicker and handled less':'Light enough to fly economically'}
+  else if(cbm>=15){mode='Sea · FCL';why='Enough for its own container';sea=true}
+  else{mode='Sea · LCL';why='Shares a container, pays for its space';sea=true}
+  chip=sea?(cbm>=15?(cbm>28?'40ft container':'20ft container'):cbm.toFixed(1)+' m³ of a shared box'):(tooTall?'Main deck only':'Fits a standard pallet');
+  $('mode').innerHTML=mode+'<small>'+why+'</small>';$('chip').textContent=chip;$('chip').className='chip'+(sea?' sea':'');
+  $('cbm').textContent=cbm.toFixed(2);$('vol').textContent=Math.round(vol)+' kg';$('chg').textContent=sea?cbm.toFixed(2)+' m³':Math.round(chg)+' kg';
+  // draw: aircraft hold outline (air) or a 20ft box (sea), cargo to scale
+  const s=$('holdsvg');const scale=sea?260/600:260/318, maxH=sea?100/239:100/163;
+  const bw=Math.min(280,Math.max(8,L*scale)),bh=Math.min(100,Math.max(8,H*(sea?100/239:100/163)));
+  const outline=sea?`<rect x="10" y="5" width="280" height="100" rx="3" fill="none" stroke="#2C6CDF" stroke-width="2" stroke-dasharray="5 4"/><text x="18" y="22" font-family="JetBrains Mono" font-size="10" fill="#46536A">20ft container</text>`
+    :`<path d="M10 105 L10 30 Q10 5 60 5 L240 5 Q290 5 290 30 L290 105 Z" fill="none" stroke="#F2652A" stroke-width="2" stroke-dasharray="5 4"/><text x="18" y="24" font-family="JetBrains Mono" font-size="10" fill="#46536A">main deck</text><line x1="10" y1="${105-100*96/163}" x2="290" y2="${105-100*96/163}" stroke="#DCE4EE"/><text x="18" y="${101-100*96/163}" font-family="JetBrains Mono" font-size="9" fill="#8290A5">lower deck limit</text>`;
+  s.innerHTML=outline+`<rect x="${150-bw/2}" y="${105-bh}" width="${bw}" height="${bh}" rx="3" fill="${sea?'#DCE8FB':'#FDE6DB'}" stroke="${sea?'#2C6CDF':'#F2652A'}" stroke-width="2"/>`;
+}
+['L','W','H','KG','pcs','urgent','fragile'].forEach(i=>$(i).addEventListener('input',calc));calc();
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>{const v=b.dataset.v.split(',');['L','W','H','KG','pcs'].forEach((k,i)=>$(k).value=v[i]);$('fragile').checked=!!b.dataset.f;$('urgent').checked=b.id==='urg';document.querySelectorAll('.pre button').forEach(x=>x.classList.toggle('on',x===b));calc()});
+// split-flap codes
+document.querySelectorAll('.flap').forEach((f,k)=>{const t=f.dataset.t,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';f.innerHTML=[...t].map(()=>'<s>A</s>').join('');const ss=f.querySelectorAll('s');let n=0;const iv=setInterval(()=>{n++;ss.forEach((s,i)=>{s.textContent=n>8+i*3+k*2?t[i]:A[Math.floor(Math.random()*26)]});if(n>8+t.length*3+k*2)clearInterval(iv)},60)});
+// Singapore clock
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,15000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.radar').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

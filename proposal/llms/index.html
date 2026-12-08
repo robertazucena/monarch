@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LLMS Logistics · Movers, courier, storage and freight in Singapore</title>
+<meta name="description" content="Homepage concept for LLMS Logistics, prepared by Monarch Studio.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16171A;--ink-2:#5B5E66;--ink-3:#8D9099;--y:#FFC62B;--y-2:#FFE59A;--line:#E7E8EC;--soft:#F3F4F6;--head:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 var(--body);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--head);font-stretch:112%;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(36px,4.4vw,62px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);color:var(--ink-2);margin-bottom:18px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px var(--y-2)}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);padding:0 .06em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--y);color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-glass{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.3)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.seen{opacity:1;transform:none}
+
+.ribbon{background:var(--ink);color:#C9CBD1;text-align:center;font-size:12.5px;padding:8px 16px}
+.ribbon a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--head);font-stretch:118%;letter-spacing:-.04em}
+.logo i{width:34px;height:34px;border-radius:8px;background:var(--y);display:grid;place-items:center}
+.logo i svg{width:20px;height:20px}
+.top nav{display:flex;gap:4px}
+.top nav a{font-size:14.5px;font-weight:500;color:var(--ink-2);padding:9px 15px;border-radius:8px;transition:background .2s,color .2s}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+.online{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.online .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 1.8s infinite}
+.online i{width:44px;height:44px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:var(--ink);transition:transform .2s}
+.online:hover i{transform:rotate(-12deg) scale(1.06)}
+.online i svg{width:20px;height:20px}
+
+/* hero */
+.hero{position:relative;margin:0 14px;border-radius:8px;overflow:hidden;height:calc(100vh - 112px);min-height:640px;max-height:900px;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.7) 0%,rgba(10,12,16,.35) 55%,rgba(10,12,16,.1) 100%)}
+.h-in{position:absolute;inset:0;z-index:2;max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
+.hero h1{font-size:clamp(44px,5vw,80px);font-stretch:112%;line-height:1.1}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .hl{display:inline-block;color:var(--ink);background:var(--y);border-radius:8px;padding:.02em .2em .06em;margin-top:.12em;line-height:1}
+.hero p{max-width:540px;font-size:18px;color:rgba(255,255,255,.88);margin:22px 0 28px}
+.h-cta{display:flex;gap:12px;flex-wrap:wrap}
+.live{position:absolute;right:32px;bottom:32px;text-align:left;width:300px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:8px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.live-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2)}
+.live-h b{display:flex;align-items:center;gap:7px;font-weight:600;color:#15803D}
+.live-h b::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.live h3{font-size:20px;margin:12px 0 4px;font-stretch:105%}
+.live small{color:var(--ink-2);font-size:13px}
+.route{position:relative;height:6px;border-radius:8px;background:var(--soft);margin:18px 0 10px}
+.route i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--y);width:0;transition:width 2.4s cubic-bezier(.3,.7,.2,1)}
+.route em{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);border:3px solid #fff;left:0;transition:left 2.4s cubic-bezier(.3,.7,.2,1)}
+.stops{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+.stops b{color:var(--ink);font-weight:600}
+
+/* inline-media statement */
+.state{padding:120px 0 40px}
+.state p{font:600 clamp(30px,3.6vw,54px)/1.18 var(--head);font-stretch:108%;letter-spacing:-.03em;max-width:1120px}
+.state p span.g{color:var(--ink-3)}
+.pill{display:inline-block;vertical-align:middle;width:1.9em;height:1.05em;border-radius:8px;overflow:hidden;margin:0 .12em;position:relative;top:-.06em}
+.pill video,.pill img{width:100%;height:100%;object-fit:cover}
+
+/* services reel */
+.reel{padding:80px 0 120px}
+.reel-hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.reel-hd p{max-width:380px;color:var(--ink-2)}
+.reel-g{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.jobs{list-style:none;border-top:1px solid var(--line)}
+.job{position:relative;border-bottom:1px solid var(--line)}
+.job button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;padding:22px 0}
+.job small{font-size:13px;color:var(--ink-3);font-weight:600}
+.job b{font:700 clamp(22px,2vw,28px) var(--head);font-stretch:108%;letter-spacing:-.025em;color:var(--ink-3);transition:color .3s}
+.job .ar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);opacity:0;transform:translateX(-8px);transition:.3s}
+.job p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease;color:var(--ink-2);padding-left:56px}
+.job p span{overflow:hidden}
+.job.on b{color:var(--ink)}
+.job.on .ar{opacity:1;transform:none;background:var(--y)}
+.job.on p{grid-template-rows:1fr;padding-bottom:22px}
+.job .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ink)}
+.job.on .bar{animation:fill 7s linear forwards}
+.reel.paused .job.on .bar{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.player{position:sticky;top:100px;border-radius:8px;overflow:hidden;aspect-ratio:4/4.3;background:var(--soft)}
+.player video,.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.player video.on,.player img.on{opacity:1}
+.player img.on{animation:kb 8s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.tag{position:absolute;top:18px;left:18px;z-index:2;background:rgba(255,255,255,.92);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600}
+.incl{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;background:#fff;border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+.incl ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px}
+.incl li{display:flex;gap:8px;align-items:flex-start}
+.incl li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--y) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2316171A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>') center/10px no-repeat}
+.incl .btn{height:44px;padding:0 18px;font-size:14px;white-space:nowrap}
+
+/* fleet */
+.fleet{display:grid;gap:14px}
+.f-ph{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:2000/1150;container-type:inline-size;background:#ddd}
+.f-ph img{position:absolute;left:0;top:-10%;width:100%;height:auto}
+.livery{position:absolute;left:13.6%;top:30.6%;width:59.6%;height:39%;display:flex;flex-direction:column;justify-content:center;padding:0 3.4%;pointer-events:none}
+.livery b{font:800 9cqw/.9 var(--head);font-stretch:118%;letter-spacing:-.05em;color:var(--ink);mix-blend-mode:multiply}
+.livery span{font:600 1.45cqw var(--head);font-stretch:110%;color:var(--ink-2);margin-top:.6em;mix-blend-mode:multiply}
+.livery .stripe{position:absolute;left:0;right:0;bottom:12%;height:9%;background:var(--y);mix-blend-mode:multiply}
+.f-ph .tag{top:auto;bottom:22px;left:22px;display:flex;gap:8px;align-items:center}
+.f-ph .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E}
+.f-tx{background:var(--soft);border-radius:8px;padding:52px;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:end}
+.f-tx p{color:var(--ink-2);font-size:17px;max-width:440px;margin-top:20px}
+.facts{display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid #DCDDE2}
+.facts b{font:700 34px var(--head);font-stretch:112%;letter-spacing:-.03em}
+.facts span{color:var(--ink-2);font-size:15px}
+
+/* clients */
+.clients{padding:90px 0;overflow:hidden}
+.clients small{display:block;text-align:center;color:var(--ink-3);font-size:13px;font-weight:500;margin-bottom:26px}
+.track{display:flex;gap:80px;width:max-content;animation:slide 30s linear infinite}
+.track span{font:700 34px var(--head);font-stretch:118%;letter-spacing:-.03em;color:#C3C5CC;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* story */
+.story{padding:40px 0 120px}
+.story-hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
+.story-hd p{max-width:380px;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.card{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4;color:#fff}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
+.card div{position:absolute;left:26px;right:26px;bottom:26px;z-index:2}
+.card b{display:inline-block;font:800 15px var(--head);background:var(--y);color:var(--ink);border-radius:8px;padding:5px 12px;margin-bottom:14px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{font-size:15px;color:rgba(255,255,255,.85)}
+
+/* quote */
+.quote{padding:0 0 120px}
+.q-g{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.q-form{border:1px solid var(--line);border-radius:8px;padding:44px}
+.q-form h2{font-size:clamp(30px,3vw,44px);margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;height:50px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px var(--y-2)}
+.field.full{grid-column:1/-1}
+.q-send{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.q-send small{color:var(--ink-3);font-size:13px}
+.ivan{position:relative;border-radius:8px;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;min-height:520px}
+.ivan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.ivan>*{position:relative}
+.ivan small{font-size:13px;color:rgba(255,255,255,.75)}
+.ivan h3{font-size:40px;margin:6px 0 18px}
+.ivan .num{font:800 clamp(40px,4vw,58px) var(--head);font-stretch:115%;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:14px}
+.ivan .num i{width:16px;height:16px;border-radius:50%;background:var(--y)}
+.ivan .also{font-size:14px;color:rgba(255,255,255,.75);margin:6px 0 26px}
+.ivan dl{display:grid;gap:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;font-size:14px}
+.ivan dl div{display:grid;grid-template-columns:96px 1fr;gap:12px}
+.ivan dt{color:rgba(255,255,255,.6)}
+
+/* footer: the road */
+footer{background:var(--ink);color:#fff;overflow:hidden}
+.road{height:64px;background:#24262B;position:relative;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:-120px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--y) 0 60px,transparent 60px 120px);animation:dash 3s linear infinite}
+@keyframes dash{to{transform:translateX(-120px)}}
+.road svg{position:absolute;top:10px;left:8%;width:76px;height:44px;animation:truck 14s linear infinite}
+@keyframes truck{from{left:-8%}to{left:104%}}
+.f-in{max-width:1280px;margin:0 auto;padding:64px 32px 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.f-in h4{font-size:13px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:14px}
+.f-in a{display:block;font-size:15px;color:rgba(255,255,255,.85);padding:3px 0}
+.f-in a:hover{color:var(--y)}
+.f-lead p{font:600 28px/1.15 var(--head);font-stretch:108%;letter-spacing:-.02em;margin:22px 0 24px;max-width:340px}
+.f-lead .logo{color:#fff;display:flex;font-size:22px}.f-in .btn{color:var(--ink);font-size:15px;padding:0 24px}.f-in .btn:hover{color:var(--ink)}
+.f-small{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:calc(100% - 64px);max-width:1216px;margin:0 auto;padding:22px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,255,255,.5)}
+
+@media (max-width:1100px){
+  .top nav{display:none}
+  .live{display:none}
+  .reel-g,.q-g{grid-template-columns:1fr}.f-tx{grid-template-columns:1fr;gap:36px}
+  .player{position:relative;top:0;aspect-ratio:4/3.6;order:-1}
+  .f-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:64px}.online{font-size:13px}.online i{width:40px;height:40px}
+  .hero{margin:0 8px;border-radius:8px;height:auto;min-height:0;padding-top:360px}
+  .h-in{position:relative;inset:auto;padding:0 20px 28px}
+  .hero h1 .ln{display:inline;white-space:normal}
+  .hero p{font-size:16px;margin:16px 0 22px}
+  .live{display:none}
+  .state{padding:80px 0 20px}
+  .reel{padding:60px 0 80px}.reel-hd,.story-hd{flex-direction:column;align-items:flex-start;gap:14px}
+  .incl{grid-template-columns:1fr;left:10px;right:10px;bottom:10px;padding:16px}.incl ul{grid-template-columns:1fr}
+  .player{aspect-ratio:3/4.4}
+  .job p{padding-left:0}
+  .f-ph{border-radius:8px}.f-tx{padding:32px 22px;grid-template-columns:1fr;gap:28px}.f-ph .tag{bottom:12px;left:12px;font-size:12px}.livery span{display:none}
+  .facts div{grid-template-columns:90px 1fr}.facts b{font-size:26px}
+  .cards{grid-template-columns:1fr}.card{aspect-ratio:4/4.2}
+  .q-form{padding:28px 20px}.fields{grid-template-columns:1fr}.ivan{padding:28px;min-height:460px}
+  .f-in{grid-template-columns:1fr;padding:48px 20px 24px}.f-small{width:calc(100% - 40px);padding:20px 0}
+  .track span{font-size:26px}.track{gap:50px}
+}
+@media (prefers-reduced-motion:reduce){.track,.road::before,.road svg{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for LLMS Logistics by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Studio</a>. Not the live site.</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#16171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></i>LLMS</a>
+  <nav><a href="#services">Services</a><a href="#fleet">Our fleet</a><a href="#story">Our story</a><a href="#quote">Get a quote</a></nav>
+  <a class="online" href="#quote" aria-label="We're online. Message LLMS for a quote"><span class="dot"></span>We're online<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></i></a>
+</div></header>
+
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="media/hero.webp" aria-label="A mover stacking boxes onto a trolley at a front door"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="h-in">
+    <div>
+      <h1><span class="ln">Moving, delivering, storing.</span><span class="ln"><span class="hl">One call.</span></span></h1>
+      <p>House and office moves, courier and local delivery, storage, freight and retail distribution, all from one Singapore team with its own GPS-tracked fleet.</p>
+      <div class="h-cta"><a class="btn btn-y" href="#quote">Get a quote</a><a class="btn btn-glass" href="tel:+6566595316">Call 6659 5316</a></div>
+    </div>
+    <div class="live" aria-hidden="true">
+      <div class="live-h"><span>Example job · tracked live</span><b>GPS</b></div>
+      <h3>Out for delivery</h3>
+      <small>3-room HDB · crew of three</small>
+      <div class="route"><i id="rt"></i><em id="rd"></em></div>
+      <div class="stops"><span><b>Tuas</b> warehouse</span><span>ETA <b>2:40 pm</b> · <b>Bishan</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="state"><div class="wrap">
+  <p class="reveal">We pack <span class="pill"><img src="media/moving.webp" alt=""></span> homes and offices, deliver <span class="pill"><video autoplay muted loop playsinline src="media/courier.mp4"></video></span> to your customers and store <span class="pill"><img src="media/storage.webp" alt=""></span> what's in between. <span class="g">One team and one phone number, since 2003.</span></p>
+</div></section>
+
+<section class="reel" id="services"><div class="wrap">
+  <div class="reel-hd reveal"><div><span class="kick">What we do</span><h2>Pick a job.<br>We'll show you how.</h2></div><p>Six services from one team. Choose one to see what's included, then get a quote for it in a minute.</p></div>
+  <div class="reel-g">
+    <ul class="jobs" id="jobs"></ul>
+    <div class="player reveal" id="player">
+      <span class="tag" id="ptag">Movers</span>
+      <div class="incl"><ul id="pincl"></ul><a class="btn btn-ink" href="#quote" id="pgo">Quote this job</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fleet"><div class="wrap fleet">
+  <div class="f-ph reveal"><img src="media/van.webp" alt="An LLMS truck at a loading bay" loading="lazy"><div class="livery" aria-hidden="true"><b>LLMS</b><span>Logistics · Movers · Courier · Storage · 6659 5316</span><i class="stripe"></i></div><span class="tag">Every vehicle GPS-tracked</span></div>
+  <div class="f-tx reveal">
+    <div><span class="kick">Our fleet</span><h2>Our trucks.<br>Our crews.</h2><p>Your job goes on our own trucks with our own crews, and every vehicle is GPS-tracked, so you know where your goods are.</p></div>
+    <div class="facts">
+      <div><b>2003</b><span>Started as a home and office mover with two trucks</span></div>
+      <div><b>6</b><span>Services, one team and one phone number</span></div>
+      <div><b>Live</b><span>GPS tracking on every vehicle, so you know when it arrives</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="clients" aria-label="Clients">
+  <small>Delivering for household names</small>
+  <div class="track"><span>Courts</span><span>Simmons</span><span>Kraft Foods</span><span>Crocs</span><span>Danfoss</span><span>Nilfisk</span><span>Courts</span><span>Simmons</span><span>Kraft Foods</span><span>Crocs</span><span>Danfoss</span><span>Nilfisk</span></div>
+</section>
+
+<section class="story" id="story"><div class="wrap">
+  <div class="story-hd reveal"><div><span class="kick">Our story</span><h2>From two trucks<br>and a moving crew.</h2></div><p>As our customers asked for more, we added delivery, storage and freight. Same people, same phone number.</p></div>
+  <div class="cards">
+    <article class="card reveal"><img src="media/moving.webp" alt="A mover wheeling a stack of boxes to a van" loading="lazy"><div><b>2003</b><h3>Le Le Moving Services</h3><p>A home and office mover with two trucks.</p></div></article>
+    <article class="card reveal"><img src="media/storage.webp" alt="A warehouse aisle with stacked racks" loading="lazy"><div><b>2008</b><h3>LLMS Logistics</h3><p>Courier, storage and freight join the moves.</p></div></article>
+    <article class="card reveal"><img src="media/hero.webp" alt="A mover stacking boxes at a front door" loading="lazy"><div><b>Today</b><h3>One fleet, island-wide</h3><p>GPS-tracked and delivering for household names across Singapore.</p></div></article>
+  </div>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap q-g">
+  <form class="q-form reveal" id="qf">
+    <span class="kick">Get a quote</span>
+    <h2>Tell us the job.<br>We'll WhatsApp a price.</h2>
+    <div class="chips" id="chips"></div>
+    <div class="fields" id="fields"></div>
+    <div class="q-send"><small>We reply on WhatsApp with a price for the job.</small><button class="btn btn-y" id="go" type="submit">Send to LLMS</button></div>
+  </form>
+  <div class="ivan reveal">
+    <img src="media/distribution.webp" alt="" loading="lazy">
+    <small>Rather talk it through?</small>
+    <h3>Call the team.</h3>
+    <a class="num" href="tel:+6566595316"><i></i>6659 5316</a>
+    <div class="also">Also 6659 5317 · 6659 5319</div>
+    <dl>
+      <div><dt>Address</dt><dd>31 Tuas South Link 1, Singapore 636786</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:enquiries@llms.com.sg">enquiries@llms.com.sg</a></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<footer>
+  <div class="road" aria-hidden="true"><svg viewBox="0 0 76 44" fill="none"><rect x="2" y="6" width="44" height="26" rx="3" fill="#fff"/><rect x="6" y="20" width="36" height="4" fill="#FFC62B"/><path d="M46 14h14l10 10v8H46z" fill="#FFC62B"/><path d="M52 17h7l6 6h-13z" fill="#16171A"/><circle cx="16" cy="34" r="6" fill="#16171A" stroke="#fff" stroke-width="2.5"/><circle cx="58" cy="34" r="6" fill="#16171A" stroke="#fff" stroke-width="2.5"/></svg></div>
+  <div class="f-in">
+    <div class="f-lead"><a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#16171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></i>LLMS</a><p>Whatever needs to move, one call does it.</p><a class="btn btn-y" href="tel:+6566595316" style="display:inline-flex">Call 6659 5316</a></div>
+    <div><h4>Services</h4><a href="#services">Movers</a><a href="#services">Courier &amp; delivery</a><a href="#services">Storage</a><a href="#services">Air &amp; sea freight</a><a href="#services">Distribution</a><a href="#services">Event set-up</a></div>
+    <div><h4>Company</h4><a href="#fleet">Our fleet</a><a href="#story">Our story</a><a href="#quote">Get a quote</a></div>
+    <div><h4>Contact</h4><a href="tel:+6566595316">6659 5316</a><a href="mailto:enquiries@llms.com.sg">enquiries@llms.com.sg</a><a href="#quote">31 Tuas South Link 1</a></div>
+  </div>
+  <div class="f-small"><span>© LLMS Logistics Pte Ltd · Reg. 200818781K · Since 2003</span><span>Concept by Monarch Studio · mnrch-studio.com</span></div>
+</footer>
+
+<script>
+const S=[
+ {t:'Moving house or office',sh:'Movers',v:'moving',img:1,d:'Homes and offices of every size, packed, moved and put back together.',
+  f:[['From','e.g. Bishan, 3-room HDB'],['To','e.g. Punggol'],['Date','date'],['Home or office size','sel:1–2 rooms|3–4 rooms|5 rooms or landed|Office']],
+  i:['All packing materials supplied','Crew trained on electricals','Furniture taken apart and rebuilt','Experienced movers']},
+ {t:'Courier & local delivery',sh:'Courier',v:'courier',d:'Warehouse to customer, island-wide, without running your own fleet.',
+  f:[['Pick up from','Postal code'],['Deliver to','Postal code'],['When','date'],['What','sel:Documents|Parcels|Pallets|Bulky items']],
+  i:['Every vehicle GPS-tracked','Know when it arrives','Van and truck sizes','Regular runs or one-offs']},
+ {t:'Storage',sh:'Storage',v:'storage',img:1,d:'Short or long-term space for personal and business goods.',
+  f:[['How much','sel:A few boxes|A room\'s worth|A whole home|Business stock'],['For how long','sel:Under a month|1–6 months|6 months +|Not sure yet'],['Start date','date'],['Need pick-up?','sel:Yes, collect from me|No, I\'ll drop off']],
+  i:['Personal and business','Flexible terms','We pick up and deliver','Easy to add or take out']},
+ {t:'Air & sea freight',sh:'Freight',v:'freight',img:1,d:'Air, FCL and LCL sea freight, port-to-port or door-to-door, worldwide.',
+  f:[['From','e.g. Singapore'],['To','e.g. Jakarta'],['Mode','sel:Air|Sea FCL|Sea LCL|Not sure'],['Ready date','date']],
+  i:['Air to almost anywhere','FCL, LCL, port or door','Low-cost sea options','Looked after end to end']},
+ {t:'Retail distribution',sh:'Distribution',v:'distribution',d:'Deliveries to consumers and retail partners, done in your brand\'s name.',
+  f:[['Company','Your company'],['Deliveries per week','sel:Under 20|20–100|100–500|500+'],['Deliver to','sel:Consumers|Retail stores|Both'],['Start','date']],
+  i:['Crews trained on your products','Your brand comes first','Consumer and retail drops','Trusted by Courts and Crocs']},
+ {t:'Event set-up',sh:'Events',v:'events',d:'Event materials delivered, set up, and cleared afterwards.',
+  f:[['Venue','e.g. Suntec'],['Event date','date'],['Set-up','sel:Delivery only|Delivery and set-up|Full set-up and teardown'],['Load','sel:Van load|Small truck|Large truck']],
+  i:['On time to the venue','Set-up and teardown crews','Storage between events','One contact throughout']}
+];
+const $=id=>document.getElementById(id);
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const player=$('player'),jobs=$('jobs');
+S.forEach((s,k)=>{
+  let v;if(s.img){v=document.createElement('img');v.src=`media/${s.v}.webp`;v.alt='';v.loading='lazy'}else{v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload=k?'none':'auto';v.poster=`media/${s.v}.webp`;v.src=`media/${s.v}.mp4`}v.setAttribute('aria-hidden','true');player.prepend(v);s.el=v;
+  const li=document.createElement('li');li.className='job';li.innerHTML=`<button type="button"><small>0${k+1}</small><b>${s.t}</b><span class="ar">${arrow}</span></button><p><span>${s.d}</span></p><i class="bar"></i>`;
+  li.querySelector('button').onclick=()=>pick(k);li.querySelector('.bar').addEventListener('animationend',()=>pick((k+1)%S.length));jobs.appendChild(li);
+});
+let cur=-1;
+function pick(k){
+  if(k===cur)return;cur=k;const s=S[k];
+  [...jobs.children].forEach((li,j)=>{li.classList.toggle('on',j===k);const b=li.querySelector('.bar');b.style.animation='none';b.offsetWidth;b.style.animation=''});
+  S.forEach((x,j)=>{x.el.classList.toggle('on',j===k);if(x.img)return;if(j===k){x.el.play().catch(()=>{})}else x.el.pause()});
+  $('ptag').textContent=s.sh;$('pincl').innerHTML=s.i.map(x=>`<li>${x}</li>`).join('');
+  $('pgo').onclick=()=>form(k);
+}
+pick(0);
+const reel=document.querySelector('.reel');
+reel.addEventListener('mouseenter',()=>reel.classList.add('paused'));reel.addEventListener('mouseleave',()=>reel.classList.remove('paused'));
+const chips=$('chips');
+S.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s.sh;b.onclick=()=>form(k);chips.appendChild(b)});
+function form(k){const s=S[k];
+  [...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+  $('fields').innerHTML=s.f.map(([l,p],j)=>{const id='f'+j;
+    if(p==='date')return `<div class="field"><label for="${id}">${l}</label><input id="${id}" type="date"></div>`;
+    if(p.startsWith('sel:'))return `<div class="field"><label for="${id}">${l}</label><select id="${id}">${p.slice(4).split('|').map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+    return `<div class="field"><label for="${id}">${l}</label><input id="${id}" placeholder="${p}"></div>`}).join('')+`<div class="field full"><label for="ph">Your WhatsApp number</label><input id="ph" placeholder="+65" inputmode="tel"></div>`;
+}
+form(0);
+$('qf').onsubmit=e=>{e.preventDefault();$('go').textContent='Sent ✓'};
+setTimeout(()=>{$('rt').style.width='64%';$('rd').style.left='64%'},700);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
