@@ -378,5 +378,6 @@ setTimeout(()=>{$('rt').style.width='64%';$('rd').style.left='64%'},700);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

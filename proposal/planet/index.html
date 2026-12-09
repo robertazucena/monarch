@@ -436,5 +436,6 @@ function tick(){document.getElementById('clock').textContent=new Date().toLocale
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal,.radar').forEach(el=>io.observe(el));
 </script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
