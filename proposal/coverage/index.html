@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Courier Coverage · Local courier across Singapore, guaranteed in 6 hours</title>
+<meta name="description" content="Homepage concept for Courier Coverage, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--ink2:#4B5563;--ink3:#646C7A;--line:#E5E8EE;--mist:#F3F6FA;--red:#D7263D;--rain:#8C1D2B;--h:"Bricolage Grotesque",system-ui,sans-serif;--b:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16.5px/1.6 var(--b);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.ribbon{background:var(--ink);color:#D6DAE2;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:#FF8A98}
+.hd{display:flex;align-items:center;height:76px;gap:28px}
+.hd .nm{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hd .nm svg{width:38px;height:38px}
+.hd .nm b{font:800 20px var(--h);letter-spacing:-.03em}
+.hd .nm small{display:block;font-size:12px;color:var(--ink3);font-weight:500}
+.hd nav{margin-left:auto;display:flex;gap:24px;font-size:15px;color:var(--ink2)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font:600 15px var(--b);padding:12px 18px;border-radius:8px;border:0;cursor:pointer;transition:filter .15s,transform .15s}
+.call:hover{filter:brightness(1.07)}.call:active{transform:scale(.97)}
+/* hero: text on light, video tile with rain overlay */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 0 30px}
+.lead{background:var(--mist);border-radius:22px;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.lead .k{font-weight:600;font-size:14px;color:var(--red)}
+.lead h1{font-size:clamp(50px,6.6vw,104px);margin:14px 0 20px}
+.lead h1 span{display:block;color:var(--rain)}
+.lead p{font-size:18px;color:var(--ink2);max-width:460px}
+.lead .r{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.lead .r a.t{font-weight:600;text-decoration:none;font-size:17px}
+.tile{position:relative;border-radius:22px;overflow:hidden;min-height:560px}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drops{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(100deg,transparent 48%,rgba(255,255,255,.35) 50%,transparent 52%);background-size:7px 46px;animation:rain .5s linear infinite;opacity:.45}
+@keyframes rain{to{background-position:-12px 46px}}
+@media (prefers-reduced-motion:reduce){.drops{animation:none}}
+.price{position:absolute;right:20px;top:20px;background:#fff;border-radius:14px;padding:14px 18px;text-align:right}
+.price small{font-size:12px;color:var(--ink3);font-weight:600}
+.price b{display:block;font:800 34px/1 var(--h);letter-spacing:-.03em}
+/* dial */
+.clock{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:80px 0 90px}
+.dial{width:360px;height:360px;position:relative}
+.dial svg{width:100%;height:100%}
+.dial .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dial .c small{font-size:13px;color:var(--ink3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.dial .c b{display:block;font:800 64px/1 var(--h);letter-spacing:-.04em}
+.clock h2{font-size:clamp(36px,4.4vw,62px);max-width:620px}
+.clock > div > p{color:var(--ink2);margin:14px 0 26px;max-width:520px}
+.veh{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:700px}.veh button{display:flex;flex-direction:column;justify-content:flex-start}
+.veh button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:20px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.veh button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.veh small{font-weight:600;font-size:13px;color:var(--ink3)}
+.veh b{display:block;font:800 36px/1.05 var(--h);letter-spacing:-.04em;margin:6px 0 2px}
+.veh span{font-size:14px;color:var(--ink2)}
+.fine{font-size:13px;color:var(--ink3);margin-top:14px}
+/* what */
+.what{background:var(--mist);padding:90px 0}
+.what h2{font-size:clamp(34px,4vw,56px);margin-bottom:36px}
+.items{display:flex;flex-wrap:wrap;gap:12px}
+.items div{background:#fff;border-radius:999px;padding:14px 22px 14px 14px;display:flex;align-items:center;gap:12px;font:700 19px var(--h);letter-spacing:-.02em}
+.items i{width:38px;height:38px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-style:normal;font-size:17px}
+/* sun strip */
+.sun{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:20px 0 90px}
+.sun .v{position:relative;border-radius:22px;overflow:hidden;min-height:420px}
+.sun video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sun .t{border:1.5px solid var(--line);border-radius:22px;padding:44px;display:flex;flex-direction:column;justify-content:center}
+.sun h2{font-size:clamp(34px,3.8vw,52px);margin-bottom:16px}
+.sun p{color:var(--ink2)}
+.how{margin-top:24px;display:grid;gap:12px}
+.how div{display:flex;gap:14px;align-items:baseline}
+.how b{font:800 22px var(--h);color:var(--red);min-width:28px}
+/* book */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-bottom:90px}
+.book h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px}
+.book p{color:var(--ink2)}
+.nums{margin-top:26px;display:grid;gap:8px}
+.nums a{font:800 30px var(--h);letter-spacing:-.03em;text-decoration:none}
+.nums a.e{font:600 16px var(--b)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1.5px solid var(--line);border-radius:22px;padding:28px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+form .w{grid-column:1/-1}
+form input,form select{font:15.5px var(--b);padding:12px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--mist)}
+form input:focus,form select:focus{outline:0;border-color:var(--ink);background:#fff}
+.ok{display:none;font-weight:600;color:var(--red)}
+footer{background:var(--ink);color:#B7BECB;padding:60px 0 30px;position:relative;overflow:hidden}
+footer{position:relative;overflow:hidden}
+footer .drops{opacity:.18}
+footer .wrap{position:relative}
+footer .now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:#1C2433;border:1px solid #273042;border-radius:16px;padding:20px 24px;margin-bottom:40px}
+footer .now p{font:700 clamp(18px,2vw,24px)/1.3 var(--h);letter-spacing:-.02em;color:#fff}
+footer .now p span{color:#FF8A98}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:14.5px}
+footer .cols b{color:#fff;font:800 20px var(--h);letter-spacing:-.03em}
+footer .cols h4{color:#fff;font-size:13px;margin-bottom:8px}
+footer .cols a{text-decoration:none}footer .cols a:hover{color:#fff}
+@media (max-width:700px){footer{position:relative;overflow:hidden}
+footer .drops{opacity:.18}
+footer .wrap{position:relative}
+footer .now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:#1C2433;border:1px solid #273042;border-radius:16px;padding:20px 24px;margin-bottom:40px}
+footer .now p{font:700 clamp(18px,2vw,24px)/1.3 var(--h);letter-spacing:-.02em;color:#fff}
+footer .now p span{color:#FF8A98}
+footer .cols{grid-template-columns:1fr}}
+footer .e{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;font-size:13.5px;border-top:1px solid #273042;padding-top:20px}
+@media (max-width:980px){.clock{grid-template-columns:1fr}.dial{width:300px;height:300px;margin:auto}}
+@media (max-width:900px){.hd nav{display:none}.hero,.sun,.book{grid-template-columns:1fr}.lead{padding:40px 24px}.tile{min-height:340px}.sun .t{padding:30px 22px}}
+@media (max-width:560px){.hd .call{display:none}.veh{grid-template-columns:1fr}form{grid-template-columns:1fr}.items div{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for Courier Coverage by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+<header class="wrap hd">
+  <a class="nm" href="#"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#D7263D"/><path d="M24.5 13.5a8 8 0 1 0 0 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="19" cy="19" r="2.6" fill="#fff"/></svg><span><b>Courier Coverage</b><small>Local courier · Singapore</small></span></a>
+  <nav><a href="#clock">Delivery times</a><a href="#what">What we run</a><a href="#book">Book</a></nav>
+  <a class="call" href="tel:+6564406323">Call 6440 6323</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="lead">
+    <span class="k">Local courier · Singapore</span>
+    <h1>Called in now, <span>there in six.</span></h1>
+    <p>Every delivery is guaranteed within six hours of your call. If it can't wait that long, express gets it there in one or two.</p>
+    <div class="r"><a class="call" href="#book">Book a delivery →</a><a class="t" href="tel:+6564406323">6440 6323</a></div>
+  </div>
+  <div class="tile">
+    <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-label="City traffic at night"></video>
+    <div class="price"><small>Guaranteed within</small><b>6 hours</b></div>
+  </div>
+</section>
+
+<section class="wrap clock" id="clock">
+  <div class="dial">
+    <svg viewBox="0 0 360 360" aria-hidden="true">
+      <circle cx="180" cy="180" r="160" fill="#F3F6FA"/>
+      <g id="ticks"></g>
+      <path id="arc" fill="none" stroke="#D7263D" stroke-width="14" stroke-linecap="round"/>
+      <circle id="nowDot" r="9" fill="#111827"/>
+      <circle id="endDot" r="9" fill="#D7263D"/>
+    </svg>
+    <div class="c"><div><small>Delivered by</small><b id="by">--:--</b><small id="now">Booked now</small></div></div>
+  </div>
+  <div>
+    <h2>Book now. Here's when it lands.</h2>
+    <p>Pick a service. The dial counts from the time in Singapore right now.</p>
+    <div class="veh" role="group" aria-label="Vehicle">
+      <button data-h="1" aria-pressed="false"><small>Express</small><b>1 hour</b><span>When it can't wait at all</span></button>
+      <button data-h="2" aria-pressed="false"><small>Express</small><b>2 hours</b><span>Urgent, with a little room</span></button>
+      <button data-h="6" aria-pressed="true"><small>Normal</small><b>6 hours</b><span>Guaranteed from your call</span></button>
+    </div>
+    <p class="fine">Within Singapore. Normal service cut-off is 2pm. We confirm your pickup time when you book.</p>
+  </div>
+</section>
+
+<section class="what" id="what"><div class="wrap">
+  <h2>What we run for you.</h2>
+  <div class="items">
+    <div><i>✉</i>Documents</div><div><i>§</i>Tender submissions</div><div><i>⚑</i>Embassy runs</div><div><i>✓</i>ICA collections</div><div><i>⛟</i>LTA permits</div><div><i>▣</i>Parcels</div><div><i>✦</i>Purchases for you</div>
+  </div>
+</div></section>
+
+<section class="wrap sun">
+  <div class="v"><video src="media/sun.mp4" poster="media/sun.webp" autoplay muted loop playsinline aria-label="A courier carrying a parcel"></video></div>
+  <div class="t">
+    <h2>Three steps, one phone call.</h2>
+    <p>From start-ups to MNCs, it works the same way. Call or send the form, and someone answers around the clock.</p>
+    <div class="how"><div><b>1</b><span>Tell us pickup, drop-off and what it is.</span></div><div><b>2</b><span>Pick express or normal service.</span></div><div><b>3</b><span>Delivered within the time you picked.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap book" id="book">
+  <div>
+    <h2>Need something there today?</h2>
+    <p>Call for the fastest pickup, or send the details and we'll call you back to confirm.</p>
+    <div class="nums"><a href="tel:+6564406323">6440 6323</a><a class="e" href="mailto:sales@couriercoverage.com.sg">sales@couriercoverage.com.sg</a></div>
+  </div>
+  <form id="f">
+    <label class="w">Pickup from<input placeholder="Building or postal code" required></label>
+    <label class="w">Deliver to<input placeholder="Building or postal code" required></label>
+    <label>Service<select id="fv"><option>Express (1 hr)</option><option>Express (2 hrs)</option><option selected>Normal (6 hrs)</option></select></label>
+    <label>Job<select><option>Documents</option><option>Tender submission</option><option>Embassy run</option><option>ICA collection</option><option>LTA permit</option><option>Parcel</option><option>Purchase</option></select></label>
+    <label>Name<input required></label>
+    <label>Phone<input type="tel" required></label>
+    <button class="call w" type="submit" style="justify-self:start">Request pickup</button>
+    <p class="ok w" id="ok">Got it. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="now"><p>It's <span id="fnow">--:--</span> in Singapore. Call now and it's guaranteed there by <span id="fby">--:--</span>.</p><a class="call" href="#book">Book a pickup</a></div>
+  <div class="cols">
+    <div><b>Courier Coverage</b><p style="margin-top:6px">Local courier across Singapore.<br>Guaranteed within six hours of your call.</p></div>
+    <div><h4>Call</h4><p><a href="tel:+6564406323">6440 6323</a><br>Support around the clock</p></div>
+    <div><h4>Email</h4><p><a href="mailto:sales@couriercoverage.com.sg">sales@couriercoverage.com.sg</a></p></div>
+  </div>
+  <div class="e"><span>© Courier Coverage Pte Ltd</span><span>Concept by Monarch Labs · mnrch-studio.com</span></div>
+</div></footer>
+
+<script>
+const C=180,R=132,pt=a=>[C+R*Math.sin(a),C-R*Math.cos(a)];
+let t='';for(let i=0;i<12;i++){const a=i/12*2*Math.PI,[x1,y1]=[C+146*Math.sin(a),C-146*Math.cos(a)],[x2,y2]=[C+(i%3?140:132)*Math.sin(a),C-(i%3?140:132)*Math.cos(a)];t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#B8C2D1" stroke-width="${i%3?2:3}"/>`}
+ticks.innerHTML=t;
+let hrs=6;
+function sg(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return [+p.find(x=>x.type=='hour').value,+p.find(x=>x.type=='minute').value]}
+function draw(){const [h,m]=sg(),start=((h%12)+m/60)/12*2*Math.PI,end=start+hrs/12*2*Math.PI;
+const [x1,y1]=pt(start),[x2,y2]=pt(end);arc.setAttribute('d',`M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}`);
+nowDot.setAttribute('cx',x1);nowDot.setAttribute('cy',y1);endDot.setAttribute('cx',x2);endDot.setAttribute('cy',y2);
+const f=(H,M)=>String(H%24).padStart(2,'0')+':'+String(M).padStart(2,'0');by.textContent=f(h+hrs,m);fnow.textContent=f(h,m);fby.textContent=f(h+6,m);now.textContent='Booked at '+f(h,m)+' SGT'}
+document.querySelectorAll('.veh button').forEach(b=>b.onclick=()=>{hrs=+b.dataset.h;document.querySelectorAll('.veh button').forEach(x=>x.setAttribute('aria-pressed',x===b));fv.selectedIndex={1:0,2:1,6:2}[hrs];draw()});
+draw();setInterval(draw,30000);
+f.onsubmit=e=>{e.preventDefault();ok.style.display='block'};
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
