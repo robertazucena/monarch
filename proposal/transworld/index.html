@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Transworld Supply Chain · Sea, air, rail and land from Singapore</title>
+<meta name="description" content="Homepage concept for Transworld Freight &amp; Logistics, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A2026;--ink2:#4A6066;--ink3:#86999E;--line:#DFE9EA;--teal:#0E8C86;--tealx:#E6F4F3;--sea:#1C6FD1;--air:#E2663A;--rail:#7A4BD3;--land:#0E8C86;--f:"Sora",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.65 var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.ribbon{background:var(--teal);color:#E3F5F3;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:#fff}
+/* hero with video inside rounded panel, nav over it */
+.hero{margin:14px;border-radius:26px;overflow:hidden;position:relative;min-height:min(88vh,780px);display:flex;flex-direction:column;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,24,28,.92),rgba(6,24,28,.55) 45%,rgba(6,24,28,.25) 75%,rgba(6,24,28,.55))}
+.hero video{z-index:0}.hero::after{z-index:1}.hero > *:not(video){position:relative;z-index:2}
+.top{display:flex;align-items:center;gap:30px;height:84px;padding:0 28px}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.lg svg{width:34px;height:34px}
+.top nav{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:10px;padding:5px}
+.top nav a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:7px}.top nav a:hover{background:rgba(255,255,255,.14)}
+.b{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);text-decoration:none;font:600 15px var(--f);padding:12px 18px;border-radius:8px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.b:active{transform:scale(.97)}.b.t{background:var(--teal);color:#fff}.b.t:hover{background:#0B7772}
+.hc{margin-top:auto;padding:0 28px 40px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.hc h1{font-size:clamp(46px,6.4vw,96px)}
+.hc p{color:#D2E2E3;font-size:17.5px}
+.hc .b{margin-top:20px}
+.modes{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.modes span{font-size:13px;padding:7px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.3)}
+/* network */
+.net{padding:100px 0}
+.net .h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.net h2{font-size:clamp(36px,4.4vw,62px);max-width:620px}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+.tg button{font:600 14px var(--f);border:1.5px solid var(--line);background:#fff;color:var(--ink2);padding:9px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.tg button i{width:10px;height:10px;border-radius:50%}
+.tg button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tg button[aria-pressed=false]{opacity:.55}
+.mapw{display:grid;grid-template-columns:1fr 300px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--tealx)}
+.mapw svg{width:100%;height:auto;display:block}
+.route{fill:none;stroke-width:2.4;stroke-linecap:round;transition:opacity .35s}
+.route.off{opacity:0}
+.route.on{stroke-dasharray:6 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.legend{background:#fff;padding:28px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.legend h3{font-size:22px}
+.legend p{font-size:14.5px;color:var(--ink2)}
+.legend dl{display:grid;gap:10px;margin-top:6px}
+.legend dt{font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.legend dd{margin:0 0 6px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.route.on{animation:none;stroke-dasharray:none}}
+/* services */
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:100px}
+.sv div{background:#fff;padding:28px 24px 30px}
+.sv span{font-size:12px;font-weight:600;color:var(--teal)}
+.sv h3{font-size:20px;margin:12px 0 6px;letter-spacing:-.02em}
+.sv p{font-size:14.5px;color:var(--ink2)}
+/* wca */
+.wca{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;margin-bottom:100px;background:var(--ink);color:#fff}
+.wca .vv{position:relative;min-height:420px}
+.wca video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wca .tx{padding:56px}
+.wca h2{font-size:clamp(32px,3.8vw,52px);margin-bottom:16px}
+.wca p{color:#A9C0C3}
+.badge{display:inline-grid;grid-template-columns:auto auto;gap:0;margin-top:28px;border:1px solid #2D4A50;border-radius:10px;overflow:hidden}
+.badge span{padding:12px 16px;font-size:13px;color:#A9C0C3}
+.badge b{display:block;font-size:20px;color:#fff;font-weight:600}
+.badge span+span{border-left:1px solid #2D4A50}
+/* contact */
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-bottom:90px}
+.ct h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px}
+.ct p{color:var(--ink2)}
+.ct address{font-style:normal;margin-top:26px;display:grid;gap:6px;color:var(--ink2)}
+.ct address a{color:var(--ink);font-weight:600;text-decoration:none}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+form .f{grid-column:1/-1}
+form input,form select,form textarea{font:15px var(--f);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-color:var(--teal)}
+.y{display:none;color:var(--teal);font-weight:600}
+footer{margin:0 14px 14px;border-radius:22px;background:var(--tealx);padding:40px 28px}
+footer .r{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;font-size:14.5px;color:var(--ink2)}
+footer .w{font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--teal)}
+footer .strip{display:block;width:100%;height:70px;margin:-8px 0 26px}
+footer .strip .ln{fill:none;stroke-width:2;stroke-dasharray:5 7;animation:flow 1.6s linear infinite}
+footer .strip text{font:600 11px var(--f);fill:var(--ink3);letter-spacing:.06em}
+footer h4{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+footer a{text-decoration:none}
+footer .e{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink3);margin-top:28px;padding-top:16px;border-top:1px solid #CFE3E2}
+@media (max-width:700px){footer .r{grid-template-columns:1fr}}
+@media (max-width:900px){.top nav{display:none}.hc{grid-template-columns:1fr;padding:0 20px 30px}.top{padding:0 20px}.mapw,.wca,.ct{grid-template-columns:1fr}.legend{border-left:0;border-top:1px solid var(--line)}.sv{grid-template-columns:1fr 1fr}.wca .tx{padding:34px 22px}.wca .vv{min-height:260px}}
+@media (max-width:560px){.hero::after{background:linear-gradient(0deg,rgba(6,24,28,.95),rgba(6,24,28,.75) 55%,rgba(6,24,28,.45))}.hero{margin:8px;border-radius:18px;min-height:680px}.top .b{display:none}.sv{grid-template-columns:1fr}form{grid-template-columns:1fr}footer{margin:0 8px 8px}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for Transworld Freight &amp; Logistics by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+<header class="hero">
+  <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-label="A freight train crossing open country, seen from above"></video>
+  <div class="top">
+    <a class="lg" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 17h30M17 2c-6 8-6 22 0 30M17 2c6 8 6 22 0 30" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="25" cy="9" r="4" fill="#3FD1C8"/></svg>Transworld</a>
+    <nav><a href="#network">Network</a><a href="#services">Services</a><a href="#wca">Partners</a><a href="#contact">Contact</a></nav>
+    <a class="b" href="#contact">Get a quote</a>
+  </div>
+  <div class="hc">
+    <div><h1>Four ways out of Singapore. One team.</h1>
+      <div class="modes"><span>Sea</span><span>Air</span><span>International rail</span><span>Land</span></div></div>
+    <div><p>Freight, customs and warehousing for importers and exporters who want the right mode for each shipment, not just the one their forwarder sells.</p><a class="b t" href="#network">See the network →</a></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap net" id="network">
+  <div class="h"><h2>Choose a mode. See where it reaches.</h2>
+    <div class="tg" role="group" aria-label="Transport modes">
+      <button data-m="sea" aria-pressed="true"><i style="background:var(--sea)"></i>Sea</button>
+      <button data-m="air" aria-pressed="true"><i style="background:var(--air)"></i>Air</button>
+      <button data-m="rail" aria-pressed="true"><i style="background:var(--rail)"></i>Rail</button>
+      <button data-m="land" aria-pressed="true"><i style="background:var(--land)"></i>Land</button>
+    </div></div>
+  <div class="mapw">
+    <svg viewBox="0 0 800 460" role="img" aria-label="Diagram of routes from Singapore">
+      <g fill="#CFE3E2"><path d="M60 60h260l40 80-40 70-120 20-60-40-80-20z"/><path d="M380 40h300l60 90-40 110-90 20-70-60-60 10-40-70z"/><path d="M560 300l40-10 30 40-20 30-40-10z"/><path d="M600 380h150l20 50H600z"/><path d="M300 250l50 10 20 60-40 50-40-30z"/></g>
+      <g class="route" data-m="sea" stroke="var(--sea)"><path d="M560 330 C 480 380, 380 300, 330 300"/><path d="M560 330 C 640 300, 660 220, 700 170"/><path d="M560 330 C 600 380, 640 400, 680 400"/><path d="M560 330 C 420 420, 200 380, 120 230"/></g>
+      <g class="route" data-m="air" stroke="var(--air)"><path d="M560 330 Q 470 160 230 110"/><path d="M560 330 Q 650 180 640 80"/><path d="M560 330 Q 720 320 740 410"/></g>
+      <g class="route" data-m="rail" stroke="var(--rail)"><path d="M560 330 L 540 270 L 560 200 L 600 150 L 520 110 L 380 100 L 250 120"/></g>
+      <g class="route" data-m="land" stroke="var(--land)"><path d="M560 330 L 548 300 L 540 268"/><path d="M560 330 L 575 300 L 600 280"/></g>
+      <g font-family="Sora" font-size="12" font-weight="600" fill="#0A2026">
+        <circle cx="560" cy="330" r="9" fill="#0A2026"/><circle cx="560" cy="330" r="16" fill="none" stroke="#0A2026" stroke-opacity=".25"/><text x="578" y="350">SINGAPORE</text>
+        <circle cx="540" cy="268" r="4"/><text x="470" y="268">Kuala Lumpur</text>
+        <circle cx="600" cy="280" r="4"/><text x="610" y="276">Bangkok</text>
+        <circle cx="700" cy="170" r="4"/><text x="710" y="168">Shanghai</text>
+        <circle cx="640" cy="80" r="4"/><text x="650" y="78">Seoul</text>
+        <circle cx="680" cy="400" r="4"/><text x="690" y="398">Jakarta</text>
+        <circle cx="740" cy="410" r="4"/><text x="690" y="438">Sydney</text>
+        <circle cx="330" cy="300" r="4"/><text x="250" y="296">Chennai</text>
+        <circle cx="230" cy="110" r="4"/><text x="170" y="98">Duisburg</text>
+        <circle cx="120" cy="230" r="4"/><text x="64" y="250">Jebel Ali</text>
+      </g>
+    </svg>
+    <div class="legend" aria-live="polite"><h3 id="lt">All modes</h3><p id="lp">Sea, air, international rail and land, booked and cleared from one desk in Singapore.</p>
+      <dl><dt>Best for</dt><dd id="lb">Matching each shipment to its deadline and budget.</dd><dt>We also handle</dt><dd id="lh">Customs, warehousing and bonded storage.</dd></dl></div>
+  </div>
+</section>
+
+<section class="wrap" id="services"><div class="sv">
+  <div><span>01</span><h3>Sea freight</h3><p>FCL and LCL on the main lanes, with door delivery at both ends.</p></div>
+  <div><span>02</span><h3>Air freight</h3><p>Urgent and high-value cargo on scheduled flights.</p></div>
+  <div><span>03</span><h3>International rail</h3><p>A middle option between sea and air for long overland routes.</p></div>
+  <div><span>04</span><h3>Land transport</h3><p>Trucking across Singapore and into Malaysia and the region.</p></div>
+  <div><span>05</span><h3>Customs clearance</h3><p>Permits and declarations handled alongside your freight.</p></div>
+  <div><span>06</span><h3>Warehousing</h3><p>Storage, pick and pack, and distribution from Singapore.</p></div>
+  <div><span>07</span><h3>Bonded storage</h3><p>Hold goods with duty suspended until they're sold or re-exported.</p></div>
+  <div><span>08</span><h3>Cross-border e-commerce</h3><p>Getting online orders across borders to the customer's door.</p></div>
+</div></section>
+
+<section class="wrap" id="wca"><div class="wca">
+  <div class="vv"><video src="media/sea.mp4" poster="media/sea.webp" autoplay muted loop playsinline aria-label="A ship at sea seen from above"></video></div>
+  <div class="tx">
+    <h2>Partners at the other end, wherever that is.</h2>
+    <p>As a member of the WCA, the world's largest network of independent forwarders, we have vetted agents waiting for your cargo when it lands.</p>
+    <div class="badge"><span>Member since<b>2013</b></span><span>WCA ID<b>139571</b></span></div>
+  </div>
+</div></section>
+
+<section class="wrap ct" id="contact">
+  <div>
+    <h2>Where is it going?</h2>
+    <p>Tell us the lane and the cargo. We'll suggest the mode that fits and send a quote.</p>
+    <address>25 International Business Park, #02-12A German Centre, Singapore 609916<a href="tel:+6597568099">+65 9756 8099</a><a href="mailto:cs@transworld.com.sg">cs@transworld.com.sg</a></address>
+  </div>
+  <form id="f">
+    <label>From<input value="Singapore"></label>
+    <label>To<input required placeholder="City or country"></label>
+    <label>Preferred mode<select><option>Let you suggest</option><option>Sea</option><option>Air</option><option>Rail</option><option>Land</option></select></label>
+    <label>Ready date<input placeholder="e.g. next week"></label>
+    <label class="f">Cargo<textarea rows="3" placeholder="What it is, weight, volume"></textarea></label>
+    <label>Name<input required></label>
+    <label>Email<input type="email" required></label>
+    <button class="b t f" type="submit" style="justify-self:start">Request a quote</button>
+    <p class="y f" id="y">Thanks. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer><svg class="strip" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <path class="ln" d="M40 35 C 300 5, 500 5, 1180 12" stroke="var(--air)"/>
+  <path class="ln" d="M40 35 C 300 30, 600 22, 1180 28" stroke="var(--rail)"/>
+  <path class="ln" d="M40 35 C 300 45, 700 48, 1180 44" stroke="var(--land)"/>
+  <path class="ln" d="M40 35 C 300 70, 600 66, 1180 60" stroke="var(--sea)"/>
+  <circle cx="40" cy="35" r="7" fill="var(--ink)"/>
+  <g id="dots"></g>
+</svg>
+<div class="r">
+  <div><div class="w">Transworld</div><p style="margin-top:6px">Sea, air, rail and land from Singapore. WCA member since 2013.</p></div>
+  <div><h4>Services</h4><p>Freight · Customs<br>Warehousing · Bonded storage</p></div>
+  <div><h4>Contact</h4><p><a href="tel:+6597568099">+65 9756 8099</a><br><a href="mailto:cs@transworld.com.sg">cs@transworld.com.sg</a><br>German Centre, Singapore 609916</p></div>
+</div><div class="e"><span>© Transworld Freight &amp; Logistics Pte Ltd</span><span>Concept by Monarch Labs · mnrch-studio.com</span></div></footer>
+
+<script>
+const M={sea:['Sea freight','The best value for full and shared containers on the big trade lanes.','Volume cargo that isn\'t in a hurry.'],air:['Air freight','When time matters more than cost.','Urgent, light or high-value goods.'],rail:['International rail','Faster than sea, cheaper than air, on long overland routes.','Cargo heading deep into the continent.'],land:['Land transport','Trucks across the Causeway and up the peninsula.','Malaysia and the region, door to door.']};
+const on=new Set(Object.keys(M));
+function draw(){document.querySelectorAll('.route').forEach(r=>{const a=on.has(r.dataset.m);r.classList.toggle('off',!a);r.classList.toggle('on',a)});
+ document.querySelectorAll('.tg button').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.m)));
+ if(on.size===1){const m=M[[...on][0]];lt.textContent=m[0];lp.textContent=m[1];lb.textContent=m[2]}
+ else{lt.textContent=on.size===4?'All modes':on.size+' modes';lp.textContent='Sea, air, international rail and land, booked and cleared from one desk in Singapore.';lb.textContent='Matching each shipment to its deadline and budget.'}}
+document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+ if(on.size===4){on.clear();on.add(m)}else if(on.has(m)&&on.size>1){on.delete(m)}else{on.add(m)}draw()});
+draw();
+(()=>{const ns='http://www.w3.org/2000/svg',ls=[...document.querySelectorAll('footer .ln')],g=document.getElementById('dots'),cs=['var(--air)','var(--rail)','var(--land)','var(--sea)'],ds=ls.map((l,i)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('r',5);c.setAttribute('fill',cs[i]);g.append(c);return c});
+const sp=[.11,.05,.07,.04],L=ls.map(l=>l.getTotalLength());let t=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ls.forEach((l,i)=>{const p=l.getPointAtLength(L[i]);ds[i].setAttribute('cx',p.x);ds[i].setAttribute('cy',p.y)});return}
+(function step(){t+=1;ls.forEach((l,i)=>{const p=l.getPointAtLength((t*sp[i]*10)%L[i]);ds[i].setAttribute('cx',p.x);ds[i].setAttribute('cy',p.y)});requestAnimationFrame(step)})()})();
+f.onsubmit=e=>{e.preventDefault();y.style.display='block'};
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

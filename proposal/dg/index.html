@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DG Warehouses · Dangerous goods storage in Singapore since 2013</title>
+<meta name="description" content="Homepage concept for DG Warehouses, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121417;--ink2:#50555E;--ink3:#8B9099;--line:#E7E9EE;--cool:#F4F6F9;--haz:#FF5A1F;--f:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16.5px/1.6 var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.ribbon{background:var(--ink);color:#D8DBE1;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:var(--haz)}
+.tape{height:8px;background:repeating-linear-gradient(-45deg,var(--haz) 0 12px,var(--ink) 12px 24px)}
+.nav{display:flex;align-items:center;height:76px;gap:30px}
+.id{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.id i{width:30px;height:30px;border:2.5px solid var(--ink);transform:rotate(45deg);display:grid;place-items:center;border-radius:3px}
+.id i::after{content:"";width:10px;height:10px;background:var(--haz);transform:rotate(-45deg)}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--haz);color:#fff;text-decoration:none;font:700 15px var(--f);padding:13px 18px;border-radius:8px;border:0;cursor:pointer;transition:filter .15s,transform .15s}
+.cta:hover{filter:brightness(1.06)}.cta:active{transform:scale(.97)}
+.cta.k{background:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;padding:40px 0 70px}
+.hero .lbl{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--haz);letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(46px,6vw,88px);margin:16px 0 20px}
+.hero p{font-size:18.5px;color:var(--ink2);max-width:500px}
+.hero .r{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;align-items:center}
+.hero .r a.p{font-weight:700;text-decoration:none}
+.vid{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .sig{position:absolute;left:20px;top:20px;background:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.vid .sig b{color:var(--haz)}
+/* picker */
+.pick{background:var(--cool);padding:90px 0}
+.pick .hdr{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.pick h2{font-size:clamp(36px,4.4vw,62px)}
+.pick .hdr p{color:var(--ink2)}
+.board{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cls button{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:20px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;transition:border-color .15s,transform .15s}
+.cls button:hover{border-color:#C9CDD6}
+.cls button:active{transform:scale(.98)}
+.cls button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.dia{width:46px;height:46px;transform:rotate(45deg);border-radius:5px;display:grid;place-items:center;margin-left:4px}
+.dia span{transform:rotate(-45deg);font-weight:800;font-size:18px}
+.cls b{display:block;font-size:15px;line-height:1.25}
+.cls small{font-size:12.5px;color:var(--ink3)}
+.out{background:#fff;border-radius:16px;padding:30px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.out .big{display:flex;gap:16px;align-items:center}
+.out .big .dia{width:64px;height:64px}.out .big .dia span{font-size:26px}
+.out h3{font-size:28px}
+.out p{color:var(--ink2)}
+.out ul{padding:0;list-style:none;border-top:1px solid var(--line)}
+.out li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.out li::before{content:"→";color:var(--haz);font-weight:700}
+.out .cta{align-self:flex-start;margin-top:auto}
+.fine{font-size:13px;color:var(--ink3);margin-top:18px}
+/* why */
+.why{padding:100px 0;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why img{border-radius:20px;aspect-ratio:5/4;object-fit:cover}
+.why h2{font-size:clamp(34px,4vw,56px);margin-bottom:18px}
+.why p{color:var(--ink2)}
+.rows{margin-top:28px}
+.rows div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.rows b{font-size:15px}
+.rows span{color:var(--ink2);font-size:15px}
+/* who */
+.who{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.who div{padding:40px 30px 40px 0}
+.who div+div{padding-left:30px;border-left:1px solid var(--line)}
+.who h3{font-size:26px;margin-bottom:8px}
+.who p{color:var(--ink2);font-size:15.5px}
+/* contact */
+.ct{padding:96px 0;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.ct h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px}
+.ct p{color:var(--ink2)}
+.ct .d{margin-top:26px;display:grid;gap:6px;font-size:17px}.ct .d a{font-weight:700;text-decoration:none}
+form{display:grid;gap:12px;background:var(--cool);border-radius:16px;padding:28px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:700}
+form input,form select,form textarea{font:15.5px var(--f);padding:12px 13px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.done{display:none;font-weight:700}
+footer{background:var(--ink);color:#A9AEB8}
+footer .wrap{padding:40px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+footer b{color:#fff}
+@media (max-width:980px){.cls{grid-template-columns:1fr 1fr}.board{grid-template-columns:1fr}}
+@media (max-width:900px){.nav nav{display:none}.hero,.why,.ct,.pick .hdr{grid-template-columns:1fr}.vid{aspect-ratio:4/3}.who{grid-template-columns:1fr}.who div,.who div+div{padding:26px 0;border-left:0}.who div+div{border-top:1px solid var(--line)}}
+@media (max-width:560px){.nav .cta{display:none}.cls button{grid-template-columns:44px 1fr;padding:14px 12px;gap:10px}.cls .dia{width:36px;height:36px}.cls .dia span{font-size:15px}.cls b{font-size:13.5px}.two{grid-template-columns:1fr}.rows div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for DG Warehouses by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+<div class="tape" aria-hidden="true"></div>
+<header class="wrap nav">
+  <a class="id" href="#"><i></i>DG Warehouses</a>
+  <nav><a href="#classes">What we store</a><a href="#why">The facility</a><a href="#contact">Contact</a></nav>
+  <a class="cta" href="#contact">Check my goods</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="lbl">◆ Dangerous goods storage · Singapore</span>
+    <h1>Hazardous goods, stored by people who read the label.</h1>
+    <p>Dedicated warehousing for chemical, logistics and engineering companies whose stock needs more than a shelf. Specialists in dangerous goods since 2013.</p>
+    <div class="r"><a class="cta k" href="#classes">Find your hazard class →</a><a class="p" href="tel:+6568635820">6863 5820</a></div>
+  </div>
+  <div class="vid">
+    <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-label="An industrial facility seen from the air"></video>
+    <div class="sig"><b>◆</b> Since 2013</div>
+  </div>
+</section>
+
+<section class="pick" id="classes"><div class="wrap">
+  <div class="hdr"><h2>Tell us the class. We'll tell you if we can take it.</h2><p>Every dangerous good carries a UN hazard class on its safety data sheet. Pick yours to see what we'll need to confirm storage.</p></div>
+  <div class="board">
+    <div class="cls" role="group" aria-label="Hazard class"></div>
+    <div class="out" aria-live="polite">
+      <div class="big"><div class="dia" id="od"><span id="on"></span></div><div><small style="color:var(--ink3);font-weight:700;font-size:12px;letter-spacing:.06em">UN HAZARD CLASS</small><h3 id="ot"></h3></div></div>
+      <p id="op"></p>
+      <ul><li>Safety data sheet (SDS)</li><li>UN number and packing group</li><li>Quantity, packaging and pallet count</li><li>How long you need it stored</li></ul>
+      <a class="cta" href="#contact" id="oc">Check this class with us</a>
+    </div>
+  </div>
+  <p class="fine">Which classes and quantities we accept depends on our licences. We confirm each enquiry before any goods move.</p>
+</div></section>
+
+<section class="wrap why" id="why">
+  <img src="media/drums.webp" alt="Stacked steel drums" loading="lazy">
+  <div>
+    <h2>A warehouse built around what's inside it.</h2>
+    <p>Ordinary storage isn't made for flammables, corrosives or oxidisers sitting side by side. Ours is planned around segregation, handling and paperwork from the start.</p>
+    <div class="rows">
+      <div><b>Segregation</b><span>Incompatible classes kept apart, the way the rules require.</span></div>
+      <div><b>Records</b><span>SDS on file and stock you can account for at any time.</span></div>
+      <div><b>Handling</b><span>A team trained for dangerous goods, not general cargo.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap who" aria-label="Who we work with">
+  <div><h3>Chemical companies</h3><p>Raw materials and finished product held safely between plant and customer.</p></div>
+  <div><h3>Logistics firms</h3><p>A specialist partner for the DG cargo your own warehouse can't take.</p></div>
+  <div><h3>Engineering companies</h3><p>Gases, paints, solvents and batteries for projects, stored until site needs them.</p></div>
+</section>
+
+<section class="wrap ct" id="contact">
+  <div>
+    <h2>Send us the SDS. We'll come back with a yes or no.</h2>
+    <p>Tell us what you need stored and for how long. We reply with whether we can take it, and a rate.</p>
+    <div class="d"><a href="tel:+6568635820">6863 5820</a><a href="mailto:sales@dg-warehouses.com">sales@dg-warehouses.com</a></div>
+  </div>
+  <form id="f">
+    <div class="two"><label>Hazard class<select id="fc"></select></label><label>UN number<input placeholder="e.g. UN1263"></label></div>
+    <div class="two"><label>Quantity<input placeholder="e.g. 20 pallets"></label><label>Duration<input placeholder="e.g. 3 months"></label></div>
+    <label>Anything else<textarea rows="3"></textarea></label>
+    <div class="two"><label>Company<input required></label><label>Email<input type="email" required></label></div>
+    <button class="cta" type="submit" style="justify-self:start">Ask about storage</button>
+    <p class="done" id="done">Sent. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer><div class="tape" aria-hidden="true"></div><div class="wrap"><span><b>DG Warehouses Pte Ltd</b> · Dangerous goods storage, Singapore · Since 2013</span><span>Concept by Monarch Labs · mnrch-studio.com</span></div></footer>
+
+<script>
+const C=[['1','Explosives','#FF8A1F','#121417','Fireworks, flares, ammunition components.'],['2','Gases','#E5352B','#fff','Compressed, liquefied or dissolved gases in cylinders.'],['3','Flammable liquids','#E5352B','#fff','Paints, solvents, adhesives, fuels.'],['4','Flammable solids','#fff','#E5352B','Matches, metal powders, substances that react with water.'],['5','Oxidisers','#F7C600','#121417','Peroxides and oxidising agents that feed a fire.'],['6','Toxic','#fff','#121417','Pesticides and other harmful substances.'],['7','Radioactive','#F7C600','#121417','Materials that give off radiation.'],['8','Corrosives','#121417','#fff','Acids, alkalis and batteries.'],['9','Miscellaneous','#fff','#121417','Lithium batteries, dry ice, environmentally hazardous goods.']];
+const g=document.querySelector('.cls'),fc=document.getElementById('fc');
+const dia=(c)=>`background:${c[2]};color:${c[3]};${c[2]=='#fff'?'border:2px solid '+c[3]:''}`;
+C.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML=`<div class="dia" style="${dia(c)}"><span>${c[0]}</span></div><div><b>${c[1]}</b><small>Class ${c[0]}</small></div>`;b.onclick=()=>sel(i);g.append(b);fc.add(new Option('Class '+c[0]+' · '+c[1]))});
+function sel(i){const c=C[i];[...g.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+od.setAttribute('style',dia(c));on.textContent=c[0];ot.textContent=c[1];op.textContent=c[4]+' Send us the details below and we\'ll confirm whether we can store it.';oc.textContent='Check Class '+c[0]+' with us';fc.selectedIndex=i}
+sel(2);
+f.onsubmit=e=>{e.preventDefault();done.style.display='block'};
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

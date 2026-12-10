@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smart Relocators · Home, office and international moves from Singapore</title>
+<meta name="description" content="Homepage concept for Smart Relocators, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1530;--ink2:#575170;--ink3:#948EA8;--line:#E9E6F2;--lilac:#F5F3FC;--plum:#5B3FD1;--plum2:#ECE7FF;--sun:#FFC94A;--f:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16.5px/1.6 var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.ribbon{background:var(--plum);color:#E7E1FF;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:#fff}
+.bar{display:flex;align-items:center;height:78px;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.brand svg{width:36px;height:36px}
+.bar nav{margin-left:auto;display:flex;gap:24px;font-size:15px;font-weight:500;color:var(--ink2)}.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--ink)}
+.p{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;text-decoration:none;font:700 15px var(--f);padding:13px 18px;border-radius:8px;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.p:hover{background:#4A31B8}.p:active{transform:scale(.97)}
+/* hero: centered headline over a wide video, stacked */
+.hero{text-align:left;padding:40px 0 0}
+.hero .row{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(48px,6.6vw,100px)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62% 90%,transparent 90%)}
+.hero p{font-size:18px;color:var(--ink2)}
+.hero .p{margin-top:20px}
+.reel{position:relative;border-radius:28px 28px 0 0;overflow:hidden;height:min(56vh,520px)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.chips{position:absolute;left:24px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:#fff;border-radius:8px;padding:8px 12px;font-size:13.5px;font-weight:600}
+.owner{background:var(--ink);color:#fff;border-radius:0 0 28px 28px;padding:22px 28px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.owner b{font-size:18px}.owner span{color:#B8B2D0;font-size:15px}
+/* destinations */
+.dest{padding:100px 0}
+.dest h2{font-size:clamp(36px,4.4vw,62px);max-width:700px}
+.dest > p{color:var(--ink2);max-width:560px;margin:14px 0 38px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.list button{font:600 15px var(--f);text-align:left;padding:14px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2);display:flex;gap:10px;align-items:center;transition:all .15s}
+.list button code{font:700 11px var(--f);color:var(--ink3);background:var(--lilac);padding:3px 6px;border-radius:5px}
+.list button:hover{border-color:#CFC8E6}
+.list button[aria-pressed=true]{border-color:var(--plum);color:var(--ink);background:var(--plum2)}
+.list button[aria-pressed=true] code{background:#fff;color:var(--plum)}
+.tag{position:relative;background:var(--lilac);border-radius:22px 22px 22px 22px;padding:34px 34px 30px 56px;overflow:hidden}
+.tag::before{content:"";position:absolute;left:20px;top:34px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--line)}
+.tag .lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink3)}
+.route{display:flex;align-items:center;gap:14px;margin:10px 0 20px}
+.route b{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;font-weight:800}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--plum) 0 8px,transparent 8px 14px);min-width:30px;position:relative}
+.route i::after{content:"✈";position:absolute;right:-4px;top:-12px;color:var(--plum);font-style:normal;font-size:18px}
+.tag ul{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:24px}
+.tag li{display:flex;gap:10px;font-size:15.5px}
+.tag li::before{content:"";width:18px;height:18px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 2px var(--plum);flex:none;margin-top:3px}
+.barcode{height:36px;margin-top:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px);opacity:.75;border-radius:2px;width:60%}
+/* moves */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-bottom:100px}
+.moves div{padding:28px 26px 30px 0}
+.moves div:nth-child(n+4){border-top:1px solid var(--line)}
+.moves div:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid var(--line)}
+.moves h3{font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
+.moves p{font-size:15px;color:var(--ink2)}
+.mh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.mh h2{font-size:clamp(34px,4vw,56px)}
+/* store */
+.store{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:var(--plum);color:#fff;margin-bottom:100px}
+.store img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.store .t{padding:56px}
+.store h2{font-size:clamp(32px,3.6vw,50px);margin-bottom:14px}
+.store p{color:#DCD3FF}
+/* survey */
+.survey{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-bottom:100px}
+.survey h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px}
+.survey p{color:var(--ink2)}
+.survey .c{margin-top:24px;display:grid;gap:6px}.survey .c a{font-weight:700;text-decoration:none;font-size:17px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:700}
+form .w{grid-column:1/-1}
+form input,form select{font:15.5px var(--f);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px}
+form input:focus,form select:focus{outline:0;border-color:var(--plum)}
+.ty{display:none;font-weight:700;color:var(--plum)}
+footer{border-top:1px solid var(--line);padding:44px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink3)}
+footer .stamps{display:flex;gap:6px}
+footer .stamps span{font-size:11px;font-weight:800;letter-spacing:.06em;border:1.5px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--ink2)}
+@media (max-width:980px){.list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.bar nav{display:none}.hero .row,.pick,.store,.survey{grid-template-columns:1fr}.moves{grid-template-columns:1fr}.moves div,.moves div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}.moves div+div{border-top:1px solid var(--line)}.store .t{padding:34px 22px}.tag{padding:30px 22px 26px 48px}.tag::before{left:16px}}
+@media (max-width:560px){.bar .p{display:none}.reel{height:360px;border-radius:20px 20px 0 0}.owner{border-radius:0 0 20px 20px}form{grid-template-columns:1fr}footer .stamps{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for Smart Relocators by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+<header class="wrap bar">
+  <a class="brand" href="#"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="9" width="30" height="22" rx="4" fill="#5B3FD1"/><path d="M12 9V6h12v3" stroke="#5B3FD1" stroke-width="3" fill="none"/><path d="M3 18h30" stroke="#FFC94A" stroke-width="3"/></svg>Smart Relocators</a>
+  <nav><a href="#where">Moving abroad</a><a href="#moves">Services</a><a href="#survey">Free survey</a></nav>
+  <a class="p" href="#survey">Get a free survey</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="row">
+    <h1>Moving house, office or <em>country?</em></h1>
+    <div><p>Local and international relocation from Singapore, run by the owners since 2011. We pack it, move it, and tell you what to expect at the other end.</p><a class="p" href="#where">Where are you moving? →</a></div>
+  </div>
+  <div class="reel">
+    <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-label="Packing household items into moving boxes"></video>
+    <div class="chips"><span>Homes</span><span>Offices</span><span>Servers &amp; IT</span><span>Labs &amp; warehouses</span><span>Storage</span></div>
+  </div>
+  <div class="owner"><b>Owner-operated since 2011.</b><span>The people who quote your move are the people who run it.</span></div>
+</section>
+
+<section class="wrap dest" id="where">
+  <h2>Pick your destination. Get the guide.</h2>
+  <p>We've written a moving guide for each of the places our customers go most. Choose yours to see what it covers.</p>
+  <div class="pick">
+    <div class="list" role="group" aria-label="Destination"></div>
+    <div class="tag" aria-live="polite">
+      <span class="lab">DESTINATION TAG</span>
+      <div class="route"><b>SG</b><i></i><b id="code">CN</b></div>
+      <h3 id="cn" style="font-size:24px;margin-bottom:14px">Moving to China</h3>
+      <ul><li>What you can ship, and what to leave behind</li><li>Customs paperwork and duty on household goods</li><li>Sea or air: which suits your timeline</li><li>Settling in once your boxes arrive</li></ul>
+      <a class="p" href="#survey" id="cta">Plan my move to China</a>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="moves">
+  <div class="mh"><h2>Every kind of move.</h2><a class="p" href="#survey">Book a survey</a></div>
+  <div class="moves">
+    <div><h3>International moves</h3><p>Door to door from Singapore, by sea or air, with paperwork handled at both ends.</p></div>
+    <div><h3>Local moves</h3><p>House and condo moves across Singapore, packed, moved and set up.</p></div>
+    <div><h3>Office relocation</h3><p>Desks, files and equipment moved around your working week.</p></div>
+    <div><h3>Server &amp; IT relocation</h3><p>Racks and equipment shut down, moved and brought back up with care.</p></div>
+    <div><h3>Lab &amp; warehouse</h3><p>Sensitive equipment and stock moved with the right handling and crates.</p></div>
+    <div><h3>Storage</h3><p>Short or long-term storage for the gap between moving out and moving in.</p></div>
+  </div>
+</section>
+
+<section class="wrap"><div class="store">
+  <img src="media/rack.webp" alt="Boxed goods stored on warehouse racking" loading="lazy">
+  <div class="t"><h2>Between homes? We'll hold it.</h2><p>When the new place isn't ready, your things go into our storage and come out the day you need them. Same team, no extra handover.</p></div>
+</div></section>
+
+<section class="wrap survey" id="survey">
+  <div>
+    <h2>Start with a free survey.</h2>
+    <p>We look at what's moving and give you a clear quote. No obligation.</p>
+    <div class="c"><a href="tel:+6564647452">(65) 6464 7452</a><a href="mailto:admin@smartrelocators.sg">admin@smartrelocators.sg</a></div>
+  </div>
+  <form id="f">
+    <label>Moving from<input value="Singapore"></label>
+    <label>Moving to<select id="fto"></select></label>
+    <label>Type<select><option>Home</option><option>Office</option><option>Server / IT</option><option>Lab / warehouse</option><option>Storage only</option></select></label>
+    <label>When<input placeholder="Month"></label>
+    <label>Name<input required></label>
+    <label>Email<input type="email" required></label>
+    <button class="p w" type="submit" style="justify-self:start">Book my free survey</button>
+    <p class="ty w" id="ty">Booked. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Smart Relocators Pte Ltd · Singapore · Since 2011</span><div class="stamps" aria-hidden="true"><span>SG</span><span>CN</span><span>JP</span><span>AU</span><span>UK</span><span>US</span></div><span>Concept by Monarch Labs · mnrch-studio.com</span></div></footer>
+
+<script>
+const D=[['China','CN'],['Japan','JP'],['Hong Kong','HK'],['Thailand','TH'],['Australia','AU'],['New Zealand','NZ'],['UAE','AE'],['United Kingdom','UK'],['France','FR'],['Germany','DE'],['United States','US'],['Within Singapore','SG']];
+const l=document.querySelector('.list'),fto=document.getElementById('fto');
+D.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`<code>${d[1]}</code>${d[0]}`;b.onclick=()=>pick(i);l.append(b);fto.add(new Option(d[0]))});
+function pick(i){const d=D[i];[...l.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));code.textContent=d[1];
+const local=d[1]==='SG';cn.textContent=local?'Moving within Singapore':'Moving to '+d[0];cta.textContent=local?'Plan my local move':'Plan my move to '+d[0];fto.selectedIndex=i}
+pick(0);
+f.onsubmit=e=>{e.preventDefault();ty.style.display='block'};
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

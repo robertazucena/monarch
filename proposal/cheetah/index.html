@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cheetah Freight Express · Worldwide shipments to and from Singapore since 2007</title>
+<meta name="description" content="Homepage concept for Cheetah Freight Express, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16140F;--ink2:#555048;--ink3:#8D877C;--line:#ECE7DF;--soft:#F7F5F1;--amber:#E39A12;--amber2:#FFF2D6;--spot:#16140F;
+--head:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.55 var(--body);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:.98}
+.ribbon{background:var(--ink);color:#F3EEE4;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:var(--amber)}
+/* top */
+.top{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font:800 19px/1 var(--head);font-stretch:118%;letter-spacing:-.01em}
+.logo small{display:block;font:500 10.5px/1.2 var(--mono);color:var(--ink3);letter-spacing:.06em;margin-top:3px}
+.top nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink2)}.top nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--ink);text-decoration:none;font:600 15px var(--body);padding:12px 18px;border-radius:8px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.cta:hover{background:#F0A920}.cta:active{transform:scale(.97)}
+.cta.dark{background:var(--ink);color:#fff}.cta.dark:hover{background:#2c281f}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:36px 0 56px}
+.kick{font:500 12.5px var(--mono);color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.kick i{width:22px;height:2px;background:var(--amber)}
+.hero h1{font-size:clamp(46px,6.4vw,92px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{font-size:18.5px;color:var(--ink2);max-width:520px}
+.hero .row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.ghost:hover{border-color:var(--ink)}
+.film{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.3;background:#ddd}
+.film video{width:100%;height:100%;object-fit:cover}
+.lap{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.ring{width:48px;height:48px}
+.ring circle{fill:none;stroke-width:5}
+.lap b{font:700 15px var(--head);font-stretch:110%}
+.lap span{font-size:13px;color:var(--ink2)}
+.lap code{font:500 22px var(--mono);color:var(--ink)}
+/* pace board */
+.pace{background:var(--soft);border-radius:28px;padding:56px;margin-bottom:96px}
+.pace header{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.pace h2{font-size:clamp(34px,4vw,56px);max-width:620px}
+.pace header p{max-width:360px;color:var(--ink2)}
+.dests{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.dests button{font:600 14px var(--body);padding:10px 15px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2);transition:all .15s}
+.dests button:hover{color:var(--ink);border-color:#cfc8bb}
+.dests button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lane{display:grid;grid-template-columns:150px 1fr 120px;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.lane:first-of-type{border-top:0}
+.lane h3{font-size:20px;font-stretch:105%}
+.lane small{display:block;font:500 11.5px var(--mono);color:var(--ink3);margin-top:4px;letter-spacing:.04em}
+.track{height:14px;border-radius:99px;background:#fff;position:relative;overflow:hidden;border:1px solid var(--line)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--ink);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.lane.air .track i{background:var(--amber)}
+.lane.rd .track i{background:repeating-linear-gradient(90deg,var(--ink) 0 14px,#3d382e 14px 22px)}
+.days{font:500 22px var(--mono);text-align:right}
+.days span{font-size:12px;color:var(--ink3);display:block}
+.note{font-size:13px;color:var(--ink3);margin-top:18px}
+/* services */
+.svc{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-bottom:100px}
+.svc h2{font-size:clamp(34px,4vw,54px);position:sticky;top:30px}
+.svc h2 + p{color:var(--ink2);margin-top:18px;max-width:380px;position:sticky;top:180px}
+.list li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.list{padding:0}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .n{font:500 13px var(--mono);color:var(--amber);padding-top:6px}
+.list h3{font-size:26px;font-stretch:108%;margin-bottom:6px}
+.list p{color:var(--ink2);max-width:560px}
+/* road strip */
+.road{position:relative;border-radius:28px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;margin-bottom:100px;color:#fff}
+.road video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.road::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,8,.78),rgba(14,12,8,.1) 70%)}
+.road div{position:relative;z-index:1;padding:48px;max-width:640px}
+.road h2{font-size:clamp(32px,4vw,54px);margin-bottom:14px}
+.road p{color:#E9E3D8;font-size:17px}
+.sectors{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sectors span{font-size:13px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+/* contact */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:96px;align-items:start}
+.ask h2{font-size:clamp(34px,4vw,56px);margin-bottom:18px}
+.ask .meta{display:grid;gap:14px;margin-top:28px}
+.ask .meta div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.ask .meta span{font:500 12px var(--mono);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;box-shadow:0 20px 50px -30px rgba(40,30,10,.25)}
+label{font-size:13px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:15px var(--body);padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sent{display:none;background:var(--amber2);border-radius:10px;padding:12px 14px;font-size:14px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 30px;overflow:hidden}
+.board{background:var(--ink);color:#F3EEE4;border-radius:16px;padding:18px 22px;margin-bottom:36px;font:500 14px var(--mono)}
+.board .bh{display:flex;justify-content:space-between;color:#8D877C;font-size:11.5px;letter-spacing:.08em;padding-bottom:10px;border-bottom:1px solid #2E2A22}
+.board .bh b{color:var(--amber);font-weight:500}
+.rows{height:132px;overflow:hidden;position:relative}
+.rows ul{list-style:none;padding:0;margin:0;animation:roll 18s linear infinite}
+.rows li{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:10px;padding:10px 0;border-bottom:1px dashed #2E2A22;height:44px;align-items:center}
+.rows li span:first-child{color:#fff}
+.rows li em{font-style:normal;color:var(--amber)}
+@keyframes roll{to{transform:translateY(-50%)}}
+.board:hover ul{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.rows ul{animation:none}}
+@media (max-width:560px){.rows li{grid-template-columns:1.3fr 1fr 1fr;font-size:12.5px}.rows li span:nth-child(4),.board .bh span:nth-child(4){display:none}}
+.fc{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:14.5px;color:var(--ink2)}
+.fc h4{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.fc a{text-decoration:none}.fc a:hover{color:var(--ink)}
+.fc p{margin:0 0 4px}
+.fs{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink3);margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:700px){.fc{grid-template-columns:1fr}}
+@media (max-width:900px){.hero,.svc,.ask{grid-template-columns:1fr}.film{aspect-ratio:4/3.4}.top nav{display:none}.pace{padding:30px 20px}.lane{grid-template-columns:96px 1fr 80px;gap:12px}.svc h2,.svc h2+p{position:static}.road div{padding:28px}}
+@media (max-width:560px){.lane{grid-template-columns:1fr 76px}.lane .track{grid-column:1/-1;order:3}.two{grid-template-columns:1fr}.top .cta{display:none}}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for Cheetah Freight Express by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+
+<header class="wrap top">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16140F"/><path d="M8 26c6-1 9-5 13-11 2 4 6 6 11 6-4 3-8 4-12 4-4 0-8 1-12 1Z" fill="#E39A12"/><circle cx="14" cy="22" r="1.4" fill="#16140F"/><circle cx="20" cy="20" r="1.4" fill="#16140F"/><circle cx="25" cy="23" r="1.4" fill="#16140F"/></svg>
+    <span><b>Cheetah Freight</b><small>EXPRESS · SINCE 2007</small></span>
+  </a>
+  <nav><a href="#pace">Transit times</a><a href="#services">Services</a><a href="#sectors">Industries</a><a href="#quote">Contact</a></nav>
+  <a class="cta" href="#quote">Get a quote</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="kick"><i></i>Freight forwarder · 60 Albert Street, Singapore</div>
+    <h1>Worldwide freight, at <em>cheetah</em> pace.</h1>
+    <p>Sea, air and road shipments to and from Singapore, booked, cleared and tracked by one team that has done it since 2007.</p>
+    <div class="row"><a class="cta dark" href="#quote">Get a quote in one working day →</a><a class="ghost" href="#pace">Compare transit times</a></div>
+  </div>
+  <div class="film">
+    <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-label="A cargo ship under way"></video>
+    <div class="lap">
+      <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#ECE7DF"/><circle id="ringArc" cx="24" cy="24" r="20" stroke="#E39A12" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126" transform="rotate(-90 24 24)"/></svg>
+      <div><b>Singapore → Shanghai</b><br><span>FCL by sea, typical</span></div>
+      <code id="lapDays">5–7 d</code>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="pace">
+  <div class="pace">
+    <header>
+      <h2>Pick a destination. See how fast it gets there.</h2>
+      <p>Typical port-to-port transit from Singapore. We confirm exact schedules and cut-offs with your quote.</p>
+    </header>
+    <div class="dests" role="group" aria-label="Destination">
+      <button data-d="sha" aria-pressed="true">Shanghai</button>
+      <button data-d="jkt" aria-pressed="false">Jakarta</button>
+      <button data-d="maa" aria-pressed="false">Chennai</button>
+      <button data-d="syd" aria-pressed="false">Sydney</button>
+      <button data-d="rtm" aria-pressed="false">Rotterdam</button>
+      <button data-d="lax" aria-pressed="false">Los Angeles</button>
+      <button data-d="kul" aria-pressed="false">Kuala Lumpur</button>
+    </div>
+    <div class="lane air"><div><h3>Air</h3><small>FASTEST · URGENT</small></div><div class="track"><i style="width:4%"></i></div><div class="days" data-k="air">1–2<span>days</span></div></div>
+    <div class="lane sea"><div><h3>Sea</h3><small>FCL / LCL · BEST VALUE</small></div><div class="track"><i style="width:20%"></i></div><div class="days" data-k="sea">5–7<span>days</span></div></div>
+    <div class="lane rd"><div><h3>Road</h3><small>SG ⇄ MY · DOOR TO DOOR</small></div><div class="track"><i style="width:0%"></i></div><div class="days" data-k="road">—<span>by sea or air</span></div></div>
+    <p class="note">Illustrative figures for the concept. On the live site these would come from Cheetah's own lane data.</p>
+  </div>
+</section>
+
+<section class="wrap svc" id="services">
+  <div>
+    <h2>Six ways we move your cargo.</h2>
+    <p>Taking advantage of Singapore's port infrastructure and its place as the region's transhipment hub, we handle any form of worldwide shipment.</p>
+  </div>
+  <ol class="list">
+    <li><span class="n">01</span><div><h3>Sea freight</h3><p>Full and shared containers on the main lanes out of Singapore. More than 80% of the world's goods travel by sea; we make sure yours make the vessel.</p></div></li>
+    <li><span class="n">02</span><div><h3>Air freight</h3><p>Time-sensitive cargo on scheduled flights, with booking, documents and airport handling taken care of.</p></div></li>
+    <li><span class="n">03</span><div><h3>Ground shipping</h3><p>Local and cross-border trucking, including last-mile delivery for growing online sellers.</p></div></li>
+    <li><span class="n">04</span><div><h3>Warehousing</h3><p>Receiving, storage, sorting and pick-and-pack, so stock is ready the moment an order lands.</p></div></li>
+    <li><span class="n">05</span><div><h3>Forwarding services</h3><p>One point of contact for transport bookings, customs and tracking across every mode.</p></div></li>
+    <li><span class="n">06</span><div><h3>Packaged goods</h3><p>Food, beverages, personal care and household goods, packed to protect quality in transit.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap" id="sectors">
+  <div class="road">
+    <video src="media/road.mp4" poster="media/road.webp" autoplay muted loop playsinline aria-label="A truck on a highway"></video>
+    <div>
+      <h2>Trusted across the industries that can't wait.</h2>
+      <p>From production parts to pharmaceuticals, our team keeps every shipment moving and every customer updated before they need to ask.</p>
+      <div class="sectors"><span>Engineering &amp; manufacturing</span><span>Automotive</span><span>Life science &amp; healthcare</span><span>Chemicals</span><span>Consumer</span><span>Energy</span><span>Technology</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ask" id="quote">
+  <div>
+    <h2>Tell us what's moving. We'll price it fast.</h2>
+    <p style="color:var(--ink2);max-width:440px">Send the basics and our team replies with a quote, a route and a transit time, usually within one working day.</p>
+    <div class="meta">
+      <div><span>Office</span><p>60 Albert Street, #08-10 OG Albert Complex, Singapore 189969</p></div>
+      <div><span>Call</span><p><a href="tel:+6562388798">+65 6238 8798</a></p></div>
+      <div><span>Email</span><p><a href="mailto:mgt@cheetahfreight.com">mgt@cheetahfreight.com</a></p></div>
+    </div>
+  </div>
+  <form id="qf">
+    <div class="two"><label>From<input value="Singapore"></label><label>To<input placeholder="City or port" required></label></div>
+    <div class="two"><label>Mode<select><option>Sea (FCL)</option><option>Sea (LCL)</option><option>Air</option><option>Road</option><option>Not sure</option></select></label><label>Weight (kg)<input inputmode="numeric" placeholder="e.g. 1,200"></label></div>
+    <label>What is it?<textarea rows="3" placeholder="Goods, packing, ready date"></textarea></label>
+    <div class="two"><label>Name<input required></label><label>Email<input type="email" required></label></div>
+    <button class="cta dark" type="submit">Send for a quote</button>
+    <p class="sent" id="sent">Thanks, your request is in. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="board" aria-label="Typical transit times from Singapore">
+      <div class="bh" style="display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:10px"><span>FROM SINGAPORE <b>●</b></span><span>AIR</span><span>SEA</span><span>ROAD</span></div>
+      <div class="rows"><ul id="dep"></ul></div>
+    </div>
+    <div class="fc">
+      <div><a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px"><rect width="40" height="40" rx="10" fill="#16140F"/><path d="M8 26c6-1 9-5 13-11 2 4 6 6 11 6-4 3-8 4-12 4-4 0-8 1-12 1Z" fill="#E39A12"/></svg><span><b style="font-size:17px">Cheetah Freight</b><small>EXPRESS · SINCE 2007</small></span></a></div>
+      <div><h4>Services</h4><p>Sea freight · Air freight</p><p>Ground shipping · Warehousing</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+6562388798">+65 6238 8798</a></p><p><a href="mailto:mgt@cheetahfreight.com">mgt@cheetahfreight.com</a></p><p>60 Albert Street, Singapore 189969</p></div>
+    </div>
+    <div class="fs"><span>© Cheetah Freight Express Pte Ltd</span><span>Concept by Monarch Labs · mnrch-studio.com</span></div>
+  </div>
+</footer>
+
+<script>
+const D={sha:{n:'Shanghai',air:'1–2',sea:'5–7',road:null},jkt:{n:'Jakarta',air:'1',sea:'2–3',road:null},maa:{n:'Chennai',air:'1–2',sea:'7–9',road:null},
+syd:{n:'Sydney',air:'1–2',sea:'10–13',road:null},rtm:{n:'Rotterdam',air:'2–3',sea:'25–30',road:null},lax:{n:'Los Angeles',air:'2–3',sea:'18–22',road:null},kul:{n:'Kuala Lumpur',air:'1',sea:'2–3',road:'1'}};
+const max=30,w=v=>v?Math.max(3,parseFloat(v.split('–').pop())/max*100):0;
+function pick(k){const d=D[k];
+  document.querySelectorAll('.dests button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===k));
+  [['air',d.air],['sea',d.sea],['rd',d.road]].forEach(([m,v])=>{const lane=document.querySelector('.lane.'+m);
+    lane.querySelector('i').style.width=w(v)+'%';
+    lane.querySelector('.days').innerHTML=v?v+'<span>days</span>':'—<span>by sea or air</span>';});
+  document.querySelector('.lap b').textContent='Singapore → '+d.n;
+  document.getElementById('lapDays').textContent=d.sea+' d';
+  const arc=document.getElementById('ringArc');arc.style.transition='stroke-dashoffset .8s';arc.style.strokeDashoffset=126-126*w(d.sea)/100;}
+document.querySelectorAll('.dests button').forEach(b=>b.onclick=()=>pick(b.dataset.d));
+pick('sha');
+(()=>{const r=Object.values(D).map(d=>`<li><span>→ ${d.n.toUpperCase()}</span><em>${d.air} D</em><span>${d.sea} D</span><span>${d.road?d.road+' D':'—'}</span></li>`).join('');dep.innerHTML=r+r})();
+document.getElementById('qf').onsubmit=e=>{e.preventDefault();document.getElementById('sent').style.display='block';};
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

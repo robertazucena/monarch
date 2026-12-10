@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yew Choon · Heavy lift specialists, onshore and offshore, since 1975</title>
+<meta name="description" content="Homepage concept for Yew Choon, prepared by Monarch Labs.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--ink2:#4B5B72;--ink3:#8A97AA;--blue:#1F4FD8;--grid:#E6ECF7;--paper:#FAFCFF;--yellow:#F5B800;--g:"Space Grotesk",system-ui,sans-serif;--m:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16.5px/1.6 var(--g);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1}
+.mono{font:400 12px var(--m);letter-spacing:.04em;color:var(--blue);text-transform:uppercase}
+.ribbon{background:var(--blue);color:#E3EAFF;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:#fff}
+.hd{display:flex;align-items:center;height:78px;gap:30px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:42px;height:42px}
+.logo b{font-size:20px;letter-spacing:-.02em}
+.logo span{display:block;font:400 11px var(--m);color:var(--ink3)}
+.hd nav{margin-left:auto;display:flex;gap:26px;font-size:15px;color:var(--ink2)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
+.bt{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px var(--g);padding:13px 18px;border-radius:8px;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.bt:hover{background:var(--blue)}.bt:active{transform:scale(.97)}
+/* hero */
+.hero{padding:40px 0 80px}
+.hero .t{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(48px,7.6vw,118px)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .side{max-width:340px;color:var(--ink2);padding-bottom:10px}
+.hero .side .bt{margin-top:20px}
+.frame{position:relative;padding:28px 0 0 36px}
+.frame img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:4px}
+.dim{position:absolute;font:400 11.5px var(--m);color:var(--blue);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dim.h{top:0;left:36px;right:0;justify-content:center}
+.dim.h::before,.dim.h::after{content:"";flex:1;height:1px;background:var(--blue)}
+.dim.v{left:0;top:28px;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+.dim.v::before,.dim.v::after{content:"";flex:1;width:1px;background:var(--blue)}
+.callout{position:absolute;right:28px;bottom:28px;background:#fff;border:1px solid var(--blue);padding:14px 16px;max-width:280px;border-radius:4px}
+.callout b{display:block;font-size:15px;margin-top:4px}
+/* spec sheet */
+.spec{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #CBD6EA;border-radius:4px;margin-bottom:100px}
+.spec div{padding:24px;border-left:1px solid #CBD6EA}
+.spec div:first-child{border-left:0}
+.spec b{display:block;font-size:34px;letter-spacing:-.03em;margin:8px 0 2px}
+.spec span{font-size:14px;color:var(--ink2)}
+/* projects */
+.proj h2,.load h2{font-size:clamp(36px,4.4vw,64px);max-width:760px}
+.proj > p{color:var(--ink2);max-width:600px;margin:14px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:100px}
+.card{background:#fff;border:1px solid #CBD6EA;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:#F2F6FD;border-bottom:1px solid #CBD6EA}
+.card .c{padding:22px}
+.card h3{font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.card p{color:var(--ink2);font-size:15px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:100px}
+.split img{border-radius:4px;aspect-ratio:3/2;object-fit:cover}
+.split h2{font-size:clamp(34px,4vw,56px);margin:12px 0 16px}
+.split p{color:var(--ink2)}
+.split ul{margin-top:20px;padding:0;list-style:none;display:grid;gap:0}
+.split li{padding:12px 0;border-top:1px dashed #B7C5E0;display:flex;justify-content:space-between;gap:20px}
+.split li span{font:400 12px var(--m);color:var(--ink3)}
+/* load form */
+.load{background:var(--ink);color:#fff;border-radius:6px;padding:60px;margin-bottom:80px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;
+background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.load p{color:#B4C2DA;margin-top:16px}
+.load .mono{color:var(--yellow)}
+.load .ct{margin-top:28px;display:grid;gap:6px}
+.load .ct a{font-weight:600;text-decoration:none}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fields label{display:grid;gap:6px;font:400 11.5px var(--m);color:#9FB0CC;text-transform:uppercase;letter-spacing:.05em}
+.fields input,.fields select,.fields textarea{font:16px var(--g);padding:12px;border:1px solid #2E4566;background:#102849;color:#fff;border-radius:4px}
+.fields input:focus,.fields select:focus,.fields textarea:focus{outline:0;border-color:var(--yellow)}
+.load>*{min-width:0}.fields input,.fields select,.fields textarea{min-width:0;width:100%}.fields .w2{grid-column:span 2}.fields .w3{grid-column:1/-1}
+.load .bt{background:var(--yellow);color:var(--ink);margin-top:16px}.load .bt:hover{background:#FFCB2E}
+.okk{display:none;color:var(--yellow);margin-top:10px}
+footer{border-top:1px solid #CBD6EA;padding:36px 0;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--m);color:var(--ink3)}
+footer .tb{display:grid;grid-template-columns:auto auto;border:1px solid #CBD6EA}
+footer .tb span{padding:6px 12px;border-left:1px solid #CBD6EA}footer .tb span:nth-child(odd){border-left:0}
+footer .tb span:nth-child(n+3){border-top:1px solid #CBD6EA}
+@media (max-width:900px){.hd nav{display:none}.hero .t,.split,.load{grid-template-columns:1fr}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(3){border-left:0}.spec div:nth-child(n+3){border-top:1px solid #CBD6EA}.cards{grid-template-columns:1fr}.load{padding:34px 22px}.frame img{aspect-ratio:4/3}.callout{position:static;margin-top:14px;max-width:none}}
+@media (max-width:560px){.hd .bt{display:none}.fields{grid-template-columns:1fr 1fr}.fields .w2{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for Yew Choon by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch Labs</a>. Not the live site.</div>
+<header class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="4" fill="#fff" stroke="#0B1F3A" stroke-width="2"/><path d="M9 33V10l20 6M9 10h4M29 16v8" stroke="#1F4FD8" stroke-width="2.4" fill="none"/><rect x="24" y="24" width="10" height="7" fill="#F5B800"/></svg><span><b>Yew Choon</b><span>HEAVY LIFT · EST. 1975</span></span></a>
+  <nav><a href="#projects">Projects</a><a href="#capability">Capability</a><a href="#load">Contact</a></nav>
+  <a class="bt" href="#load">Tell us the load</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="t">
+    <h1>Heavy lifts,<br>planned to the <em>millimetre.</em></h1>
+    <div class="side"><p>Onshore and offshore lifting, loading and installation for Singapore's yards, plants and ports. Fifty years of getting the big pieces where they need to go.</p><a class="bt" href="#load">Plan a lift with us →</a></div>
+  </div>
+  <div class="frame">
+    <div class="dim h">ONSHORE ⟷ OFFSHORE</div>
+    <div class="dim v">SINCE 1975</div>
+    <img src="media/jacket.webp" alt="A large steel structure on a barge alongside a quay, seen from above">
+    <div class="callout"><span class="mono">Lift plan · 01</span><b>Every lift starts with a drawing, a rigging plan and a method statement.</b></div>
+  </div>
+</section>
+
+<section class="wrap spec" id="capability" aria-label="At a glance">
+  <div><span class="mono">Established</span><b>1975</b><span>Five decades in heavy lift</span></div>
+  <div><span class="mono">Scope</span><b>On + Off</b><span>Onshore and offshore work</span></div>
+  <div><span class="mono">Includes</span><b>Barge</b><span>Our own barge for marine loads</span></div>
+  <div><span class="mono">Tested</span><b>31.7 m</b><span>Spreader beam load-tested</span></div>
+</section>
+
+<section class="wrap proj" id="projects">
+  <h2>Recent lifts, drawn out.</h2>
+  <p>A few jobs from the yard book. On the live site each would open into photos, the plan and the numbers.</p>
+  <div class="cards">
+    <article class="card">
+      <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#1F4FD8" fill="none" stroke-width="1.5"><path d="M20 170h320"/><path d="M40 170l20-26h240l20 26"/><path d="M110 40v104M110 40l120 30"/><path d="M230 70v40"/></g><g fill="#0B1F3A"><rect x="150" y="128" width="120" height="10" rx="5"/><rect x="150" y="114" width="120" height="10" rx="5"/></g><rect x="218" y="108" width="24" height="4" fill="#F5B800"/><text x="22" y="190" font-family="Space Mono" font-size="10" fill="#8A97AA">PILES → BARGE</text></svg>
+      <div class="c"><span class="mono">Marine</span><h3>Lifting and loading piles to the Yew Choon barge</h3><p>Long steel piles lifted from the quay and set down on our barge for the trip out.</p></div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#1F4FD8" fill="none" stroke-width="1.5"><path d="M20 170h320"/><path d="M180 20v40M180 60l-60 40M180 60l-20 40M180 60l20 40M180 60l60 40"/></g><rect x="110" y="100" width="140" height="56" rx="4" fill="#0B1F3A"/><g fill="#F5B800"><circle cx="120" cy="100" r="4"/><circle cx="160" cy="100" r="4"/><circle cx="200" cy="100" r="4"/><circle cx="240" cy="100" r="4"/></g><text x="22" y="190" font-family="Space Mono" font-size="10" fill="#8A97AA">4-POINT LIFT</text></svg>
+      <div class="c"><span class="mono">Installation</span><h3>Generator installation with a 4-point lift</h3><p>A balanced four-point rig to set a generator level and on its plinth first time.</p></div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#1F4FD8" fill="none" stroke-width="1.5"><path d="M20 170h320"/><path d="M60 70h240M60 70l-10 10M300 70l10 10M180 30v40"/><path d="M60 86v20M300 86v20"/><path d="M60 52h240" stroke-dasharray="3 4"/></g><rect x="50" y="64" width="260" height="12" fill="#0B1F3A"/><text x="148" y="46" font-family="Space Mono" font-size="11" fill="#1F4FD8">31.7 m</text><text x="22" y="190" font-family="Space Mono" font-size="10" fill="#8A97AA">LOAD TEST</text></svg>
+      <div class="c"><span class="mono">Testing</span><h3>31.7 m spreader beam load test</h3><p>A long spreader beam proof-tested before going into service on a client's lift.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap split">
+  <img src="media/crane.webp" alt="A floating crane on calm water" loading="lazy">
+  <div>
+    <span class="mono">How a lift runs</span>
+    <h2>Drawn first. Lifted once.</h2>
+    <p>Big lifts don't get second attempts. Every job runs through the same sequence before anything leaves the ground.</p>
+    <ul><li>Site survey and load data<span>01</span></li><li>Lift plan and rigging drawing<span>02</span></li><li>Method statement and permits<span>03</span></li><li>Lift, set down and sign-off<span>04</span></li></ul>
+  </div>
+</section>
+
+<section class="wrap load" id="load">
+  <div>
+    <span class="mono">Start a lift plan</span>
+    <h2>Tell us the load.</h2>
+    <p>Give us the rough numbers and where it is. An engineer comes back with questions, a method and a price.</p>
+    <div class="ct"><a href="mailto:yewchoon@singnet.com.sg">yewchoon@singnet.com.sg</a></div>
+  </div>
+  <form id="f">
+    <div class="fields">
+      <label>Weight (t)<input inputmode="decimal" placeholder="e.g. 45"></label>
+      <label>Length (m)<input inputmode="decimal" placeholder="12"></label>
+      <label>Height (m)<input inputmode="decimal" placeholder="3.5"></label>
+      <label class="w2">Where<select><option>Onshore · yard or plant</option><option>Onshore · building site</option><option>Offshore · barge or vessel</option><option>Not sure yet</option></select></label>
+      <label>When<input placeholder="Month"></label>
+      <label class="w3">What is it?<textarea rows="3" placeholder="Generator, piles, module, vessel equipment…"></textarea></label>
+      <label class="w2">Email<input type="email" required></label>
+      <label>Phone<input type="tel"></label>
+    </div>
+    <button class="bt" type="submit">Send to an engineer</button>
+    <p class="okk" id="okk">Received. (Concept only: nothing was sent.)</p>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="tb"><span>DRAWING</span><span>YEW CHOON PTE LTD</span><span>REV</span><span>EST. 1975 · SINGAPORE</span></div>
+  <span>CONCEPT BY MONARCH LABS · MNRCH-STUDIO.COM</span>
+</div></footer>
+<script>f.onsubmit=e=>{e.preventDefault();okk.style.display='block'};</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
