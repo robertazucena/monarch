@@ -19,7 +19,15 @@
      at 2. Backward: the parked word jumps to -2 first, then slides in from the top to -1. */
   const pos = (k, i) => { const r = ((k - i) % n + n) % n; return r === n - 1 ? -1 : r; };
   const timers = new Map();
-  const place = (el, p, jump) => { el.classList.toggle("jump", !!jump); el.style.setProperty("--p", p); };
+  const place = (el, p, jump) => { el.classList.toggle("jump", !!jump); el.classList.toggle("mid", +p === 0); el.style.setProperty("--p", p); };
+  /* the middle word grows to fill the row: each word gets its own --fit (up to 1.3x), held so it still ends inside the right edge */
+  const reelBox = document.querySelector(".reel");
+  const fit = () => { if (!reelBox) return;
+    const side = document.querySelector('.side-r[data-v="home"]'), R = reelBox.getBoundingClientRect();
+    const stop = (side && side.offsetWidth ? side.getBoundingClientRect().left - 16 : innerWidth - 24) - R.left - (parseFloat(getComputedStyle(words[0]).left) || 0);   /* room up to the right edge column */
+    words.forEach(w => { const t = w.querySelector(".t") || w; w.style.setProperty("--fit", Math.max(1, Math.min(1.3, stop / (t.scrollWidth || 1))).toFixed(3)); }); };
+  words.forEach(w => w.classList.toggle("mid", getComputedStyle(w).getPropertyValue("--p").trim() === "0"));
+  fit(); (document.fonts && document.fonts.ready || Promise.resolve()).then(fit); addEventListener("resize", fit);
   /* the current word's photos take turns inside its letters */
   const layers = words.map(w => [...w.querySelectorAll(".t>b")]);
   /* each photo's drift (Nowhere hero moves): size + position at the start → at the end. Dealt in turn across
