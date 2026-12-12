@@ -273,10 +273,37 @@
     if (num) new MutationObserver(() => {
       const pct = parseInt(num.textContent, 10); if (isNaN(pct)) return;
       if (pct === lastPct) return; lastPct = pct;
-      if (pct > 0 && pct < 100) { riser.start(); riser.set(pct / 100); }   /* the ratchet follows the counter */
-      else if (pct >= 100) setTimeout(() => riser.stop(), 450);   /* safety: never left running */
+      /* (the preloader's sound now follows the boot readout, see below) */
     }).observe(num, { childList: true, characterData: true, subtree: true });
   }
+
+  /* the boot readout under the name (preload.js): every typed letter is a crisp key tick, each module's diagnostics
+     land with a short mechanical confirm, and "Ready" gets the latch and hit above */
+  const keyTick = () => {
+    crack({ f: 3000 + Math.random() * 1600, d: 0.008, v: 0.07, q: 1.4 });
+    thump({ f0: 620, f1: 320, d: 0.014, v: 0.03 });
+  };
+  const confirm = strong => {
+    crack({ f: strong ? 1500 : 2200, d: 0.02, v: strong ? 0.16 : 0.09, q: 1 });
+    thump({ f0: strong ? 520 : 600, f1: strong ? 210 : 300, d: strong ? 0.06 : 0.035, v: strong ? 0.14 : 0.07 });
+  };
+  const logS = document.querySelector(".pre-log-s span"), logD = document.querySelectorAll(".pre-log-d span");
+  if (logS) {
+    let prevLen = 0;
+    new MutationObserver(() => {
+      const len = logS.textContent.length;
+      if (len > prevLen && pre && !pre.classList.contains("gone")) keyTick();
+      prevLen = len;
+    }).observe(logS, { childList: true, characterData: true, subtree: true });
+  }
+  logD.forEach((el, k) => {
+    let prev = "";
+    new MutationObserver(() => {
+      const t = el.textContent;
+      if (t && t !== prev && pre && !pre.classList.contains("gone")) confirm(k === 0);
+      prev = t;
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
 
   /* the work view zooms out of the word */
   const warp = root;   /* hero.js puts .warp and .work-open on <html> */

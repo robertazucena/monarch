@@ -212,3 +212,72 @@
   /* back/forward from the page cache: lift the panel again instead of staying covered */
   addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-left"); pre.classList.add("done"); } });
 })();
+
+/* the boot readout under the name: while the panel is up, Monarch's six services come online one after another. Each
+   status types itself out (22ms a letter) behind a block cursor, two diagnostic lines flicker in under it with a running
+   counter, and the next one takes over; when the page is ready it types "Ready". Driven by the panel's own classes, so
+   it runs the same on the first load and on every page change. */
+(() => {
+  "use strict";
+  const pre = document.getElementById("pre"), log = pre && pre.querySelector(".pre-log");
+  if (!log) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const s = log.querySelector(".pre-log-s span"), dl = log.querySelectorAll(".pre-log-d span"), ctr = log.querySelector(".pre-log-d em"), dBox = log.querySelector(".pre-log-d");
+  const STEPS = [
+    ["Strategy engine", "Market map: SG / PH", "Priorities ranked"],
+    ["Experience layer", "Grid: 12 col, 4px base", "Type scale set"],
+    ["Intelligence core", "Models warm", "Signals in sync"],
+    ["Knowledge base", "Index rebuilt", "Sources verified"],
+    ["Automation rig", "Workflows armed", "Handoffs mapped"],
+    ["Creative suite", "Frames rendered", "Motion tuned"],
+  ];
+  let i = Math.floor(Math.random() * STEPS.length), typeT = 0, nextT = 0, ctrT = 0, n = 0, live = false;
+  const kLabel = log.querySelector(".pre-log-k span"), kNum = log.querySelector(".pre-log-k em");
+  const flick = el => { el.classList.remove("fl"); void el.offsetWidth; el.classList.add("fl"); };
+  const type = (txt, done) => {
+    clearInterval(typeT);
+    if (still) { s.textContent = txt; done && done(); return; }
+    let k = 0; s.textContent = "";
+    typeT = setInterval(() => { s.textContent = txt.slice(0, ++k); if (k >= txt.length) { clearInterval(typeT); done && done(); } }, 22);
+  };
+  const show = () => {
+    const [st, a, b] = STEPS[i++ % STEPS.length];
+    dl[0].textContent = ""; dl[1].textContent = "";
+    type(st, () => {
+      dl[0].textContent = a; flick(dl[0]);
+      setTimeout(() => { if (live) { dl[1].textContent = b; flick(dl[1]); } }, 120);
+    });
+    nextT = setTimeout(() => { if (live) show(); }, still ? 900 : 760);
+  };
+  const start = () => {
+    if (live) return;
+    live = true; n = Math.floor(Math.random() * 4096);
+    kLabel.textContent = "Standby: initializing"; kNum.textContent = "0%";
+    show();
+    clearInterval(ctrT);
+    ctrT = setInterval(() => { n = (n + 37 + Math.floor(Math.random() * 90)) % 65536; ctr.textContent = "0x" + n.toString(16).toUpperCase().padStart(4, "0"); }, 60);
+  };
+  const finish = () => {
+    if (!live) return;
+    live = false; clearTimeout(nextT); clearInterval(ctrT);
+    kLabel.textContent = "System: online"; kNum.textContent = "100%";
+    dl[0].textContent = "All modules ready"; dl[1].textContent = "Welcome to Monarch Labs"; flick(dBox);
+    ctr.textContent = "OK";
+    type("Ready");
+  };
+  const covering = () => pre.classList.contains("leave") || !pre.classList.contains("done");
+  if (covering() && !pre.classList.contains("gone")) start();
+  let was = pre.className;
+  new MutationObserver(() => {
+    const had = k => (" " + was + " ").includes(" " + k + " "), has = k => pre.classList.contains(k);
+    if (has("leave") && !had("leave")) start();
+    else if (has("done") && !has("leave") && (!had("done") || had("leave"))) finish();
+    was = pre.className;
+  }).observe(pre, { attributes: true, attributeFilter: ["class"] });
+  const num = pre.querySelector(".pre-num");   /* "Ready" as soon as the counter reaches 100%, while the panel is still up */
+  if (num) new MutationObserver(() => {
+    const pct = parseInt(num.textContent, 10);
+    if (!isNaN(pct) && live) kNum.textContent = pct + "%";   /* the progress, on the right of "Standby" */
+    if (num.textContent.trim() === "100%") finish();
+  }).observe(num, { childList: true, characterData: true, subtree: true });
+})();

@@ -496,3 +496,19 @@ html.work-still body>:not(.work):not(.pre){visibility:hidden}
 .sound.off i{animation:none;transform:scaleY(.18)}
 @keyframes ml-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.sound i{animation:none;transform:scaleY(.6)}}
+
+/* preloader boot readout under the name (preload.js): a status line types itself out with a block cursor, two lines of
+   small diagnostics flicker in under it with a running counter, then the next module replaces it; ends on "Ready" */
+.pre-log{width:236px;margin-top:0;padding-top:12px;border-top:1px dotted rgba(17,17,17,.28);font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left}
+.pre-log p{margin:0}
+.pre-log-k{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:9px;border-bottom:1px solid rgba(17,17,17,.12)}
+.pre-log-k em{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.1em;color:var(--fg);font-variant-numeric:tabular-nums}   /* the progress, moved here from under the name */
+.pre-num{display:none}   /* still counted by preload.js (sound.js and the readout read it), shown on the Standby row instead */
+.pre-log-s{display:flex;align-items:center;gap:3px;height:22px;margin-top:9px;font-size:12px;letter-spacing:.12em;color:var(--fg);white-space:nowrap}
+.pre-log-s b{width:7px;height:12px;background:var(--fg);animation:pre-blink .8s steps(1) infinite}
+.pre-log-d{position:relative;display:grid;gap:5px;margin-top:6px;padding-right:56px;min-height:24px;font-size:8px;letter-spacing:.14em;white-space:nowrap}
+.pre-log-d em{position:absolute;right:0;top:0;font-style:normal;color:var(--fg);font-variant-numeric:tabular-nums}
+.pre-log .fl{animation:pre-flick .32s steps(2) 1}
+@keyframes pre-blink{50%{opacity:0}}
+@keyframes pre-flick{0%{opacity:.15}50%{opacity:.9}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pre-log-s b,.pre-log .fl{animation:none}}
