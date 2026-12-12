@@ -1,3 +1,8 @@
 .DS_Store
 .impeccable/
 .taste-skill/
+
+# design-tool output, never served
+.taste-skill/
+.hallmark/
+.impeccable/
