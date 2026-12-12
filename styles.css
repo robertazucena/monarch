@@ -512,3 +512,16 @@ html.work-still body>:not(.work):not(.pre){visibility:hidden}
 @keyframes pre-blink{50%{opacity:0}}
 @keyframes pre-flick{0%{opacity:.15}50%{opacity:.9}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pre-log-s b,.pre-log .fl{animation:none}}
+
+/* phone (2026-12-13): the hero block sits centred between the bar and the bottom, the rows get more room so the
+   bigger middle word clears its neighbours and the text below, and the sound switch sits beside the button */
+@media (max-width:900px){
+  .hero{justify-content:center;padding-top:calc(var(--bar) + 16px);padding-bottom:calc(var(--frame) + 24px)}
+  .word{height:calc(var(--base) * 3.3);--reel-h:3.6em;--row:1.32em}
+  /* three words in view: the reel is tall enough to hold the word above and the word below whole, and they fade
+     toward their outer edge (clear next to the middle word, covered at the top and bottom) */
+  .reel{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 27%,#000 73%,rgba(0,0,0,.35) 91%,transparent 100%);
+        mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 27%,#000 73%,rgba(0,0,0,.35) 91%,transparent 100%)}
+  .row{margin-top:64px}
+  .sound{margin-left:auto;margin-right:-20px}
+}
