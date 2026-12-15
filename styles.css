@@ -126,26 +126,27 @@ ol{padding:0;list-style:none}
 .row .btn{flex:none}
 
 
-/* preloader: the same rounded panel as the glass frame, inside the same outer margin, everything centred. The
+/* preloader: a full-screen panel, everything centred. The
    service photos flick through inside the Wings as the page loads; the name decodes letter by letter; the percentage
-   counts up under it. Exit: the content lifts away, then the panel is revealed away from left to right. If the script never runs, the panel removes itself after 6s (pre-fail). */
-.pre{position:fixed;inset:var(--frame);z-index:50;display:grid;place-items:center;border-radius:var(--radius);overflow:hidden;color:var(--fg);
-  box-shadow:0 40px 90px -40px rgba(0,0,0,.28);animation:pre-fail 0s linear 6s forwards}
-.pre.done{box-shadow:0 40px 90px -40px rgba(0,0,0,0)}
-/* exit: once loaded, the content lifts away and the panel is wiped off from left to right, revealing the
-   hero underneath (clip-path, rounded corners kept) */
-.pre{background:linear-gradient(160deg,#f8f8f8,#eeeeee 55%,#f1f1f1);clip-path:inset(0 0 0 0 round var(--radius));
-  transition:clip-path 1.1s cubic-bezier(.76,0,.24,1) .3s,box-shadow .6s ease .3s}
-.pre.done{clip-path:inset(0 0 0 100% round var(--radius))}
-/* wiped off: the panel must leave the page for real. Clipped to nothing it is invisible but still a full-screen layer on
+   counts up under it. Exit: the content lifts away, then the panel lifts off upwards with a curved edge. */
+.pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;color:var(--fg);
+  --lift:cubic-bezier(.76,0,.24,1);--bend:14vh}
+/* the panel is two full-screen sheets: Monarch green underneath, the light one with the Wings on top. Exit: both lift off
+   upwards and their bottom edge bends into a curve on the way; the green follows a beat later, so it shows as a lip */
+.pre::before,.pre::after{content:"";position:absolute;inset:0;border-radius:50%/0;box-shadow:0 0 48px rgba(17,17,17,.16);will-change:transform;transition:transform .95s var(--lift) .15s,border-radius .95s var(--lift) .15s}
+.pre::before{background:var(--lime);transition-delay:.2s}
+.pre::after{background:linear-gradient(160deg,#f8f8f8,#eeeeee 55%,#f1f1f1)}
+.pre.done::before,.pre.done::after{transform:translateY(-110%);border-radius:50%/0 0 var(--bend) var(--bend)}
+/* lifted off: the panel must leave the page for real. Off screen it is invisible but still a full-screen layer on
    top, and iOS Safari can hand swipes to it instead of the project under it */
 .pre.done:not(.leave){pointer-events:none}
 .pre.gone{display:none}
-/* leaving (a nav link to another page): the panel snaps to the left edge, wipes in left to right over the page,
-   the Wings and name fade back in, then the next page opens under the same closed panel and runs the preloader */
-.pre.from-left{clip-path:inset(0 100% 0 0 round var(--radius))}
-.pre.snap,.pre.snap .pre-core{transition:none!important}
-.pre.leave{transition:clip-path .9s cubic-bezier(.76,0,.24,1),box-shadow .6s ease}
+/* a page change: the sheets wait under the screen and rise over the page, curved edge first, green ahead of the light
+   one; the Wings and name fade in, the next view is drawn under them, then they lift off as on arrival */
+.pre.from-below::before,.pre.from-below::after{transform:translateY(110%);border-radius:50%/var(--bend) var(--bend) 0 0}
+.pre.snap::before,.pre.snap::after,.pre.snap .pre-core{transition:none!important}
+.pre.leave::before,.pre.leave::after{transition-duration:.75s;transition-delay:0s}
+.pre.leave::after{transition-delay:.05s}
 .pre.leave .pre-core{transition:opacity .5s ease .45s,transform .8s cubic-bezier(.2,.7,.2,1) .45s}
 .pre-core{z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s ease,transform .8s cubic-bezier(.76,0,.24,1)}
 .pre.done .pre-core{opacity:0;transform:translateY(-24px)}
@@ -166,11 +167,11 @@ html.mark-wait .bar .mark .sym{opacity:0}
 .pre-num{margin:-12px 0 0;font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}  /* under the name */
 
 /* intro after the preloader: everything starts hidden (html.pre-intro, set by preload.js), then each element
-   comes in as the reveal sweeps past it, left to right. The delay (--in) is worked out from each element's
+   comes in as the panel lifts past it, bottom to top. The delay (--in) is worked out from each element's
    own position, so the order is always the screen's order. Uses the separate translate / scale properties so
    the elements' own transforms (rotated side label, centred counter) are untouched. */
 .pre-intro :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0;translate:0 16px}
-.pre-intro .cols i{scale:1 0;transform-origin:50% 0}
+.pre-intro .cols i{scale:1 0;transform-origin:50% 100%}
 .pre-intro.in :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:1;translate:0 0;
   transition:opacity .8s ease var(--in,0s),translate 1s cubic-bezier(.2,.7,.2,1) var(--in,0s)}
 .pre-intro.in .cols i{scale:1 1;transition:scale 1.2s cubic-bezier(.65,0,.25,1) var(--in,0s)}

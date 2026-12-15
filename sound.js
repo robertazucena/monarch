@@ -1,6 +1,6 @@
 /* Monarch Labs sound: everything is synthesized with Web Audio (no files to load).
    Character: confident and precise, like a studio that knows exactly what it is doing. Tight transients, a sub-bass
-   punch under every decision, filtered synth stabs in D minor, cinematic whooshes for page changes, and a dark,
+   punch under every decision, filtered synth stabs in D minor, soft, living air-and-tone swells for page changes, and a dark,
    driving background pulse (a filtered bass line at 104 bpm over Dm9, Bbmaj7, Gm9, A7sus4, with crisp ticks on top).
    Browsers only allow sound after the visitor's first click, tap or key, so nothing plays before that.
    The speaker button in the bar turns everything off; the choice is remembered. */
@@ -77,6 +77,31 @@
     s.connect(bp); bp.connect(g); g.connect(ui); s.start(t, Math.random()); s.stop(t + d + 0.05);
   };
 
+  /* membrane: a breath of soft air that opens and closes instead of rising to a point, drifting across the stereo field */
+  const breath = ({ v = 0.12, d = 0.9, at = 0, f0 = 260, f1 = 1500, f2 = 500, p0 = 0, p1 = 0, peak = 0.5 } = {}) => {
+    if (!ready()) return;
+    const t = now() + at, s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; s.loop = true; bp.type = "bandpass"; bp.Q.value = 0.8; lp.type = "lowpass"; lp.frequency.value = 2600;
+    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + d * peak); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * peak); g.gain.setTargetAtTime(0, t + d * peak, d * (1 - peak) / 4);
+    s.connect(bp); bp.connect(lp); lp.connect(g);
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.setValueAtTime(p0, t); p.pan.linearRampToValueAtTime(p1, t + d); g.connect(p); p.connect(ui); } else g.connect(ui);
+    s.start(t, Math.random()); s.stop(t + d + 0.3);
+  };
+  /* organism: a smooth gliding tone whose overtones swell and thin out (FM),
+     like something living. No attack and no flutter, so nothing clicks, knocks or drips */
+  const organism = ({ f0 = 147, f1 = 220, d = 0.9, v = 0.08, at = 0, peak = 0.6, index = 2 } = {}) => {
+    if (!ready()) return;
+    const t = now() + at, o = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+    o.type = "sine"; m.type = "sine";
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * 0.8);
+    m.frequency.setValueAtTime(f0 * 2.005, t); m.frequency.exponentialRampToValueAtTime(f1 * 2.005, t + d * 0.8);
+    mg.gain.setValueAtTime(0, t); mg.gain.linearRampToValueAtTime(f1 * index, t + d * peak); mg.gain.linearRampToValueAtTime(0, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * peak); g.gain.setTargetAtTime(0, t + d * peak, d * (1 - peak) / 3);
+    m.connect(mg); mg.connect(o.frequency); o.connect(g); g.connect(ui);
+    [o, m].forEach(x => { x.start(t); x.stop(t + d + 0.5); });
+  };
+
   /* ratchet for the preloader: dry mechanical clicks, like a precision dial being wound. No pitch, so nothing "drips".
      The clicks come faster as the percentage climbs (about 7 a second at the start, 24 near the end), every fourth one
      carries a little more body, and 100% drops a heavy latch into the hit */
@@ -116,8 +141,18 @@
     primary: () => { thump({ v: 0.6, d: 0.3 }); crack({ f: 3000, d: 0.035, v: 0.3 }); stab(chord([0, 4, 7, 9], 2), { v: 0.09, d: 0.45, cut: 4200 }); },
     step: dir => { thump({ f0: 120, f1: 45, d: 0.28, v: 0.45 }); crack({ f: 2500, d: 0.03, v: 0.2 }); stab(chord(dir > 0 ? [0, 4, 9] : [-2, 2, 7], 2), { v: 0.07, d: 0.3, cut: 2600 }); },
     scroll: () => crack({ f: 5200, d: 0.012, v: 0.06, q: 2 }),
-    leave: () => { whoosh({ v: 0.24, d: 0.75 }); thump({ f0: 90, f1: 35, d: 0.6, v: 0.5, at: 0.72 }); },
-    arrive: () => { riser.stop(); latch(); thump({ f0: 140, f1: 42, d: 0.4, v: 0.55 }); crack({ f: 2200, d: 0.05, v: 0.25 }); stab(chord([0, 4, 7], 2), { v: 0.07, d: 0.6, cut: 3000 }); },
+    /* page change: the sheets rise over the page (.8s), then lift off it (from .15s, for 1s), see .pre in styles.css */
+    leave: () => {
+      breath({ v: 0.174, d: 0.95, f0: 220, f1: 1500, f2: 420, p0: -0.35, p1: 0.1, peak: 0.55 });
+      organism({ f0: note(0, 1), f1: note(4, 1), d: 1, v: 0.064, peak: 0.6 });
+      organism({ f0: note(0, 0), f1: note(0, 1), d: 0.95, v: 0.093, peak: 0.7, index: 0.6 });
+    },
+    arrive: () => {
+      breath({ v: 0.151, d: 1.15, at: 0.1, f0: 420, f1: 1900, f2: 900, p0: 0.1, p1: 0.35, peak: 0.42 });
+      organism({ f0: note(4, 1), f1: note(7, 1), d: 1.2, at: 0.1, v: 0.052, peak: 0.4 });
+      organism({ f0: note(8, 1), f1: note(9, 1), d: 1.5, at: 0.3, v: 0.029, peak: 0.45, index: 0.8 });
+      organism({ f0: note(0, 1), f1: note(0, 0), d: 1.1, at: 0.1, v: 0.099, peak: 0.35, index: 0.5 });
+    },
     landed: () => {   /* the preloader's 100%: the riser cuts out into a cinematic hit, sub boom, crack, and a wide Dm(add9) stab */
       riser.stop(); latch();
       thump({ f0: 110, f1: 32, d: 1.2, v: 0.7, at: 0.06 });
@@ -219,6 +254,8 @@
   document.addEventListener("click", e => {
     const el = e.target.closest("a,button,[role=tab],summary,label");
     if (!el || el === btn) return;
+    /* what opens another page has no knock of its own: the swell of the page change is its sound */
+    if (el.matches('a[href^="#"]:not([aria-current]),[data-open]') || (el.matches(".work-back") && document.querySelector(".w-study"))) return;
     if (el.classList.contains("btn") || el.type === "submit") S.primary(); else S.click();
   }, true);
 
@@ -259,14 +296,16 @@
 
   /* preloader and page changes: watch the panel's classes and its counter */
   const pre = document.getElementById("pre");
+  let paging = false;   /* a page change is running: the boot readout stays silent, only the sheets are heard */
   if (pre) {
     let was = pre.className, lastPct = -1, covered = false;
     new MutationObserver(() => {
       const c = pre.className, had = k => was.split(" ").includes(k), has = k => pre.classList.contains(k);
-      if (has("leave") && !had("leave")) { covered = true; S.leave(); }   /* the panel covers the page: wing beat */
+      if (has("leave") && !had("leave")) { covered = paging = true; S.leave(); }   /* the sheets rise over the page */
       else if (has("done") && !had("done") && !has("leave")) {           /* 100% */
         if (covered) { covered = false; S.arrive(); } else S.landed();      /* a page change lands softly; the first load gets the chord */
       }
+      if (has("gone")) paging = false;
       was = c;
     }).observe(pre, { attributes: true, attributeFilter: ["class"] });
     const num = pre.querySelector(".pre-num");
@@ -292,7 +331,7 @@
     let prevLen = 0;
     new MutationObserver(() => {
       const len = logS.textContent.length;
-      if (len > prevLen && pre && !pre.classList.contains("gone")) keyTick();
+      if (len > prevLen && !paging && pre && !pre.classList.contains("gone")) keyTick();
       prevLen = len;
     }).observe(logS, { childList: true, characterData: true, subtree: true });
   }
@@ -300,7 +339,7 @@
     let prev = "";
     new MutationObserver(() => {
       const t = el.textContent;
-      if (t && t !== prev && pre && !pre.classList.contains("gone")) confirm(k === 0);
+      if (t && t !== prev && !paging && pre && !pre.classList.contains("gone")) confirm(k === 0);
       prev = t;
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });

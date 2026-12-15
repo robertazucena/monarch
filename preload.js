@@ -3,7 +3,7 @@
    they count), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
    once everything is in. Shown for at least MIN ms so the sync reads, never longer than MAX.
    As it fills: the service photos flick through inside the Wings, the name decodes left to right, the percentage counts up under it.
-   Then the panel is wiped away from left to right, the hero assembles left to right behind the sweep, and
+   Then the panel lifts off upwards with a curved edge, the hero assembles from the bottom up behind it, and
    "ml:ready" tells hero.js to start the cycle.
    Reduced motion: no decoding, no wipe; a short fade.
    Straight onto the work view (a #work-… link or a refresh there): no flicker, decode, count or hero intro; the panel
@@ -39,7 +39,7 @@
   };
   if (!direct) flick();
 
-  /* the hero waits hidden under the panel, then assembles left to right (see .pre-intro in styles.css) */
+  /* the hero waits hidden under the panel, then assembles from the bottom up (see .pre-intro in styles.css) */
   const root = document.documentElement;
   if (direct) {
     root.classList.add("direct");
@@ -58,14 +58,16 @@
   }
   const intro = () => {
     if (still) return;
-    const W = innerWidth;
+    const W = innerWidth, H = innerHeight;
     const els = [...document.querySelectorAll(".cols i,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see")];
     let last = 0;
     els.forEach(el => {
       const r = el.getBoundingClientRect();
       const lines = el.parentElement.classList.contains("cols");
-      /* follow the sweep (it starts .3s after "done" and crosses in 1.1s); the hairlines lead slightly */
-      const d = 0.35 + Math.max(0, r.left / W) * 0.95 + (lines ? -0.1 : 0.12);
+      /* follow the sheets: they lift from the bottom (from .15s, for about 1s) and their edges clear before the middle,
+         so what sits low comes first and the hairlines grow upwards from the sides in */
+      const mid = 1 - Math.abs((r.left + r.width / 2) / W - .5) * 2, up = 1 - Math.min(1, Math.max(0, (r.top + r.height / 2) / H));
+      const d = lines ? 0.4 + mid * 0.2 : 0.5 + up * 0.45;
       el.style.setProperty("--in", d.toFixed(2) + "s");
       last = Math.max(last, d);
     });
@@ -133,27 +135,27 @@
       pre.classList.add("done");
       intro();
       ready();
-      goneT = setTimeout(() => pre.classList.add("gone"), still ? 50 : 1500);   /* .3s delay + 1.1s wipe */
+      goneT = setTimeout(() => pre.classList.add("gone"), still ? 50 : 1500);   /* the last sheet is off at 1.15s */
     }, still ? 0 : 380);
   };
   if (!direct) requestAnimationFrame(tick);
 
-  /* the same page change without leaving the page (work.js: opening a project, back to its service): the panel wipes
-     in from the left exactly as for a link, task() draws the new view under it, the name decodes and the percentage
-     counts up while wait() (the project's live page) loads, at least MIN, at most MAX, then the panel wipes off
-     left to right as on arrival */
+  /* the same page change without leaving the page (work.js: opening a project, back to its service): the panel rises
+     from below exactly as for a link, task() draws the new view under it, the name decodes and the percentage
+     counts up while wait() (the project's live page) loads, at least MIN, at most MAX, then the panel lifts
+     off as on arrival */
   const cover = (task, wait) => new Promise(res => {
     if (still) { task(); res(); return; }
     clearTimeout(goneT);   /* a page change right after another: the last one must not take the panel away now */
     root.classList.remove("direct");
     pre.classList.remove("gone", "leave", "done");
-    pre.classList.add("snap", "from-left", "done");
+    pre.classList.add("snap", "from-below", "done");
     flick();
     num.hidden = false; num.textContent = "0%"; decode(0);
     void pre.offsetWidth;
     pre.classList.remove("snap");
     pre.classList.add("leave");
-    requestAnimationFrame(() => pre.classList.remove("from-left", "done"));
+    requestAnimationFrame(() => pre.classList.remove("from-below", "done"));
     setTimeout(() => {
       task();
       let ok = false, shown = 0, lastD = 0;
@@ -181,7 +183,7 @@
   window.MLPre = { cover };
 
   /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
-     another view wipes the panel in from the left, swaps the view under it, then wipes off, as between pages. New
+     another view raises the panel from below, swaps the view under it, then lifts off, as between pages. New
      tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
   const TITLES = { home: document.title, studio: "Studio — Monarch Labs", capabilities: "Capabilities — Monarch Labs", logistics: "Websites for Singapore logistics — Monarch Labs", contact: "Contact — Monarch Labs" };
   const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
@@ -213,7 +215,7 @@
   addEventListener("popstate", () => goTo(viewOf(location.hash)));
 
   /* back/forward from the page cache: lift the panel again instead of staying covered */
-  addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-left"); pre.classList.add("done"); } });
+  addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-below"); pre.classList.add("done"); } });
 })();
 
 /* the boot readout under the name: while the panel is up, Monarch's six services come online one after another. Each
