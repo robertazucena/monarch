@@ -199,7 +199,7 @@
     o.v = gl.createVertexArray(); o.b = gl.createBuffer(); o.n = got; gl.bindVertexArray(o.v); gl.bindBuffer(gl.ARRAY_BUFFER, o.b); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.bindVertexArray(none);
     sprites.set(t, o); return o; };
   const put = (tx, x, y, w, h, ink) => { gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform4f(quad.u.R, x / W, y / H, w / W, h / H); gl.uniform4fv(quad.u.Ink, ink); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  const wordBox = document.querySelector(".word"); let ox = 0, oy = 0; const core = [.5, .5, .001];   /* where the glass is and how big, for the letters and droplets around it */
+  const wordBox = document.querySelector(".word"), descBox = document.querySelector(".desc"), touchy = matchMedia("(hover: none)").matches; let wy = 0, felt = -1e4; let ox = 0, oy = 0; const core = [.5, .5, .001];   /* where the glass is and how big, for the letters and droplets around it */
   const type = (t, op, r3) => { const r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; const s = sprite(t); if (!s) return; gl.bindVertexArray(none); gl.useProgram(quad.p); const p = s.pad * r.width; put(s.t, r.left - ox - p, r.top - oy - p, r.width + p * 2, r.height + p * 2, [r3[0] * op, r3[1] * op, r3[2] * op, op]);
     if (still) return; const D = drops.u; gl.useProgram(drops.p); gl.bindVertexArray(s.v); gl.uniform4f(D.R, (r.left - ox - p) / W, (r.top - oy - p) / H, (r.width + p * 2) / W, (r.height + p * 2) / H); gl.uniform3fv(D.Gl, core); gl.uniform1f(D.T, clock); gl.uniform1f(D.Asp, W / H); gl.uniform1f(D.Op, op); gl.uniform1f(D.Px, ww / W); gl.drawArrays(gl.POINTS, 0, s.n); gl.bindVertexArray(none); };
   const MARK = [1, 0, 1];
@@ -246,7 +246,11 @@
     tx += (px - tx) * .06 * dt; ty += (py - ty) * .06 * dt; vs -= (spin - Math.round(spin / 6.2832) * 6.2832) * .0012 * dt; spin += vs * dt;   /* a spin always settles facing you */ vs *= Math.pow(.95, dt); sv += (-sq * .03 - sv * .09) * dt; sq += sv * dt; pk += (pkT - pk) * .08 * dt; pkT *= Math.pow(.93, dt);
     /* a slower or busy device: fewer wavelengths first, then a slightly coarser canvas, so it stays fluid */
     if (dt > .2 && b4 < now) { pace += (dt - pace) * .04; if (pace > 1.45) { if (waves > 4) waves = 4; else if (scale > .7) { scale -= .15; setTimeout(size); } pace = 1; b4 = now + 1500; } }
-    const b = born ? Math.max(0, Math.min(1, (now - born) / 1500)) : 0, g = still ? (born ? 1 : 0) : 1 - Math.pow(1 - b, 4), wide = W > 900, S = (wide ? Math.min(.43, .43 * W / H * .64) : .4 * W / H) * (.55 + .45 * g), E = io(m), word = document.querySelector(".word").getBoundingClientRect(), hy = (word.top + word.height / 2 - hero.getBoundingClientRect().top) / H;
+    /* parallax: the glass is nearest and goes with the pointer, the description a little, the word behind goes the other way.
+       Without a mouse everything drifts slowly by itself, and a finger on the screen takes over */
+    if (!still) { if (touchy && now - felt > 900) { px += (.75 * Math.sin(clock * .42) - px) * .03 * dt; py += (.7 * Math.cos(clock * .33) - py) * .03 * dt; }
+      const far = W > 900 ? 1 : .5; wy = -ty * 16 * far; wordBox.style.transform = `translate3d(${(-tx * 20 * far).toFixed(2)}px,${wy.toFixed(2)}px,0)`; if (descBox) descBox.style.transform = `translate3d(${(tx * 16 * far).toFixed(2)}px,${(ty * 12 * far).toFixed(2)}px,0)`; }
+    const b = born ? Math.max(0, Math.min(1, (now - born) / 1500)) : 0, g = still ? (born ? 1 : 0) : 1 - Math.pow(1 - b, 4), wide = W > 900, S = (wide ? Math.min(.43, .43 * W / H * .64) : .4 * W / H) * (.55 + .45 * g), E = io(m), word = wordBox.getBoundingClientRect(), hy = (word.top - wy + word.height / 2 - hero.getBoundingClientRect().top) / H;
     const S2 = S, X = tx * .05, Y = 1 - 2 * hy + (wide ? 0 : .34 * W / H) - ty * .04;
     core[0] = X * .5 + .5; core[1] = .5 - Y * .5; core[2] = Math.max(.001, S2 * .56 * g); drawWord();   /* laid out every frame: a few sprites, next to no cost */
     flow();
@@ -276,7 +280,7 @@
   ["ml:view", "visibilitychange"].forEach(v => document.addEventListener(v, () => setTimeout(() => { until = performance.now() + 900; wake(); }, 30)));
   new MutationObserver(() => { if (vis()) { until = performance.now() + 1500; wake(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
   /* the pointer: it leans toward you, gives a little where you pass, and can be spun */
-  addEventListener("pointermove", e => { if (!vis()) return; const nx = e.clientX / W * 2 - 1, ny = e.clientY / H * 2 - 1; pkT = Math.min(1, pkT + Math.hypot(nx - px, ny - py) * 1.6); px = nx; py = ny; if (hold) { vs += (e.clientX - lx) * .0011; lx = e.clientX; } wake(); }, { passive: true });
+  addEventListener("pointermove", e => { if (!vis()) return; felt = performance.now(); const nx = e.clientX / W * 2 - 1, ny = e.clientY / H * 2 - 1; pkT = Math.min(1, pkT + Math.hypot(nx - px, ny - py) * 1.6); px = nx; py = ny; if (hold) { vs += (e.clientX - lx) * .0011; lx = e.clientX; } wake(); }, { passive: true });
   hero.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; hold = true; lx = e.clientX; sv += .03; }); ["pointerup", "pointercancel", "blur"].forEach(v => addEventListener(v, () => { hold = false; }));
   /* the glass comes in after the page has been revealed, every time (preload.js arrive) */
   const enter = wait => { born = performance.now() + (still ? 0 : wait); until = born + 2600; b4 = born + 2500; wake(); };

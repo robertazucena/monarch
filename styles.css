@@ -176,7 +176,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 
 /* after every page change the panel lifts first, then the page's elements fade in one by one, left to right (preload.js arrive).
    On the first load they are kept hidden under the panel until that starts */
-.pre-intro :is(.nav a,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
+.pre-intro :is(.nav a,.menu,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
 
 
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
@@ -309,7 +309,6 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
   .side{display:none}
   .hero{height:100svh;justify-content:flex-start;padding-top:calc(var(--bar) + min(18vh,140px));padding-bottom:max(32px,5vh)}
   .word{--base:calc((100vw - 2 * var(--gut)) / 6.2);--big:calc((100vw - var(--gut) - var(--frame) - 8px) / 5.9)}
-  .nav{display:none}
   .row{position:relative;left:auto;right:auto;bottom:auto;flex-direction:column;align-items:flex-start;gap:28px;margin-top:32px}
   .desc{padding-left:0;text-align:left}
   .info{align-items:flex-start;gap:18px}
@@ -525,3 +524,23 @@ html.work-still body>:not(.work):not(.pre){visibility:hidden}
   .row{margin-top:64px}
   .sound{margin-left:auto;margin-right:-20px}
 }
+
+/* phones and small tablets: the links move into a full sheet inside the frame, opened by the two-line button (preload.js, menu) */
+.menu,.nav-foot{display:none}
+@media (max-width:900px){
+  .menu{order:4;display:grid;place-content:center;gap:7px;flex:none;width:48px;height:48px;margin:0 -4px 0 0;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu i{display:block;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .45s var(--ease)}
+  .menu[aria-expanded="true"] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .menu[aria-expanded="true"] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .menu:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
+  .bar{gap:8px}
+  .bar .sound{order:2;margin:0 0 0 auto}.bar .btn{order:3}
+  .nav{position:fixed;z-index:-1;inset:var(--frame);margin:0;padding:calc(var(--bar) + 4vh) var(--gut) 26px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow-y:auto;
+    border-radius:var(--radius);background:linear-gradient(160deg,#fafafa,#ececec);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
+  .menu-open .nav{visibility:visible;opacity:1;transition:opacity .35s ease}
+  .nav>a,.nav>a[aria-current="page"]{flex:none;height:auto;padding:.3em 0;gap:14px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:600 clamp(34px,min(11vw,7.4vh),60px)/1.12 var(--display);letter-spacing:-.045em;color:var(--fg)}
+  .nav>a[aria-current="page"]::before{order:2;width:10px;height:10px}
+  .nav-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin:auto 0 0;padding-top:28px;font:500 14px/1.5 var(--sans);color:var(--muted)}
+  .nav .nav-foot a{height:auto;padding:0;border:0;font:inherit;color:var(--fg)}
+}
+@media (max-width:374px){.bar .btn{padding:0 16px}.bar .btn i{display:none}}

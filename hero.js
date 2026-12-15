@@ -105,6 +105,8 @@
         place(el, -1);
       } else place(el, p);
     });
+    const D = groups[0], out = D.findIndex(el => el.classList.contains("on"));   /* the description: in from the side the word comes from, out the other */
+    if (D.length) { D[0].parentElement.style.setProperty("--way", dir < 0 ? -1 : 1); D.forEach((el, k) => { el.classList.toggle("off", k === out && k !== i); if (k === i && !still) { el.style.transition = "none"; void el.offsetWidth; el.style.transition = ""; } }); }
     groups.forEach(g => g.forEach((el, k) => el.classList.toggle("on", k === i)));
     if (count) count.textContent = String(i + 1).padStart(2, "0");
     document.dispatchEvent(new CustomEvent("ml:service", { detail: i }));
@@ -128,7 +130,7 @@
       if (shot % (HOLD / SHOT)) light(); else go(1);
     }, SHOT);
   };
-  const workOpen = () => document.documentElement.classList.contains("work-open") || !document.documentElement.classList.contains("v-home");   /* the work view and the other views scroll on their own */
+  const workOpen = () => document.documentElement.classList.contains("work-open") || !document.documentElement.classList.contains("v-home") || document.documentElement.classList.contains("menu-open");   /* the work view and the other views scroll on their own */
   jump(2);                                                   /* open on Intelligence */
   /* wait for the preloader to lift (ml:ready from preload.js); a fallback starts it anyway */
   const pre = document.getElementById("pre");
@@ -149,7 +151,8 @@
      letting go walks through the services at an even pace. Before a push is strong enough to turn, the word leans with it. */
   const word = document.querySelector(".word"), GAP = 140, AGAIN = 380, PACE = 650;
   let last = 0, acc = 0, accT, avg = 0, seen = 0, way = 0, spent = false;
-  const lean = v => { if (still || !word) return; word.style.transition = v ? "none" : "translate .5s cubic-bezier(.2,.8,.2,1)"; word.style.translate = v ? `0 ${v.toFixed(1)}px` : "0 0"; if (window.MLLiving) MLLiving.redraw(v ? 120 : 600); };
+  const desc = document.querySelector(".desc");
+  const lean = v => { if (still || !word) return; [[word, 1], [desc, .4]].forEach(([el, far]) => { if (!el) return; el.style.transition = v ? "none" : "translate .5s cubic-bezier(.2,.8,.2,1)"; el.style.translate = v ? `0 ${(v * far).toFixed(1)}px` : "none"; }); if (window.MLLiving) MLLiving.redraw(v ? 120 : 600); };
   const step = dir => {
     const now = performance.now();
     if (workOpen() || loading() || now - last < AGAIN) return false;

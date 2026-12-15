@@ -1,6 +1,6 @@
 /* Monarch Labs sound: everything is synthesized with Web Audio (no files to load).
    Character: confident and precise, like a studio that knows exactly what it is doing. Tight transients, a sub-bass
-   punch under every decision, filtered synth stabs in D minor, soft, living air-and-tone swells for page changes, and a dark,
+   punch under every decision, filtered synth stabs in D minor, deep gliding glass tones as the home page form changes shape, air-and-tone swells for page changes, and a dark,
    driving background pulse (a filtered bass line at 104 bpm over Dm9, Bbmaj7, Gm9, A7sus4, with crisp ticks on top).
    Browsers only allow sound after the visitor's first click, tap or key, so nothing plays before that.
    The speaker button in the bar turns everything off; the choice is remembered. */
@@ -102,6 +102,22 @@
     [o, m].forEach(x => { x.start(t); x.stop(t + d + 0.5); });
   };
 
+  /* glass body: a deep, warm bowl tone that slides from one note to another, as the form on the home page melts from one shape
+     into the next. It swells in (no strike, so it never pings, drips or knocks) and crosses the stereo field */
+  const bowl = (from, to, { d = 1.3, v = 0.05, at = 0, p0 = 0, p1 = 0 } = {}) => {
+    if (!ready()) return;
+    const t = now() + at, out = ctx.createGain(), lp = ctx.createBiquadFilter(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    lp.type = "lowpass"; lp.Q.value = 0.7; lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(3000, t + d * 0.32); lp.frequency.exponentialRampToValueAtTime(600, t + d);
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(1, t + d * 0.16); out.gain.setTargetAtTime(0, t + d * 0.3, d * 0.2);
+    if (p.pan) { p.pan.setValueAtTime(p0, t); p.pan.linearRampToValueAtTime(p1, t + d * 0.7); }
+    to.forEach((f, n) => [[1, 1], [2.003, 0.3], [3.01, 0.1]].forEach(([r, k]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), f0 = from[n % from.length];
+      o.frequency.setValueAtTime(f0 * r, t); o.frequency.setValueAtTime(f0 * r, t + d * 0.06); o.frequency.exponentialRampToValueAtTime(f * r, t + d * 0.34);
+      g.gain.value = v * k / (1 + n * 0.35); o.connect(g); g.connect(out); o.start(t); o.stop(t + d * 1.6);
+    }));
+    out.connect(lp); lp.connect(p); p.connect(ui);
+  };
+
   /* ratchet for the preloader: dry mechanical clicks, like a precision dial being wound. No pitch, so nothing "drips".
      The clicks come faster as the percentage climbs (about 7 a second at the start, 24 near the end), every fourth one
      carries a little more body, and 100% drops a heavy latch into the hit */
@@ -135,29 +151,41 @@
   const D = 73.42, scale = [1, 9 / 8, 6 / 5, 4 / 3, 3 / 2, 8 / 5, 9 / 5];   /* D natural minor from D2 */
   const note = (deg, oct = 0) => D * scale[((deg % 7) + 7) % 7] * Math.pow(2, oct + Math.floor(deg / 7));
   const chord = (degs, oct) => degs.map(k => note(k, oct));
+  const VOICE = [[0, 4, 9], [2, 6, 11], [5, 9, 14], [3, 7, 12], [4, 8, 11], [6, 10, 15]];   /* Strategy Dm, Experience F, Intelligence Bb, Knowledge Gm, Automation Am, Creative C */
   const S = {
     click: () => { crack({ f: 4200, d: 0.025, v: 0.3 }); thump({ f0: 180, f1: 90, d: 0.07, v: 0.22 }); },
     hover: () => crack({ f: 6000, d: 0.015, v: 0.08, q: 1.5 }),
     primary: () => { thump({ v: 0.6, d: 0.3 }); crack({ f: 3000, d: 0.035, v: 0.3 }); stab(chord([0, 4, 7, 9], 2), { v: 0.09, d: 0.45, cut: 4200 }); },
-    step: dir => { thump({ f0: 120, f1: 45, d: 0.28, v: 0.45 }); crack({ f: 2500, d: 0.03, v: 0.2 }); stab(chord(dir > 0 ? [0, 4, 9] : [-2, 2, 7], 2), { v: 0.07, d: 0.3, cut: 2600 }); },
+    /* a service melting into the next: each has its own chord (below) and the tone glides from the old one to the new, with weight
+       under it and a little air moving the way the word moves */
+    step: (dir, a = 0, b = 1) => {
+      const side = dir > 0 ? 1 : -1;
+      bowl(chord(VOICE[a], 1), chord(VOICE[b], 1), { d: 1.25, v: 0.085, p0: -0.3 * side, p1: 0.3 * side });
+      thump({ f0: 84, f1: 40, d: 0.42, v: 0.36 });
+      breath({ v: 0.075, d: 0.8, f0: dir > 0 ? 380 : 1500, f1: 1800, f2: dir > 0 ? 1200 : 380, p0: -0.35 * side, p1: 0.35 * side, peak: 0.4 });
+    },
+    /* the phone menu: the same glass, a small step up to open and back down to close */
+    menu: up => { bowl(chord(up ? [0, 4] : [4, 8], 2), chord(up ? [4, 8] : [0, 4], 2), { d: 0.8, v: 0.05 }); thump({ f0: up ? 90 : 76, f1: 42, d: 0.25, v: 0.26 }); breath({ v: 0.06, d: 0.5, f0: up ? 400 : 1400, f1: 1500, f2: up ? 1300 : 350, peak: 0.4 }); },
     scroll: () => crack({ f: 5200, d: 0.012, v: 0.06, q: 2 }),
-    /* page change: the sheets rise over the page (.8s), then lift off it (from .15s, for 1s), see .pre in styles.css */
+    /* page change: the sheets rise over the page (.65s), lift off it (by .85s), then the page's elements come in from left to
+       right (from .6s, for about 1.3s): see .pre in styles.css and run() in preload.js */
     leave: () => {
-      breath({ v: 0.174, d: 0.95, f0: 220, f1: 1500, f2: 420, p0: -0.35, p1: 0.1, peak: 0.55 });
-      organism({ f0: note(0, 1), f1: note(4, 1), d: 1, v: 0.064, peak: 0.6 });
-      organism({ f0: note(0, 0), f1: note(0, 1), d: 0.95, v: 0.093, peak: 0.7, index: 0.6 });
+      breath({ v: 0.174, d: 0.8, f0: 220, f1: 1500, f2: 420, p0: -0.35, p1: 0.1, peak: 0.5 });
+      organism({ f0: note(0, 1), f1: note(4, 1), d: 0.85, v: 0.064, peak: 0.55 });
+      organism({ f0: note(0, 0), f1: note(0, 1), d: 0.8, v: 0.093, peak: 0.65, index: 0.6 });
     },
     arrive: () => {
-      breath({ v: 0.151, d: 1.15, at: 0.1, f0: 420, f1: 1900, f2: 900, p0: 0.1, p1: 0.35, peak: 0.42 });
-      organism({ f0: note(4, 1), f1: note(7, 1), d: 1.2, at: 0.1, v: 0.052, peak: 0.4 });
-      organism({ f0: note(8, 1), f1: note(9, 1), d: 1.5, at: 0.3, v: 0.029, peak: 0.45, index: 0.8 });
-      organism({ f0: note(0, 1), f1: note(0, 0), d: 1.1, at: 0.1, v: 0.099, peak: 0.35, index: 0.5 });
+      breath({ v: 0.13, d: 0.85, f0: 420, f1: 1700, f2: 700, p0: 0.1, p1: -0.2, peak: 0.38 });
+      organism({ f0: note(0, 1), f1: note(0, 0), d: 0.95, v: 0.099, peak: 0.35, index: 0.5 });
+      breath({ v: 0.085, d: 1.5, at: 0.55, f0: 600, f1: 2300, f2: 1300, p0: -0.75, p1: 0.75, peak: 0.45 });
+      bowl(chord([0, 4], 2), chord([4, 9], 2), { d: 1.7, at: 0.55, v: 0.05, p0: -0.6, p1: 0.6 });
     },
     landed: () => {   /* the preloader's 100%: the riser cuts out into a cinematic hit, sub boom, crack, and a wide Dm(add9) stab */
       riser.stop(); latch();
       thump({ f0: 110, f1: 32, d: 1.2, v: 0.7, at: 0.06 });
       crack({ f: 1800, d: 0.08, v: 0.35, q: 0.5 });
-      stab(chord([0, 4, 7, 9, 14], 1), { v: 0.1, d: 1.6, cut: 5000 });
+      stab(chord([0, 4, 7, 9, 14], 1), { v: 0.075, d: 1.4, cut: 3800 });
+      bowl(chord([0, 4], 2), chord([4, 9], 2), { d: 2, at: 0.6, v: 0.05, p0: -0.6, p1: 0.6 });   /* the logo flies, the page comes in left to right */
     },
     open: () => { whoosh({ v: 0.2, d: 0.55, f0: 300, f1: 6000 }); thump({ f0: 130, f1: 40, d: 0.5, v: 0.5, at: 0.5 }); stab(chord([0, 4, 9], 2), { v: 0.07, d: 0.5, at: 0.5 }); },
     close: () => { whoosh({ v: 0.16, d: 0.45, f0: 5000, f1: 250 }); thump({ f0: 100, f1: 40, d: 0.3, v: 0.35, at: 0.35 }); },
@@ -253,7 +281,7 @@
   const root = document.documentElement;
   document.addEventListener("click", e => {
     const el = e.target.closest("a,button,[role=tab],summary,label");
-    if (!el || el === btn) return;
+    if (!el || el === btn || el.matches(".menu")) return;
     /* what opens another page has no knock of its own: the swell of the page change is its sound */
     if (el.matches('a[href^="#"]:not([aria-current]),[data-open],[data-go]') || (el.matches(".work-back") && document.querySelector(".w-study"))) return;
     if (el.classList.contains("btn") || el.type === "submit") S.primary(); else S.click();
@@ -279,9 +307,9 @@
   if (reel.length) new MutationObserver(() => {
     const i = reel.findIndex(s => s.classList.contains("mid"));
     if (i < 0 || i === midIdx) return;
-    const dir = ((i - midIdx + reel.length) % reel.length) === 1 ? 1 : -1;
+    const dir = ((i - midIdx + reel.length) % reel.length) === 1 ? 1 : -1, from = Math.max(0, midIdx);
     midIdx = i;
-    if (performance.now() - touched < 1200) S.step(dir);
+    if (performance.now() - touched < 1200) S.step(dir, from, i);
   }).observe(document.querySelector(".reel"), { subtree: true, attributes: true, attributeFilter: ["class"] });
 
   /* scrolling inside a view: a faint glass grain every ~260px travelled */
@@ -344,6 +372,10 @@
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });
 
+  /* the phone menu; closing under a page change is silent */
+  const menuB = document.querySelector(".menu");
+  if (menuB) { let up = false; new MutationObserver(() => { const u = root.classList.contains("menu-open"); if (u !== up) { up = u; if (!paging) S.menu(u); } }).observe(root, { attributes: true, attributeFilter: ["class"] }); }
+
   /* the work view zooms out of the word */
   const warp = root;   /* hero.js puts .warp and .work-open on <html> */
   if (warp) {
@@ -353,5 +385,5 @@
       if (o !== open) { open = o; if (!paging) o ? S.open() : S.close(); }
     }).observe(warp, { attributes: true, attributeFilter: ["class"] });
   }
-  window.MLSound = { play: (k, a) => S[k] && S[k](a) };
+  window.MLSound = { play: (k, ...a) => S[k] && S[k](...a) };
 })();

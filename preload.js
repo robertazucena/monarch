@@ -110,7 +110,7 @@
       : el.matches(".bf-form") ? [...el.querySelectorAll(".bf-q.on,.bf-nav>*")]
       : el.matches("li,.st-stats>div,.cp-list,.st-home,.st-tags,.st-cta-row,.st-foot,.tm") ? [...el.children] : [el]);
 
-  const PARTS = ".nav a,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
+  const PARTS = ".nav a,.menu,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
     ".work-back,.work-tabs button,.work-live,.work-x,.b-bench,.s-four button,.s-tab,.s-min";
   const arrive = () => {
     if (still) return;
@@ -252,6 +252,27 @@
     document.dispatchEvent(new CustomEvent("ml:view", { detail: v }));
   };
   setView(viewOf(location.hash));
+
+  /* the menu on phones: the same links on a sheet inside the frame, coming in one by one like everything else. It stays up
+     until the panel of the page change covers it */
+  const menuB = document.querySelector(".menu"), menu = document.getElementById("menu");
+  if (menuB && menu) {
+    const isUp = () => root.classList.contains("menu-open");
+    const set = up => {
+      if (up === isUp()) return;
+      root.classList.toggle("menu-open", up); menuB.setAttribute("aria-expanded", up); menuB.setAttribute("aria-label", up ? "Close the menu" : "Open the menu");
+      document.querySelectorAll("main").forEach(m => { m.inert = up; });
+      if (window.MLHero && view === "home") up ? MLHero.stop() : MLHero.start();
+      if (up && !still) [...menu.children].forEach((el, n) => el.animate([{ opacity: 0, translate: "-16px 0" }, {}], { duration: 600, delay: 120 + n * 70, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" }));
+    };
+    menuB.addEventListener("click", () => set(!isUp()));
+    menu.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === "#" + view) set(false); });
+    document.addEventListener("ml:view", () => set(false));
+    addEventListener("keydown", e => { if (e.key === "Escape" && isUp()) { set(false); menuB.focus(); } });
+    matchMedia("(min-width:901px)").addEventListener("change", e => { if (e.matches) set(false); });
+    document.querySelector(".bar .mark").addEventListener("click", () => { if (view === "home") set(false); });
+    document.querySelector(".bar .btn").addEventListener("click", () => { if (view === "contact") set(false); });
+  }
   if (!location.hash) history.replaceState(null, "", "#home");   /* the address always names the view */
   const goTo = v => { if (v !== view) cover(() => setView(v)); };
   document.addEventListener("click", e => {

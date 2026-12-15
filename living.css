@@ -31,12 +31,19 @@
 .zoom .lv{opacity:0}
 .living .row{left:calc(var(--frame) + var(--edge) + 1px);right:calc(var(--frame) + var(--edge) + 1px);justify-content:stretch;margin:0}
 .living .info{flex:1;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:40px}
-.living .desc{text-align:left;max-width:21em}
+.living .desc{text-align:left;max-width:none;will-change:transform}
+/* always two lines, evenly split. On a change the old line leaves the way the word does and the new one follows, over a shorter
+   distance and a beat later: it sits nearer than the word */
+.living .desc span{max-width:25em;text-wrap:balance;transform:translateY(calc(var(--way,1) * 34px));transition:opacity .4s ease,transform .9s cubic-bezier(.3,.75,.15,1)}
+.living .desc span.off{transform:translateY(calc(var(--way,1) * -34px))}
+.living .desc span.on{transform:none;transition-delay:.12s}
+.living .word{will-change:transform}
 .living .hero{cursor:grab}.living .hero:active{cursor:grabbing}
 .living .see{cursor:pointer}
 @media (max-width:900px){
   .living .word{--base:20vw;--big:20vw;margin-top:-8vh}
   .living .row{position:absolute;bottom:calc(var(--frame) + 26px);left:calc(var(--frame) + var(--gut));right:calc(var(--frame) + var(--gut))}
+  .living .desc{font-size:clamp(12px,3.85vw,20px);line-height:1.5}
   .living .info{flex-direction:column;align-items:flex-start;gap:18px}
 }
 @media (prefers-reduced-motion:reduce){.living .aura i{animation:none}}
