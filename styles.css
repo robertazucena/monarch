@@ -137,6 +137,10 @@ ol{padding:0;list-style:none}
 .pre{background:linear-gradient(160deg,#f8f8f8,#eeeeee 55%,#f1f1f1);clip-path:inset(0 0 0 0 round var(--radius));
   transition:clip-path 1.1s cubic-bezier(.76,0,.24,1) .3s,box-shadow .6s ease .3s}
 .pre.done{clip-path:inset(0 0 0 100% round var(--radius))}
+/* wiped off: the panel must leave the page for real. Clipped to nothing it is invisible but still a full-screen layer on
+   top, and iOS Safari can hand swipes to it instead of the project under it */
+.pre.done:not(.leave){pointer-events:none}
+.pre.gone{display:none}
 /* leaving (a nav link to another page): the panel snaps to the left edge, wipes in left to right over the page,
    the Wings and name fade back in, then the next page opens under the same closed panel and runs the preloader */
 .pre.from-left{clip-path:inset(0 100% 0 0 round var(--radius))}

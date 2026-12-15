@@ -11,6 +11,7 @@
 (() => {
   "use strict";
   const pre = document.getElementById("pre");
+  let goneT = 0;   /* takes the wiped-off panel out of the page */
   const ready = () => { window.MLReady = true; document.dispatchEvent(new CustomEvent("ml:ready")); };
   if (!pre) { ready(); return; }
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,7 +47,7 @@
     const lift = () => {
       pre.classList.add("done");
       ready();
-      setTimeout(() => { pre.classList.add("gone"); root.classList.remove("direct"); }, still ? 50 : 1500);
+      goneT = setTimeout(() => { pre.classList.add("gone"); root.classList.remove("direct"); }, still ? 50 : 1500);
     };
     Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))])
       .then(() => setTimeout(lift, still ? 0 : 250));
@@ -132,7 +133,7 @@
       pre.classList.add("done");
       intro();
       ready();
-      setTimeout(() => pre.classList.add("gone"), still ? 50 : 1500);   /* .3s delay + 1.1s wipe */
+      goneT = setTimeout(() => pre.classList.add("gone"), still ? 50 : 1500);   /* .3s delay + 1.1s wipe */
     }, still ? 0 : 380);
   };
   if (!direct) requestAnimationFrame(tick);
@@ -143,6 +144,8 @@
      left to right as on arrival */
   const cover = (task, wait) => new Promise(res => {
     if (still) { task(); res(); return; }
+    clearTimeout(goneT);   /* a page change right after another: the last one must not take the panel away now */
+    root.classList.remove("direct");
     pre.classList.remove("gone", "leave", "done");
     pre.classList.add("snap", "from-left", "done");
     flick();
@@ -169,7 +172,7 @@
           pre.classList.remove("leave");
           pre.classList.add("done");
           res();
-          setTimeout(() => pre.classList.add("gone"), 1500);
+          goneT = setTimeout(() => pre.classList.add("gone"), 1500);
         }, 380);
       };
       requestAnimationFrame(step);
