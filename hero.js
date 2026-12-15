@@ -77,7 +77,7 @@
       if (p <= 1 || stroke > 0.05) raf = requestAnimationFrame(frame);
       else { if (p > 1) { base += 36; t0 = -1e9; } disp.setAttribute("scale", "0"); raf = 0; last = 0; }
     };
-    const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const run = () => { if (document.documentElement.classList.contains("living")) return;   /* living.js draws the word itself: no smudge */ if (!raf) raf = requestAnimationFrame(frame); };
     kick = () => { const now = performance.now(), p = (now - t0) / D; if (p >= 0 && p <= 1) base += 36 * ease(p); t0 = now; run(); };
     /* the pointer: the faster the stroke, the deeper the smear; the noise is dragged along with it */
     const word = document.querySelector(".word");
@@ -143,33 +143,43 @@
   document.addEventListener("ml:view", e => { if (e.detail === "home" && !workOpen()) start(); else clearInterval(clock); });
   window.MLHero = { get i() { return i; }, stop: () => clearInterval(clock), start, jump };
 
-  /* scroll, swipe or keys move the services: down = next, up = previous. One step per gesture (a short
-     lock covers the reel's 1s move). */
-  let lock = 0, acc = 0, accT;
+  /* scroll, swipe or keys move the services: down = next, up = previous.
+     One push is one service. A trackpad keeps sending movement for about a second after the fingers lift; that tail only ever
+     fades, so it is ignored until the movement stops, turns round or clearly grows again (a new push). Scrolling on without
+     letting go walks through the services at an even pace. Before a push is strong enough to turn, the word leans with it. */
+  const word = document.querySelector(".word"), GAP = 140, AGAIN = 380, PACE = 650;
+  let last = 0, acc = 0, accT, avg = 0, seen = 0, way = 0, spent = false;
+  const lean = v => { if (still || !word) return; word.style.transition = v ? "none" : "translate .5s cubic-bezier(.2,.8,.2,1)"; word.style.translate = v ? `0 ${v.toFixed(1)}px` : "0 0"; if (window.MLLiving) MLLiving.redraw(v ? 120 : 600); };
   const step = dir => {
     const now = performance.now();
-    if (workOpen() || loading() || now < lock) return;
-    lock = now + 1100; go(dir); start();
+    if (workOpen() || loading() || now - last < AGAIN) return false;
+    last = now; lean(0); go(dir); start(); return true;
   };
-  const paged = !!document.getElementById("home");            /* works.js: the page itself scrolls, so a scroll no longer steps the reel */
-  if (paged) { window.MLHero.go = go; return; }
   addEventListener("wheel", e => {
-    if (workOpen()) return;
-    e.preventDefault();
-    acc += e.deltaY; clearTimeout(accT); accT = setTimeout(() => { acc = 0; }, 180);
-    if (Math.abs(acc) > 28) { step(Math.sign(acc)); acc = 0; }
+    if (workOpen() || e.ctrlKey) return;                       /* ctrl = pinch zoom */
+    e.preventDefault(); if (loading()) return;
+    const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX, d = e.deltaMode === 1 ? raw * 32 : e.deltaMode === 2 ? raw * innerHeight : raw, a = Math.abs(d), now = performance.now(), dir = Math.sign(d);
+    if (!dir) return;
+    const fresh = now - seen > GAP || dir !== way, grows = a > 14 && a > avg * 1.6 && now - last > AGAIN, steady = a > 24 && a >= avg * .97 && now - last > PACE;
+    if (fresh || grows || steady) { if (spent || fresh) acc = 0; spent = false; }
+    if (fresh) avg = a; else avg += (a - avg) * .3;
+    seen = now; way = dir; if (spent) return;
+    acc += d; clearTimeout(accT);
+    if (Math.abs(acc) > 30) { if (step(Math.sign(acc))) { spent = true; acc = 0; } else acc = 0; }
+    else { lean(-acc * .5); accT = setTimeout(() => { acc = 0; lean(0); }, GAP); }
   }, { passive: false });
-  let ty = null;
-  addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
-  addEventListener("touchend", e => {
-    if (ty === null || workOpen()) return;
-    const d = ty - e.changedTouches[0].clientY; ty = null;
-    if (Math.abs(d) > 40) step(Math.sign(d));
-  }, { passive: true });
+  let ty = null, tt = 0;
+  addEventListener("touchstart", e => { ty = e.touches.length === 1 && !workOpen() && !loading() ? e.touches[0].clientY : null; tt = performance.now(); }, { passive: true });
+  addEventListener("touchmove", e => { if (ty === null || workOpen()) return; const d = e.touches[0].clientY - ty; if (Math.abs(d) > 6) lean(Math.sign(d) * Math.min(70, Math.abs(d) * .38)); }, { passive: true });   /* the word follows the finger */
+  const lift = e => {
+    if (ty === null) return; const d = ty - e.changedTouches[0].clientY, v = Math.abs(d) / Math.max(1, performance.now() - tt); ty = null;
+    if (workOpen()) return; if (!(Math.abs(d) > 46 || (Math.abs(d) > 18 && v > .35)) || !step(Math.sign(d))) lean(0);
+  };
+  addEventListener("touchend", lift, { passive: true }); addEventListener("touchcancel", () => { ty = null; lean(0); }, { passive: true });
   addEventListener("keydown", e => {
-    if (workOpen() || (e.target.closest && e.target.closest("input,textarea,button"))) return;
-    const k = e.key;
-    if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) { e.preventDefault(); step(1); }
-    else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) { e.preventDefault(); step(-1); }
+    if (workOpen() || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest("input,textarea,select"))) return;
+    const k = e.key, space = k === " "; if (space && e.target.closest && e.target.closest("button,a")) return;
+    const d = k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || (space && !e.shiftKey) ? 1 : k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp" || (space && e.shiftKey) ? -1 : 0;
+    if (!d) return; e.preventDefault(); if (e.repeat && performance.now() - last < PACE) return; step(d);   /* held down: an even pace */
   });
 })();

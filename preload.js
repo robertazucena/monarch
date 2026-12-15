@@ -1,16 +1,15 @@
 /* Monarch Labs — preloader.
-   Real progress where it can be had (fonts, then the window load: the word photos are CSS backgrounds, so
-   they count), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
+   Real progress where it can be had (fonts, then the window load), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
    once everything is in. Shown for at least MIN ms so the sync reads, never longer than MAX.
-   As it fills: the service photos flick through inside the Wings, the name decodes left to right, the percentage counts up under it.
-   Then the panel lifts off upwards with a curved edge, the hero assembles from the bottom up behind it, and
+   As it fills: the Wings fill from left to right with the moving mesh of the service coming online, the name decodes left to right, the percentage counts up under it.
+   Then the panel lifts off upwards with a curved edge, the page's elements fade in one by one from left to right, and
    "ml:ready" tells hero.js to start the cycle.
    Reduced motion: no decoding, no wipe; a short fade.
    Straight onto the work view (a #work-… link or a refresh there): no flicker, decode, count or hero intro; the panel
    simply wipes off the work view, as between pages, once the fonts are in. */
 (() => {
   "use strict";
-  const pre = document.getElementById("pre");
+  const pre = document.getElementById("pre"), root = document.documentElement;
   let goneT = 0;   /* takes the wiped-off panel out of the page */
   const ready = () => { window.MLReady = true; document.dispatchEvent(new CustomEvent("ml:ready")); };
   if (!pre) { ready(); return; }
@@ -18,68 +17,118 @@
   const wings = pre.querySelector(".pre-wings"), num = pre.querySelector(".pre-num"), name = pre.querySelector(".pre-name");
   const WORD = name.dataset.w || name.textContent, GLYPHS = "ABCDEFGHJKMNPQRSTUVWXYZ0123456789/<>_+";
   const direct = /^#work-\w/.test(location.hash);
-  const MIN = still ? 300 : 1800, MAX = 4200, t0 = performance.now();
+  const MIN = still ? 300 : 1400, TURN = 700, MAX = 4200, t0 = performance.now();
 
-  /* the Wings: the hero's service photos (Unsplash, same URLs, so they also warm the cache for the letters)
-     take turns inside the mark every 160ms while the panel is up */
-  const PHOTOS = "1636690598773-c50645a47aeb 1694205116354-e2b3c9df820b 1636690619068-eb3849be82d1 1688141585058-50787735e064 1565502233712-f0c4a3343877 1674305281997-b6538532f388 1741447096121-e114354ef053 1665186096440-ebf0fad65c79 1652654223242-102cfbcdc6f5 1674371602318-5ee3e7ba28f8 1690382285917-73dfd2a22d07 1636690636968-4568d7e94fe7".split(" ");
-  let shots = [];
-  const build = () => { if (!shots.length) shots = PHOTOS.map(id => {
-    const el = document.createElement("i");
-    el.style.setProperty("--img", `url('https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${matchMedia("(max-width:820px)").matches ? 1000 : 1400}&q=60')`);
-    wings.appendChild(el); return el;
-  }); };
-  let flk = 0, fi = 0;
-  const flick = () => {
-    clearInterval(flk);
-    if (still) return;
-    build();
-    const step = () => { shots.forEach((el, k) => el.classList.toggle("on", k === fi)); fi = (fi + 1) % shots.length; };
-    step(); flk = setInterval(() => { if (pre.classList.contains("done") && !pre.classList.contains("leave")) { clearInterval(flk); return; } step(); }, 160);
+  /* the Wings: pale when empty, filled by the progress with a moving mesh in the colours of the service the readout
+     names (the second half of this file calls tone). The same colours fill the service words on the home page (living.js). */
+  const MESH = window.MLMesh = [["#1f4fd8", "#0c9aa6", "#7a5cf5", "#1fae9a", "#2f7bff"], ["#e0368f", "#ff6a3d", "#7a45ff", "#ff4f9e", "#3f5bff"], ["#7a3df0", "#f045b4", "#3f63ff", "#a84dff", "#ff5fa8"],
+    ["#0a8f80", "#b98a12", "#0a7fb0", "#14a86f", "#3f6fe0"], ["#c93a6a", "#ff6f4a", "#7d55f0", "#e8508c", "#f08a2c"], ["#c53ad8", "#ff5f8f", "#f58a1f", "#6f5bff", "#ff4fc0"]];
+  const shots = MESH.map(m => { const el = document.createElement("i"); m.forEach((c, n) => el.style.setProperty("--m" + n, c)); wings.appendChild(el); return el; });
+  const tone = k => shots.forEach((el, n) => el.classList.toggle("on", n === k));
+  const fill = v => wings.style.setProperty("--fill", v.toFixed(3));
+
+  /* the mark in the bar is the same Wings: the same moving mesh, and every change of service fills it again from left to
+     right in the new colours, over the old ones. The plain ink mark stays underneath for when none of this runs */
+  const mark = document.querySelector(".bar .mark"), inks = document.createElement("span"); let inkOf = -1;
+  inks.className = "mark-ink"; inks.setAttribute("aria-hidden", "true"); if (mark) { mark.appendChild(inks); mark.classList.add("inked"); }
+  const flowOf = el => el.getAnimations ? el.getAnimations().find(x => x.animationName === "pre-mesh") : null;
+  const ink = (k, sweep = true, from) => {
+    if (k === inkOf && !from && sweep) return; inkOf = k;
+    const old = [...inks.children], el = shots[k].cloneNode(); el.className = ""; inks.appendChild(el);
+    const x = from && flowOf(from), y = x && flowOf(el); if (y) y.currentTime = x.currentTime;
+    if (still || !sweep) { old.forEach(o => o.remove()); return; }
+    el.classList.add("sweep"); setTimeout(() => old.forEach(o => o.remove()), 1000);
   };
-  if (!direct) flick();
+  document.addEventListener("ml:service", () => { if (window.MLHero && !root.classList.contains("mark-wait")) ink(MLHero.i); });
+  if (mark) mark.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && inkOf >= 0 && !still) { const k = inkOf; inkOf = -1; ink(k); } });
+  tone(2); ink(2, false); fill(still || direct ? 1 : 0);
 
-  /* the hero waits hidden under the panel, then assembles from the bottom up (see .pre-intro in styles.css) */
-  const root = document.documentElement;
+  /* the hero waits hidden under the panel, then its elements arrive one by one (arrive, below) */
   if (direct) {
     root.classList.add("direct");
     name.textContent = WORD; num.hidden = true;
     const lift = () => {
       pre.classList.add("done");
+      arrive();
       ready();
       goneT = setTimeout(() => { pre.classList.add("gone"); root.classList.remove("direct"); }, still ? 50 : 1500);
     };
+    const drawn = document.readyState === "loading" || document.readyState === "interactive" ? new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true })) : Promise.resolve();   /* work.js has opened the view by then */
     Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))])
-      .then(() => setTimeout(lift, still ? 0 : 250));
+      .then(() => drawn).then(() => setTimeout(lift, still ? 0 : 250));
   }
   if (!still && !direct) {
     root.classList.add("pre-intro", "mark-wait");
-    setTimeout(() => { root.classList.remove("mark-wait"); if (!root.classList.contains("in")) root.classList.remove("pre-intro"); }, 7000);   /* never leave the hero hidden */
+    setTimeout(() => { root.classList.remove("mark-wait", "pre-intro"); }, 7000);   /* never leave the hero hidden */
   }
-  const intro = () => {
-    if (still) return;
-    const W = innerWidth, H = innerHeight;
-    const els = [...document.querySelectorAll(".cols i,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see")];
-    let last = 0;
-    els.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const lines = el.parentElement.classList.contains("cols");
-      /* follow the sheets: they lift from the bottom (from .15s, for about 1s) and their edges clear before the middle,
-         so what sits low comes first and the hairlines grow upwards from the sides in */
-      const mid = 1 - Math.abs((r.left + r.width / 2) / W - .5) * 2, up = 1 - Math.min(1, Math.max(0, (r.top + r.height / 2) / H));
-      const d = lines ? 0.4 + mid * 0.2 : 0.5 + up * 0.45;
-      el.style.setProperty("--in", d.toFixed(2) + "s");
-      last = Math.max(last, d);
+  /* the reveal, the same on every page: things fade in one by one from left to right (and, in the same column, top to
+     bottom), each sliding 16px into place. On arrival everything on screen takes part as the panel lifts; whatever is
+     further down is held (.pc) and does the same as it scrolls into view. Each visit to a page starts it afresh. */
+  const LIFT = 600, STEP = 50, SPAN = 750;                  /* the sheets are clear of the page at about .6s */
+  const run = (els, delay) => {
+    const W = innerWidth, H = innerHeight, list = els.map(el => { const r = el.getBoundingClientRect(); return { el, at: Math.max(0, r.left) / W + Math.max(0, r.top) / H * .12, slide: getComputedStyle(el).translate === "none" }; }).sort((a, b) => a.at - b.at);
+    const step = Math.min(STEP, SPAN / Math.max(1, list.length));
+    list.forEach(({ el, slide }, n) => {
+      const d = delay + n * step, block = el.closest(".rv,.st-foot");
+      el.classList.add("pc-on");
+      if (block && !block.classList.contains("in")) { block.style.setProperty("--d", (d / 1000).toFixed(2) + "s"); block.classList.add("in"); }   /* its icon draws itself, its line shows */
+      el.animate([slide ? { opacity: 0, translate: "-16px 0" } : { opacity: 0 }, {}], { duration: 600, delay: d, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" });
     });
-    root.classList.add("in");
-    setTimeout(() => {                                       /* hand the elements back to their own styles */
-      root.classList.remove("pre-intro", "in");
-      els.forEach(el => el.style.removeProperty("--in"));
-    }, (last + 1.3) * 1000);
+  };
+  const shows = (el, box) => {
+    const r = el.getBoundingClientRect(), b = box ? box.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    return r.width && r.height && r.bottom > Math.max(0, b.top) + 4 && r.top < Math.min(innerHeight, b.bottom) - 4 && r.right > 4 && r.left < innerWidth - 4 && getComputedStyle(el).visibility !== "hidden";
+  };
+  const held = new Map();                                   /* scroller: the pieces waiting in it */
+  const hold = (box, els) => {
+    if (still || !("IntersectionObserver" in window)) return;
+    const was = held.get(box); if (was) { was.io && was.io.disconnect(); was.els.forEach(el => el.classList.remove("pc", "pc-on")); }
+    box.querySelectorAll(".in").forEach(el => el.classList.remove("in"));
+    const set = new Set(els), own = [...set].filter(el => { for (let q = el.parentElement; q && q !== box; q = q.parentElement) if (set.has(q)) return false; return true; });
+    own.forEach(el => el.classList.add("pc")); held.set(box, { els: own, io: null });
+  };
+  const play = (box, delay = 0, also = []) => {
+    const h = held.get(box); if (!h) { run(also, delay); return; }
+    const now = h.els.filter(el => !el.classList.contains("pc-on") && shows(el, box)); run([...also, ...now], delay);
+    if (h.io) h.io.disconnect();
+    h.io = new IntersectionObserver(es => { const got = es.filter(e => e.isIntersecting).map(e => e.target); got.forEach(el => h.io.unobserve(el)); if (got.length) run(got, 0); }, { root: box, rootMargin: "0px 0px -24px 0px" });
+    h.els.forEach(el => { if (!el.classList.contains("pc-on")) h.io.observe(el); });
+  };
+  window.MLReveal = { hold, play };
+
+  /* what counts as one piece on the content pages: headlines go word by word, lists and rows item by item */
+  const words = el => {
+    if (!el.querySelector(".wd")) [...el.childNodes].forEach(n => {
+      if (n.nodeType !== 3) return; const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return; } const w = document.createElement("span"); w.className = "wd"; w.textContent = t; f.append(w); });
+      n.replaceWith(f);
+    });
+    return [...el.children];
+  };
+  const pieces = box => [...box.querySelectorAll(".rv,.st-foot")].flatMap(el =>
+    el.matches(".st-title,.st-big,.st-quote,.st-quote-2") ? words(el)
+      : el.matches(".bf-form") ? [...el.querySelectorAll(".bf-q.on,.bf-nav>*")]
+      : el.matches("li,.st-stats>div,.cp-list,.st-home,.st-tags,.st-cta-row,.st-foot,.tm") ? [...el.children] : [el]);
+
+  const PARTS = ".nav a,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
+    ".work-back,.work-tabs button,.work-live,.work-x,.b-bench,.s-four button,.s-tab,.s-min";
+  const arrive = () => {
+    if (still) return;
+    const workOpen = root.classList.contains("work-open"), box = workOpen ? document.querySelector(".work-scroll") : [...document.querySelectorAll("main.studio[data-v]")].find(b => b.clientHeight), seen = [];
+    document.querySelectorAll(PARTS).forEach(el => {
+      if (pre.contains(el) || el.classList.contains("pc") || !!el.closest(".work") !== workOpen || seen.some(s => s.contains(el)) || !shows(el)) return;
+      seen.push(el);
+    });
+    play(box || root, LIFT, seen);
+    if (!workOpen) document.querySelectorAll(".cols i").forEach((el, n) =>
+      el.animate([{ scale: "1 0", transformOrigin: "50% 100%" }, { transformOrigin: "50% 100%" }], { duration: 800, delay: 350 + n * 50, easing: "cubic-bezier(.65,0,.25,1)", fill: "backwards" }));
+    if (!workOpen && window.MLLiving) MLLiving.enter(LIFT + 120);   /* the glass, right after the word */
+    root.classList.remove("pre-intro");
   };
 
   /* once loaded, the Wings leave the panel and glide into the bar's mark at the top left, shrinking on the way while
-     the photo inside fades to the mark's ink; the real mark (held hidden by html.mark-wait) takes over as it lands */
+     the colours keep moving; the real mark (held hidden by html.mark-wait) takes over in the same colours as it lands, then
+     fills with those of the service on show */
   const fly = () => {
     const sym = document.querySelector(".bar .mark .sym");
     if (still || !sym) { root.classList.remove("mark-wait"); return; }
@@ -89,16 +138,17 @@
     const f = document.createElement("div");
     f.className = "pre-fly";
     const on = wings.querySelector("i.on");
-    if (on) f.innerHTML = `<i style="--img:${on.style.getPropertyValue("--img").replace(/"/g, "'")}"></i>`;
+    if (on) f.appendChild(on.cloneNode());
     Object.assign(f.style, { left: z.left + "px", top: z.top + "px", width: z.width + "px", height: z.height + "px",
       color: getComputedStyle(sym).color, maskImage: mask, webkitMaskImage: mask });
     document.body.appendChild(f);
+    if (on && on.getAnimations) { const x = flowOf(on), y = flowOf(f.firstChild); if (x && y) y.currentTime = x.currentTime; }   /* the colours carry on from where they were */
     wings.style.visibility = "hidden";
     const dur = 1100, ease = "cubic-bezier(.76,0,.24,1)";
     f.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px) scale(${a.width / z.width})` }, { transform: "none" }],
       { duration: dur, easing: ease, fill: "both" });
-    if (f.firstChild) f.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * 0.6, delay: dur * 0.3, easing: "ease", fill: "both" });
-    setTimeout(() => { root.classList.remove("mark-wait"); f.remove(); wings.style.visibility = ""; }, dur + 40);
+    const k0 = Math.max(0, shots.indexOf(on));
+    setTimeout(() => { ink(k0, false, f.firstChild); root.classList.remove("mark-wait"); f.remove(); wings.style.visibility = ""; if (window.MLHero) setTimeout(() => ink(MLHero.i), 350); }, dur + 40);
   };
 
   let loaded = false;
@@ -124,19 +174,19 @@
     const done = (loaded && t >= MIN) || t >= MAX;
     /* while waiting, approach 0.9 on a slow curve; once done, close the gap quickly */
     const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
-    shown += (target - shown) * (done ? 0.14 : 0.08);
+    shown += (target - shown) * (done ? 0.2 : 0.09);
     if (done && 1 - shown < 0.004) shown = 1;
-    num.textContent = Math.round(shown * 100) + "%";
+    num.textContent = Math.round(shown * 100) + "%"; fill(shown);
     if (now - last > 55) { decode(shown); last = now; }   /* the shuffle runs at ~18fps, calmer than the frame rate */
     if (shown < 1) { requestAnimationFrame(tick); return; }
     if (!still) decode(1);
     setTimeout(() => {
       fly();
       pre.classList.add("done");
-      intro();
+      arrive();
       ready();
       goneT = setTimeout(() => pre.classList.add("gone"), still ? 50 : 1500);   /* the last sheet is off at 1.15s */
-    }, still ? 0 : 380);
+    }, still ? 0 : 240);
   };
   if (!direct) requestAnimationFrame(tick);
 
@@ -150,7 +200,7 @@
     root.classList.remove("direct");
     pre.classList.remove("gone", "leave", "done");
     pre.classList.add("snap", "from-below", "done");
-    flick();
+    fill(0);
     num.hidden = false; num.textContent = "0%"; decode(0);
     void pre.offsetWidth;
     pre.classList.remove("snap");
@@ -162,25 +212,26 @@
       const s0 = performance.now();
       Promise.race([Promise.resolve(wait ? wait() : null), new Promise(r => setTimeout(r, MAX))]).then(() => { ok = true; });
       const step = now => {
-        const t = now - s0, done = (ok && t >= MIN) || t >= MAX;
+        const t = now - s0, done = (ok && t >= TURN) || t >= MAX;
         const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
-        shown += (target - shown) * (done ? 0.14 : 0.08);
+        shown += (target - shown) * (done ? 0.2 : 0.09);
         if (done && 1 - shown < 0.004) shown = 1;
-        num.textContent = Math.round(shown * 100) + "%";
+        num.textContent = Math.round(shown * 100) + "%"; fill(shown);
         if (now - lastD > 55) { decode(shown); lastD = now; }
         if (shown < 1) { requestAnimationFrame(step); return; }
         decode(1);
         setTimeout(() => {
           pre.classList.remove("leave");
           pre.classList.add("done");
+          arrive();
           res();
           goneT = setTimeout(() => pre.classList.add("gone"), 1500);
-        }, 380);
+        }, 160);
       };
       requestAnimationFrame(step);
-    }, 950);
+    }, 760);
   });
-  window.MLPre = { cover };
+  window.MLPre = { cover, tone };
 
   /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
      another view raises the panel from below, swaps the view under it, then lifts off, as between pages. New
@@ -192,6 +243,7 @@
     if (v !== "home" && window.MLWork) MLWork.shut();
     Object.keys(TITLES).forEach(k => root.classList.toggle("v-" + k, k === v));
     view = v; document.title = TITLES[v];
+    const box = document.querySelector(`main.studio[data-v="${v}"]`); if (box) hold(box, pieces(box));
     document.querySelectorAll('.bar a[href^="#"]').forEach(a => {
       const on = a.getAttribute("href") === "#" + v;
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -246,6 +298,7 @@
     typeT = setInterval(() => { s.textContent = txt.slice(0, ++k); if (k >= txt.length) { clearInterval(typeT); done && done(); } }, 22);
   };
   const show = () => {
+    if (window.MLPre) MLPre.tone(i % STEPS.length);          /* the Wings take this service's colours */
     const [st, a, b] = STEPS[i++ % STEPS.length];
     dl[0].textContent = ""; dl[1].textContent = "";
     type(st, () => {

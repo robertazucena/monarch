@@ -1,13 +1,11 @@
-/* Monarch Labs — work view.
-   Each service is a category of projects. Clicking the current service word (or "See the work") zooms into it:
-   the photo showing in its letters grows out of the word to fill the frame while the word itself blows past, and the
-   category opens on that photo: the service name, its line, an index, then each project.
-   The tabs, or "Next service" at the end, switch category with a crossfade; Back, the X, Escape or the browser's
-   Back button zoom out into the word again, on whichever service was open.
-   Projects: Pelorus, The American Club Singapore, Halyard, Helio Energy, Cipher, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly and Steady, written as Monarch studies (overview, challenge / insight / solution, the
-   four-phase approach, what we built). A project opens in two columns: its live HTML prototype
-   (prototype/<id>/) on the left with four more screens (work/<id>-n.webp) below it, and the study on the right in its
-   own scroll; picking a screen loads that page in the prototype. */
+/* Monarch Labs — the work behind each service.
+   "See the work" (or the word itself) opens the service's projects the way every page change works here: the preloader's
+   panel covers, the work view is drawn under it on the service's own colours, the panel lifts. Closing is the same way back,
+   on whichever service was open. The tabs, or "Next service" at the end, switch category with a crossfade.
+   Each service is a category of projects, written as Monarch studies (overview, challenge / insight / solution, the four-phase
+   approach, what we built). A project opens in two columns: its live HTML prototype (prototype/<id>/) on the left with four
+   more screens (work/<id>-n.webp) below it, and the study on the right in its own scroll; picking a screen loads that page in
+   the prototype. */
 (() => {
   "use strict";
   const S = {
@@ -313,7 +311,7 @@
     const d = S[id], c = CARD[id];
     const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`
       : `<span class="w-shot win"><span class="w-bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(c[0] + ".webp", 1200, 750, c[2])}</span>`;
-    return `<article class="w-card rv" id="c-${id}" style="--d:${j % 2}">
+    return `<article class="w-card" id="c-${id}">
       <button type="button" data-open="${id}" aria-label="Open the ${d.name} project">
         <span class="w-media">${media}</span>
         <span class="w-meta"><span><b>${d.name}</b><small>${d.field}</small></span><span class="w-view" aria-hidden="true">( View <i>→</i> )</span></span>
@@ -322,7 +320,7 @@
   };
   const footHTML = (k, id, cls) => {
     const ids = BY[k], at = ids.indexOf(id), nxp = id && at < ids.length - 1 ? ids[at + 1] : null, nx = (k + 1) % SV.length;
-    return `<footer class="w-foot${cls ? " " + cls : " rv"}">
+    return `<footer class="w-foot${cls ? " " + cls : ""}">
         ${nxp ? `<button class="w-next" type="button" data-open="${nxp}"><small>Next project</small><span>${S[nxp].name}</span><i aria-hidden="true">→</i></button>`
           : `<button class="w-next" type="button" data-k="${nx}"><small>Next service</small><span>${SV[nx].name}</span><i aria-hidden="true">→</i></button>`}
         <div class="w-foot-row">
@@ -337,9 +335,9 @@
     const ids = BY[k], s = SV[k];
     const markup = id ? `${studyHTML(id, ids.indexOf(id), k)}
       ${footHTML(k, id, "w-foot-out")}` : `<div class="w-intro">
-        <p class="w-eye" style="--d:0"><i class="dot" aria-hidden="true"></i>${pad(k + 1)} / ${pad(SV.length)} &nbsp;·&nbsp; ${pad(ids.length)} ${ids.length > 1 ? "projects" : "project"}</p>
-        <h2 class="w-word" id="w-title" style="--d:1">${s.name}</h2>
-        <p class="w-desc" style="--d:2">${s.desc}</p>
+        <p class="w-eye"><i class="dot" aria-hidden="true"></i>${pad(k + 1)} / ${pad(SV.length)} &nbsp;·&nbsp; ${pad(ids.length)} ${ids.length > 1 ? "projects" : "project"}</p>
+        <h2 class="w-word" id="w-title">${s.name}</h2>
+        <p class="w-desc">${s.desc}</p>
       </div>
       <section class="w-grid" aria-label="${s.name} projects">${ids.map(cardHTML).join("")}</section>
       ${footHTML(k)}`;
@@ -363,30 +361,9 @@
     if (id && (mini || split.matches)) minimise(true, true);   /* a project opens on its screens only; the study unfolds 3 s later (toProject) */
     watch();
   };
-  /* panels rise into place as they scroll in */
-  let io;
-  const watch = () => {
-    if (io) io.disconnect();
-    const els = $$(".rv", inner);
-    if (still || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("seen")); return; }
-    /* project cards arrive one by one: the first screenful queues up after the intro (eyebrow, title, line), and
-       cards scrolled into view later follow each other in reading order instead of landing in pairs */
-    let first = true;
-    io = new IntersectionObserver(es => {
-      let q = 0;
-      es.forEach(e => {
-        if (!e.isIntersecting) return;
-        const t = e.target;
-        if (t.closest(".w-grid")) {
-          t.style.transitionDelay = `${(first ? 620 : 0) + q++ * 160}ms`;
-          t.addEventListener("transitionend", () => { t.style.transitionDelay = ""; }, { once: true });
-        }
-        t.classList.add("seen"); io.unobserve(t);
-      });
-      first = false;
-    }, { root: scroll, threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    els.forEach(e => io.observe(e));
-  };
+  /* what is on the page fades in one by one, left to right, as everywhere else (preload.js): held here, played as the panel
+     lifts, or straight away after a switch of service */
+  const watch = () => { if (window.MLReveal) MLReveal.hold(scroll, $$(".w-intro>*,.w-card,.w-next,.w-foot-row>*,.s-head>*,.s-sec,.s-lead,.s-scroll>*", inner)); };
 
   /* ---------- backdrop: two layers so a category switch crossfades ---------- */
   let front = 0;
@@ -421,120 +398,58 @@
   let cur = -1, busy = false, pushed = false;
   const isOpen = () => root.classList.contains("work-open");
   const tOf = k => $(".t", words[k]);
-  const shownImg = k => { const b = $(".t>b.on", words[k]); return b ? cut(b) : SV[k].imgs[0]; };
-  /* the word's box relative to the frame, as a clip-path inset, and the backdrop transform that sits the photo
-     on the word (scaled to the word's width, centred on it) */
-  const geo = r => {
-    const f = work.getBoundingClientRect(), s = r.width / f.width;
-    return { clip: `inset(${r.top - f.top}px ${f.right - r.right}px ${f.bottom - r.bottom}px ${r.left - f.left}px round 0px)`,
-      tf: `translate(${r.left - f.left}px,${r.top - f.top + r.height / 2 - f.height * s / 2}px) scale(${s})` };
-  };
+  const shownImg = k => { if (window.MLLiving) return MLLiving.picture(k); const b = $(".t>b.on", words[k]); return b ? cut(b) : SV[k].imgs[0]; };
   const full = () => "inset(0px 0px 0px 0px round 0px)";
   const loading = () => { const p = document.getElementById("pre"); return p && !p.classList.contains("done"); };
 
-  const open = (k, direct) => {
-    if (busy || isOpen() || (loading() && !direct)) return;
-    busy = true; cur = k;
+  /* always drawn under the preloader's panel (see fromPage), or on landing straight on a #work-… link: simply there */
+  const open = k => {
+    if (busy || isOpen()) return;
+    cur = k;
     if (window.MLHero) MLHero.stop();
     render(k);
     work.hidden = false;
     const L = setBg(shownImg(k), false);
-    root.classList.add("work-open");
-    const done = () => { work.classList.add("ready"); busy = false; scroll.focus({ preventScroll: true }); settleSoon(); };
-    if (still) { work.style.clipPath = ""; L.style.transform = ""; work.classList.add("full"); done(); return; }
-    /* landing straight on a service (a refresh): no zoom in, but leave the same end state the zoom leaves, so closing
-       can zoom back out of it (a clip-path of none can't animate to the word's box; the hero must already be blown past) */
-    if (direct) { work.style.clipPath = full(); L.style.transform = "none"; work.classList.add("full"); root.classList.add("zoom"); done(); return; }
-    /* clicked while the hero is still assembling: end that intro first, or its transitions replace the word's
-       zoom transition and the word jumps instead of blowing past */
-    if (root.classList.contains("pre-intro")) {
-      root.classList.remove("pre-intro", "in");
-      document.querySelectorAll("[style*='--in']").forEach(el => el.style.removeProperty("--in"));
-      void word.offsetWidth;
-    }
-    const r = tOf(k).getBoundingClientRect(), g = geo(r), w = word.getBoundingClientRect();
-    word.style.transformOrigin = `${r.left + r.width / 2 - w.left}px ${r.top + r.height / 2 - w.top}px`;
-    work.classList.add("snap"); L.classList.add("snap");
-    work.style.clipPath = g.clip; L.style.transform = g.tf;
-    void work.offsetWidth;                                     /* commit the start before zooming */
-    work.classList.remove("snap"); L.classList.remove("snap");
-    work.classList.add("full"); root.classList.add("zoom");
-    work.style.clipPath = full(); L.style.transform = "none";
-    setTimeout(done, 760);                                   /* the sheet opens as the photo lands */
+    L.style.transform = "none"; work.style.clipPath = still ? "" : full();
+    root.classList.add("work-open", "zoom"); work.classList.add("full", "ready");
+    scroll.focus({ preventScroll: true }); settleSoon();
   };
 
   const switchTo = k => {
     if (busy || k === cur) return;
     busy = true; cur = k;
-    const L = setBg(SV[k].imgs[0], true);
+    const L = setBg(shownImg(k), true);
     L.style.transform = "";
     work.classList.add("swap");                               /* the sheet stays; only its content crossfades */
     setTimeout(() => {
       render(k);
       void work.offsetWidth;
       work.classList.remove("swap"); busy = false;
+      if (window.MLReveal && !still) MLReveal.play(scroll, 80);
       scroll.focus({ preventScroll: true });
     }, still ? 0 : 380);
     if (pushed) history.replaceState({ work: k }, "", "#work-" + slug(k));
   };
 
-  const close = () => {
-    if (busy || !isOpen()) return;
-    busy = true;
-    unsettle();
-    const k = cur, L = layers[front];
-    if (window.MLHero && MLHero.i !== k) MLHero.jump(k);
-    root.classList.add("work-closing");   /* the word's smudge filter comes back now, while the photo still hides the word */
-    work.classList.remove("ready");
-    const end = () => {
-      work.hidden = true;
-      work.classList.remove("full", "swap");
-      work.style.clipPath = ""; L.style.transform = "";
-      root.classList.remove("work-open", "zoom", "work-closing");
-      word.style.transformOrigin = "";
-      busy = false;
-      if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home");
-      if (window.MLHero) MLHero.start();
-      if (see) see.focus({ preventScroll: true });
-    };
-    if (still) { end(); return; }
-    /* measure the word at rest (the zoom transform switched off for one read) */
-    root.classList.add("measure");
-    const r = tOf(k).getBoundingClientRect(), w = word.getBoundingClientRect();
-    word.style.transformOrigin = `${r.left + r.width / 2 - w.left}px ${r.top + r.height / 2 - w.top}px`;
-    void word.offsetWidth;
-    root.classList.remove("measure");
-    const g = geo(r);
-    setTimeout(() => {                                       /* the sheet closes first, then the photo zooms back into the word */
-      work.style.clipPath = g.clip; L.style.transform = g.tf;
-      root.classList.remove("zoom");
-      setTimeout(() => work.classList.remove("full"), 700);   /* the photo melts back into the letters at the end */
-      setTimeout(end, 1320);                                  /* after the photo's fade (700 + 600 ms) has finished */
-    }, 520);
-  };
-
   /* ---------- wiring ---------- */
-  const openHere = () => {
-    const k = window.MLHero ? MLHero.i : 0;
-    if (!isOpen()) { history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true; }
-    open(k);
-  };
+  const openHere = () => { if (!loading()) fromPage(window.MLHero ? MLHero.i : 0, null, see); };
   /* close directly, never with history.back(): the live prototype's own navigation shares the tab's history, so
-     "back" would only step the iframe to its previous screen (Courtly does this). close() strips the #work- hash. */
-  const leave = () => { pushed = false; if (fromHome) goHome(); else close(); };
+     "back" would only step the iframe to its previous screen (Courtly does this). goHome() strips the #work- hash. */
+  const leave = () => { pushed = false; goHome(); };
   /* from the home page (home.js): the panel covers, the work view is simply open under it; leaving is the same page
      change back, to the place on the home page it was opened from */
   let fromHome = null;
   const goHome = () => {
-    const back = fromHome;
-    page(() => { fromHome = null; MLWork.shut(); if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home"); if (back.focus) back.focus({ preventScroll: true }); });
+    const back = fromHome || { focus: () => see && see.focus({ preventScroll: true }) };
+    const p = page(() => { fromHome = null; MLWork.shut(); if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home"); if (back.focus) back.focus({ preventScroll: true }); });
+    if (p) p.then(() => setTimeout(() => { if (window.MLHero && !isOpen()) MLHero.start(); }, 1800));   /* the services turn again once the page has arrived */
   };
   const fromPage = (k, id, opener) => {
     if (isOpen()) return;
     const p = page(() => {
       fromHome = opener || {};
       history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
-      open(k, true);
+      open(k);
       if (id) { render(k, id); focusName(); }
     }, id ? frameLoad : null);
     if (p && id) p.then(() => unfold(id));
@@ -552,7 +467,7 @@
     work.hidden = true;
     work.classList.remove("full", "swap", "ready", "under");
     work.style.clipPath = ""; layers[front].style.transform = "";
-    root.classList.remove("work-open", "zoom", "work-closing", "work-still", "hot");
+    root.classList.remove("work-open", "zoom", "work-still", "hot");
     word.style.transformOrigin = "";
     busy = false; pushed = false;
   } };
@@ -685,7 +600,6 @@
     const was = proj;
     page(() => {
       render(cur);
-      $$(".rv", inner).forEach(e => e.classList.add("seen"));
       const c = was && document.getElementById("c-" + was);
       if (c) {
         const top = c.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
@@ -779,5 +693,5 @@
   /* a link straight to #work-intelligence (or a refresh there) lands on the work view already open, with no zoom:
      the loader panel just wipes off it (html.direct, set by preload.js, holds the opening transitions back) */
   const m = location.hash.match(/^#work-(\w+)/), dk = m ? SV.findIndex(s => s.name.toLowerCase() === m[1]) : -1;
-  if (dk >= 0) { if (window.MLHero) MLHero.jump(dk); open(dk, true); }
+  if (dk >= 0) { if (window.MLHero) MLHero.jump(dk); open(dk); }
 })();

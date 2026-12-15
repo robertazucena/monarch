@@ -1,13 +1,15 @@
-/* Monarch Labs — the living hero (living.js): one word at a time, centred, in ink; a glass form floats in front of it, bends
+/* Monarch Labs — the living hero (living.js): one word at a time, centred, filled with a moving mesh of colour; a glass form floats in front of it, bends
    the letters and turns into a new shape for every service. The light behind takes a tint from that service's photo. */
 @property --c1{syntax:"<color>";inherits:true;initial-value:#cfd3da}
 @property --c2{syntax:"<color>";inherits:true;initial-value:#e3e0e6}
 @property --c3{syntax:"<color>";inherits:true;initial-value:#ffffff}
 .living{--c1:#b9a4ff;--c2:#ffb3d9;--c3:#9fd4ff;transition:--c1 1.6s ease,--c2 1.6s ease,--c3 1.6s ease}
-.living.v-home .aura i{filter:blur(70px);animation:lv-drift 18s ease-in-out infinite alternate}
-.living.v-home .aura i:nth-child(1){width:62vw;height:62vw;right:-14vw;top:-22vw;background:radial-gradient(circle,var(--c1),transparent 68%);opacity:.75}
-.living.v-home .aura i:nth-child(2){width:58vw;height:58vw;left:-14vw;bottom:-26vw;background:radial-gradient(circle,var(--c2),transparent 68%);opacity:.75;animation-duration:23s}
-.living.v-home .aura i:nth-child(3){width:40vw;height:40vw;left:34%;top:26%;background:radial-gradient(circle,var(--c3),transparent 70%);opacity:.5;animation-duration:27s}
+/* the lights are already soft gradients: no live blur on them, and no blur behind the frame, which would be redone every frame */
+.living.v-home .frame{-webkit-backdrop-filter:none;backdrop-filter:none}
+.living.v-home .aura i{filter:none;will-change:transform;animation:lv-drift 18s ease-in-out infinite alternate}
+.living.v-home .aura i:nth-child(1){width:62vw;height:62vw;right:-14vw;top:-22vw;background:radial-gradient(circle,var(--c1),color-mix(in srgb,var(--c1) 55%,transparent) 30%,color-mix(in srgb,var(--c1) 14%,transparent) 55%,transparent 72%);opacity:.75}
+.living.v-home .aura i:nth-child(2){width:58vw;height:58vw;left:-14vw;bottom:-26vw;background:radial-gradient(circle,var(--c2),color-mix(in srgb,var(--c2) 55%,transparent) 30%,color-mix(in srgb,var(--c2) 14%,transparent) 55%,transparent 72%);opacity:.75;animation-duration:23s}
+.living.v-home .aura i:nth-child(3){width:40vw;height:40vw;left:34%;top:26%;background:radial-gradient(circle,var(--c3),color-mix(in srgb,var(--c3) 55%,transparent) 30%,color-mix(in srgb,var(--c3) 14%,transparent) 55%,transparent 72%);opacity:.5;animation-duration:27s}
 @keyframes lv-drift{to{transform:translate(5vw,4vh) scale(1.12)}}
 
 .living .hero{padding-left:0;padding-right:0}
@@ -15,11 +17,14 @@
 .living .reel{left:0;width:100vw;top:50%;height:100vh;-webkit-mask:none;mask:none}
 .living.warp .reel{filter:none}
 .living .reel>span{left:50%;transform-origin:50% 50%;--row:1.5em;translate:-50% calc(-50% + var(--p,0) * var(--row) - var(--ink,.088em) * var(--k,1));opacity:0;
-  transition:translate 1.25s cubic-bezier(.7,0,.15,1),scale 1.25s cubic-bezier(.7,0,.15,1),opacity .7s ease}
+  transition:translate .9s cubic-bezier(.3,.75,.15,1),scale .9s cubic-bezier(.3,.75,.15,1),opacity .45s ease}
 .living .reel>span.mid{opacity:1;scale:var(--wide,1);--k:var(--wide,1)}
 .living .reel>span.jump{transition:none}
 .living .t{margin-left:0}
-.living .t>b{opacity:0!important}
+/* the letters are drawn by living.js, in the same layer as the glass, filled with a moving mesh of its colours; the text itself
+   stays here, unseen, for its size and place */
+.living .t{padding:.04em .07em .14em;margin:-.04em -.07em -.14em;color:transparent;-webkit-text-fill-color:transparent}
+.living .t>b{display:none}                       /* the photos no longer fill the letters: not drawn, not downloaded for it */
 .living.zoom .reel>span{opacity:0}
 
 .lv{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity .5s ease}

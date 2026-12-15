@@ -93,7 +93,6 @@ ol{padding:0;list-style:none}
   mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.25) 12%,#000 25%,#000 75%,rgba(0,0,0,.25) 88%,transparent 100%)}}
 .warp .reel{filter:url(#ml-smudge)}   /* hero.js: on all the time, at zero when still, so it never flickers on/off */
 .warp.work-open .reel{filter:none}   /* not while the word zooms in or out of the work view: the filter would stall the zoom */
-.warp.work-open.work-closing .reel{filter:url(#ml-smudge)}   /* closing: switched back on under the cover of the photo, so the hand-back to the hero never flashes */
 .reel>span{position:absolute;left:.25em;top:50%;white-space:nowrap;translate:0 calc(-50% + var(--p,0) * var(--row,1.2em) - var(--ink,.088em) * var(--k,1));transform-origin:0 50%;scale:1;transition:translate 1s var(--ease),scale 1s var(--ease)}
 /* the current service grows into the middle (hero.js sets .mid and each word's --fit); the ones above and below shrink back */
 .reel>span.mid{scale:var(--fit,1);--k:var(--fit,1)}
@@ -133,8 +132,8 @@ ol{padding:0;list-style:none}
   --lift:cubic-bezier(.76,0,.24,1);--bend:14vh}
 /* the panel is two full-screen sheets: Monarch green underneath, the light one with the Wings on top. Exit: both lift off
    upwards and their bottom edge bends into a curve on the way; the green follows a beat later, so it shows as a lip */
-.pre::before,.pre::after{content:"";position:absolute;inset:0;border-radius:50%/0;box-shadow:0 0 48px rgba(17,17,17,.16);will-change:transform;transition:transform .95s var(--lift) .15s,border-radius .95s var(--lift) .15s}
-.pre::before{background:var(--lime);transition-delay:.2s}
+.pre::before,.pre::after{content:"";position:absolute;inset:0;border-radius:50%/0;box-shadow:0 0 48px rgba(17,17,17,.16);will-change:transform;transition:transform .8s var(--lift) .05s,border-radius .8s var(--lift) .05s}
+.pre::before{background:var(--lime);transition-delay:.1s}
 .pre::after{background:linear-gradient(160deg,#f8f8f8,#eeeeee 55%,#f1f1f1)}
 .pre.done::before,.pre.done::after{transform:translateY(-110%);border-radius:50%/0 0 var(--bend) var(--bend)}
 /* lifted off: the panel must leave the page for real. Off screen it is invisible but still a full-screen layer on
@@ -145,36 +144,39 @@ ol{padding:0;list-style:none}
    one; the Wings and name fade in, the next view is drawn under them, then they lift off as on arrival */
 .pre.from-below::before,.pre.from-below::after{transform:translateY(110%);border-radius:50%/var(--bend) var(--bend) 0 0}
 .pre.snap::before,.pre.snap::after,.pre.snap .pre-core{transition:none!important}
-.pre.leave::before,.pre.leave::after{transition-duration:.75s;transition-delay:0s}
+.pre.leave::before,.pre.leave::after{transition-duration:.62s;transition-delay:0s}
 .pre.leave::after{transition-delay:.05s}
-.pre.leave .pre-core{transition:opacity .5s ease .45s,transform .8s cubic-bezier(.2,.7,.2,1) .45s}
+.pre.leave .pre-core{transition:opacity .4s ease .34s,transform .6s cubic-bezier(.2,.7,.2,1) .34s}
 .pre-core{z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s ease,transform .8s cubic-bezier(.76,0,.24,1)}
 .pre.done .pre-core{opacity:0;transform:translateY(-24px)}
-/* the Wings, half again the bar's, cut out of the service photos: the same images as the hero's letters
-   flick through inside the shape, much faster (preload.js), each drifting a little as it shows. Ink underneath, so
-   the mark reads before any photo has arrived */
-.pre-wings{position:relative;width:78px;height:65px;overflow:hidden;background:#161616;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
-.pre-wings i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;opacity:0;scale:1.25;transition:opacity .22s ease,scale 0s linear .25s}
-.pre-wings i.on{opacity:1;scale:1;transition:opacity .22s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+/* the mark: pale when empty, so it reads before anything has loaded, then filled with moving colour (preload.js) */
+.pre-wings{position:relative;width:112px;height:93px;overflow:hidden;background:#d6d7db;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* the mesh: four lights over a deep base, wandering; --fill (preload.js) carries it through the mark, left to right, with a soft edge */
+.pre-wings i,.pre-fly i,.mark-ink i{position:absolute;inset:0;background-color:var(--m0);background-repeat:no-repeat;background-size:150% 150%;background-image:
+  radial-gradient(closest-side,var(--m4),transparent),radial-gradient(closest-side,var(--m3),transparent),radial-gradient(closest-side,var(--m2),transparent),radial-gradient(closest-side,var(--m1),transparent);
+  animation:pre-mesh 2.6s ease-in-out infinite alternate}
+.pre-wings i{opacity:0;transition:opacity .45s ease;--f:calc(var(--fill,1)*125%);-webkit-mask:linear-gradient(to right,#000 calc(var(--f) - 25%),transparent var(--f));mask:linear-gradient(to right,#000 calc(var(--f) - 25%),transparent var(--f))}
+.pre-wings i.on{opacity:1;z-index:1}
+@keyframes pre-mesh{from{background-position:190% 10%,40% 170%,-60% -40%,-90% 120%}to{background-position:90% 150%,-70% 60%,120% 30%,30% -80%}}
+@media (prefers-reduced-motion:reduce){.pre-wings i,.pre-fly i,.mark-ink i{animation:none;background-position:140% 80%,0% 110%,40% 0%,-40% 40%}}
 /* the Wings on their way to the bar (preload.js fly): sized as the bar's mark, drawn from the panel's centre by a transform */
 .pre-fly{position:fixed;z-index:60;pointer-events:none;overflow:hidden;transform-origin:0 0;background:currentColor;
   -webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.pre-fly i{position:absolute;inset:0;background:var(--img) center/cover no-repeat}
-html.mark-wait .bar .mark .sym{opacity:0}
+html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
+/* the bar's mark: the preloader's Wings, small. Same mesh, same fill from left to right (preload.js, ink) */
+.bar .mark{position:relative}.bar .mark.inked .sym{fill:transparent}
+.mark-ink{position:absolute;left:0;top:50%;width:26.5px;height:22px;margin-top:-11px;overflow:hidden;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
+@property --sweep{syntax:"<percentage>";inherits:false;initial-value:125%}
+.mark-ink i.sweep{animation:pre-mesh 2.6s ease-in-out infinite alternate,mark-fill .95s cubic-bezier(.5,0,.2,1) backwards;-webkit-mask:linear-gradient(to right,#000 calc(var(--sweep) - 25%),transparent var(--sweep));mask:linear-gradient(to right,#000 calc(var(--sweep) - 25%),transparent var(--sweep))}
+@keyframes mark-fill{from{--sweep:0%}to{--sweep:125%}}
 .pre-name{margin:0;font:500 12px/1 var(--sans);white-space:pre}
 .pre-name i{display:inline-block;width:1.4em;text-align:center;font-style:normal}  /* fixed slots: the decode never shifts the line */
 .pre-name b{font-weight:500;color:#9a9a9a}
 .pre-num{margin:-12px 0 0;font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}  /* under the name */
 
-/* intro after the preloader: everything starts hidden (html.pre-intro, set by preload.js), then each element
-   comes in as the panel lifts past it, bottom to top. The delay (--in) is worked out from each element's
-   own position, so the order is always the screen's order. Uses the separate translate / scale properties so
-   the elements' own transforms (rotated side label, centred counter) are untouched. */
-.pre-intro :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0;translate:0 16px}
-.pre-intro .cols i{scale:1 0;transform-origin:50% 100%}
-.pre-intro.in :is(.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:1;translate:0 0;
-  transition:opacity .8s ease var(--in,0s),translate 1s cubic-bezier(.2,.7,.2,1) var(--in,0s)}
-.pre-intro.in .cols i{scale:1 1;transition:scale 1.2s cubic-bezier(.65,0,.25,1) var(--in,0s)}
+/* after every page change the panel lifts first, then the page's elements fade in one by one, left to right (preload.js arrive).
+   On the first load they are kept hidden under the panel until that starts */
+.pre-intro :is(.nav a,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
 
 
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
@@ -188,18 +190,15 @@ html.mark-wait .bar .mark .sym{opacity:0}
 .see:hover,.hot .see{background:rgba(255,255,255,.75)}
 .see:hover i,.hot .see i{transform:translateX(3px)}
 .see:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-.hot .word{cursor:zoom-in}
+.hot .word{cursor:pointer}
 
-/* zoom: the hero word blows up past the viewer while its photo grows out of it (the work layer); the rest fades */
-.word{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .9s ease}
-.zoom .word{transform:scale(3.2);opacity:0;transition-delay:0s,.2s}
-.measure .word{transform:none!important;transition:none!important}
+/* while the work view is open the hero waits behind it, unseen */
+.zoom .word{opacity:0}
 .row,.side{transition:opacity .5s ease}
 .zoom .row,.zoom .side{opacity:0}
 
-/* work view: covers the whole screen. Opening clips it from the word's box out to the full screen (clip-path set
-   by work.js) while the photo scales from the word's size; then the white sheet opens in the middle, and the
-   photo stays on as a border top, bottom, left and right */
+/* work view: covers the whole screen: a white sheet on the service's own colours, which stay on as a border. It opens
+   and closes under the preloader's panel, like every other page change (work.js) */
 .work{position:fixed;inset:0;z-index:40;overflow:hidden;--rim:var(--frame);
   transition:clip-path 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease;opacity:0}
 .work.full{opacity:1}
@@ -258,8 +257,6 @@ html.mark-wait .bar .mark .sym{opacity:0}
 /* intro: the service name, filled with its own photo, as in the hero */
 /* intro: eyebrow, the service name set exactly like a project name (.s-name), then its line */
 .w-intro{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,3vh,36px) var(--pad) clamp(32px,4.5vh,52px)}
-.w-intro>*{opacity:0;translate:0 26px;transition:opacity .3s ease,translate .3s ease}
-.work.ready:not(.swap) .w-intro>*{opacity:1;translate:0 0;transition:opacity .8s ease calc(.35s + var(--d) * 110ms),translate 1s var(--ease) calc(.35s + var(--d) * 110ms)}
 .w-eye{display:flex;align-items:center;gap:12px;font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .w-word{margin:clamp(28px,3.4vw,48px) 0 0 -.05em;font:600 clamp(52px,5.6vw,96px)/.92 var(--display);letter-spacing:-.055em;color:var(--fg)}
@@ -287,10 +284,8 @@ html.mark-wait .bar .mark .sym{opacity:0}
 .w-card button:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:20px}
 @media (max-width:700px){.w-grid{grid-template-columns:1fr}.w-view{display:none}}
 @media (prefers-reduced-motion:reduce){.w-shot,.w-view i{transition:none}}
-.rv{opacity:0;translate:0 28px;transition:opacity .8s ease calc(var(--d,0) * 90ms),translate 1s var(--ease) calc(var(--d,0) * 90ms)}
-.rv.seen{opacity:1;translate:0 0}
-/* service page cards wait for the view to finish opening (or a service switch to finish) before their one-by-one entrance */
-.work:not(.ready) .w-grid .rv,.work.swap .w-grid .rv{opacity:0;translate:0 28px;transition-delay:0s!important}
+.pc:not(.pc-on){opacity:0}   /* waiting for its turn in the reveal (preload.js) */
+@media print{.pc:not(.pc-on){opacity:1}}
 
 
 
