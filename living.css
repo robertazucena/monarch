@@ -1,0 +1,37 @@
+/* Monarch Labs — the living hero (living.js): one word at a time, centred, in ink; a glass form floats in front of it, bends
+   the letters and turns into a new shape for every service. The light behind takes a tint from that service's photo. */
+@property --c1{syntax:"<color>";inherits:true;initial-value:#cfd3da}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#e3e0e6}
+@property --c3{syntax:"<color>";inherits:true;initial-value:#ffffff}
+.living{--c1:#b9a4ff;--c2:#ffb3d9;--c3:#9fd4ff;transition:--c1 1.6s ease,--c2 1.6s ease,--c3 1.6s ease}
+.living.v-home .aura i{filter:blur(70px);animation:lv-drift 18s ease-in-out infinite alternate}
+.living.v-home .aura i:nth-child(1){width:62vw;height:62vw;right:-14vw;top:-22vw;background:radial-gradient(circle,var(--c1),transparent 68%);opacity:.75}
+.living.v-home .aura i:nth-child(2){width:58vw;height:58vw;left:-14vw;bottom:-26vw;background:radial-gradient(circle,var(--c2),transparent 68%);opacity:.75;animation-duration:23s}
+.living.v-home .aura i:nth-child(3){width:40vw;height:40vw;left:34%;top:26%;background:radial-gradient(circle,var(--c3),transparent 70%);opacity:.5;animation-duration:27s}
+@keyframes lv-drift{to{transform:translate(5vw,4vh) scale(1.12)}}
+
+.living .hero{padding-left:0;padding-right:0}
+.living .word{--base:min(17vw,30vh);--big:min(17vw,34vh);height:calc(var(--base) * 1.5);margin-top:-2vh}
+.living .reel{left:0;width:100vw;top:50%;height:100vh;-webkit-mask:none;mask:none}
+.living.warp .reel{filter:none}
+.living .reel>span{left:50%;transform-origin:50% 50%;--row:1.5em;translate:-50% calc(-50% + var(--p,0) * var(--row) - var(--ink,.088em) * var(--k,1));opacity:0;
+  transition:translate 1.25s cubic-bezier(.7,0,.15,1),scale 1.25s cubic-bezier(.7,0,.15,1),opacity .7s ease}
+.living .reel>span.mid{opacity:1;scale:var(--wide,1);--k:var(--wide,1)}
+.living .reel>span.jump{transition:none}
+.living .t{margin-left:0}
+.living .t>b{opacity:0!important}
+.living.zoom .reel>span{opacity:0}
+
+.lv{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity .5s ease}
+.zoom .lv{opacity:0}
+.living .row{left:calc(var(--frame) + var(--edge) + 1px);right:calc(var(--frame) + var(--edge) + 1px);justify-content:stretch;margin:0}
+.living .info{flex:1;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:40px}
+.living .desc{text-align:left;max-width:21em}
+.living .hero{cursor:grab}.living .hero:active{cursor:grabbing}
+.living .see{cursor:pointer}
+@media (max-width:900px){
+  .living .word{--base:20vw;--big:20vw;margin-top:-8vh}
+  .living .row{position:absolute;bottom:calc(var(--frame) + 26px);left:calc(var(--frame) + var(--gut));right:calc(var(--frame) + var(--gut))}
+  .living .info{flex-direction:column;align-items:flex-start;gap:18px}
+}
+@media (prefers-reduced-motion:reduce){.living .aura i{animation:none}}
