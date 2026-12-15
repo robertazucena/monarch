@@ -151,6 +151,8 @@
     if (workOpen() || loading() || now < lock) return;
     lock = now + 1100; go(dir); start();
   };
+  const paged = !!document.getElementById("home");            /* works.js: the page itself scrolls, so a scroll no longer steps the reel */
+  if (paged) { window.MLHero.go = go; return; }
   addEventListener("wheel", e => {
     if (workOpen()) return;
     e.preventDefault();

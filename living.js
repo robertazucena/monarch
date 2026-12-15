@@ -50,13 +50,12 @@
   precision highp float;
   in vec3 vN; in vec3 vP; in float vH; out vec4 o; uniform vec2 Res; uniform sampler2D Word, Ph0, Ph1; uniform float PM, T, Show; uniform vec3 C1, C2, C3;
   vec3 ph(vec2 u, float l){ u = 1. - abs(1. - mod(u, 2.)); return mix(textureLod(Ph0, u, l).rgb, textureLod(Ph1, u, l).rgb, PM); }
-  float ink(vec2 u){ return texture(Word, u).r; }
   void main(){
     vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; if (N.z < 0.) N.z *= -.4; N = normalize(N);
     vec2 u = gl_FragCoord.xy / Res; u.y = 1. - u.y; float f = pow(1. - clamp(N.z, 0., 1.), 2.4); vec2 as = vec2(Res.y / Res.x, 1.);
     /* what is behind, bent by the surface; red, green and blue bend by slightly different amounts */
-    vec2 d = vec2(-N.x, N.y) * as * (.035 + .17 * (1. - N.z)); float r = ink(u + d * .88), g = ink(u + d), b = ink(u + d * 1.12);
-    vec3 back = mix(mix(C2, C1, smoothstep(.1, .9, u.x + .3 * N.y)), vec3(1.), .62); vec3 thru = mix(back, vec3(.05, .05, .07), vec3(r, g, b) * .94);
+    vec2 d = vec2(-N.x, N.y) * as * (.035 + .17 * (1. - N.z)); vec4 r = texture(Word, u + d * .88), g = texture(Word, u + d), b = texture(Word, u + d * 1.12);
+    vec3 back = mix(mix(C2, C1, smoothstep(.1, .9, u.x + .3 * N.y)), vec3(1.), .62); vec3 thru = back * (1. - vec3(r.a, g.a, b.a) * .95) + vec3(r.r, g.g, b.b) * .97;
     /* the photo, as light caught on the surface */
     vec3 R = reflect(vec3(0., 0., -1.), N); vec2 e = R.xy / (2. * sqrt(2. * (1. + R.z) + .02)) ; vec3 p1 = ph(.5 + e * .95 + vec2(T * .008, 0.), 2.6), p2 = ph(.5 + N.xy * .42 + vP.xy * .1, 1.6);
     p1 = pow(p1, vec3(.8)) * 1.25; p2 = pow(p2, vec3(.82)) * 1.2;
@@ -78,7 +77,7 @@
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
   const l = gl.getAttribLocation(pr, "uv"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.enable(gl.DEPTH_TEST);
 
-  root.classList.add("living"); hero.insertBefore(cv, hero.querySelector(".row"));
+  root.classList.add("living"); (document.querySelector(".pin") || hero).appendChild(cv);
 
   /* ---------- colours and photos ---------- */
   const TINT = [["#a9c6ff", "#c9f0ee", "#e6dcff"], ["#ffc79f", "#ffb6cf", "#fff0c9"], ["#c2a8ff", "#ffb0dc", "#a8d8ff"], ["#9fe3d6", "#cfe9b8", "#ffe6b0"], ["#ffab9c", "#c3b6ff", "#ffd9c2"], ["#ffb7e4", "#ffd08f", "#b9d2ff"]];
@@ -95,14 +94,20 @@
   const wc = document.createElement("canvas"), wx = wc.getContext("2d"), wt = tex([0, 0, 0, 255], 0);
   [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR)); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
   let W = 1, H = 1, until = 0;
+  /* the projects passing behind (works.js moves them and says where the glass should be) */
+  const works = [...document.querySelectorAll(".wk-i")].map(el => ({ name: el.querySelector(".wk-name>span"), shot: el.querySelector(".wk-shot"), img: el.querySelector("img"), on: false, op: 1 }));
+  const place = { w: 0, x: 0, y: 0, s: .25 }, at = { x: 0, y: 0, s: 1, w: 0 };
+  /* each word's letters, measured once: where every letter starts, as a share of the word's width */
+  const cuts = new Map();
+  const lay = t => { if (cuts.has(t)) return cuts.get(t); const n = t.firstChild, r = t.getBoundingClientRect(), g = document.createRange(), cs = getComputedStyle(t), out = []; if (!r.width) return null;
+    [...n.textContent].forEach((c, i) => { g.setStart(n, i); g.setEnd(n, i + 1); const q = g.getBoundingClientRect(); out.push([c, (q.left - r.left) / r.width, (q.top - r.top) / r.width]); });
+    const o = { out, em: parseFloat(cs.fontSize) / t.offsetWidth, fam: cs.fontFamily }; cuts.set(t, o); return o; };
+  const type = (t, op) => { const L = lay(t), r = t.getBoundingClientRect(); if (!L || r.bottom < -50 || r.top > H + 50) return; wx.font = `600 ${L.em * r.width}px ${L.fam}`; wx.globalAlpha = op; wx.fillStyle = "#111"; const asc = wx.measureText("H").fontBoundingBoxAscent; L.out.forEach(([c, x, y]) => { if (c !== " ") wx.fillText(c, r.left + x * r.width, r.top + y * r.width + asc); }); };
   const drawWord = () => {
-    wx.setTransform(1, 0, 0, 1, 0, 0); wx.fillStyle = "#000"; wx.fillRect(0, 0, wc.width, wc.height); const k = wc.width / W, base = cv.getBoundingClientRect();
-    words.forEach(w => {
-      const op = +getComputedStyle(w).opacity; if (op < .02) return; const t = w.querySelector(".t"), n = t.firstChild, txt = n.textContent, r = t.getBoundingClientRect(), cs = getComputedStyle(t), sc = r.width / (t.offsetWidth || 1), size = parseFloat(cs.fontSize) * sc, g = document.createRange();
-      wx.setTransform(k, 0, 0, k, -base.left * k, -base.top * k); wx.font = `600 ${size}px ${cs.fontFamily}`; wx.textBaseline = "alphabetic"; wx.fillStyle = `rgba(255,255,255,${op})`; const asc = wx.measureText("H").fontBoundingBoxAscent;
-      [...txt].forEach((c, i) => { g.setStart(n, i); g.setEnd(n, i + 1); const q = g.getBoundingClientRect(); if (q.width) wx.fillText(c, q.left, q.top + asc); });
-    });
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, wt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wc);
+    const k = wc.width / W, base = cv.getBoundingClientRect(); wx.setTransform(1, 0, 0, 1, 0, 0); wx.globalAlpha = 1; wx.clearRect(0, 0, wc.width, wc.height); wx.setTransform(k, 0, 0, k, -base.left * k, -base.top * k); wx.textBaseline = "alphabetic";
+    words.forEach(w => { const op = +getComputedStyle(w).opacity; if (op > .02) type(w.querySelector(".t"), op); });
+    works.forEach(w => { if (!w.on) return; type(w.name, w.op); const r = w.shot.getBoundingClientRect(); if (w.img.complete && r.width) { wx.globalAlpha = 1; wx.save(); wx.beginPath(); wx.roundRect ? wx.roundRect(r.left, r.top, r.width, r.height, 18) : wx.rect(r.left, r.top, r.width, r.height); wx.clip(); wx.drawImage(w.img, r.left, r.top, r.width, r.height); wx.restore(); } });
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, wt); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wc); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   };
   const size = () => {
     W = hero.clientWidth || innerWidth; H = hero.clientHeight || innerHeight; const d = Math.min(1.75, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); wc.width = Math.min(1600, W * d); wc.height = wc.width * H / W;
@@ -116,15 +121,18 @@
   const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, vis = () => root.classList.contains("v-home") && !root.classList.contains("work-still") && !document.hidden;
   const tint = k => TINT[k].forEach((c, n) => root.style.setProperty("--c" + (n + 1), c));
   const become = k => { if (k === cur) return; from = cur; cur = k; t0 = performance.now(); m = 0; until = t0 + 1700; if (!still) { sv += .05; } tint(k); wake(); };
-  document.addEventListener("ml:service", e => become(e.detail)); tint(cur);
+  document.addEventListener("ml:service", e => { if (!place.w) become(e.detail); }); tint(cur);
   const frame = now => {
     raf = 0; if (!vis()) return; const dt = Math.min(40, now - (last || now)) / 16.67; last = now; clock += dt / 60;
     if (m < 1) m = still ? 1 : Math.min(1, (now - t0) / 1500); if (now < until) drawWord();
     tx += (px - tx) * .06 * dt; ty += (py - ty) * .06 * dt; vs -= (spin - Math.round(spin / 6.2832) * 6.2832) * .0012 * dt; spin += vs * dt;   /* a spin always settles facing you */ vs *= Math.pow(.95, dt); sv += (-sq * .03 - sv * .09) * dt; sq += sv * dt; pk += (pkT - pk) * .08 * dt; pkT *= Math.pow(.93, dt);
     const b = born ? Math.min(1, (now - born) / 1900) : 0, g = still ? (born ? 1 : 0) : 1 - Math.pow(1 - b, 4), wide = W > 900, S = (wide ? Math.min(.43, .43 * W / H * .64) : .4 * W / H) * (.55 + .45 * g), E = io(m), word = document.querySelector(".word").getBoundingClientRect(), hy = (word.top + word.height / 2 - hero.getBoundingClientRect().top) / H;
+    /* where it is: in front of the word, or beside the project passing by; it always drifts there, never jumps */
+    const ease = 1 - Math.pow(still ? 0 : .925, dt); at.w += (place.w - at.w) * ease; at.x += (place.x - at.x) * ease; at.y += (place.y - at.y) * ease; at.s += (place.s - at.s) * ease;
+    const follow = at.w * (wide ? .16 : 0), X = at.x * at.w + tx * (.05 + follow), Y0 = 1 - 2 * hy + (wide ? 0 : .34 * W / H), Y = Y0 + (at.y - Y0) * at.w - ty * (.04 + follow), S2 = S + (at.s * (.55 + .45 * g) - S) * at.w;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(U.T, still ? 2 : clock); gl.uniform1f(U.M, E); gl.uniform1f(U.A, from); gl.uniform1f(U.B, cur); gl.uniform1f(U.Asp, W / H); gl.uniform1f(U.Size, S); gl.uniform1f(U.Spin, spin + .5 * Math.sin(clock * .5) + (1 - g) * -2.4 + (E % 1) * 6.2832); gl.uniform1f(U.Squash, Math.max(-1, Math.min(1, sq)));
-    gl.uniform2f(U.Tilt, tx * .55, ty * .4); gl.uniform2f(U.At, tx * .05, 1 - 2 * hy + (wide ? 0 : .34 * W / H) + (still ? 0 : .018 * Math.sin(clock * .9)) - (1 - g) * .5 - ty * .04); gl.uniform4f(U.Poke, tx * W / H / (S || 1), -ty / (S || 1), pk * .3, 0);
+    gl.uniform1f(U.T, still ? 2 : clock); gl.uniform1f(U.M, E); gl.uniform1f(U.A, from); gl.uniform1f(U.B, cur); gl.uniform1f(U.Asp, W / H); gl.uniform1f(U.Size, S2); gl.uniform1f(U.Spin, spin + .5 * Math.sin(clock * .5) + (1 - g) * -2.4 + (E % 1) * 6.2832); gl.uniform1f(U.Squash, Math.max(-1, Math.min(1, sq)));
+    gl.uniform2f(U.Tilt, tx * .55, ty * .4); gl.uniform2f(U.At, X, Y + (still ? 0 : .018 * Math.sin(clock * .9)) - (1 - g) * .5); gl.uniform4f(U.Poke, (tx - X) * W / H / (S2 || 1), (-ty - Y) / (S2 || 1), pk * .3, 0);
     gl.uniform2f(U.Res, cv.width, cv.height); gl.uniform1f(U.PM, E); gl.uniform1f(U.Show, g > 0 ? Math.min(1, b * 4 || g) : 0);
     const c = TINT[cur].map(hex), a = TINT[from].map(hex), mx = n => c[n].map((v, i) => a[n][i] + (v - a[n][i]) * E); gl.uniform3fv(U.C1, mx(0)); gl.uniform3fv(U.C2, mx(1)); gl.uniform3fv(U.C3, mx(2));
     gl.uniform1i(U.Word, 0); gl.uniform1i(U.Ph0, 1); gl.uniform1i(U.Ph1, 2); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, photos[from]); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, photos[cur]);
@@ -134,10 +142,11 @@
   const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
   const start = () => { if (born) return; born = performance.now() + 250; until = born + 2600; setTimeout(size, 200); wake(); };
   if (window.MLReady) start(); else document.addEventListener("ml:ready", start, { once: true });
-  addEventListener("resize", size); (document.fonts ? document.fonts.ready : Promise.resolve()).then(size); size();
+  addEventListener("resize", size); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { cuts.clear(); size(); }); size();
   ["ml:view", "visibilitychange"].forEach(v => document.addEventListener(v, () => setTimeout(() => { until = performance.now() + 900; wake(); }, 30)));
   new MutationObserver(() => { if (vis()) { until = performance.now() + 1500; wake(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
   /* the pointer: it leans toward you, gives a little where you pass, and can be spun */
   addEventListener("pointermove", e => { if (!vis()) return; const nx = e.clientX / W * 2 - 1, ny = e.clientY / H * 2 - 1; pkT = Math.min(1, pkT + Math.hypot(nx - px, ny - py) * 1.6); px = nx; py = ny; if (hold) { vs += (e.clientX - lx) * .0011; lx = e.clientX; } wake(); }, { passive: true });
-  hero.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; hold = true; lx = e.clientX; sv += .03; }); ["pointerup", "pointercancel", "blur"].forEach(v => addEventListener(v, () => { hold = false; }));
+  (document.querySelector(".pin") || hero).addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; hold = true; lx = e.clientX; sv += .03; }); ["pointerup", "pointercancel", "blur"].forEach(v => addEventListener(v, () => { hold = false; }));
+  window.MLLiving = { works, place, become, redraw(ms = 120) { until = Math.max(until, performance.now() + ms); wake(); } };
 })();

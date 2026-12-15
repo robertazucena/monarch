@@ -521,12 +521,32 @@
   };
   /* close directly, never with history.back(): the live prototype's own navigation shares the tab's history, so
      "back" would only step the iframe to its previous screen (Courtly does this). close() strips the #work- hash. */
-  const leave = () => { pushed = false; close(); };
-  addEventListener("popstate", () => { if (isOpen() && !/^#work-/.test(location.hash)) { pushed = false; close(); } });
+  const leave = () => { pushed = false; if (fromHome) goHome(); else close(); };
+  /* from the home page (home.js): the panel covers, the work view is simply open under it; leaving is the same page
+     change back, to the place on the home page it was opened from */
+  let fromHome = null;
+  const goHome = () => {
+    const back = fromHome;
+    page(() => { fromHome = null; MLWork.shut(); if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home"); if (back.focus) back.focus({ preventScroll: true }); });
+  };
+  const fromPage = (k, id, opener) => {
+    if (isOpen()) return;
+    const p = page(() => {
+      fromHome = opener || {};
+      history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
+      open(k, true);
+      if (id) { render(k, id); focusName(); }
+    }, id ? frameLoad : null);
+    if (p && id) p.then(() => unfold(id));
+  };
+  addEventListener("popstate", () => { if (isOpen() && !/^#work-/.test(location.hash)) leave(); });
   /* for preload.js: going to another view (#studio, #capabilities, #contact) shuts the work view at once, under the
      loader panel, leaving the hero on the service it was showing */
-  window.MLWork = { shut: () => {
+  window.MLWork = { open: fromPage,
+    screens: id => [0, ...FOUR[id]].map(n => ({ src: `work/${id}-${n}.webp`, name: S[id].pages[n][0] })),
+    shut: () => {
     if (!isOpen()) return;
+    fromHome = null;
     clearTimeout(reveal); unsettle();
     if (window.MLHero && MLHero.i !== cur) MLHero.jump(cur);
     work.hidden = true;
@@ -656,9 +676,10 @@
   const frameLoad = () => { const fr = $(".b-view iframe", inner); return fr && new Promise(r => { fr.addEventListener("load", r, { once: true }); setTimeout(r, 4000); }); };
   /* the project shows only its prototype and screens first; once the page is in, the study unfolds after 3 s
      (unless the visitor folded or unfolded it themselves, or left, in the meantime) */
+  const unfold = id => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); };
   const toProject = id => {
     const p = page(() => { render(cur, id); scroll.scrollTop = 0; focusName(); }, frameLoad);
-    if (p) p.then(() => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); });
+    if (p) p.then(() => unfold(id));
   };
   const toGrid = () => {
     const was = proj;

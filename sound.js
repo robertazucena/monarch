@@ -255,7 +255,7 @@
     const el = e.target.closest("a,button,[role=tab],summary,label");
     if (!el || el === btn) return;
     /* what opens another page has no knock of its own: the swell of the page change is its sound */
-    if (el.matches('a[href^="#"]:not([aria-current]),[data-open]') || (el.matches(".work-back") && document.querySelector(".w-study"))) return;
+    if (el.matches('a[href^="#"]:not([aria-current]),[data-open],[data-go]') || (el.matches(".work-back") && document.querySelector(".w-study"))) return;
     if (el.classList.contains("btn") || el.type === "submit") S.primary(); else S.click();
   }, true);
 
@@ -350,7 +350,7 @@
     let open = warp.classList.contains("work-open");
     new MutationObserver(() => {
       const o = warp.classList.contains("work-open");
-      if (o !== open) { open = o; o ? S.open() : S.close(); }
+      if (o !== open) { open = o; if (!paging) o ? S.open() : S.close(); }
     }).observe(warp, { attributes: true, attributeFilter: ["class"] });
   }
   window.MLSound = { play: (k, a) => S[k] && S[k](a) };

@@ -14,7 +14,8 @@
 (function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,logistics:1,contact:1}[v]?v:"home"))})();</script>
 <link rel="stylesheet" href="styles.css?v=16">
 <link rel="stylesheet" href="studio.css?v=6">
-<link rel="stylesheet" href="living.css?v=1">
+<link rel="stylesheet" href="living.css?v=2">
+<link rel="stylesheet" href="works.css?v=1">
 </head>
 <body>
 <!-- preloader: the service photos flick through the Wings as the page syncs, the name decodes, the percentage counts up (preload.js) -->
@@ -52,7 +53,9 @@
   <span class="lbl">Services</span>
 </div>
 
-<main class="hero" data-v="home">
+<!-- home: one pinned stage. Scrolling first turns through the six services, then the projects pass behind the same glass (works.js) -->
+<main class="home" id="home" data-v="home" tabindex="-1"><div class="track"><div class="pin">
+<section class="hero" aria-label="Services">
   <!-- Images in the service words: Unsplash (hotlinked), twelve free abstract colour studies chosen by the client, three per
        service, never twice in one service (six appear in two services): A 1636690636968 (neon fluid), B 1636690598773 (chrome
        waves), C 1636690619068 (light streaks on navy), D 1674305281997 (paper petals), E 1741447096121 (violet lines),
@@ -81,7 +84,43 @@
     <button class="see" type="button" aria-haspopup="dialog" aria-controls="work"><span>See the work</span><b>01</b><i aria-hidden="true">→</i></button>
     </div>
   </div>
-</main>
+</section>
+  <section class="wk" aria-label="Selected work">
+    <article class="wk-i" data-shape="2">
+      <h2 class="wk-name"><span>Pelorus</span></h2>
+      <button class="wk-shot" type="button" data-go="2" data-id="pelorus" aria-label="Open the Pelorus project"><img src="work/pelorus-0.webp" width="1200" height="750" alt="Pelorus home page" decoding="async"></button>
+      <div class="wk-cap"><p>A freight forwarder you book in one message.<small>Freight, Singapore · Concept 2026</small></p><button class="see" type="button" data-go="2" data-id="pelorus"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+    <article class="wk-i" data-shape="4">
+      <h2 class="wk-name"><span>Courtly</span></h2>
+      <button class="wk-shot" type="button" data-go="1" data-id="courtly" aria-label="Open the Courtly project"><img src="work/courtly-0.webp" width="1200" height="750" alt="Courtly home page" decoding="async"></button>
+      <div class="wk-cap"><p>Your all-in-one platform for sports court bookings.<small>Sports booking · Shipped 2025</small></p><button class="see" type="button" data-go="1" data-id="courtly"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+    <article class="wk-i" data-shape="5">
+      <h2 class="wk-name"><span>American Club</span></h2>
+      <button class="wk-shot" type="button" data-go="1" data-id="american-club" aria-label="Open the American Club project"><img src="work/american-club-0.webp" width="1200" height="750" alt="American Club home page" decoding="async"></button>
+      <div class="wk-cap"><p>A warmer front door for a club founded in 1948.<small>Members’ club, Singapore · Concept 2026</small></p><button class="see" type="button" data-go="1" data-id="american-club"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+    <article class="wk-i" data-shape="0">
+      <h2 class="wk-name"><span>Cipher</span></h2>
+      <button class="wk-shot" type="button" data-go="2" data-id="cipher" aria-label="Open the Cipher project"><img src="work/cipher-0.webp" width="1200" height="750" alt="Cipher home page" decoding="async"></button>
+      <div class="wk-cap"><p>An AI control room where every decision still waits for you.<small>AI operations · Concept 2026</small></p><button class="see" type="button" data-go="2" data-id="cipher"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+    <article class="wk-i" data-shape="3">
+      <h2 class="wk-name"><span>Nowhere</span></h2>
+      <button class="wk-shot" type="button" data-go="2" data-id="nowhere" aria-label="Open the Nowhere project"><img src="work/nowhere-0.webp" width="1200" height="750" alt="Nowhere home page" decoding="async"></button>
+      <div class="wk-cap"><p>Homes in Singapore, ranked by your week.<small>Property, Singapore · Concept 2026</small></p><button class="see" type="button" data-go="2" data-id="nowhere"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+    <article class="wk-i" data-shape="1">
+      <h2 class="wk-name"><span>Steady</span></h2>
+      <button class="wk-shot" type="button" data-go="5" data-id="steady" aria-label="Open the Steady project"><img src="work/steady-0.webp" width="1200" height="750" alt="Steady home page" decoding="async"></button>
+      <div class="wk-cap"><p>A calmer, smarter way to stay on top of your wellbeing.<small>Health and wellness · Shipped 2026</small></p><button class="see" type="button" data-go="5" data-id="steady"><span>Open project</span><i aria-hidden="true">→</i></button></div>
+    </article>
+  </section>
+</div></div></main>
+<div class="side side-r side-w" data-v="home" aria-hidden="true">
+  <span class="count"><b>01</b></span><span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="lbl">Work</span>
+</div>
 
 <!-- ============ #studio ============ -->
 <p class="side side-l" data-v="studio" aria-hidden="true">Studio — Manila / Singapore</p>
@@ -497,12 +536,13 @@
   </div>
 </section>
 <script src="preload.js?v=11" defer></script>
-<script src="hero.js?v=7" defer></script>
-<script src="living.js?v=1" defer></script>
-<script src="work.js?v=6" defer></script>
+<script src="hero.js?v=8" defer></script>
+<script src="living.js?v=2" defer></script>
+<script src="work.js?v=7" defer></script>
 <script src="studio.js?v=6" defer></script>
 <script src="contact.js?v=6" defer></script>
-<script src="sound.js?v=8" defer></script>
+<script src="works.js?v=1" defer></script>
+<script src="sound.js?v=9" defer></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
