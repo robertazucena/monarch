@@ -46,7 +46,7 @@
       ytFrame.title = 'Buo ang saya ng Pasko with Jollibee';
       ytFrame.allow = 'autoplay; encrypted-media; picture-in-picture';
       ytFrame.setAttribute('tabindex', '-1');
-      ytFrame.src = 'https://www.youtube.com/embed/' + YT_ID + '?autoplay=1&mute=1&controls=0&start=' + YT_START + '&loop=1&playlist=' + YT_ID + '&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+      ytFrame.src = 'https://www.youtube.com/embed/' + YT_ID + '?autoplay=1&mute=1&controls=0&start=' + YT_START + '&loop=1&playlist=' + YT_ID + '&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
       ytFrame.addEventListener('load', function () { setTimeout(function () { lh.classList.add('yt-on'); clearTimeout(ytFail); }, 1800); });
       box.appendChild(ytFrame);
     }
