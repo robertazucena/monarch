@@ -37,7 +37,7 @@ ol{padding:0;list-style:none}
 .cols i:not(:first-child):not(:last-child){display:none}  /* only the left and right edge lines */
 
 /* buttons (presentational: this is a hero study, nothing links yet) */
-.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 32px;font:500 16px/1 var(--sans);border-radius:999px;white-space:nowrap;cursor:default}
+.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 32px;font:500 16px/1 var(--sans);border-radius:8px;white-space:nowrap;cursor:default}
 .btn i{font-style:normal;font-size:18px}
 .btn.dark i{color:var(--lime)}  /* Monarch green, kept to small marks: this arrow, the active nav dot, the active-service dot, selection */
 /* glossy ink pill: lit top edge, darker belly, soft drop */
@@ -51,7 +51,7 @@ ol{padding:0;list-style:none}
 /* nav: the four links sit after the logo on the left; the current page (Labs) carries the glass pill and the
    green dot. Start a project is the bar's right end, smaller than a hero pill so it fits the bar. */
 .nav{display:flex;align-items:center;gap:4px;margin-left:-8px;margin-right:auto}  /* bar gap 32 - 8 + pill padding 16 = 40px from the logo to the Labs pill text */
-.nav a{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:999px;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;transition:color .3s ease,background-color .3s ease}
+.nav a{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;transition:color .3s ease,background-color .3s ease}
 .nav a:hover{color:var(--fg)}
 .nav a[aria-current="page"]{color:var(--fg);border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35)}
 .nav a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
@@ -182,7 +182,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
    pointer is on the current word too (html.hot), since the word opens the same view */
 .info{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
-.see{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,255,255,.42);
+.see{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border:1px solid rgba(255,255,255,.85);border-radius:8px;background:rgba(255,255,255,.42);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;
   transition:background-color .35s ease,box-shadow .35s ease}
 .see b{font-weight:500;font-size:12px;letter-spacing:.08em;color:var(--muted)}
@@ -226,17 +226,17 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
 .work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-.work-back{justify-self:start;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border:1px solid var(--rule);border-radius:999px;background:#fff;transition:background-color .3s}
+.work-back{justify-self:start;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
 .work-back:hover{background:#f1f1f0}
 .work-back i{font-style:normal;transition:transform .4s var(--ease)}
 .work-back:hover i{transform:translateX(-3px)}
-.work-tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:#efefee}
-.work-tabs button{height:36px;padding:0 16px;border:0;border-radius:999px;background:none;color:#5c5c5c;transition:background-color .35s ease,color .35s ease}
+.work-tabs{display:flex;gap:2px;padding:4px;border-radius:8px;background:#efefee}
+.work-tabs button{height:36px;padding:0 16px;border:0;border-radius:8px;background:none;color:#5c5c5c;transition:background-color .35s ease,color .35s ease}
 .work-tabs button:hover{color:var(--fg)}
 .work-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#363636,#0b0b0b);color:#fff}
 .work-end{justify-self:end;display:flex;align-items:center;gap:10px}
 /* the live prototype link: Monarch green, right before the close button */
-.work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:999px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
+.work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:8px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
   box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:background-color .35s var(--ease),box-shadow .35s var(--ease),translate .35s var(--ease)}
 .work-live[hidden]{display:none}
 .work-live i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111;color:var(--lime);font-style:normal;font-size:13px;transition:transform .45s var(--ease)}
@@ -377,12 +377,12 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .b-cap p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .b-cap b{font-weight:500;color:var(--fg)}
 .b-cap .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(17,17,17,.18)}
-.b-dev{display:flex;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:#fff}
-.b-dev button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 13px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background-color .25s,color .25s}
+.b-dev{display:flex;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.b-dev button{height:30px;padding:0 14px;border:0;border-radius:8px;background:none;font:500 13px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background-color .25s,color .25s}
 .b-dev button:hover{color:var(--fg)}
 .b-dev [aria-pressed="true"]{background:var(--fg);color:#fff}
 .b-dev button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.b-done{display:none;height:32px;padding:0 16px;border:0;border-radius:999px;background:var(--fg);font:500 12px/1 var(--sans);letter-spacing:.06em;color:#fff;cursor:pointer}
+.b-done{display:none;height:32px;padding:0 16px;border:0;border-radius:8px;background:var(--fg);font:500 12px/1 var(--sans);letter-spacing:.06em;color:#fff;cursor:pointer}
 /* four more screens: picking one loads it in the prototype, the open one is outlined */
 .s-four{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .s-four button{display:grid;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--fg);cursor:pointer}
@@ -394,7 +394,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .s-four button:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:8px}
 @media (hover:none),(pointer:coarse){
   .b-shield{position:absolute;inset:0;z-index:1;display:grid;place-items:end center;padding:0 0 18px;border:0;background:linear-gradient(transparent 55%,rgba(17,17,17,.28));cursor:pointer}
-  .b-shield span{padding:12px 20px;border-radius:999px;background:var(--fg);font:500 13px/1 var(--sans);color:#fff}
+  .b-shield span{padding:12px 20px;border-radius:8px;background:var(--fg);font:500 13px/1 var(--sans);color:#fff}
   .b-bench.on .b-shield{display:none}
   .b-bench.on .b-done{display:inline-flex;align-items:center}
 }
@@ -409,7 +409,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
   .s-min:hover{background:#f1f1ef}
   .s-min:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
   .s-head{padding-right:52px}
-  .s-tab{position:absolute;top:56px;bottom:0;right:0;z-index:2;width:40px;padding:0;border:0;border-radius:20px;background:#f1f1ef;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s,background-color .25s}
+  .s-tab{position:absolute;top:56px;bottom:0;right:0;z-index:2;width:40px;padding:0;border:0;border-radius:8px;background:#f1f1ef;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s,background-color .25s}
   .s-tab span{display:block;writing-mode:vertical-rl;margin:18px auto 0;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .s-tab:hover{background:#e9e9e6}
   .s-scroll,.s-rail{transition:opacity .3s ease .4s}
