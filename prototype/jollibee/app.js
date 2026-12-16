@@ -33,7 +33,7 @@
     ].filter(function (d) { return M[d.id]; });
     /* The official Jollibee Christmas film plays through YouTube's own player as a muted,
        looping background. It fades in over the family clip only once it is actually playing. */
-    var YT_ID = 'o4ZmfO6oRRc', YT_START = 10, ytFrame = null; /* starts at 0:10, chosen by the client */
+    var YT_ID = 'o4ZmfO6oRRc', YT_START = 6, ytFrame = null; /* 0:06 = inside the drive-thru scene; earlier lands on the title card */
     function ytCmd(f, a) { if (ytFrame && ytFrame.contentWindow) ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args: a || [] }), '*'); }
     function ytStart() {
       if (reduce || !/^https?:$/.test(location.protocol)) return;
