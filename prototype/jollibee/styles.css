@@ -1859,3 +1859,7 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 .lh.yt-wait.yt-fail .lh__vid{opacity:1}
 /* the film has captions printed in its bottom strip; enlarge it a little so they fall outside the hero */
 .lh__yt iframe{transform:scale(1.28);transform-origin:50% 40%}
+/* credits icon sits under the brand line in the footer's first column */
+.foot__p + .foot__info{margin:10px 0 0 -9px}
+.foot__p + .foot__info .foot__tip{right:auto;left:0}
+.foot__p + .foot__info .foot__tip::after{right:auto;left:13px}
