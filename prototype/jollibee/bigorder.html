@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a Big Order · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="bigorder">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="index.html#big">Group orders</a></li><li aria-current="page">Big Order</li></ol>
+  <h1>Feeding 20? <span>Or 200?</span></h1>
+  <p id="pheadP">Book a Big Order ahead for the office, the reunion or the team that just won. One store prepares it and one rider brings it, at the time you pick.</p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <div class="pgrid" id="boGrid">
+    <form class="pform" id="boForm" novalidate>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-cal"/></svg></span>The event</legend>
+        <div class="chips chips--radio" id="boOcc" style="margin-bottom:16px">
+          <label><input type="radio" name="occ" value="Reunion lunch" checked><span class="chip">Reunion</span></label>
+          <label><input type="radio" name="occ" value="Office lunch"><span class="chip">Office</span></label>
+          <label><input type="radio" name="occ" value="Team celebration"><span class="chip">Team win</span></label>
+          <label><input type="radio" name="occ" value="Fiesta"><span class="chip">Fiesta</span></label>
+          <label><input type="radio" name="occ" value="Christmas party"><span class="chip">Christmas party</span></label>
+        </div>
+        <label class="field"><span>Name it</span><input id="boName" value="Reunion lunch" maxlength="32"></label>
+        <div class="field2 field2--even">
+          <label class="field"><span>Date</span><input id="boDate" type="date" value="2026-12-27"></label>
+          <label class="field"><span>Food arrives at</span><select id="boTime"><option>10:00 am</option><option>11:00 am</option><option selected>12:00 pm</option><option>1:00 pm</option><option>3:00 pm</option><option>5:00 pm</option><option>6:00 pm</option></select></label>
+        </div>
+        <div class="field" style="margin-top:16px"><span>Guests</span></div>
+        <div class="seats__count">
+          <button type="button" class="seats__b" id="gMinus" aria-label="Ten fewer"><svg><use href="#i-minus"/></svg></button>
+          <output class="seats__n" id="gN">60</output>
+          <button type="button" class="seats__b" id="gPlus" aria-label="Ten more"><svg><use href="#i-plus"/></svg></button>
+          <span class="seats__l">20 to 300, in tens</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-bag"/></svg></span>The food</legend>
+        <p class="hint">Start from a fill for your guests, then change anything.</p>
+        <button type="button" class="btn btn--line btn--sm" id="boFill" style="margin-bottom:16px">Fill for 60 guests</button>
+        <ul class="items" id="boItems"></ul>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Where</legend>
+        <div class="mode" role="group" aria-label="Delivery or pickup" style="width:max-content;margin-bottom:16px">
+          <button type="button" class="mode__b is-on" data-mode="delivery" aria-pressed="true">Delivery</button>
+          <button type="button" class="mode__b" data-mode="pickup" aria-pressed="false">Pickup</button>
+        </div>
+        <label class="field" id="boAddrF"><span>Deliver to</span><input id="boAddr" value="Mendoza residence, Kapitolyo, Pasig City"></label>
+        <p class="field" style="margin:16px 0 8px"><span>Prepared at</span></p>
+        <div class="chips chips--radio" id="boStores"></div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-user"/></svg></span>Your details and payment</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Name</span><input id="boWho" required placeholder="Your full name" autocomplete="name"></label>
+          <label class="field"><span>Mobile</span><input id="boTel" type="tel" inputmode="tel" required placeholder="0917 123 4567" autocomplete="tel"></label>
+        </div>
+        <p class="field" style="margin:16px 0 8px"><span>Pay</span></p>
+        <div class="opts" role="radiogroup" aria-label="When to pay">
+          <label class="pkg"><input type="radio" name="bopay" value="now" checked><span><strong>Pay now</strong><em>GCash, Maya or card</em></span></label>
+          <label class="pkg"><input type="radio" name="bopay" value="later"><span><strong>Pay on the day</strong><em>Cash or card when it arrives</em></span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="pside">
+      <div class="ticket ticket--live ticket--tilt" aria-live="polite">
+        <p class="ticket__k">Big Order · <span id="bkS">draft</span></p>
+        <p class="ticket__h" id="bkH">Reunion lunch</p>
+        <p class="ticket__m" id="bkM">Sun, 27 Dec · 12:00 pm · 60 guests</p>
+        <ul class="ticket__l" id="bkL"></ul>
+        <p class="ticket__t"><span>Total</span><b id="bkT">₱0</b></p>
+        <p class="ticket__f" id="bkF">₱0 a guest · Prepared at SM Megamall</p>
+      </div>
+      <button type="submit" form="boForm" class="btn btn--red" id="boGo">Book this Big Order<svg><use href="#i-arrow"/></svg></button>
+      <p class="pside__note" id="boErr" role="alert"></p>
+    </aside>
+  </div>
+
+  <div class="pgrid" id="boDone" hidden>
+    <div class="pcard done">
+      <span class="done__ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h2>Booked. <span id="bdRef">BO-000000</span></h2>
+      <p id="bdP">SM Megamall has your order for Sun, 27 Dec.</p>
+      <ol class="route">
+        <li><span class="route__i"><svg><use href="#i-phone"/></svg></span><b>A text to confirm</b><small id="bdStore">From SM Megamall</small></li>
+        <li><span class="route__i"><svg><use href="#i-bag"/></svg></span><b>Prepared on the day</b><small>Fried and packed together</small></li>
+        <li><span class="route__i"><svg><use href="#i-ride"/></svg></span><b>One rider</b><small>Tracked to your door</small></li>
+      </ol>
+      <div class="done__btns"><button type="button" class="btn btn--red" data-t="Added to your calendar">Add to calendar</button><a class="btn btn--line" href="index.html">Jollibee home</a></div>
+    </div>
+    <aside class="pside" id="bdSide"></aside>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

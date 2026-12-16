@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Careers · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="careers">
+<main id="main" class="careers">
+<section class="crh">
+  <div class="wrap crh__in">
+    <div class="crh__copy">
+      <ol class="crumbs crumbs--ink"><li><a href="index.html">Home</a></li><li aria-current="page">Careers</li></ol>
+      <h1>Your first shift <em>starts here.</em></h1>
+      <p>Counter, kitchen, the road or running a store. Find the part of the day that fits you, then apply in three short steps. No résumé needed.</p>
+      <div class="crh__btns"><a class="btn btn--red" href="#apply">Apply now<svg><use href="#i-arrow"/></svg></a><a class="btn btn--line" href="#day">See a day at the store</a></div>
+    </div>
+    <div class="crh__art" aria-hidden="true">
+      <span class="crh__glow"></span>
+      <div class="badge badge--hero">
+        <span class="badge__clip"></span>
+        <img class="badge__logo" src="media/logo.svg" alt="">
+        <span class="badge__ph"><img src="media/crew.webp" alt=""></span>
+        <span class="badge__hi">Hi, I’m</span>
+        <span class="badge__nm">Ria</span>
+        <span class="badge__rl">Store crew</span>
+      </div>
+      <span class="crh__tag crh__tag--a"><svg><use href="#i-check"/></svg>Training in the store</span>
+      <span class="crh__tag crh__tag--b"><svg><use href="#i-cal"/></svg>Shifts that fit school</span>
+    </div>
+  </div>
+</section>
+
+<section class="day crday" id="day" aria-labelledby="dayH" data-tod="0">
+  <div class="wrap">
+    <div class="day__head">
+      <h2 class="sec-h" id="dayH">A day at the store</h2>
+      <p>From the first fryer at six to the lights going off at ten. Pick a time to meet the role.</p>
+    </div>
+    <div class="day__line" role="tablist" aria-label="Times of the day" id="dayLine">
+      <span class="day__fill" aria-hidden="true"></span>
+    </div>
+    <div class="day__stage" id="dayStage" role="tabpanel" aria-live="polite"></div>
+    <p class="day__note">Roles, shifts and openings are samples for this concept.</p>
+  </div>
+</section>
+
+<section class="apply" id="apply" aria-labelledby="applyH">
+  <div class="wrap">
+    <div class="apply__head">
+      <h2 class="sec-h" id="applyH">Apply in two minutes</h2>
+      <p>Three short steps. The store manager texts you to set an interview.</p>
+    </div>
+    <div class="apply__grid" id="cvApply">
+      <form class="apply__form" id="cvForm" novalidate>
+        <fieldset class="astep" id="aS1">
+          <legend class="astep__h"><span class="astep__n">1</span>Pick a role</legend>
+          <div class="aroles" id="cvPick"></div>
+        </fieldset>
+        <fieldset class="astep" id="aS2">
+          <legend class="astep__h"><span class="astep__n">2</span>Where and when</legend>
+          <p class="astep__l">Store near you</p>
+          <div class="astores" id="cvStores"></div>
+          <p class="astep__l">Shifts you can work <small>Pick one or more</small></p>
+          <div class="ashifts" id="cvShift">
+            <label class="ashift"><input type="checkbox" name="shift" value="Opening" checked><span><b>Opening</b><small>6 am to 2 pm</small></span></label>
+            <label class="ashift"><input type="checkbox" name="shift" value="Mid"><span><b>Mid</b><small>10 am to 6 pm</small></span></label>
+            <label class="ashift"><input type="checkbox" name="shift" value="Closing"><span><b>Closing</b><small>2 pm to 10 pm</small></span></label>
+            <label class="ashift"><input type="checkbox" name="shift" value="Weekends"><span><b>Weekends</b><small>Good for students</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="astep" id="aS3">
+          <legend class="astep__h"><span class="astep__n">3</span>About you</legend>
+          <div class="field2 field2--even">
+            <label class="field"><span>Name</span><input id="cvWho" required placeholder="Your full name" autocomplete="name" maxlength="30"></label>
+            <label class="field"><span>Mobile</span><input id="cvTel" type="tel" inputmode="tel" required placeholder="0917 123 4567" autocomplete="tel"></label>
+          </div>
+          <button type="button" class="lnk anote__btn" id="cvNoteBtn" aria-expanded="false" aria-controls="cvNote"><svg><use href="#i-plus"/></svg>Add a note for the manager (optional)</button>
+          <label class="field" id="cvNote" hidden><span>Note</span><textarea id="cvMore" maxlength="300" placeholder="Past work, your school schedule, languages you speak"></textarea></label>
+        </fieldset>
+      </form>
+
+      <aside class="apply__side">
+        <div class="badge badge--live" aria-hidden="true">
+          <span class="badge__clip"></span>
+          <img class="badge__logo" src="media/logo.svg" alt="">
+          <span class="badge__ph badge__ph--ini" id="bInit">?</span>
+          <span class="badge__hi">Hi, I’m</span>
+          <span class="badge__nm" id="bName">Your name</span>
+          <span class="badge__rl" id="bRole">Store crew</span>
+          <span class="badge__st" id="bStore">Jollibee Ayala Triangle</span>
+        </div>
+        <ul class="acheck" id="cvCheck" aria-label="Your application"></ul>
+        <button type="submit" form="cvForm" class="btn btn--red apply__go">Send my application<svg><use href="#i-arrow"/></svg></button>
+        <p class="pside__note" id="cvErr" role="alert"></p>
+      </aside>
+    </div>
+
+    <div class="apply__done pcard done" id="cvDone" hidden>
+      <span class="done__ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h2>Application sent. <span id="cdRef">JC-000000</span></h2>
+      <p id="cdP">The store manager texts you to set an interview.</p>
+      <ol class="route">
+        <li><span class="route__i"><svg><use href="#i-phone"/></svg></span><b>A text from the store</b><small>To set a day for the interview</small></li>
+        <li><span class="route__i"><svg><use href="#i-user"/></svg></span><b>Meet the manager</b><small>Bring a valid ID</small></li>
+        <li><span class="route__i"><svg><use href="#i-check"/></svg></span><b>Training</b><small>With a crew trainer, in the store</small></li>
+      </ol>
+      <div class="done__btns"><a class="btn btn--red" href="careers.html">See other roles</a><a class="btn btn--line" href="index.html">Jollibee home</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

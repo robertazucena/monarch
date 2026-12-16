@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Franchising · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="franchise">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Franchising</li></ol>
+  <h1>Bring Jollibee <span>to your town.</span></h1>
+  <p>Have a site in mind? Tell us where it is and about you. The franchising team reviews every inquiry and calls the ones that fit.</p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <ol class="route fr-route">
+    <li><span class="route__i"><svg><use href="#i-pin"/></svg></span><b>Send an inquiry</b><small>The site, your background, how you plan to fund it</small></li>
+    <li><span class="route__i"><svg><use href="#i-phone"/></svg></span><b>A call and a site visit</b><small>The team checks foot traffic and the area</small></li>
+    <li><span class="route__i"><svg><use href="#i-user"/></svg></span><b>Interviews and training</b><small>You learn to run a store from the inside</small></li>
+    <li><span class="route__i"><svg><use href="#i-check"/></svg></span><b>Opening day</b><small>With a team that has done it before</small></li>
+  </ol>
+  <div class="pgrid" id="frGrid">
+    <form class="pform" id="frForm" novalidate>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-pin"/></svg></span>The site</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>City or town</span><input id="frCity" required placeholder="Tuguegarao City"></label>
+          <label class="field"><span>Kind of site</span><select id="frKind"><option>Street, stand-alone</option><option>Mall</option><option>Gas station</option><option>Transport terminal</option><option>School or hospital</option></select></label>
+        </div>
+        <div class="mode" role="group" aria-label="Do you have the site" id="frHave" style="width:max-content;margin-top:16px">
+          <button type="button" class="mode__b is-on" data-mode="own" aria-pressed="true">I own it</button>
+          <button type="button" class="mode__b" data-mode="lease" aria-pressed="false">I can lease it</button>
+          <button type="button" class="mode__b" data-mode="none" aria-pressed="false">Still looking</button>
+        </div>
+      </fieldset>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-user"/></svg></span>About you</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Name</span><input id="frWho" required placeholder="Your full name" autocomplete="name"></label>
+          <label class="field"><span>Mobile</span><input id="frTel" type="tel" inputmode="tel" required placeholder="0917 123 4567" autocomplete="tel"></label>
+        </div>
+        <label class="field" style="margin-top:12px"><span>Email</span><input id="frMail" type="email" inputmode="email" placeholder="name@email.com" autocomplete="email"></label>
+        <div class="opts" style="margin-top:16px">
+          <label class="pkg"><input type="checkbox" id="frRun"><span><strong>I will run the store myself</strong><em>Full-time, on site</em></span></label>
+          <label class="pkg"><input type="checkbox" id="frFood"><span><strong>I have run a food business</strong><em>Any size</em></span></label>
+        </div>
+      </fieldset>
+    </form>
+    <aside class="pside">
+      <div class="ticket ticket--live">
+        <p class="ticket__k">Your inquiry</p>
+        <ul class="ticket__l" id="frL" style="margin-top:0;border-top:0;padding-top:0"></ul>
+        <p class="ticket__f">Costs, fees and terms are shared after the first call. Nothing here is an offer.</p>
+      </div>
+      <button type="submit" form="frForm" class="btn btn--red">Send my inquiry<svg><use href="#i-arrow"/></svg></button>
+      <p class="pside__note" id="frErr" role="alert"></p>
+    </aside>
+  </div>
+  <div class="pgrid" id="frDone" hidden>
+    <div class="pcard done">
+      <span class="done__ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h2>Inquiry sent. <span id="fdRef">JF-000000</span></h2>
+      <p id="fdP">The franchising team reviews it and calls you if the site fits.</p>
+      <div class="done__btns"><a class="btn btn--line" href="index.html">Jollibee home</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

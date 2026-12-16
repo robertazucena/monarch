@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jollibee · Bida ang Saya (concept)</title>
+<meta name="description" content="A redesign concept for Jollibee Philippines: order Chickenjoy and the rest with prices shown, set a table for the group and split it, find a store, book a party or send an e-gift.">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Brand type is VAG Rounded Next (licensed). Nunito stands in where it isn't installed. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-top.js"></script>
+<script src="seasons.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ride" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 17h7M15 6h2l3.5 8.5M9 11h5l1.5 6M4 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.8c1.8.6 3 2.2 3.5 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-6.5A1.5 1.5 0 0 1 6.5 12h11a1.5 1.5 0 0 1 1.5 1.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.5c.9 1 1.3 1.8 1.3 2.5a1.3 1.3 0 0 1-2.6 0c0-.7.4-1.5 1.3-2.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2a1.5 1.5 0 0 1 1.06.44l7.3 7.3a1.5 1.5 0 0 1 0 2.12l-7.2 7.2a1.5 1.5 0 0 1-2.12 0l-7.3-7.3a1.5 1.5 0 0 1-.44-1.06Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 6.5 15.4 4a1.5 1.5 0 0 1 1.9 1.45V6.5M20.5 11h-3.5a2 2 0 0 0 0 4h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v12M12 8S10.6 4.2 8.3 4.6 7.6 8 12 8Zm0 0s1.4-3.8 3.7-3.4S16.4 8 12 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<!-- Top bar: brand red with the real logo, like jollibee.com.ph today -->
+<header class="bar" id="top">
+  <div class="wrap bar__in">
+    <a class="logo logo--reveal" href="#top" aria-label="Jollibee home"><img src="media/logo.svg" alt="Jollibee" width="120" height="35"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="menu.html">Menu</a>
+      <a href="#table-sec">Group orders</a>
+      <a href="stores.html">Locations</a>
+      <a href="#party">Parties</a>
+      <a href="egift.html">Gift Cards</a>
+    </nav>
+    <div class="bar__end">
+      <button type="button" class="bagbtn" id="bagBtn" aria-label="Open your bag"><svg><use href="#i-bag"/></svg><span class="bagbtn__n" id="bagCount">0</span></button>
+      <a class="btn btn--white btn--sm bar__cta" href="menu.html">Order now</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero (option 2, "Langhap-sarap"): one dish fills the screen, steam rises off it and condenses into the line.
+       Option 1, the bee on stage, stays below; ?hero=bee shows it instead. -->
+  <section class="lh" id="heroLh" aria-roledescription="carousel" aria-label="Langhap-sarap: one favourite at a time">
+    <span class="lh__glow" aria-hidden="true"></span>
+    <div class="lh__xmas" aria-hidden="true"><video class="lh__vid" id="lhVid" muted loop playsinline preload="auto" poster="media/v/xmas-family.webp" disablepictureinpicture tabindex="-1"><source src="media/v/xmas-family.mp4" type="video/mp4"></video><div class="lh__yt" id="lhYt"></div><span class="lh__tint"></span><svg class="lh__lights" viewBox="0 0 1440 120" preserveAspectRatio="none"><polyline points="-10,39.5 10,43.8 30,47.9 50,51.5 70,54.5 90,57.0 110,58.8 130,59.8 150,60.0 170,59.4 190,58.1 210,56.0 230,53.3 250,49.9 270,46.1 290,42.0 310,37.5 330,33.0 350,28.5 370,24.2 390,20.1 410,16.5 430,13.5 450,11.0 470,9.2 490,8.2 510,8.0 530,8.6 550,9.9 570,12.0 590,14.7 610,18.1 630,21.9 650,26.0 670,30.5 690,35.0 710,39.5 730,43.8 750,47.9 770,51.5 790,54.5 810,57.0 830,58.8 850,59.8 870,60.0 890,59.4 910,58.1 930,56.0 950,53.3 970,49.9 990,46.1 1010,42.0 1030,37.5 1050,33.0 1070,28.5 1090,24.2 1110,20.1 1130,16.5 1150,13.5 1170,11.0 1190,9.2 1210,8.2 1230,8.0 1250,8.6 1270,9.9 1290,12.0 1310,14.7 1330,18.1 1350,21.9 1370,26.0 1390,30.5 1410,35.0 1430,39.5 1450,43.8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle class="bulb b0" cx="40" cy="58.7" r="6.5"/><circle class="bulb b1" cx="130" cy="68.8" r="6.5"/><circle class="bulb b2" cx="220" cy="63.7" r="6.5"/><circle class="bulb b0" cx="310" cy="46.5" r="6.5"/><circle class="bulb b1" cx="400" cy="27.3" r="6.5"/><circle class="bulb b2" cx="490" cy="17.2" r="6.5"/><circle class="bulb b0" cx="580" cy="22.3" r="6.5"/><circle class="bulb b1" cx="670" cy="39.5" r="6.5"/><circle class="bulb b2" cx="760" cy="58.7" r="6.5"/><circle class="bulb b0" cx="850" cy="68.8" r="6.5"/><circle class="bulb b1" cx="940" cy="63.7" r="6.5"/><circle class="bulb b2" cx="1030" cy="46.5" r="6.5"/><circle class="bulb b0" cx="1120" cy="27.3" r="6.5"/><circle class="bulb b1" cx="1210" cy="17.2" r="6.5"/><circle class="bulb b2" cx="1300" cy="22.3" r="6.5"/><circle class="bulb b0" cx="1390" cy="39.5" r="6.5"/></svg><svg class="parol parol--a" viewBox="-60 -60 120 240"><defs><radialGradient id="parolG"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#FFC72C"/><stop offset="1" stop-color="#F29A00"/></radialGradient></defs><g class="parol__swing"><line x1="0" y1="-400" x2="0" y2="-46" stroke="rgba(255,236,170,.55)" stroke-width="2"/><path class="parol__tail" d="M-14 40 C-20 90 -8 120 -16 160M0 44 C4 96 -6 130 2 176M14 40 C22 90 10 120 18 160" fill="none" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><circle r="44" fill="none" stroke="#FFE7A0" stroke-width="3" opacity=".55"/><path d="M0 -50 L13 -16 L48 -15 L20 6 L30 41 L0 20 L-30 41 L-20 6 L-48 -15 L-13 -16Z" fill="url(#parolG)" stroke="#FFE7A0" stroke-width="2.5" stroke-linejoin="round"/><circle r="11" fill="#DA001C" stroke="#FFE7A0" stroke-width="2.5"/></g></svg><svg class="parol parol--b" viewBox="-60 -60 120 240"><g class="parol__swing"><line x1="0" y1="-400" x2="0" y2="-46" stroke="rgba(255,236,170,.55)" stroke-width="2"/><path class="parol__tail" d="M-14 40 C-20 90 -8 120 -16 160M0 44 C4 96 -6 130 2 176M14 40 C22 90 10 120 18 160" fill="none" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><circle r="44" fill="none" stroke="#FFE7A0" stroke-width="3" opacity=".55"/><path d="M0 -50 L13 -16 L48 -15 L20 6 L30 41 L0 20 L-30 41 L-20 6 L-48 -15 L-13 -16Z" fill="url(#parolG)" stroke="#FFE7A0" stroke-width="2.5" stroke-linejoin="round"/><circle r="11" fill="#DA001C" stroke="#FFE7A0" stroke-width="2.5"/></g></svg><svg class="parol parol--c" viewBox="-60 -60 120 240"><g class="parol__swing"><line x1="0" y1="-400" x2="0" y2="-46" stroke="rgba(255,236,170,.55)" stroke-width="2"/><path class="parol__tail" d="M-14 40 C-20 90 -8 120 -16 160M0 44 C4 96 -6 130 2 176M14 40 C22 90 10 120 18 160" fill="none" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><circle r="44" fill="none" stroke="#FFE7A0" stroke-width="3" opacity=".55"/><path d="M0 -50 L13 -16 L48 -15 L20 6 L30 41 L0 20 L-30 41 L-20 6 L-48 -15 L-13 -16Z" fill="url(#parolG)" stroke="#FFE7A0" stroke-width="2.5" stroke-linejoin="round"/><circle r="11" fill="#DA001C" stroke="#FFE7A0" stroke-width="2.5"/></g></svg></div>
+    <p class="lh__k"><span>Jollibee</span><i aria-hidden="true"></i><span>Bida ang saya</span></p>
+    <h1 class="lh__h" id="heroH" aria-label="Langhap-sarap."></h1>
+    <svg class="lh__steam" viewBox="0 0 600 360" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      <path d="M180 360C150 300 210 260 180 200S150 110 190 40"/>
+      <path d="M270 360C300 300 240 250 275 190S310 100 265 20"/>
+      <path d="M360 360C330 290 395 250 360 180S330 100 375 30"/>
+      <path d="M440 360C470 300 415 255 445 200S470 120 430 60"/>
+    </svg>
+    <div class="lh__plate" id="lhPlate"></div>
+    <div class="lh__info" aria-live="polite">
+      <p class="lh__n" id="lhName"></p>
+      <p class="lh__d" id="lhDesc"></p>
+      <div class="lh__xbuy" id="lhX" hidden><a class="btn lh__add" href="menu.html">Start your order<svg><use href="#i-arrow"/></svg></a></div>
+      <div class="lh__buy"><span class="lh__p" id="lhPrice"></span><button type="button" class="btn lh__add" id="lhAdd"><svg><use href="#i-plus"/></svg>Add to bag</button><a class="lh__menu" href="menu.html">See the full menu<svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="lh__nav">
+      <span class="lh__count"><b id="lhNow">01</b> / <span id="lhAll">05</span></span>
+      <span class="lh__bar" aria-hidden="true"><i id="lhBar"></i></span>
+      <button type="button" class="lh__arrow" id="lhPrev" aria-label="Previous dish"><svg><use href="#i-arrow"/></svg></button>
+      <button type="button" class="lh__arrow" id="lhNext" aria-label="Next dish"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 1. Hero: the preloader's stage carries on. Jollibee's bee mark (as drawn by Jollibee) under the spotlight,
+       the favourites on a ring around it (season slot "hero": which dishes ride the ring) -->
+  <section class="hero hero--stage" id="heroBee" aria-labelledby="heroBeeH" hidden>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1 class="hero__h r" id="heroBeeH">Bida ang <span>saya.</span></h1>
+        <p class="hero__p r">Chickenjoy, Jolly Spaghetti and the Yumburger, the way you grew up with them. Tap a favourite to bring it to the front.</p>
+        <div class="hero__ctas r">
+          <a class="btn btn--white" href="menu.html"><svg><use href="#i-bag"/></svg>Order now</a>
+          <a class="btn btn--ghost" href="#table-sec">Kain tayo<svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="stage r" id="stage">
+        <span class="stage__spot" aria-hidden="true"><i></i></span>
+        <span class="stage__pool" aria-hidden="true"></span>
+        <span class="stage__ring" aria-hidden="true"></span>
+        <button type="button" class="stage__bee" id="stageBee" aria-label="Jollibee. Tap for confetti"><img src="media/bee.svg" alt="" width="314" height="350"></button>
+        <ul class="orbit" id="orbit" aria-label="Favourites on the ring"></ul>
+        <div class="hplate" id="plate" hidden>
+          <img class="hplate__img" id="plateImg" src="media/p/cj.webp" alt="">
+          <div class="hplate__b"><b id="plateName"></b><small id="plateDesc"></small></div>
+          <span class="hplate__p" id="platePrice"></span>
+          <button type="button" class="btn btn--red btn--sm" id="plateAdd"><svg><use href="#i-plus"/></svg>Add</button>
+        </div>
+        <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Group orders: headcount, then one of three sets; total and share per person -->
+
+
+  <!-- 2. The other reasons people open the site, each with real UI inside -->
+  <section class="tablesec" id="table-sec" aria-labelledby="tableH">
+    <div class="wrap">
+      <div class="sec-head r">
+        <h2 class="sec-h" id="tableH">Kain tayo. Ilan kayo?</h2>
+        <p class="sec-p">A meal for the barkada, a Big Order for the office or a kids party with a host. Pick one and we work out the food and the price.</p>
+      </div>
+      <div class="gtabs r" role="tablist" aria-label="What are you planning">
+        <button type="button" role="tab" class="gtab" id="tab-meal" data-tab="meal" aria-selected="true" aria-controls="pane-meal"><span class="gtab__i"><svg><use href="#i-group"/></svg></span><span class="gtab__t"><b>Group meal</b><small>2 to 30 people, today</small></span></button>
+        <button type="button" role="tab" class="gtab" id="tab-big" data-tab="big" aria-selected="false" aria-controls="pane-big"><span class="gtab__i"><svg><use href="#i-cal"/></svg></span><span class="gtab__t"><b>Big Order</b><small>20 or more, booked ahead</small></span></button>
+        <button type="button" role="tab" class="gtab" id="tab-party" data-tab="party" aria-selected="false" aria-controls="pane-party"><span class="gtab__i"><svg><use href="#i-cake"/></svg></span><span class="gtab__t"><b>Kids party</b><small>With a host and games</small></span></button>
+      </div>
+      <div class="tablesec__in">
+        <div class="tablesec__stage">
+          <div class="gview" data-view="meal">
+            <div class="mealv">
+              <div class="ticket ticket--live" aria-live="polite">
+                <p class="ticket__k" id="tkK">Group meal · Sulit set</p>
+                <p class="ticket__h" id="tkH">Barkada table for 5</p>
+                <p class="ticket__m" id="tkM">Today · Delivery to Makati City</p>
+                <ul class="ticket__l" id="tkL"></ul>
+                <p class="ticket__t"><span>Total</span><b id="tkT">₱929</b></p>
+                <div class="ambag" id="tkA">
+                  <p class="ambag__h"><span>Ambagan</span><b id="tkE">₱186 each</b></p>
+                  <ul class="ambag__p" id="tkP"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gview bigv" data-view="big" hidden>
+            <svg class="bigv__map" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="500" fill="#F3ECDF"/>
+              <g fill="#E9DFCC">
+                <rect x="20" y="20" width="150" height="110" rx="8"/><rect x="200" y="20" width="170" height="110" rx="8"/><rect x="400" y="20" width="180" height="110" rx="8"/>
+                <rect x="20" y="160" width="150" height="150" rx="8"/><rect x="400" y="160" width="180" height="150" rx="8"/>
+                <rect x="20" y="340" width="150" height="140" rx="8"/><rect x="200" y="340" width="170" height="140" rx="8"/><rect x="400" y="340" width="180" height="140" rx="8"/>
+              </g>
+              <rect x="200" y="160" width="170" height="150" rx="8" fill="#DCE6CF"/>
+              <path d="M0 145H600M0 325H600M185 0V500M385 0V500" stroke="#fff" stroke-width="22"/>
+              <path d="M90 145V325H385V420H520" fill="none" stroke="#DA001C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+              <circle cx="90" cy="145" r="16" fill="#DA001C"/><circle cx="90" cy="145" r="6" fill="#fff"/>
+              <circle cx="520" cy="420" r="16" fill="#FFC72C" stroke="#DA001C" stroke-width="4"/>
+            </svg>
+            <p class="bigv__pin bigv__pin--a">Jollibee SM Megamall</p>
+            <p class="bigv__pin bigv__pin--b">Your venue</p>
+          <div class="ticket" aria-label="Sample Big Order">
+            <p class="ticket__k">Big Order · sample</p>
+            <p class="ticket__h">Reunion lunch</p>
+            <p class="ticket__m">Sun, 27 Dec · 12:00 pm · 60 guests</p>
+            <ul class="ticket__l">
+              <li><span>10 × 6-pc Chickenjoy Bucket</span><b>₱4,990</b></li>
+              <li><span>12 × Jolly Spaghetti Family Pan</span><b>₱3,108</b></li>
+              <li><span>60 × Peach Mango Pie</span><b>₱2,640</b></li>
+            </ul>
+            <p class="ticket__t"><span>Total</span><b>₱10,738</b></p>
+            <p class="ticket__f">₱179 a guest · Prepared at SM Megamall</p>
+          </div>
+          </div>
+          <div class="gview partyv" data-view="party" hidden>
+            <img class="partyv__bg" src="media/partydecor.webp" alt="" loading="lazy">
+            <div class="invite" aria-label="Party invitation preview">
+              <p class="invite__age" aria-hidden="true"><small>turns</small><b id="pAge">7</b></p>
+              <p class="invite__k">You are invited</p>
+              <p class="invite__h"><strong id="pKid">Mika</strong>'s Jollibee party</p>
+              <p class="invite__m" id="pDate">Sat, 9 January</p>
+              <ul class="invite__l">
+                <li><span>Package</span><b id="invPkg">Classic</b></li>
+                <li><span>Kids coming</span><b id="invKids">20</b></li>
+              </ul>
+              <p class="invite__t"><span>Estimated</span><b id="invTotal">₱9,000</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tablesec__copy">
+          <div class="gpane" id="pane-meal" role="tabpanel" aria-labelledby="tab-meal">
+        <div class="gstep">
+          <p class="gstep__l"><span aria-hidden="true"><svg><use href="#i-group"/></svg></span>How many are eating?</p>
+          <div class="seats__count">
+            <button type="button" class="seats__b" id="seatMinus" aria-label="One fewer"><svg><use href="#i-minus"/></svg></button>
+            <output class="seats__n" id="seatN" aria-live="polite">5</output>
+            <button type="button" class="seats__b" id="seatPlus" aria-label="One more"><svg><use href="#i-plus"/></svg></button>
+            <span class="seats__l" id="seatName">Barkada</span>
+          </div>
+        </div>
+
+        <fieldset class="gstep">
+          <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-bag"/></svg></span>Pick a set</legend>
+          <div class="sets" id="sets"></div>
+          <p class="set__inc" id="setInc" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="gfoot">
+          <button type="button" class="btn btn--red" id="trayAdd"><svg><use href="#i-bag"/></svg><span id="trayAddT">Add to bag</span></button>
+          <button type="button" class="btn btn--line" id="ambagCopy">Copy for the group chat</button>
+        </div>
+        <p class="tray__note" id="trayNote" hidden></p>
+          </div>
+
+          <div class="gpane" id="pane-big" role="tabpanel" aria-labelledby="tab-big" hidden>
+            <h3 class="gpane__h" id="bigH">Feeding 20? Or 200?</h3>
+          <p class="sec-p" id="featCopy">Book a Big Order ahead for the office, the reunion or the team that just won. One store prepares it and one rider brings it, at the time you pick.</p>
+          <ol class="route">
+            <li><span class="route__i"><svg><use href="#i-cal"/></svg></span><b>Pick a day</b><small>Book a few days ahead</small></li>
+            <li><span class="route__i"><svg><use href="#i-bag"/></svg></span><b>Build the order</b><small>Buckets, pans, desserts</small></li>
+            <li><span class="route__i"><svg><use href="#i-ride"/></svg></span><b>One rider</b><small>Tracked to your door</small></li>
+          </ol>
+          <button type="button" class="btn btn--red" id="featCta">Plan a Big Order<svg><use href="#i-arrow"/></svg></button>
+          </div>
+
+          <form class="gpane planner" id="pane-party" role="tabpanel" aria-labelledby="tab-party" hidden>
+            <h3 class="gpane__h">Plan a party in a minute</h3>
+        <div class="field2">
+          <label class="field"><span>Birthday child</span><input id="fKid" value="Mika" maxlength="24"></label>
+          <label class="field"><span>Turning</span><input id="fAge" type="number" min="1" max="15" value="7"></label>
+        </div>
+        <label class="field"><span>Date</span><input id="fDate" type="date"></label>
+        <div class="field">
+          <span>Kids coming <output id="fKidsOut">20</output></span>
+          <input id="fKids" type="range" min="10" max="60" step="1" value="20">
+        </div>
+        <fieldset class="pkgs">
+          <legend>Package</legend>
+          <label class="pkg"><input type="radio" name="pkg" value="450" checked><span><strong>Classic</strong><em>Host, games, Chickenjoy meals</em><b>₱450 a kid</b></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="650"><span><strong>Themed</strong><em>Decor, cake, loot bags</em><b>₱650 a kid</b></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="390"><span><strong>At home</strong><em>We bring host and food to you</em><b>₱390 a kid</b></span></label>
+        </fieldset>
+        <div class="planner__ft">
+          <p class="planner__total"><span>Estimated</span><strong id="pTotal">₱9,000</strong></p>
+          <button type="submit" class="btn btn--red">Request this party<svg><use href="#i-arrow"/></svg></button>
+        </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ask" id="ask" aria-labelledby="askH">
+    <div class="wrap">
+      <div class="ask__head r">
+        <p class="ask__cue"><span aria-hidden="true">“</span>What the counter asks after every order</p>
+        <div class="ask__hrow"><h2 class="sec-h" id="askH">May iba pa po?</h2><p class="ask__sub">Anything else? Here is the rest of what people come to Jollibee for, each one a tap away.</p></div>
+      </div>
+      <div class="ask__grid">
+        <div class="ask__list r" role="tablist" aria-label="What else people come for" aria-orientation="vertical">
+          <button type="button" class="ask__row is-on" role="tab" id="askT1" aria-controls="askP1" aria-selected="true" data-i="0">
+            <span class="ask__n">01</span><span class="ask__t"><b>Find a store</b><small>Open now, drive-thru, 24 hours, party rooms</small></span><svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg><i class="ask__bar" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="ask__row" role="tab" id="askT2" aria-controls="askP2" aria-selected="false" tabindex="-1" data-i="1">
+            <span class="ask__n">02</span><span class="ask__t"><b>Track your order</b><small>From the fryer to your door, minute by minute</small></span><svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg><i class="ask__bar" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="ask__row" role="tab" id="askT3" aria-controls="askP3" aria-selected="false" tabindex="-1" data-i="2">
+            <span class="ask__n">03</span><span class="ask__t"><b>Send joy</b><small>An e-gift by text or email, in a minute</small></span><svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg><i class="ask__bar" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="ask__row" role="tab" id="askT4" aria-controls="askP4" aria-selected="false" tabindex="-1" data-i="3">
+            <span class="ask__n">04</span><span class="ask__t"><b>Join the crew</b><small>Counter, kitchen, the road, or running a store</small></span><svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg><i class="ask__bar" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="ask__stage r" id="askStage">
+          <!-- 01 stores: a street map with pins, and the nearest three -->
+          <div class="scene scene--map is-on" role="tabpanel" id="askP1" aria-labelledby="askT1">
+            <svg class="scene__map" viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="720" height="560" fill="#F4EDE0"/>
+              <g fill="#EBE1CF"><rect x="-10" y="-10" width="200" height="150" rx="14"/><rect x="230" y="-10" width="230" height="150" rx="14"/><rect x="500" y="-10" width="230" height="150" rx="14"/><rect x="-10" y="180" width="200" height="170" rx="14"/><rect x="500" y="180" width="230" height="170" rx="14"/><rect x="-10" y="390" width="200" height="180" rx="14"/><rect x="230" y="390" width="230" height="180" rx="14"/><rect x="500" y="390" width="230" height="180" rx="14"/></g>
+              <rect x="230" y="180" width="230" height="170" rx="14" fill="#DDE8D0"/>
+              <path d="M0 160H720M0 370H720M210 0V560M480 0V560" stroke="#fff" stroke-width="22"/>
+              <path d="M0 520C160 470 300 520 420 440S640 300 720 330" fill="none" stroke="#CFE0EE" stroke-width="26" stroke-linecap="round"/>
+            </svg>
+            <span class="pin pin--you" style="left:55%;top:31%" aria-hidden="true"><i></i></span>
+            <span class="pin" style="left:31%;top:27%" aria-hidden="true"><b>0.6 km</b></span>
+            <span class="pin" style="left:68%;top:22%" aria-hidden="true"><b>1.4 km</b></span>
+            <span class="pin" style="left:74%;top:64%" aria-hidden="true"><b>4.8 km</b></span>
+            <div class="glass scene__card">
+              <form class="scene__q" action="stores.html" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input name="q" type="search" placeholder="Search a city, mall or street" aria-label="Search stores" autocomplete="off"><button type="submit" class="btn btn--red btn--sm">Find</button></form>
+              <ul class="near" id="nearList"></ul>
+              <a class="lnk" href="stores.html">All stores, Batanes to Tawi-Tawi<svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+
+          <!-- 02 tracking: the rider on the route -->
+          <div class="scene scene--track" role="tabpanel" id="askP2" aria-labelledby="askT2" hidden>
+            <div class="tmap" aria-hidden="true">
+              <svg viewBox="0 0 720 560" preserveAspectRatio="xMidYMid slice">
+                <rect width="720" height="560" fill="#F4EDE0"/>
+                <g fill="#EBE1CF"><rect x="-10" y="-10" width="200" height="150" rx="14"/><rect x="230" y="-10" width="230" height="150" rx="14"/><rect x="500" y="-10" width="230" height="150" rx="14"/><rect x="-10" y="180" width="200" height="170" rx="14"/><rect x="500" y="180" width="230" height="170" rx="14"/><rect x="-10" y="390" width="200" height="180" rx="14"/><rect x="230" y="390" width="230" height="180" rx="14"/><rect x="500" y="390" width="230" height="180" rx="14"/></g>
+                <rect x="230" y="180" width="230" height="170" rx="14" fill="#DDE8D0"/>
+                <path d="M0 160H720M0 370H720M210 0V560M480 0V560" stroke="#fff" stroke-width="22"/>
+                <path id="tRoute" d="M110 160H210V370H480V470H600" fill="none" stroke="#DA001C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+                <circle cx="110" cy="160" r="16" fill="#DA001C"/><circle cx="110" cy="160" r="6" fill="#fff"/>
+                <circle cx="600" cy="470" r="16" fill="#FFC72C" stroke="#DA001C" stroke-width="5"/>
+                <g class="tmap__rider"><circle r="18" fill="#fff" stroke="#DA001C" stroke-width="4"/><circle r="6" fill="#DA001C"/>
+                  <animateMotion dur="10s" repeatCount="indefinite" keyPoints="0.4;0.88;0.4" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#tRoute"/></animateMotion></g>
+              </svg>
+            </div>
+            <div class="glass scene__card scene__card--track">
+              <p class="scene__k"><span>Your last order</span><span class="track__id">#JB-204193</span></p>
+              <p class="scene__eta"><strong id="trackMin">9</strong><span>min away</span></p>
+              <ol class="track" aria-label="Order progress">
+                <li class="is-done"><span></span>Received</li><li class="is-done"><span></span>Frying</li><li class="is-now"><span></span>On the way</li><li><span></span>At your door</li>
+              </ol>
+              <div class="scene__ft">
+                <p class="rider"><i>J</i><span><b>Rider Jomar</b>2 items · ₱287</span></p>
+                <button type="button" class="btn btn--line btn--sm" id="reorder">Order this again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 gift: the card on gift wrap -->
+          <div class="scene scene--gift" role="tabpanel" id="askP3" aria-labelledby="askT3" hidden>
+            <div class="scene__gcopy">
+              <p class="scene__lead">Lola’s merienda, a barkada’s thank-you, a birthday far from home.</p>
+              <div class="chips chips--sm" role="group" aria-label="Gift amount">
+                <button type="button" class="chip chip--sm" data-g="300">₱300</button>
+                <button type="button" class="chip chip--sm is-on" data-g="500">₱500</button>
+                <button type="button" class="chip chip--sm" data-g="1000">₱1,000</button>
+              </div>
+              <a class="btn btn--white" id="giftGo" href="egift.html?amt=500&amp;to=Lola%20Nena">Send an e-gift<svg><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="gift__stack" aria-hidden="true">
+              <div class="giftcard giftcard--back"></div>
+              <div class="giftcard" id="giftCard">
+                <img class="giftcard__logo" src="media/logo.svg" alt="">
+                <span class="giftcard__v" id="giftV">₱500</span>
+                <span class="giftcard__to"><span>Joy e-Gift</span><span>for <em id="giftTo">Lola Nena</em></span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 crew: a name badge, and the roles on today's shift -->
+          <div class="scene scene--crew" role="tabpanel" id="askP4" aria-labelledby="askT4" hidden>
+            <div class="badge" aria-hidden="true">
+              <span class="badge__clip"></span>
+              <img class="badge__logo" src="media/logo.svg" alt="">
+              <span class="badge__ph"><img src="media/crew.webp" alt=""></span>
+              <span class="badge__hi">Hi, I’m</span>
+              <span class="badge__nm" id="badgeNm">Your name</span>
+              <span class="badge__rl" id="badgeRl">Store crew</span>
+            </div>
+            <div class="scene__shift">
+              <p class="scene__k"><span>Today’s shift</span></p>
+              <ul class="shift" id="askShift">
+                <li><time>6:00</time><span>Kitchen crew fires up the fryers</span></li>
+                <li><time>11:30</time><span>Store crew takes the lunch rush</span></li>
+                <li><time>14:00</time><span>Party host runs a birthday</span></li>
+                <li><time>22:00</time><span>Restaurant manager closes up</span></li>
+              </ul>
+              <a class="btn btn--red" href="careers.html">See open roles<svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Menu with prices and variants folded into one card -->
+  <section class="menu" id="menu" aria-labelledby="menuH">
+    <div class="wrap">
+      <div class="sec-head r">
+        <h2 class="sec-h" id="menuH">The favourites, with prices</h2>
+        <p class="sec-p">One card per dish. Solo, with a drink or spicy is a switch on the card, not another page.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="menu__more r">
+        <a class="btn btn--red" href="menu.html">See the full menu<svg><use href="#i-arrow"/></svg></a>
+        <p class="fine">80 dishes, from Breakfast Joys to Kids Meals. Prices are sample figures for this concept.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Big Order: the one feature band (season slot "feature") -->
+
+  <!-- 5. Party planner: price shown while you choose -->
+</main>
+
+<!-- Footer: the hotline, links and the season line -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__live">
+      <div>
+        <p class="foot__call">Call <a href="tel:87000">#8-7000</a></p>
+        <p class="foot__s">The Jollibee delivery hotline, or order here and follow it to your door</p>
+      </div>
+      <a class="btn btn--white" href="menu.html">Order now</a>
+    </div>
+    <div class="foot__grid">
+      <div>
+        <a class="logo" href="#top"><img src="media/logo.svg" alt="Jollibee" width="120" height="35"></a>
+        <p class="foot__p">Bringing joy to every Filipino table since 1978.</p>
+      </div>
+      <nav aria-label="Order"><h3>Order</h3><a href="menu.html">Full menu</a><a href="#top">Set a table</a><a href="bigorder.html">Big Orders</a><a href="egift.html">e-Gifts</a></nav>
+      <nav aria-label="Visit"><h3>Visit</h3><a href="stores.html">Find a store</a><a href="party.html">Kids parties</a><a href="menu.html#breakfast">Breakfast</a></nav>
+      <nav aria-label="Company"><h3>Company</h3><a href="about.html">About Jollibee</a><a href="careers.html">Careers</a><a href="franchise.html">Franchising</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+    <div class="foot__bot">
+      <button type="button" class="foot__info" aria-describedby="footCredit" aria-label="About this site">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></svg>
+        <span class="foot__tip" role="tooltip" id="footCredit">A redesign concept by Monarch Labs. Not affiliated with Jollibee Foods Corporation. Logo and product photos from jollibee.com.ph, crew photo from jollibeefoods.com, hero photos from jollibee.com.ph news; party decor photo by Lidya Nada on Unsplash.</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- Bag drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>Your bag</h2>
+    <button type="button" class="iconbtn" id="bagClose" aria-label="Close bag"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <p class="drawer__mode" id="drawerMode">Delivery to Makati City · about 28 min</p>
+  <ul class="lines" id="lines"></ul>
+  <div class="addons addons--drawer" id="addons" hidden></div>
+  <div class="drawer__empty" id="bagEmpty">Your bag is empty. Set a table above or add from the menu.</div>
+  <div class="drawer__ft">
+    <p><span>Subtotal</span><span id="sub">₱0</span></p>
+    <p id="feeRow"><span>Delivery</span><span id="fee">₱49</span></p>
+    <p class="drawer__total"><span>Total</span><span id="total">₱0</span></p>
+    <button type="button" class="btn btn--red btn--full" id="checkout">Check out</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

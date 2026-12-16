@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a kids party · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="party">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="index.html#party">Group orders</a></li><li aria-current="page">Kids party</li></ol>
+  <h1>Plan a party <span>in a minute.</span></h1>
+  <p id="pheadP">A Jollibee host, games and the food, at the store or at home. Fill this in and the store calls you to confirm.</p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <div class="pgrid" id="paGrid">
+    <form class="pform" id="paForm" novalidate>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-cake"/></svg></span>The birthday</legend>
+        <div class="field2">
+          <label class="field"><span>Birthday child</span><input id="fKid" value="Mika" maxlength="24"></label>
+          <label class="field"><span>Turning</span><input id="fAge" type="number" min="1" max="15" value="7"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-group"/></svg></span>Package and kids</legend>
+        <div class="pkgs" style="margin-bottom:16px">
+          <label class="pkg"><input type="radio" name="pkg" value="450" checked><span><strong>Classic</strong><em>Host, games, Chickenjoy meals</em><b>₱450 a kid</b></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="650"><span><strong>Themed</strong><em>Decor, cake, loot bags</em><b>₱650 a kid</b></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="390"><span><strong>At home</strong><em>We bring host and food to you</em><b>₱390 a kid</b></span></label>
+        </div>
+        <div class="field">
+          <span>Kids coming <output id="fKidsOut">20</output></span>
+          <input id="fKids" type="range" min="10" max="60" step="1" value="20">
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-cal"/></svg></span>Date and place</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Date</span><input id="fDate" type="date"></label>
+          <label class="field"><span>Starts at</span><select id="fTime"><option>10:00 am</option><option selected>1:00 pm</option><option>4:00 pm</option></select></label>
+        </div>
+        <div id="paStoreF">
+          <p class="field" style="margin:16px 0 8px"><span>Party room at</span></p>
+          <div class="chips chips--radio" id="paStores"></div>
+        </div>
+        <label class="field" id="paAddrF" hidden style="margin-top:16px"><span>Party address</span><input id="paAddr" placeholder="House, street, city"></label>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-gift"/></svg></span>Extras</legend>
+        <div class="opts" id="paAdd">
+          <label class="pkg"><input type="checkbox" name="add" value="2500" data-n="Jollibee comes to say hi"><span><strong>Jollibee comes to say hi</strong><em>Photos with the birthday child</em><b>₱2,500</b></span></label>
+          <label class="pkg"><input type="checkbox" name="add" value="1200" data-n="Birthday cake"><span><strong>Birthday cake</strong><em>Chocolate or mango, with a name</em><b>₱1,200</b></span></label>
+          <label class="pkg"><input type="checkbox" name="add" value="120" data-each="1" data-n="Loot bags"><span><strong>Loot bags</strong><em>One for every kid</em><b>₱120 a kid</b></span></label>
+          <label class="pkg"><input type="checkbox" name="add" value="3500" data-n="Photo booth"><span><strong>Photo booth</strong><em>Prints for every guest</em><b>₱3,500</b></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-user"/></svg></span>Parent's details</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Name</span><input id="paWho" required placeholder="Your full name" autocomplete="name"></label>
+          <label class="field"><span>Mobile</span><input id="paTel" type="tel" inputmode="tel" required placeholder="0917 123 4567" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="pside">
+      <div class="partymini">
+        <img class="partyv__bg" src="media/partydecor.webp" alt="" aria-hidden="true">
+        <div class="invite">
+          <p class="invite__age"><small>turns</small><b id="pAge">7</b></p>
+          <p class="invite__k">You are invited</p>
+          <p class="invite__h"><strong id="pKid">Mika</strong>'s Jollibee party</p>
+          <p class="invite__m" id="pDate">Sat, 9 January · 1:00 pm</p>
+          <p class="invite__m" id="pWhere">Jollibee SM Megamall</p>
+        </div>
+      </div>
+      <div class="ticket ticket--live">
+        <p class="ticket__k">Estimate</p>
+        <ul class="ticket__l" id="paL" style="margin-top:0;border-top:0;padding-top:0"></ul>
+        <p class="ticket__t"><span>Total</span><b id="pTotal">₱9,000</b></p>
+        <p class="ticket__f">Sample prices. The store confirms the final amount.</p>
+      </div>
+      <button type="submit" form="paForm" class="btn btn--red">Request this party<svg><use href="#i-arrow"/></svg></button>
+      <p class="pside__note" id="paErr" role="alert"></p>
+    </aside>
+  </div>
+
+  <div class="pgrid" id="paDone" hidden>
+    <div class="pcard done">
+      <span class="done__ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h2>Request sent. <span id="pdRef">JP-000000</span></h2>
+      <p id="pdP">The party host at SM Megamall calls you to confirm.</p>
+      <ol class="route">
+        <li><span class="route__i"><svg><use href="#i-phone"/></svg></span><b>A call to confirm</b><small>Date, room and final count</small></li>
+        <li><span class="route__i"><svg><use href="#i-cake"/></svg></span><b>Send the invite</b><small>Copy it to the parents' chat</small></li>
+        <li><span class="route__i"><svg><use href="#i-group"/></svg></span><b>Party day</b><small>Arrive 30 min early</small></li>
+      </ol>
+      <div class="done__btns"><button type="button" class="btn btn--red" id="pdCopy">Copy the invite</button><a class="btn btn--line" href="index.html">Jollibee home</a></div>
+    </div>
+    <aside class="pside" id="pdSide"></aside>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

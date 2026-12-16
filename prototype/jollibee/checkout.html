@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="checkout">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Your bag</li></ol>
+  <h1>Check <span>out.</span></h1>
+  <p id="pheadP">One page, then it is on its way. Your bag stays here if you go back to add more.</p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <div class="pcard empty" id="emptyBag" hidden>
+    <h2>Your bag is empty</h2>
+    <p>Set a table for the group or pick from the menu, then come back here.</p>
+    <a class="btn btn--red" href="index.html#table-sec">Kain tayo<svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="pgrid" id="coGrid">
+    <form class="pform" id="coForm" novalidate>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-ride"/></svg></span>How do you want it?</legend>
+        <div class="mode" role="group" aria-label="Delivery or pickup" style="width:max-content;margin-bottom:16px">
+          <button type="button" class="mode__b is-on" data-mode="delivery" aria-pressed="true">Delivery</button>
+          <button type="button" class="mode__b" data-mode="pickup" aria-pressed="false">Pickup</button>
+        </div>
+        <div id="modeDel">
+          <label class="field"><span>Deliver to</span><input id="coAddr" value="12F Tower One, Ayala Ave, Makati City" autocomplete="street-address"></label>
+          <label class="field"><span>Note for the rider</span><input id="coNote" placeholder="Gate, landmark, floor"></label>
+        </div>
+        <div id="modePick" hidden>
+          <p class="field" style="margin:0 0 8px"><span>Pick up at</span></p>
+          <div class="chips chips--radio" id="coStores"></div>
+        </div>
+        <p class="field" style="margin:16px 0 8px"><span>When</span></p>
+        <div class="chips chips--radio">
+          <label><input type="radio" name="when" value="now" checked><span class="chip" id="whenNow">As soon as possible · about 28 min</span></label>
+          <label><input type="radio" name="when" value="later"><span class="chip">Later today</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-group"/></svg></span>Split it with the group</legend>
+        <label class="toggle"><input type="checkbox" id="coSplit"><i></i><span><b>Ambagan</b><small>You pay the whole order now. We send the barkada a link, and each one pays you back their share by GCash or Maya.</small></span></label>
+        <div class="split" id="coSplitBox" hidden>
+          <div class="seats__count">
+            <button type="button" class="seats__b" id="spMinus" aria-label="One fewer"><svg><use href="#i-minus"/></svg></button>
+            <output class="seats__n" id="spN">5</output>
+            <button type="button" class="seats__b" id="spPlus" aria-label="One more"><svg><use href="#i-plus"/></svg></button>
+            <span class="seats__l">people, you included</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-tag"/></svg></span>Discounts</legend>
+        <div class="promo" id="promoBox">
+          <label class="field" for="coCode"><span>Promo code</span></label>
+          <div class="promo__row" id="promoEntry">
+            <input id="coCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter a code" aria-describedby="coCodeMsg">
+            <button type="button" class="btn btn--line" id="coApply">Apply</button>
+          </div>
+          <div class="promo__on" id="promoOn" hidden>
+            <span class="promo__tag"><svg><use href="#i-check"/></svg><b id="promoCode"></b><span id="promoLabel"></span></span>
+            <button type="button" class="promo__x" id="coRemove" aria-label="Remove the promo code"><svg><use href="#i-x"/></svg></button>
+          </div>
+          <p class="promo__msg" id="coCodeMsg" aria-live="polite">Sample codes for this concept: JOLLY50, BIDA10, FREEDEL</p>
+        </div>
+        <div class="sc">
+          <label class="toggle"><input type="checkbox" id="coSc"><i></i><span><b>Senior Citizen or PWD</b><small>20% off and no VAT on the cardholder's share of the food. Show the ID to the rider or at the counter.</small></span></label>
+          <div class="split" id="coScBox" hidden>
+            <div class="chips chips--radio" role="radiogroup" aria-label="Type of ID">
+              <label><input type="radio" name="scType" value="Senior Citizen" checked><span class="chip">Senior Citizen</span></label>
+              <label><input type="radio" name="scType" value="PWD"><span class="chip">PWD</span></label>
+            </div>
+            <div class="field2 field2--even" style="margin-top:16px">
+              <label class="field"><span>ID number</span><input id="coScId" autocomplete="off" placeholder="As printed on the ID"></label>
+              <label class="field"><span>Name on the ID</span><input id="coScName" autocomplete="name" placeholder="Full name"></label>
+            </div>
+            <div class="seats__count sc__count" id="scCount">
+              <button type="button" class="seats__b" id="scMinus" aria-label="One fewer cardholder"><svg><use href="#i-minus"/></svg></button>
+              <output class="seats__n" id="scN">1</output>
+              <button type="button" class="seats__b" id="scPlus" aria-label="One more cardholder"><svg><use href="#i-plus"/></svg></button>
+              <span class="seats__l" id="scL">cardholder of 5 eating</span>
+            </div>
+            <p class="sc__note">Can't be used with a promo code. The ID is checked when the food is handed over.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-wallet"/></svg></span>Pay with</legend>
+        <div class="opts opts--4" role="radiogroup" aria-label="Pay with">
+        <label class="pkg"><input type="radio" name="pay" value="GCash" checked><span><strong>GCash</strong><em>Approve in the app</em></span></label>
+        <label class="pkg"><input type="radio" name="pay" value="Maya"><span><strong>Maya</strong><em>Approve in the app</em></span></label>
+        <label class="pkg"><input type="radio" name="pay" value="Card"><span><strong>Card</strong><em>Visa, Mastercard</em></span></label>
+        <label class="pkg"><input type="radio" name="pay" value="Cash"><span><strong id="cashL">Cash</strong><em id="cashE">Pay the rider</em></span></label>
+      </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-user"/></svg></span>Your details</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Name</span><input id="coName" autocomplete="given-name" required placeholder="Your first name"></label>
+          <label class="field"><span>Mobile</span><input id="coTel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="0917 123 4567"></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="pside" aria-label="Order summary">
+      <div class="ticket ticket--live">
+        <p class="ticket__k" id="tkK">Your order</p>
+        <p class="ticket__h" id="tkH">0 items</p>
+        <p class="ticket__m" id="tkM">Delivery to Makati City</p>
+        <ul class="ticket__l" id="tkL"></ul>
+        <div class="addons addons--ticket" id="coAdd"></div>
+        <ul class="ticket__l ticket__l--sum">
+          <li><span>Subtotal</span><b id="tkSub">₱0</b></li>
+          <li id="tkFeeRow"><span>Delivery</span><b id="tkFee">₱49</b></li>
+        </ul>
+        <ul class="ticket__l ticket__l--disc" id="tkDisc" hidden></ul>
+        <p class="ticket__t"><span>Total</span><b id="tkT">₱0</b></p>
+        <p class="ticket__save" id="tkSave" hidden></p>
+        <div class="ambag" id="tkA" hidden>
+          <p class="ambag__h"><span>Ambagan</span><b id="tkE">₱0 each</b></p>
+          <ul class="ambag__p" id="tkP"></ul>
+        </div>
+      </div>
+      <button type="submit" form="coForm" class="btn btn--red" id="coGo"><svg><use href="#i-bag"/></svg><span id="coGoT">Place order</span></button>
+      <p class="pside__note" id="coErr" role="alert"></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

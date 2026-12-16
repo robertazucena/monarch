@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send an e-gift · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="egift">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="index.html#ask">Send joy</a></li><li aria-current="page">E-gift</li></ol>
+  <h1>Send joy <span>in a minute.</span></h1>
+  <p>Pick an amount and a card, add a note, and we send it by text or email. They use it at the counter or for delivery.</p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <div class="pgrid" id="egGrid">
+    <form class="pform" id="egForm" novalidate>
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-wallet"/></svg></span>Amount</legend>
+        <div class="chips chips--radio eg-amts" id="egAmts">
+          <label><input type="radio" name="amt" value="300"><span class="chip">₱300</span></label>
+          <label><input type="radio" name="amt" value="500" checked><span class="chip">₱500</span></label>
+          <label><input type="radio" name="amt" value="1000"><span class="chip">₱1,000</span></label>
+          <label><input type="radio" name="amt" value="2000"><span class="chip">₱2,000</span></label>
+          <label><input type="radio" name="amt" value="other"><span class="chip">Other</span></label>
+        </div>
+        <label class="field" id="egOtherF" hidden style="margin-top:16px"><span>Amount, ₱100 to ₱5,000</span><input id="egOther" type="number" inputmode="numeric" min="100" max="5000" step="50" placeholder="750"></label>
+        <p class="eg-hint" id="egHint">Feeds about two: a Chickenjoy bucket meal with spaghetti and drinks.</p>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-gift"/></svg></span>Card</legend>
+        <div class="pkgs eg-designs">
+          <label class="pkg"><input type="radio" name="design" value="red" checked><span><i class="eg-sw eg-sw--red" aria-hidden="true"></i><strong>Classic red</strong><em>For anyone, any day</em></span></label>
+          <label class="pkg"><input type="radio" name="design" value="wrap"><span><i class="eg-sw eg-sw--wrap" aria-hidden="true"></i><strong>Gift wrap</strong><em>Birthdays and thank-yous</em></span></label>
+          <label class="pkg"><input type="radio" name="design" value="sun"><span><i class="eg-sw eg-sw--sun" aria-hidden="true"></i><strong>Sunny</strong><em>Good luck, get well, congrats</em></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-user"/></svg></span>For whom</legend>
+        <div class="field2 field2--even">
+          <label class="field"><span>Their name</span><input id="egTo" maxlength="22" required placeholder="Lola Nena" value="Lola Nena"></label>
+          <label class="field"><span>From</span><input id="egFrom" maxlength="22" required placeholder="Your name" autocomplete="given-name"></label>
+        </div>
+        <p class="field" style="margin:16px 0 8px"><span>Send it by</span></p>
+        <div class="mode" role="group" aria-label="Send by text or email" style="width:max-content;margin-bottom:16px">
+          <button type="button" class="mode__b is-on" data-mode="text" aria-pressed="true">Text</button>
+          <button type="button" class="mode__b" data-mode="email" aria-pressed="false">Email</button>
+        </div>
+        <label class="field" id="egTelF"><span>Their mobile</span><input id="egTel" type="tel" inputmode="tel" required placeholder="0917 123 4567"></label>
+        <label class="field" id="egMailF" hidden><span>Their email</span><input id="egMail" type="email" inputmode="email" required placeholder="name@email.com"></label>
+        <label class="field" style="margin-top:16px"><span>Note <output id="egMsgN" class="eg-count">0 / 120</output></span><textarea id="egMsg" maxlength="120" placeholder="Salamat sa lahat, Lola. Treat mo ’to."></textarea></label>
+        <div class="chips chips--sm eg-notes" id="egNotes" role="group" aria-label="Note ideas">
+          <button type="button" class="chip chip--sm">Happy birthday. Kain tayo.</button>
+          <button type="button" class="chip chip--sm">Salamat sa lahat.</button>
+          <button type="button" class="chip chip--sm">Pasalubong from afar.</button>
+          <button type="button" class="chip chip--sm">Congrats, you earned this.</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-cal"/></svg></span>When</legend>
+        <div class="mode" role="group" aria-label="Send now or on a date" style="width:max-content" id="egWhen">
+          <button type="button" class="mode__b is-on" data-mode="now" aria-pressed="true">Now</button>
+          <button type="button" class="mode__b" data-mode="later" aria-pressed="false">On a date</button>
+        </div>
+        <div class="field2 field2--even" id="egLaterF" hidden style="margin-top:16px">
+          <label class="field"><span>Date</span><input id="egDate" type="date"></label>
+          <label class="field"><span>At</span><select id="egTime"><option>7:00 am</option><option selected>9:00 am</option><option>12:00 nn</option><option>6:00 pm</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pcard">
+        <legend class="gstep__l"><span aria-hidden="true"><svg><use href="#i-tag"/></svg></span>Pay</legend>
+        <div class="pkgs">
+          <label class="pkg"><input type="radio" name="pay" value="GCash" checked><span><strong>GCash</strong><em>Approve in the app</em></span></label>
+          <label class="pkg"><input type="radio" name="pay" value="Maya"><span><strong>Maya</strong><em>Approve in the app</em></span></label>
+          <label class="pkg"><input type="radio" name="pay" value="Card"><span><strong>Card</strong><em>Visa, Mastercard</em></span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="pside">
+      <div class="eg-stage" id="egStage">
+        <div class="giftcard eg-card" id="egCard" data-design="red">
+          <img class="giftcard__logo" src="media/logo.svg" alt="">
+          <span class="giftcard__v" id="egV">₱500</span>
+          <p class="eg-card__msg" id="egCMsg" hidden></p>
+          <span class="giftcard__to"><span>Joy e-Gift</span><span>for <em id="egCTo">Lola Nena</em><span id="egCFrom"></span></span></span>
+        </div>
+      </div>
+      <div class="ticket ticket--live">
+        <p class="ticket__k">Summary</p>
+        <ul class="ticket__l" id="egL" style="margin-top:0;border-top:0;padding-top:0"></ul>
+        <p class="ticket__t"><span>You pay</span><b id="egTotal">₱500</b></p>
+        <p class="ticket__f">Sample terms: use it in parts, at any store or for delivery, for 12 months.</p>
+      </div>
+      <button type="submit" form="egForm" class="btn btn--red" id="egGo">Pay ₱500 and send<svg><use href="#i-arrow"/></svg></button>
+      <p class="pside__note" id="egErr" role="alert"></p>
+    </aside>
+  </div>
+
+  <div class="pgrid" id="egDone" hidden>
+    <div class="pcard done">
+      <span class="done__ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h2 id="edH">Gift sent. <span id="edRef">JG-000000</span></h2>
+      <p id="edP">Lola Nena gets a text with the gift.</p>
+      <ol class="route">
+        <li><span class="route__i"><svg><use href="#i-phone"/></svg></span><b id="edR1">A text with the gift</b><small id="edR1s">A code and a link to the card</small></li>
+        <li><span class="route__i"><svg><use href="#i-bag"/></svg></span><b>They use it</b><small>Show the code at the counter or apply it at checkout</small></li>
+        <li><span class="route__i"><svg><use href="#i-wallet"/></svg></span><b>Use it in parts</b><small>Whatever is left stays on the code</small></li>
+      </ol>
+      <div class="done__btns"><button type="button" class="btn btn--red" id="edCopy">Copy a message for them</button><a class="btn btn--line" href="egift.html">Send another</a></div>
+    </div>
+    <aside class="pside" id="edSide"></aside>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

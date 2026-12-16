@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your order · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="order">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Your order</li></ol>
+  <h1>Salamat, <span id="oName">ka-Joy</span>.</h1>
+  <p id="pheadP"><span id="oRef">Order #JB-204193</span> · <span id="oMode">Delivery to Makati City</span></p>
+</div></section>
+<section class="pbody"><div class="wrap">
+  <div class="pgrid">
+    <div class="pform">
+      <section class="pcard trackbig" aria-labelledby="trkH">
+        <h2 class="gstep__l" id="trkH"><span>1</span>Where it is now</h2>
+        <p class="trackbig__eta"><b id="oEta">28</b><span id="oEtaL">min to your door</span></p>
+        <ol class="track" id="oTrack">
+          <li><span></span>Received</li>
+          <li><span></span>Frying</li>
+          <li><span></span>On the way</li>
+          <li><span></span>At your door</li>
+        </ol>
+        <div class="trackmap" id="oMap">
+          <svg class="bigv__map" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="500" fill="#F3ECDF"/>
+              <g fill="#E9DFCC">
+                <rect x="20" y="20" width="150" height="110" rx="8"/><rect x="200" y="20" width="170" height="110" rx="8"/><rect x="400" y="20" width="180" height="110" rx="8"/>
+                <rect x="20" y="160" width="150" height="150" rx="8"/><rect x="400" y="160" width="180" height="150" rx="8"/>
+                <rect x="20" y="340" width="150" height="140" rx="8"/><rect x="200" y="340" width="170" height="140" rx="8"/><rect x="400" y="340" width="180" height="140" rx="8"/>
+              </g>
+              <rect x="200" y="160" width="170" height="150" rx="8" fill="#DCE6CF"/>
+              <path d="M0 145H600M0 325H600M185 0V500M385 0V500" stroke="#fff" stroke-width="22"/>
+              <path d="M90 145V325H385V420H520" fill="none" stroke="#DA001C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+              <circle cx="90" cy="145" r="16" fill="#DA001C"/><circle cx="90" cy="145" r="6" fill="#fff"/>
+              <circle cx="520" cy="420" r="16" fill="#FFC72C" stroke="#DA001C" stroke-width="4"/>
+            </svg>
+          <p class="bigv__pin bigv__pin--a" id="oFrom">Jollibee Ayala Triangle</p>
+          <p class="bigv__pin bigv__pin--b" id="oTo">You</p>
+        </div>
+        <div class="rider" id="oRider">
+          <span class="rider__av" aria-hidden="true">J</span>
+          <div><b>Rider Jomar</b><small>Motorcycle · NBX 4821</small></div>
+          <button type="button" class="btn btn--line btn--sm" data-t="Calling Jomar">Call</button>
+        </div>
+        <p class="demo">Concept demo: time runs faster here than on a real order.</p>
+      </section>
+
+      <section class="pcard" id="oSplit" hidden aria-labelledby="spH">
+        <h2 class="gstep__l" id="spH"><span>2</span>Ambagan</h2>
+        <div class="pot"><p><span><b id="oPaidN">1 of 5</b> paid</span><span id="oPaidV">₱0 of ₱0</span></p><i><b id="oPaidBar" style="width:20%"></b></i></div>
+        <ul class="people" id="oPeople"></ul>
+        <div class="done__btns" style="margin-top:16px">
+          <button type="button" class="btn btn--red btn--sm" id="oCopy">Copy the link for the group chat</button>
+          <a class="btn btn--line btn--sm" href="ambag.html">See what they see</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="pside pside--end" aria-label="Receipt">
+      <div class="ticket">
+        <span class="stamp" id="oStamp">Paid</span>
+        <p class="ticket__k" id="oK">Order #JB-204193</p>
+        <p class="ticket__h" id="oH">0 items</p>
+        <p class="ticket__m" id="oM">Paid with GCash</p>
+        <ul class="ticket__l" id="oL"></ul>
+        <ul class="ticket__l ticket__l--sum">
+          <li><span>Subtotal</span><b id="oSub">₱0</b></li>
+          <li id="oFeeRow"><span>Delivery</span><b id="oFee">₱49</b></li>
+        </ul>
+        <ul class="ticket__l ticket__l--disc" id="oDisc" hidden></ul>
+        <p class="ticket__t"><span>Total</span><b id="oT">₱0</b></p>
+      </div>
+      <a class="btn btn--line" href="index.html#menu">Order something else</a>
+    </aside>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

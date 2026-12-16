@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-season="everyday">
+<head>
+<meta charset="utf-8">
+<script src="frame-top.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu · Jollibee (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DA001C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="seasons.js"></script>
+</head>
+<body data-page="menu">
+<main id="main">
+<section class="phead"><div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Menu</li></ol>
+  <h1>The menu, <span>with prices.</span></h1>
+  <p id="pheadP">80 dishes from breakfast to merienda. Search by name, narrow it with a filter, or jump to a category.</p>
+</div></section>
+<section class="mpage"><div class="wrap mlay">
+  <aside class="mside" id="mside" aria-label="Find a dish">
+    <div class="mfind">
+      <label class="msearch">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="mq" type="search" placeholder="Search the menu" autocomplete="off" aria-label="Search the menu" aria-describedby="mstatus">
+        <kbd class="msearch__k" aria-hidden="true">/</kbd>
+        <button type="button" class="msearch__x" id="mqx" aria-label="Clear search" hidden><svg><use href="#i-x"/></svg></button>
+      </label>
+      <button type="button" class="mfbtn" id="mfbtn" aria-expanded="false" aria-controls="mfilt">Filters<span id="mfn" hidden></span></button>
+    </div>
+    <div class="mfilt" id="mfilt" role="group" aria-label="Filters">
+      <p class="mside__l">Filter</p>
+      <button type="button" class="mf" data-f="cheap" aria-pressed="false"><span class="mf__box"><svg><use href="#i-check"/></svg></span>Under ₱100</button>
+      <button type="button" class="mf" data-f="spicy" aria-pressed="false"><span class="mf__box"><svg><use href="#i-check"/></svg></span>Comes in spicy</button>
+      <button type="button" class="mf" data-f="share" aria-pressed="false"><span class="mf__box"><svg><use href="#i-check"/></svg></span>For sharing</button>
+      <button type="button" class="mf" data-f="deal" aria-pressed="false"><span class="mf__box"><svg><use href="#i-check"/></svg></span>On promo</button>
+    </div>
+    <p class="mside__l mside__l--cats">Categories</p>
+    <nav class="mcats" id="mtabs" aria-label="Menu categories"></nav>
+  </aside>
+  <div class="mmain">
+    <div class="mstatus"><p id="mstatus" aria-live="polite"></p><button type="button" class="mreset" id="mreset" hidden>Clear all</button></div>
+    <div id="msecs"></div>
+    <div class="mempty" id="mnone" hidden>
+      <h2>Nothing on the menu matches that</h2>
+      <p>Try one of these, or clear your search and filters.</p>
+      <div class="mempty__s" id="msugg"></div>
+      <button type="button" class="btn btn--red" id="mreset2">Show the whole menu</button>
+    </div>
+    <p class="fine">Prices are sample figures for this concept. Product names and photos from jollibee.com.ph.</p>
+  </div>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

@@ -217,6 +217,22 @@
         ["Slot booking", "Facilities, today’s open slots and a clear checkout."],
         ["Community games", "Join open games like a basketball run tonight or a futsal league."],
         ["Profile", "Stats, achievements, activity, payment methods and notifications."]] },
+    jollibee: { name: "Jollibee", field: "Web design · Quick-service restaurant, Philippines", status: "Concept · 2026",
+      title: "From “gutom na ako” to food on the table: a menu with prices, an order for the whole barkada, and a store around the corner.",
+      caps: ["Art direction", "Web design", "13 pages, desktop and phone", "Prototype"],
+      pages: [["Home", "index.html"], ["Full menu", "menu.html"], ["Big Orders", "bigorder.html"], ["Find a store", "stores.html"], ["Kids party", "party.html"], ["About", "about.html"], ["Careers", "careers.html"]],
+      overview: "A concept redesign of jollibee.com.ph, written for the family that is hungry now and the one planning a celebration. Today the site is a set of hero banners with no prices, and Order now sends people to delivery apps. This concept makes it the shortest way to food on the table. The hero, Langhap-sarap, brings one favourite at a time, its colour following the dish as steam rises off it, and opens at Christmas on Jollibee’s own film. A group order works out each person’s share of the bill, the full menu lists 80 dishes with prices, the store finder shows what is open now, and kids parties, Big Orders and e-gifts each take a minute.",
+      story: ["The brand Filipinos grew up with has a website that shows banners but never a price, so ordering happens somewhere else.",
+        "Filipinos rarely eat Jollibee alone. The real question is <em>Ilan kayo?</em>: how many are eating, and who pays for what.",
+        "One site that goes from craving to a confirmed order, for one person or the whole table, in Jollibee’s own voice."],
+      steps: [["Research", "Read jollibee.com.ph and jollibeefoods.com end to end: the 14 menu sections, the store network, parties, Big Orders, careers and franchising, and the brand’s own lines and colours."],
+        ["Direction", "Jollibee red and sun yellow on light pages, Taglish copy, the bee used only as drawn, and official product photos cut out cleanly for every plate."],
+        ["Story", "Led with the food, then the table: Kain tayo. Ilan kayo? sets how many are eating, and the order, the split and the store follow from it."],
+        ["Build", "Hand-built 13 pages in HTML, CSS and JavaScript with one shared header, catalogue and bag, a preloader that carries between pages, and checks on desktop and phone."]],
+      built: [["Langhap-sarap hero", "One favourite at a time with Add to bag, opening at Christmas on Jollibee’s own film from the drive-thru scene."],
+        ["Group order and Ambagan", "Set how many are eating and a live ticket prints the set, the total and each person’s share for the group chat."],
+        ["Menu to checkout", "80 dishes with prices and versions on one card, promo codes, and the Senior Citizen and PWD discount worked out the Philippine way."],
+        ["Stores, parties and careers", "Open-now store cards with a day bar, a party planner with a live invitation, and a day at the store that walks through each role."]] },
     steady: { name: "Steady", field: "Product design · Health and wellness", status: "Shipped · 2026",
       title: "A calmer, smarter way to stay on top of your wellbeing.",
       caps: ["Product design", "Design system", "Prototypes"],
@@ -236,11 +252,11 @@
   };
   /* the four approach steps, Monarch's phases */
   /* the four screens under the prototype (indexes into pages; the prototype opens on page 0) */
-  const FOUR = { pelorus: [1, 2, 3, 5], "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4] };
+  const FOUR = { pelorus: [1, 2, 3, 5], "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4], jollibee: [1, 3, 4, 5] };
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
   const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
-  const BY = [["helion-energy", "cipher", "nowhere"], ["pelorus", "american-club", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["pelorus", "halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "capture", "howely", "steady", "nowhere"]];
+  const BY = [["helion-energy", "cipher", "nowhere"], ["pelorus", "american-club", "jollibee", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["pelorus", "halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "jollibee", "capture", "howely", "steady", "nowhere"]];
 
   const root = document.documentElement, work = document.getElementById("work");
   if (!work) return;
@@ -306,7 +322,7 @@
     </article>`;
   };
   /* the service page shows its projects as blocks; a block opens that project */
-  const CARD = { pelorus: ["pelorus-0", 0, "Pelorus freight website home page with a container ship under its bearing dial"], "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"] };
+  const CARD = { pelorus: ["pelorus-0", 0, "Pelorus freight website home page with a container ship under its bearing dial"], "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"], jollibee: ["jollibee-0", 0, "Jollibee home page with a Chickenjoy plate under the line Langhap-sarap"] };
   const cardHTML = (id, j) => {
     const d = S[id], c = CARD[id];
     const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`
