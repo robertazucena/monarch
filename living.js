@@ -33,10 +33,10 @@
       p.xy *= rot(-.5 + .22 * sin(T * .7) + .08 * sin(T * 1.9)); return p;
     } else if (id < 1.5) {                           /* Experience: the cursor, cut in thick glass */
       float r = pointer(a), t = pow(sin(clamp(b, .012, PI - .012)), .42); return vec3(cos(a) * r * t, sin(a) * r * t, .3 * pw(cos(b), .55) + .05 * sin(T * .9)) * 1.04;
-    } else if (id < 2.5) {                           /* Intelligence: a brain, two halves and their folds, slowly rippling */
-      vec3 d = s; float g = exp(-d.x * d.x / .007) * smoothstep(-.75, -.1, d.y + d.z * .3), side = abs(d.x);
-      vec3 w = vec3(side * 3.1, d.y * 3.2, d.z * 3.) + .55 * sin(vec3(d.y, d.z, side) * 5.2 + vec3(0., T * .25, 1.3)); float f = sin(w.x * 2.1 + 1.6 * sin(w.y * 1.3)) * cos(w.y * 1.7 + 1.2 * sin(w.z * 1.5)) + .6 * sin(w.z * 2.3 + w.x);
-      float r = 1.03 + .085 * tanh(f * 2.6) - .3 * g; vec3 p = d * r * vec3(1.16, .96, 1.05); p.y -= .1 * smoothstep(.2, -.9, d.y); p.x += sign(d.x) * .03; p.yz *= rot(-.42); return p * 1.04;
+    } else if (id < 2.5) {                           /* Intelligence: an orbit. A glass core, and a moon running round its tilted ring */
+      if (h > .5) { float t = v * 2. * PI, d = atan(sin(a - T * .55), cos(a - T * .55)), m = exp(-d * d / .07), w = .065 + .2 * m, r = 1.2 + w * cos(t);
+        vec3 p = vec3(r * cos(a), r * sin(a), w * sin(t)); p.yz *= rot(1.12); p.xy *= rot(-.38); return p; }
+      vec3 p = .64 * vec3(sin(vp) * cos(a), cos(vp), sin(vp) * sin(a)); p.xy *= rot(-.38); return p;
     } else if (id < 3.5) {                           /* Knowledge: an open book, its pages breathing */
       /* each page block: even steps along the page and round its edges, so the curve and the lines of text stay smooth */
       float u = fract(.46 - q.x), x, z, top = 0.;
@@ -65,7 +65,7 @@
     else { float f = (k - .95) / .05; r = .33 * sqrt(max(0., 1. - f * f)); y = -1.1 - .13 * f; }
     vec3 p = vec3(r * cos(a), y + .02, r * sin(a)) * 1.06; p.xy *= rot(.26 + .05 * sin(T * .8)); return p;
   }
-  float two(float id){ return id < .5 || (id > 2.5 && id < 3.5) || id > 5.5 ? 1. : 0.; }
+  float two(float id){ return id < .5 || (id > 1.5 && id < 3.5) || id > 5.5 ? 1. : 0.; }
   vec3 at(vec2 q){ vec3 p = M > .999 ? shape(B, q) : mix(shape(A, q), shape(B, q), M); float w = M > .999 ? 0. : sin(M * PI);   /* half way it goes soft, like something in a cocoon */
     vec3 c = p / max(length(p), .001); p = mix(p, c * 1.02, w * .72);
     p += c * .045 * .18 * sin(T * 1.3 + p.y * 3. + p.x * 2.);          /* only a breath: the forms have to read */
