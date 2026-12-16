@@ -233,7 +233,7 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .bf-nav button:disabled{cursor:progress}
 .bf-err{min-height:1.5em;margin:16px 0 0;font:400 14px/1.5 var(--sans);color:#b3261e}
 .bf-nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px}
-.bf-nav .btn,.bf-row .btn{height:52px;padding:0 24px 0 26px;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.bf-nav .btn,.bf-row .btn{height:52px;padding:0 40px 0 26px;font-size:15px;border:0;cursor:pointer;text-decoration:none}
 .bf-ghost{height:52px;padding:0 22px;border:1px solid var(--rule);border-radius:8px;background:none;font:500 15px/1 var(--sans);color:var(--fg);cursor:pointer;transition:border-color .25s ease}
 .bf-ghost:hover{border-color:rgba(17,17,17,.4)}
 .bf-nav .btn:focus-visible,.bf-row .btn:focus-visible,.bf-ghost:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
@@ -377,3 +377,4 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
   .st-home{grid-template-columns:1fr}
 }
 .st-now-ic{flex:none;width:16px;height:16px;color:var(--fg)}
+.bf-nav .btn + .bf-hint{margin-left:14px}  /* clears the arrow that crosses the button edge */

@@ -562,7 +562,7 @@ html.work-still body>:not(.work):not(.pre){visibility:hidden}
 .see{white-space:nowrap}
 /* phones: room for the arrow between Start a project and the menu button (the arrow is hidden below 375px) */
 @media (min-width:375px) and (max-width:900px){.bar .btn:has(> i){margin-right:12px}}
-/* Start a project: Monarch green with black text and a black arrow (the switched-off state on the contact page stays grey) */
-a.btn.dark[href="#contact"]:not([aria-current="page"]){color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
+/* Start a project and the brief form's Next / Skip / Send: Monarch green with black text and a black arrow (the switched-off state on the contact page stays grey) */
+a.btn.dark[href="#contact"]:not([aria-current="page"]),.btn.dark[data-bf-next]{color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(60,100,0,.18),0 16px 30px -14px rgba(70,110,0,.45)}
-a.btn.dark[href="#contact"]:not([aria-current="page"]) > i{background:#111}
+a.btn.dark[href="#contact"]:not([aria-current="page"]) > i,.btn.dark[data-bf-next] > i{background:#111}
