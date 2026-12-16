@@ -1857,3 +1857,5 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 .lh__vid{transition:opacity .6s var(--ease)}
 .lh.yt-wait .lh__vid{opacity:0}
 .lh.yt-wait.yt-fail .lh__vid{opacity:1}
+/* the film has captions printed in its bottom strip; enlarge it a little so they fall outside the hero */
+.lh__yt iframe{transform:scale(1.28);transform-origin:50% 40%}
