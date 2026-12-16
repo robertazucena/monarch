@@ -464,6 +464,23 @@
   /* =========================================================
      Kids party booking (prefilled from the home planner)
      ========================================================= */
+  /* phone: on the party and e-gift forms the steps come first and the summary last; a bar at the bottom
+     keeps the running total and the send button in reach until the summary itself is on screen */
+  (function () {
+    var cfg = { party: ['#paGrid', '#pTotal', '#paDone', 'Estimate', 'Review and send'], egift: ['#egGrid', '#egTotal', '#egDone', 'You pay', 'Review and pay'], franchise: ['#frGrid', null, '#frDone', '', 'Review and send'] }[page];
+    if (!cfg) return;
+    var grid = $(cfg[0]), side = grid && grid.querySelector('.pside'), tot = cfg[1] && $(cfg[1]); if (!side) return;
+    var bar = document.createElement('div'); bar.className = 'pbar';
+    if (!tot) bar.classList.add('pbar--solo');
+    bar.innerHTML = (tot ? '<p class="pbar__t" style="margin:0">' + cfg[3] + '<b></b></p>' : '') + '<button type="button" class="btn btn--red">' + cfg[4] + '<svg><use href="#i-arrow"/></svg></button>';
+    document.body.appendChild(bar);
+    if (tot) { var out = bar.querySelector('b'), sync = function () { out.textContent = tot.textContent; };
+      sync(); new MutationObserver(sync).observe(tot, { childList: true, characterData: true, subtree: true }); }
+    bar.querySelector('button').addEventListener('click', function () { side.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+    var hide = function () { var done = $(cfg[2]); bar.classList.toggle('is-hid', grid.hidden || side.getBoundingClientRect().top < innerHeight * .8 || !!(done && !done.hidden)); };
+    addEventListener('scroll', hide, { passive: true }); addEventListener('resize', hide); hide();
+  })();
+
   if (page === 'party') {
     var q = new URLSearchParams(location.search);
     if (q.get('kid')) $('#fKid').value = q.get('kid');
@@ -593,80 +610,49 @@
     ];
     var ALL = J.STORES.map(function (s) { return Object.assign({ reg: REG[s.area] || 'Luzon' }, s); }).concat(MORE.map(function (s) { return Object.assign({ reg: 'Luzon' }, s); }))
       .sort(function (a, b) { return a.km - b.km; });
-    var shr = new Date().getHours(), reg = 'all', fl = {}, pick = ALL[0].name;
+    var shr = new Date().getHours(), onlyOpen = false, pick = ALL[0].name;
     var sOpen = function (s) { return shr >= s.open[0] && shr < s.open[1]; };
     var is24 = function (s) { return s.open[1] - s.open[0] === 24; };
+    var openNow = function (s) { return is24(s) || sOpen(s); };
     var h12 = function (h) { return h === 0 || h === 24 ? '12 mn' : h === 12 ? '12 nn' : h > 12 ? h - 12 + ' pm' : h + ' am'; };
     var kmT = function (s) { return s.km < 10 ? s.km.toFixed(1) : Math.round(s.km).toLocaleString('en-PH'); };
-    var hours = function (s) { return is24(s) ? 'Open 24 hours' : sOpen(s) ? 'Open until ' + h12(s.open[1]) : 'Opens ' + h12(s.open[0]); };
+    var hours = function (s) { return is24(s) ? 'Open 24 hours' : sOpen(s) ? 'Open until ' + h12(s.open[1]) : 'Closed · opens ' + h12(s.open[0]); };
     var has = function (s, t) { return s.tags.indexOf(t) > -1; };
-    var TEST = { open: sOpen, drive: function (s) { return s.drive; }, '24h': is24, party: function (s) { return has(s, 'Party room'); }, del: function (s) { return has(s, 'Delivery') || s.km < 3; } };
-    /* a drawn street map of the area, different for every store (an illustration, not a real map) */
-    var mapArt = function (s) {
-      var h = 0; for (var i = 0; i < s.name.length; i++) h = (h * 31 + s.name.charCodeAt(i)) >>> 0;
-      var rnd = function () { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
-      var W = 520, H = 210, g = '', x, y;
-      var ox = -20 + rnd() * 30, oy = -10 + rnd() * 20, cw = 86 + rnd() * 14, ch = 62 + rnd() * 10;
-      for (y = oy; y < H; y += ch) for (x = ox; x < W; x += cw) {
-        var r = rnd();
-        g += '<rect x="' + (x + 8).toFixed(1) + '" y="' + (y + 8).toFixed(1) + '" width="' + (cw - 16).toFixed(1) + '" height="' + (ch - 16).toFixed(1) + '" rx="8" fill="' + (r < .12 ? '#DCEBC6' : r < .2 ? '#F7DCAA' : '#FBE7C2') + '"/>';
-      }
-      var ay = 40 + rnd() * 120, by = 40 + rnd() * 120;
-      var px = 300 + rnd() * 120, py = 70 + rnd() * 60, near = s.km < 30;
-      var route = near ? '<path class="scm__route" d="M70 186 C ' + (110 + rnd() * 60).toFixed(0) + ' ' + (120 + rnd() * 40).toFixed(0) + ', ' + (px - 120).toFixed(0) + ' ' + (py + 70).toFixed(0) + ', ' + px.toFixed(0) + ' ' + (py + 6).toFixed(0) + '"/><circle class="scm__you" cx="70" cy="186" r="7"/>' : '';
-      return '<svg class="scm" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="' + W + '" height="' + H + '" fill="#FFF3DA"/>' + g +
-        '<path d="M-10 ' + ay.toFixed(0) + ' L ' + (W + 10) + ' ' + by.toFixed(0) + '" stroke="#fff" stroke-width="16" fill="none"/>' +
-        '<path d="M' + (px - 40).toFixed(0) + ' -10 L ' + (px + 30).toFixed(0) + ' ' + (H + 10) + '" stroke="#fff" stroke-width="11" fill="none"/>' + route +
-        '<g transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ')"><circle class="scm__pulse" r="14"/><path d="M0 8 C -12 -4 -14 -10 -14 -16 A14 14 0 0 1 14 -16 C 14 -10 12 -4 0 8Z" fill="#DA001C"/><circle cx="0" cy="-16" r="5.5" fill="#fff"/></g></svg>';
+    var offers = function (s) {
+      return ['Dine-in', 'Takeout'].concat(has(s, 'Delivery') || s.km < 3 ? ['Delivery'] : [], s.drive ? ['Drive-thru'] : [], has(s, 'Party room') ? ['Party room'] : []).join(' · ');
     };
-    var pct = function (hr) { return (hr / 24 * 100).toFixed(2) + '%'; };
-    var card = function (s) {
-      var addr = s.name + ', ' + s.area, open = sOpen(s) || is24(s), now = new Date(), nowH = now.getHours() + now.getMinutes() / 60;
-      var svc = [['Dine-in', true, 'dine'], ['Takeout', true, 'bag'], ['Delivery', TEST.del(s), 'ride'], ['Drive-thru', s.drive, 'car'], ['Party room', has(s, 'Party room'), 'cake'], ['24 hours', is24(s), 'clock']];
-      var state = is24(s) ? ['Open 24 hours', 'every day'] : sOpen(s) ? ['Open now', 'until ' + h12(s.open[1])] : ['Closed now', 'opens ' + h12(s.open[0])];
-      $('#stCard').innerHTML =
-        '<div class="sc__map">' + mapArt(s) + '<span class="sc__km"><b>' + kmT(s) + '</b> km away</span><span class="sc__reg">' + s.reg + '</span></div>' +
-        '<div class="sc__body">' +
-          '<div><h2 class="sc__name">Jollibee ' + s.name + '</h2><p class="sc__addr"><svg><use href="#i-pin"/></svg>' + addr + '</p></div>' +
-          '<div class="sc__now' + (open ? ' is-open' : '') + '"><span class="sc__dot" aria-hidden="true"></span><b>' + state[0] + '</b><span>' + state[1] + '</span></div>' +
-          '<div class="sday" role="img" aria-label="Open ' + (is24(s) ? 'all day' : h12(s.open[0]) + ' to ' + h12(s.open[1])) + '"><div class="sday__track"><span class="sday__open" style="left:' + pct(s.open[0]) + ';width:' + pct(s.open[1] - s.open[0]) + '"></span><i class="sday__now' + (nowH < 2.5 ? ' at-s' : nowH > 21.5 ? ' at-e' : '') + '" style="left:' + pct(nowH) + '"><em>Now</em></i></div>' +
-            '<div class="sday__ticks"><span>12 am</span><span>6 am</span><span>12 nn</span><span>6 pm</span><span>12 mn</span></div></div>' +
-          '<ul class="sc__svc">' + svc.map(function (x) { return '<li class="' + (x[1] ? 'on' : 'off') + '"><svg><use href="#i-' + x[2] + '"/></svg><span>' + x[0] + '</span>' + (x[1] ? '' : '<small>Not here</small>') + '</li>'; }).join('') + '</ul>' +
-          '<div class="sc__acts"><a class="btn btn--red sc__go" href="menu.html" data-store="' + s.name + '">Order pickup here<svg><use href="#i-arrow"/></svg></a>' +
-            '<div class="sc__row"><button type="button" class="btn btn--line" data-t="Opening directions to Jollibee ' + s.name + '"><svg><use href="#i-pin"/></svg>Directions</button>' +
-            '<button type="button" class="btn btn--line" id="scCopy"><svg><use href="#i-copy"/></svg>Copy address</button>' +
-            (has(s, 'Party room') ? '<a class="btn btn--line" href="party.html"><svg><use href="#i-cake"/></svg>Book a party</a>' : '') + '</div></div>' +
-        '</div>';
-      $('#scCopy').addEventListener('click', function () { copy('Jollibee ' + addr, 'Address copied'); });
+    var more = function (s) {
+      return '<div class="sl__more" id="sm-' + ALL.indexOf(s) + '">' +
+        '<p class="sl__addr"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jollibee ' + s.name + ', ' + s.area + '</p>' +
+        '<dl class="sl__facts"><div><dt>Today</dt><dd>' + (is24(s) ? 'Open 24 hours' : h12(s.open[0]) + ' to ' + h12(s.open[1])) + '</dd></div><div><dt>Has</dt><dd>' + offers(s) + '</dd></div></dl>' +
+        '<div class="sl__acts"><a class="btn btn--red" href="menu.html" data-store="' + s.name + '">Order pickup<svg><use href="#i-arrow"/></svg></a>' +
+        '<button type="button" class="btn btn--line" data-t="Opening directions to Jollibee ' + s.name + '"><svg><use href="#i-pin"/></svg>Directions</button></div></div>';
     };
     var draw = function () {
-      var q = $('#stQ').value.trim().toLowerCase();
+      var qv = $('#stQ').value.trim(), q = qv.toLowerCase();
       var list = ALL.filter(function (s) {
-        if (reg !== 'all' && s.reg !== reg) return false;
         if (q && (s.name + ' ' + s.area + ' ' + s.reg).toLowerCase().indexOf(q) < 0) return false;
-        return Object.keys(fl).every(function (f) { return !fl[f] || TEST[f](s); });
+        return !onlyOpen || openNow(s);
       });
-      $('#stCount').innerHTML = list.length ? '<b>' + list.length + (list.length === 1 ? ' store' : ' stores') + '</b>' + (q ? ' for “' + $('#stQ').value.trim().replace(/</g, '&lt;') + '”' : '') + '<span>Nearest first</span>' : '';
-      $('#stList').innerHTML = list.length ? list.map(function (s, i) {
-        return '<li><button type="button" class="store st-row' + (s.name === pick ? ' is-on' : '') + '" data-s="' + s.name + '" aria-pressed="' + (s.name === pick) + '" style="animation-delay:' + Math.min(i, 8) * 30 + 'ms">' +
-          '<span class="store__km">' + kmT(s) + '<small>km</small></span><span class="st-row__b"><b>' + s.name + '</b><span class="store__meta"><span class="' + (sOpen(s) || is24(s) ? 'store__open' : 'store__shut') + '"><i class="st-dot"></i>' + hours(s) + '</span><span>' + s.area + '</span>' +
-          s.tags.filter(function (t) { return t !== '24 hours'; }).map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></span><svg class="st-row__go"><use href="#i-arrow"/></svg></button></li>';
-      }).join('') : '<li class="stores__none">No stores match. Try another city, or clear a filter.</li>';
-      var cur = list.filter(function (s) { return s.name === pick; })[0] || list[0];
-      if (cur) { pick = cur.name; card(cur); $$('#stList .st-row').forEach(function (r) { var on = r.dataset.s === pick; r.classList.toggle('is-on', on); r.setAttribute('aria-pressed', on); }); }
+      $('#stCount').innerHTML = list.length ? '<b>' + list.length + (list.length === 1 ? ' store' : ' stores') + '</b>' + (qv ? ' for “' + qv.replace(/</g, '&lt;') + '”' : ', nearest first') : '';
+      if (!list.some(function (s) { return s.name === pick; })) pick = list.length ? list[0].name : null;
+      $('#stList').innerHTML = list.length ? list.map(function (s) {
+        var on = s.name === pick;
+        return '<li class="sl__item' + (on ? ' is-on' : '') + '"><button type="button" class="sl__row" data-s="' + s.name + '" aria-expanded="' + on + '" aria-controls="sm-' + ALL.indexOf(s) + '">' +
+          '<span class="sl__km">' + kmT(s) + '<small>km</small></span>' +
+          '<span class="sl__b"><b>' + s.name + '</b><span class="sl__meta"><span class="' + (openNow(s) ? 'is-open' : 'is-shut') + '">' + hours(s) + '</span> · ' + s.area + '</span></span>' +
+          '<svg class="sl__chev" aria-hidden="true"><use href="#i-down"/></svg></button>' + (on ? more(s) : '') + '</li>';
+      }).join('') : '<li class="sl__none">No stores match. Try another city' + (onlyOpen ? ', or turn off Open now' : '') + '.</li>';
     };
     $('#stQ').addEventListener('input', draw);
-    modeSwitch($('#stReg'), function (m) { reg = m; draw(); });
-    $$('#stF .chip').forEach(function (b) { b.addEventListener('click', function () { fl[b.dataset.f] = !fl[b.dataset.f]; b.classList.toggle('is-on', fl[b.dataset.f]); b.setAttribute('aria-pressed', fl[b.dataset.f]); draw(); }); });
+    $('#stOpen').addEventListener('change', function () { onlyOpen = this.checked; draw(); });
     $('#stList').addEventListener('click', function (e) {
-      var r = e.target.closest('[data-s]'); if (!r) return;
-      pick = r.dataset.s; draw();
-      if (innerWidth < 900) scrollTo({ top: $('#stCard').getBoundingClientRect().top + scrollY - 88, behavior: 'smooth' });
+      var r = e.target.closest('.sl__row'); if (!r) return;
+      pick = r.dataset.s === pick ? null : r.dataset.s; draw();
+      var row = $('#stList .sl__row[data-s="' + r.dataset.s + '"]'); if (row) row.focus({ preventScroll: true });
     });
     $('#stLoc').addEventListener('click', function () {
-      $('#stQ').value = ''; reg = 'all'; fl = {}; pick = ALL[0].name;
-      $$('#stF .chip').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
-      $$('#stReg .mode__b').forEach(function (x) { var on = x.dataset.mode === 'all'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      $('#stQ').value = ''; onlyOpen = false; $('#stOpen').checked = false; pick = ALL[0].name;
       draw(); toast('Showing the stores nearest you');
     });
     var sq = new URLSearchParams(location.search).get('q'); if (sq) $('#stQ').value = sq;
@@ -676,15 +662,6 @@
   /* =========================================================
      Careers: a day at the store, then three steps to apply
      ========================================================= */
-  /* Locations on a phone: picking a store brings its card into view below the list */
-  if (page === 'stores') {
-    var stL = $('#stList');
-    if (stL) stL.addEventListener('click', function (e) {
-      if (!e.target.closest('li, button, a') || innerWidth > 900) return;
-      setTimeout(function () { var c = $('#stCard'); if (c) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 60);
-    });
-  }
-
   if (page === 'careers') {
     var ROLES = [
       { id: 'kitchen', t: '6:00', when: 'Before the doors open', name: 'Kitchen crew', icon: 'cake', img: 'media/p/cj.webp', cut: 1, what: 'Fires up the fryers and cooks Chickenjoy, spaghetti and pies to the Jollibee standard, on a timer.', shift: 'Full or part-time', open: 9 },
@@ -818,6 +795,17 @@
 
   /* ---------- privacy: the one thing this site keeps is the bag ---------- */
   if (page === 'privacy') {
+    /* the section links follow the reading position */
+    (function () {
+      var links = $$('.pv-toc a'), secs = links.map(function (l) { return $(l.getAttribute('href')); });
+      var spy = function () {
+        var at = 0; secs.forEach(function (x, i) { if (x && x.getBoundingClientRect().top < 160) at = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) at = secs.length - 1;
+        links.forEach(function (l, i) { l.classList.toggle('is-on', i === at); if (i === at) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        var on = links[at], toc = $('.pv-toc'); if (on && toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: toc.scrollLeft + on.getBoundingClientRect().left - toc.getBoundingClientRect().left - 16, behavior: 'auto' });
+      };
+      addEventListener('scroll', spy, { passive: true }); spy();
+    })();
     $('#pvClear').addEventListener('click', function () { J.bag.clear(); toast('Your bag is cleared from this browser'); var c = $('#bagCount'); if (c) c.textContent = '0'; });
   }
 
