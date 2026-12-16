@@ -39,12 +39,15 @@
       if (reduce || !/^https?:$/.test(location.protocol)) return;
       if (ytFrame) { ytCmd('seekTo', [YT_START, true]); ytCmd('playVideo'); return; }
       var box = $('#lhYt'); if (!box) return;
+      /* hold the family clip back so the first footage seen is the drive-thru; it only shows if YouTube never arrives */
+      lh.classList.add('yt-wait');
+      var ytFail = setTimeout(function () { if (!lh.classList.contains('yt-on')) lh.classList.add('yt-fail'); }, 9000);
       ytFrame = document.createElement('iframe');
       ytFrame.title = 'Buo ang saya ng Pasko with Jollibee';
       ytFrame.allow = 'autoplay; encrypted-media; picture-in-picture';
       ytFrame.setAttribute('tabindex', '-1');
       ytFrame.src = 'https://www.youtube.com/embed/' + YT_ID + '?autoplay=1&mute=1&controls=0&start=' + YT_START + '&loop=1&playlist=' + YT_ID + '&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      ytFrame.addEventListener('load', function () { setTimeout(function () { lh.classList.add('yt-on'); }, 1800); });
+      ytFrame.addEventListener('load', function () { setTimeout(function () { lh.classList.add('yt-on'); clearTimeout(ytFail); }, 1800); });
       box.appendChild(ytFrame);
     }
     function ytPause() { setTimeout(function () { if (!lh.classList.contains('is-xmas')) ytCmd('pauseVideo'); }, 800); }

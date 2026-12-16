@@ -1853,3 +1853,7 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 .foot__tip::after{content:"";position:absolute;right:13px;top:100%;border:7px solid transparent;border-top-color:#fff}
 .foot__info:hover .foot__tip,.foot__info:focus-visible .foot__tip,.foot__info.is-open .foot__tip{opacity:1;visibility:visible;transform:none;transition-delay:0s;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.foot__tip{transition:none}}
+/* while the Jollibee film loads, show only the green, the parols and the words; the family clip is a fallback */
+.lh__vid{transition:opacity .6s var(--ease)}
+.lh.yt-wait .lh__vid{opacity:0}
+.lh.yt-wait.yt-fail .lh__vid{opacity:1}
