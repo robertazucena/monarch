@@ -47,7 +47,7 @@
       ytFrame.allow = 'autoplay; encrypted-media; picture-in-picture';
       ytFrame.setAttribute('tabindex', '-1');
       ytFrame.src = 'https://www.youtube.com/embed/' + YT_ID + '?autoplay=1&mute=1&controls=0&start=' + YT_START + '&loop=1&playlist=' + YT_ID + '&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      ytFrame.addEventListener('load', function () { setTimeout(function () { lh.classList.add('yt-on'); clearTimeout(ytFail); }, 2400); });
+      ytFrame.addEventListener('load', function () { setTimeout(function () { lh.classList.add('yt-on'); clearTimeout(ytFail); }, matchMedia('(hover: none)').matches ? 4200 : 2400); });
       box.appendChild(ytFrame);
     }
     function ytPause() { setTimeout(function () { if (!lh.classList.contains('is-xmas')) ytCmd('pauseVideo'); }, 800); }

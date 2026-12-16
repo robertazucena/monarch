@@ -676,6 +676,15 @@
   /* =========================================================
      Careers: a day at the store, then three steps to apply
      ========================================================= */
+  /* Locations on a phone: picking a store brings its card into view below the list */
+  if (page === 'stores') {
+    var stL = $('#stList');
+    if (stL) stL.addEventListener('click', function (e) {
+      if (!e.target.closest('li, button, a') || innerWidth > 900) return;
+      setTimeout(function () { var c = $('#stCard'); if (c) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 60);
+    });
+  }
+
   if (page === 'careers') {
     var ROLES = [
       { id: 'kitchen', t: '6:00', when: 'Before the doors open', name: 'Kitchen crew', icon: 'cake', img: 'media/p/cj.webp', cut: 1, what: 'Fires up the fryers and cooks Chickenjoy, spaghetti and pies to the Jollibee standard, on a timer.', shift: 'Full or part-time', open: 9 },
