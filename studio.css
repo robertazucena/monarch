@@ -97,6 +97,7 @@
 .studio .tm blockquote p{margin:0;max-width:none;font:500 clamp(28px,3vw,50px)/1.18 var(--display);letter-spacing:-.035em;color:var(--fg);text-wrap:pretty}
 .tm blockquote p::before{content:"\201C"}
 .tm blockquote p::after{content:"\201D"}
+.tm blockquote p.tm-q::before,.tm blockquote p.tm-q::after{content:none}   /* the marks are part of the words (studio.js) */
 .tm-ctrl{display:flex;align-items:center;gap:16px}
 .tm-arrow{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.42);color:var(--fg);cursor:pointer;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);transition:background .3s ease,color .3s ease,scale .3s var(--ease)}
@@ -112,19 +113,20 @@
 /* the swap (.w is added by studio.js, --i its place in the voice) */
 .tm-live .tm-person,.tm-live .tm-slide{visibility:hidden;pointer-events:none;transition:visibility 0s .7s}
 .tm-live .is-on{visibility:visible;pointer-events:auto;transition:none}
-.tm-live .tm-person>*{opacity:0;filter:blur(8px);translate:0 -10px;transition:opacity .35s ease,filter .35s ease,translate .4s ease}
-.tm-live .tm-person.is-on>*{opacity:1;filter:blur(0);translate:0 0;transition:opacity .6s ease .15s,filter .7s ease .15s,translate .9s var(--ease) .15s}
-.tm-live .tm-person.is-on>:nth-child(2){transition-delay:.25s}
-.tm-live .tm-person.is-on>:nth-child(3){transition-delay:.35s}
-.tm-live .w{display:inline-block;opacity:0;filter:blur(10px);translate:0 -.35em;
-  transition:opacity .35s ease calc(var(--i) * 6ms),filter .35s ease calc(var(--i) * 6ms),translate .4s ease calc(var(--i) * 6ms)}
-.tm-live .tm-sig{opacity:0;filter:blur(8px);clip-path:inset(0 100% 0 0);transition:opacity .3s ease,filter .3s ease}
-.tm-live .tm-slide.is-on .tm-sig{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0);transition:opacity .5s ease 1.15s,filter .6s ease 1.15s,clip-path 1.1s cubic-bezier(.6,0,.2,1) 1.15s}
-.tm-live .tm-slide.is-on .w{opacity:1;filter:blur(0);translate:0 0;
-  transition:opacity .7s ease calc(.25s + var(--i) * 30ms),filter .8s ease calc(.25s + var(--i) * 30ms),translate 1s var(--ease) calc(.25s + var(--i) * 30ms)}
+/* the same reveal as the rest of the site (preload.js): each piece fades in and slides 16px from the left, one by one;
+   the leaving voice simply fades */
+.tm-live .tm-person>*{opacity:0;translate:-16px 0;transition:opacity .3s ease,translate 0s .3s}
+.tm-live .tm-person.is-on>*{opacity:1;translate:0 0;transition:opacity .6s cubic-bezier(.22,.7,.25,1) .15s,translate .6s cubic-bezier(.22,.7,.25,1) .15s}
+.tm-live .tm-person.is-on>:nth-child(2){transition-delay:.2s}
+.tm-live .tm-person.is-on>:nth-child(3){transition-delay:.25s}
+.tm-live .w{display:inline-block;opacity:0;translate:-16px 0;transition:opacity .3s ease,translate 0s .3s}
+.tm-live .tm-slide.is-on .w{opacity:1;translate:0 0;
+  transition:opacity .6s cubic-bezier(.22,.7,.25,1) calc(.25s + var(--i) * 30ms),translate .6s cubic-bezier(.22,.7,.25,1) calc(.25s + var(--i) * 30ms)}
+.tm-live .tm-sig{opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s ease,clip-path 0s .3s}
+.tm-live .tm-slide.is-on .tm-sig{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .5s ease 1.15s,clip-path 1.1s cubic-bezier(.6,0,.2,1) 1.15s}
 html:not(.js) .tm-person+.tm-person,html:not(.js) .tm-slide+.tm-slide{grid-area:auto;margin-top:48px}
 html:not(.js) .tm-ctrl{display:none}
-@media (prefers-reduced-motion:reduce){.tm-live .w,.tm-live .tm-slide.is-on .w,.tm-live .tm-person>*,.tm-live .tm-person.is-on>*,.tm-live .tm-sig,.tm-live .tm-slide.is-on .tm-sig{filter:none;translate:none;clip-path:none;transition:opacity .3s ease}}
+@media (prefers-reduced-motion:reduce){.tm-live .w,.tm-live .tm-slide.is-on .w,.tm-live .tm-person>*,.tm-live .tm-person.is-on>*,.tm-live .tm-sig,.tm-live .tm-slide.is-on .tm-sig{translate:none;clip-path:none;transition:opacity .3s ease}}
 
 /* working method: heading in the first two columns, the four moves one column each in the last four */
 .st-method{align-items:start}
@@ -271,17 +273,65 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 
 /* logistics: the four concepts as screenshot cards two per row (each opens its prototype), a quiet note that they are
    concepts, the six inclusions in the services grid, and the owners' questions as hairline disclosures */
-.lg-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,1.6vw,28px);margin:clamp(48px,7vh,80px) 0 0;padding:0;list-style:none}
+.lg-work{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,1.6vw,28px);margin:clamp(48px,7vh,80px) 0 0;padding:0;list-style:none}
 .lg-card{display:block;color:inherit;text-decoration:none}
 .lg-shot{display:block;overflow:hidden;margin-bottom:24px;border:1px solid rgba(255,255,255,.85);border-radius:calc(var(--radius) - 8px);background:rgba(255,255,255,.42);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
-.lg-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:scale .9s var(--ease)}
-.lg-card:hover .lg-shot img,.lg-card:focus-visible .lg-shot img{scale:1.03}
+.lg-shot .lg-ph{display:block;object-fit:cover}
 .lg-card:focus-visible{outline:1.5px solid var(--fg);outline-offset:8px;border-radius:calc(var(--radius) - 4px)}
 .lg-card>small{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
 .lg-card>small span{color:var(--muted);letter-spacing:.06em}
 .studio .lg-card p{max-width:32em}
 .lg-card small span{transition:color .3s ease}
 .lg-card:hover small span{color:var(--fg)}
+/* the mix: wide (4 of 6 columns, 16:10) and tall (2 columns, 4:5) come out the same height, so each row lines up */
+.lg-wide{grid-column:span 4}
+.lg-tall{grid-column:span 2}
+.lg-shot{position:relative;isolation:isolate}
+.lg-tall .lg-shot{aspect-ratio:4/5}
+.lg-shot .lg-ph{width:100%;height:100%;aspect-ratio:auto;transition:scale 1.6s var(--ease)}
+.lg-card:hover .lg-shot .lg-ph,.lg-card:focus-visible .lg-shot .lg-ph{scale:1.06}
+.lg-tall:nth-child(3) .lg-ph{transform-origin:50% 20%}            /* Pelorus: up towards the crane */
+/* the mark on a glass chip, top left */
+.lg-chip{position:absolute;z-index:3;top:16px;left:16px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 8px 24px -12px rgba(0,0,0,.4);
+  font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--fg);transition:translate .6s var(--ease)}
+.lg-chip img{display:block;width:22px;height:22px;border-radius:6px}
+.lg-card:hover .lg-chip{translate:4px 0}
+/* Halyard: its home page, filling the card */
+.lg-ui{aspect-ratio:16/10}
+.lg-ui .lg-ph{object-position:top;transform-origin:50% 0}
+/* Sentron: the product itself, a console window on a soft teal mesh, cycling its screens while in view (studio.js) */
+.lg-dash{background:linear-gradient(140deg,#dff3f5 0%,#f4f8f9 45%,#c9e9ee 100%);aspect-ratio:16/10}
+.lg-win{position:absolute;left:9%;right:9%;top:17%;bottom:-6%;overflow:hidden;border-radius:12px;background:#fff;
+  box-shadow:0 30px 60px -30px rgba(16,24,29,.45),0 0 0 1px rgba(16,24,29,.08);transition:translate 1s var(--ease)}
+.lg-win>i{display:block;height:22px;border-bottom:1px solid rgba(16,24,29,.08);background:radial-gradient(circle at 12px 11px,#d5dcdf 3px,transparent 3.5px),radial-gradient(circle at 24px 11px,#d5dcdf 3px,transparent 3.5px),radial-gradient(circle at 36px 11px,#d5dcdf 3px,transparent 3.5px) #fbfcfc}
+.lg-win img{position:absolute;left:0;top:22px;width:100%;height:auto;opacity:0;scale:1.02;transition:opacity .9s ease,scale 1.4s var(--ease)}
+.lg-win img.on{opacity:1;scale:1}
+.lg-card:hover .lg-win,.lg-card:focus-visible .lg-win{translate:0 -4%}
+.js .lg-work>li:not(.in) .lg-win{translate:0 14%}
+.js .lg-work>li.in .lg-win{transition:translate 1.4s var(--ease) var(--d,0s)}
+.js .lg-work>li.in .lg-card:hover .lg-win{transition:translate 1s var(--ease)}
+/* Howely: one big animated mark. The pillars rise, the parcel drops in between them; on hover it slides out through one
+   side and back in through the other */
+.lg-logo{display:grid;place-items:center;align-content:center;gap:22px;padding:24px;background:#0e0f11}
+.lg-logo svg{width:46%;overflow:visible}
+.lg-logo .lg-p1,.lg-logo .lg-p2{fill:#eeece6;transform-box:fill-box;transform-origin:50% 100%;transition:scale 1s cubic-bezier(.65,0,.25,1)}
+.lg-logo .lg-box{fill:#ff4f17;transform-box:fill-box;transform-origin:50% 50%;transition:translate 1s cubic-bezier(.34,1.4,.5,1),opacity .4s ease}
+.lg-logo b{font:600 clamp(18px,1.6vw,24px)/1 var(--sans);letter-spacing:-.02em;color:#eeece6;transition:opacity .8s ease,translate .8s var(--ease)}
+.js .lg-work>li:not(.in) .lg-logo :is(.lg-p1,.lg-p2){scale:1 0}
+.js .lg-work>li:not(.in) .lg-logo .lg-box{translate:0 -30px;opacity:0}
+.js .lg-work>li:not(.in) .lg-logo b{opacity:0;translate:-16px 0}
+.js .lg-work>li.in .lg-logo .lg-p1{transition-delay:calc(var(--d,0s) + .1s)}
+.js .lg-work>li.in .lg-logo .lg-p2{transition-delay:calc(var(--d,0s) + .18s)}
+.js .lg-work>li.in .lg-logo .lg-box{transition-delay:calc(var(--d,0s) + .6s),calc(var(--d,0s) + .6s)}
+.js .lg-work>li.in .lg-logo b{transition-delay:calc(var(--d,0s) + .85s),calc(var(--d,0s) + .85s)}
+.lg-card:hover .lg-logo .lg-box{animation:lg-pass 1.3s cubic-bezier(.65,0,.35,1)}
+@keyframes lg-pass{0%{translate:0 0}45%{translate:40px 0;opacity:0}46%{translate:-40px 0;opacity:0}100%{translate:0 0;opacity:1}}
+/* on its turn in the reveal (preload.js adds .in, with its delay in --d) the photo settles from a slight zoom */
+.js .lg-work>li:not(.in) .lg-ph{scale:1.14}
+.js .lg-work>li.in .lg-ph{transition:scale 1.8s var(--ease) var(--d,0s)}
+.js .lg-work>li.in .lg-card:hover .lg-ph{transition:scale 1.6s var(--ease)}
+@media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-chip,.lg-win,.lg-win img,.lg-logo *{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) :is(.lg-win,.lg-logo *){translate:none!important;scale:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.lg-card:hover .lg-chip{translate:none}}
 .studio .lg-note{grid-column:1/5;margin:clamp(40px,6vh,64px) 0 0;font:400 14px/1.55 var(--sans);color:var(--muted)}
 .lg-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,1.6vw,28px);align-items:start}
 .lg-faq details{border-top:1px solid var(--rule)}
@@ -292,7 +342,7 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .lg-faq summary:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:6px}
 .lg-faq details p{margin:0;padding:0 48px 26px 0;font:400 16px/1.55 var(--sans);color:#3d3d3d;max-width:34em}
 .st-foot a{color:inherit}
-@media (max-width:900px){.lg-work,.lg-faq{grid-template-columns:1fr}.studio .lg-note{grid-column:1/-1}}
+@media (max-width:900px){.lg-work,.lg-faq{grid-template-columns:1fr}.lg-wide,.lg-tall{grid-column:1/-1}.lg-tall .lg-shot{aspect-ratio:1}.studio .lg-note{grid-column:1/-1}}
 
 /* reveal (preload.js): the pieces waiting for their turn; the hairlines of a block show with its first piece */
 .wd{display:inline-block}

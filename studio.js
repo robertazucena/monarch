@@ -44,6 +44,14 @@
     const tick = () => { const v = fmt.format(new Date()); clocks.forEach(c => { c.textContent = v; }); };
     tick(); setInterval(tick, 15000);
   }
+  /* logistics work: Sentron's console turns through its screens every 3.2s while it is on screen */
+  document.querySelectorAll("[data-lg-dash]").forEach(box => {
+    const shots = [...box.querySelectorAll(".lg-win img")];
+    if (shots.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    let k = 0, t = 0;
+    const turn = () => { shots[k].classList.remove("on"); k = (k + 1) % shots.length; shots[k].classList.add("on"); };
+    new IntersectionObserver(es => es.forEach(e => { clearInterval(t); if (e.isIntersecting) t = setInterval(turn, 3200); })).observe(box);
+  });
   /* testimonials: split each voice into words, then the arrows (or the arrow keys inside the rotator) turn the
      voice and the person together */
   document.querySelectorAll("[data-tm]").forEach(tm => {
@@ -62,7 +70,11 @@
           ch.replaceWith(frag);
         } else if (ch.nodeType === 1) walk(ch);
       });
-      walk(sl.querySelector("p"));
+      const q = sl.querySelector("p");
+      walk(q);
+      /* the quotation marks travel with the first and last words, so they arrive with the voice instead of waiting on screen */
+      const ws = q.querySelectorAll(".w");
+      if (ws.length) { ws[0].textContent = "\u201C" + ws[0].textContent; ws[ws.length - 1].textContent += "\u201D"; q.classList.add("tm-q"); }
     });
     tm.classList.add("tm-live");
     let i = 0;
