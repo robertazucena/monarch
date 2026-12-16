@@ -1863,3 +1863,45 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 .foot__p + .foot__info{margin:10px 0 0 -9px}
 .foot__p + .foot__info .foot__tip{right:auto;left:0}
 .foot__p + .foot__info .foot__tip::after{right:auto;left:13px}
+
+/* ---------- phone and tablet menu ---------- */
+.menubtn{display:none;place-items:center;align-content:center;gap:4px;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-ctl);background:rgba(255,255,255,.16);color:#fff;cursor:pointer;transition:background-color var(--t) var(--ease)}
+.menubtn:hover{background:rgba(255,255,255,.26)}
+.menubtn i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s var(--ease),opacity .2s var(--ease)}
+.menubtn[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menubtn[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menubtn[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.pnav{position:absolute;left:0;right:0;top:100%;z-index:39;padding:8px 20px 20px;background:#fff;box-shadow:0 24px 40px -16px rgba(70,0,10,.35);opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.pnav.is-open{opacity:1;transform:none}
+.pnav nav{display:flex;flex-direction:column}
+.pnav nav a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #F0E6E6;color:var(--ink);font:600 18px/1.2 var(--head);text-decoration:none}
+.pnav nav a svg{width:18px;height:18px;color:var(--accent)}
+.pnav nav a[aria-current="page"]{color:var(--accent)}
+.pnav__cta{width:100%;max-width:none;margin-top:16px;justify-content:center}
+@media (max-width:1100px){.menubtn{display:grid}.bar__end{gap:8px}}
+@media (max-width:1100px) and (min-width:641px){.pnav{left:auto;right:20px;width:340px;border-radius:0 0 16px 16px}}
+@media (prefers-reduced-motion:reduce){.pnav,.menubtn i{transition:none}}
+
+/* phone: the film shows through (tint only behind the words) and is zoomed less */
+@media (max-width:900px){
+  .lh__tint{background:linear-gradient(180deg,rgba(8,40,24,.45) 0%,rgba(8,40,24,.1) 30%,rgba(8,40,24,.1) 48%,rgba(6,30,18,.78) 78%,rgba(6,30,18,.9) 100%)}
+  .lh__yt iframe{transform:scale(1.12);transform-origin:50% 45%}
+}
+
+/* phone: "May iba pa po?" tabs sit in a 2 x 2 grid, so all four and the selected one are always in view */
+@media (max-width:900px){
+  .ask__list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;overflow:visible}
+  .ask__row,.ask__row:last-child{width:100%;min-height:52px;padding:10px 12px;justify-content:flex-start}
+  .ask__t b{font-size:15px;line-height:1.2}
+}
+/* phone: "See the full menu" is a full-width button under Add to bag */
+@media (max-width:900px){
+  .lh__menu{display:flex;justify-content:center;width:100%;min-height:48px;margin-top:4px;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lh-ink) 45%,transparent);text-decoration:none;font-size:15px}
+  .lh__menu:hover{background:color-mix(in srgb,var(--lh-ink) 8%,transparent)}
+}
+/* phone: the rider line and the button stack, so the name reads on one line and the button gets the full width */
+@media (max-width:900px){
+  .scene__ft{flex-direction:column;align-items:stretch;gap:12px}
+  .scene__ft .rider span{white-space:nowrap}
+  .scene__ft #reorder{width:100%;max-width:none;justify-content:center;white-space:nowrap}
+}

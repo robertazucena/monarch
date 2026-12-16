@@ -229,7 +229,32 @@
     var b = $('.bar');
     addEventListener('scroll', function () { b.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chrome); else chrome();
+  /* phone and tablet menu: the nav hides at 1100px and below, so a button opens it as a panel */
+  function phoneMenu() {
+    var bar = document.querySelector('.bar'), nav = bar && bar.querySelector('.nav'), end = bar && bar.querySelector('.bar__end');
+    if (!nav || !end || bar.querySelector('.menubtn')) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a')).map(function (a) {
+      return '<a href="' + a.getAttribute('href') + '"' + (a.getAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + a.textContent + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+    }).join('');
+    end.insertAdjacentHTML('beforeend', '<button type="button" class="menubtn" aria-expanded="false" aria-controls="phoneNav" aria-label="Menu"><i></i><i></i><i></i></button>');
+    bar.insertAdjacentHTML('beforeend', '<div class="pnav" id="phoneNav" hidden><nav aria-label="Main">' + links + '</nav><a class="btn btn--red pnav__cta" href="menu.html">Order now<svg><use href="#i-arrow"/></svg></a></div>');
+    var btn = bar.querySelector('.menubtn'), panel = bar.querySelector('.pnav');
+    function set(open) {
+      btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      if (open) { var cur = nav.querySelector('a[aria-current]'), h = cur && cur.getAttribute('href');
+        Array.prototype.forEach.call(panel.querySelectorAll('nav a'), function (x) { if (h && x.getAttribute('href') === h) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); }
+      if (open) { panel.hidden = false; requestAnimationFrame(function () { panel.classList.add('is-open'); }); }
+      else { panel.classList.remove('is-open'); setTimeout(function () { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 260); }
+      document.documentElement.classList.toggle('pnav-open', open);
+    }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (btn.getAttribute('aria-expanded') === 'true' && !bar.contains(e.target)) set(false); });
+    addEventListener('resize', function () { if (innerWidth > 1100) set(false); });
+  }
+  function dress() { chrome(); phoneMenu(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dress); else dress();
 
   /* ---------- the nav marks where you are ---------- */
   function navNow() {
