@@ -775,4 +775,8 @@
      the loader panel just wipes off it (html.direct, set by preload.js, holds the opening transitions back) */
   const m = location.hash.match(/^#work-(\w+)/), dk = m ? SV.findIndex(s => s.name.toLowerCase() === m[1]) : -1;
   if (dk >= 0) { if (window.MLHero) MLHero.jump(dk); open(dk); }
+
+  /* the Home button's M-to-doorway morph on phones runs on SVG animate, which CSS cannot hold still: stop it here for reduced motion */
+  const mo = document.querySelector(".work-home .wh-mo");
+  if (mo && matchMedia("(prefers-reduced-motion: reduce)").matches) { mo.pauseAnimations(); mo.setCurrentTime(0); }
 })();

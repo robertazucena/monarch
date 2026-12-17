@@ -321,6 +321,16 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work-home:hover svg{transform:translateY(-2px)}
 .work-back:hover svg{transform:translate(-2px,2px)}
 @media (prefers-reduced-motion:reduce){.work-home svg,.work-back svg{transition:none}}
+/* phones (2026-12-18): Home loses its white square and shows the Monarch M, which morphs into an arched doorway and
+   back every few seconds (the SVG's own animate: both shapes are drawn from the same points). It is filled with the
+   home page mark's moving mesh, in the open service's colours (--t1..5, work.js) */
+.work-home .wh-mo{display:none}
+@media (max-width:900px){
+  .work-home{border:0;background:none;-webkit-tap-highlight-color:transparent;--m0:var(--t1);--m1:var(--t2);--m2:var(--t3);--m3:var(--t4);--m4:var(--t5)}
+  .work-home:hover{background:none}
+  .work-home .wh-h{display:none}
+  .work-home .wh-mo{display:block;width:26.5px;height:22px;stroke:none}
+}
 /* the service page's right side: a two-line hint about the case studies below */
 .work-hint{display:flex;align-items:center;gap:12px;margin:0;max-width:300px;font:400 13px/1.45 var(--sans);color:#5c5c5c;text-align:right}
 .work-hint b{display:block;font-weight:inherit}   /* two lines: Discover selected projects / through working experiences */
