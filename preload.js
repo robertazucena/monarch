@@ -263,6 +263,27 @@
   addEventListener("pageshow", toTop);
   addEventListener("load", () => requestAnimationFrame(toTop));
   document.addEventListener("ml:view", () => window.scrollTo(0, 0));
+  /* the nav pill: one glass pill behind the links (desktop). It sits on the current page's link and slides to whichever
+     link the pointer is over, then back when the pointer leaves the bar's links. */
+  (() => {
+    const nav = document.querySelector(".nav"); if (!nav) return;
+    const pill = document.createElement("span"); pill.className = "nav-pill is-still"; pill.setAttribute("aria-hidden", "true");
+    nav.prepend(pill); nav.classList.add("has-pill");
+    const links = [...nav.querySelectorAll(":scope > a")];
+    let lit = null;
+    const to = a => {
+      if (!a) { pill.style.opacity = "0"; return; }
+      pill.style.opacity = "1";
+      pill.style.setProperty("--px", a.offsetLeft + "px"); pill.style.setProperty("--pw", a.offsetWidth + "px");
+      if (lit && lit !== a) lit.classList.remove("is-lit"); lit = a; a.classList.add("is-lit");
+    };
+    const home = () => to(nav.querySelector(':scope > a[aria-current="page"]'));
+    links.forEach(a => { a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") to(a); }); a.addEventListener("focus", () => to(a)); a.addEventListener("blur", home); });
+    nav.addEventListener("pointerleave", home);
+    document.addEventListener("ml:view", () => requestAnimationFrame(home));
+    const settle = () => { pill.classList.add("is-still"); home(); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove("is-still"))); };
+    settle(); addEventListener("resize", settle); if (document.fonts) document.fonts.ready.then(settle);
+  })();
   setView(viewOf(location.hash));
   window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 
