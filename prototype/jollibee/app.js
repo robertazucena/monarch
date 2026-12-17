@@ -573,6 +573,20 @@
     b.addEventListener('keydown', function (e) { if (e.key === 'Escape') b.classList.remove('is-open'); });
   })();
 
+  /* ---------- hero parallax: the film, the headline and the dish move at their own speeds as the page scrolls ---------- */
+  (function () {
+    var lh = $('#heroLh'); if (!lh || lh.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var on = true, ticking = false;
+    var set = function () {
+      ticking = false; if (!on) return;
+      var s = Math.max(0, Math.min(-lh.getBoundingClientRect().top, lh.offsetHeight));
+      lh.style.setProperty('--px', s.toFixed(1));
+    };
+    var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on) ask(); }).observe(lh);
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); set();
+  })();
+
   /* ---------- chrome ---------- */
   var bar = $('.bar');
   addEventListener('scroll', function () { bar.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true });

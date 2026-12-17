@@ -2125,3 +2125,11 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 /* Locations: desktop keeps the list-and-card layout; the simple list is for phones only */
 .sl-phone{display:none}
 @media (max-width:900px){.st-desk{display:none}.sl-phone{display:block}}
+
+/* home hero parallax: --px is how far the hero has scrolled; the film drifts slowest, the headline sinks behind the dish, the dish rises */
+.lh__xmas{translate:0 calc(var(--px,0) * .4px)}
+.lh__h,.lh__k{translate:0 calc(var(--px,0) * .28px)}
+.lh__steam{translate:0 calc(var(--px,0) * .12px)}
+.lh__plate{translate:0 calc(var(--px,0) * -.1px)}
+.lh__h{opacity:calc(1 - var(--px,0) / 900)}
+@media (prefers-reduced-motion:reduce){.lh__xmas,.lh__h,.lh__k,.lh__steam,.lh__plate{translate:none}.lh__h{opacity:1}}
