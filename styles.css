@@ -56,7 +56,7 @@ ol{padding:0;list-style:none}
 .nav a[aria-current="page"]{color:var(--fg);border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35)}
 .nav a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .nav a:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
-.bar .btn{height:48px;padding:0 22px 0 24px;font-size:15px;gap:12px}
+.bar .btn{height:48px;padding:0 34px 0 24px;font-size:15px;gap:12px}
 /* the bar's Start a project is a link to the contact page */
 .bar a.btn{color:#fff;text-decoration:none;cursor:pointer}
 .bar a.btn:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
@@ -150,7 +150,7 @@ ol{padding:0;list-style:none}
 .pre-core{z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s ease,transform .8s cubic-bezier(.76,0,.24,1)}
 .pre.done .pre-core{opacity:0;transform:translateY(-24px)}
 /* the mark: pale when empty, so it reads before anything has loaded, then filled with moving colour (preload.js) */
-.pre-wings{position:relative;width:112px;height:93px;overflow:hidden;background:#d6d7db;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pre-wings{position:relative;width:84px;height:70px;overflow:hidden;background:#d6d7db;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
 /* the mesh: four lights over a deep base, wandering; --fill (preload.js) carries it through the mark, left to right, with a soft edge */
 .pre-wings i,.pre-fly i,.mark-ink i{position:absolute;inset:0;background-color:var(--m0);background-repeat:no-repeat;background-size:150% 150%;background-image:
   radial-gradient(closest-side,var(--m4),transparent),radial-gradient(closest-side,var(--m3),transparent),radial-gradient(closest-side,var(--m2),transparent),radial-gradient(closest-side,var(--m1),transparent);
@@ -566,3 +566,42 @@ html.work-still body>:not(.work):not(.pre){visibility:hidden}
 a.btn.dark[href="#contact"]:not([aria-current="page"]),.btn.dark[data-bf-next]{color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(60,100,0,.18),0 16px 30px -14px rgba(70,110,0,.45)}
 a.btn.dark[href="#contact"]:not([aria-current="page"]) > i,.btn.dark[data-bf-next] > i{background:#111}
+/* on the contact page the bar's Start a project becomes Ask on WhatsApp: white glass, black text and arrow, fully clickable */
+html.v-contact .bar a.btn.dark[href="#contact"]{display:none}
+.bar a.btn.bar-wa{display:none;color:#111;background:linear-gradient(180deg,#fff 0%,#f6f6f6 100%);border:1px solid rgba(17,17,17,.08);
+  box-shadow:inset 0 1px 0 #fff,0 16px 30px -16px rgba(0,0,0,.35)}
+.bar a.btn.bar-wa > i{background:#111}
+html.v-contact .bar a.btn.bar-wa{display:inline-flex}
+/* Next project / Next service: the black circle keeps a thin green line arrow, centred */
+.w-next i{font-size:0;color:transparent}
+.w-next i::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:12px;margin:-6px 0 0 -14px;background:var(--lime);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* phones: Open live prototype drops its label, so the lone arrow sits centred in a square button instead of crossing the edge */
+@media (max-width:480px){
+  .work-live:has(> i){width:44px;padding:0;justify-content:center}
+  .work-live > i{right:auto;left:50%;margin-left:-11px;width:22px;height:10px;margin-top:-5px}
+  .work-live:hover > i{transform:translateX(2px)}
+}
+/* Next project / Next service: the circle sits in its own column, centred on the name beside it;
+   on hover only the arrow slides inside the circle, so nothing is pushed past the edge and cut off */
+.w-next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;row-gap:14px}
+.w-next small{grid-column:1/-1}
+.w-next span{grid-column:1}
+.w-next i{position:relative;right:auto;bottom:auto;grid-column:2;align-self:center;transform:none}
+.w-next:hover i{transform:none}
+.w-next i::after{transition:transform .5s var(--ease)}
+.w-next:hover i::after{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.w-next i::after{transition:none}}
+/* What we built: a small black circle with a Monarch green check marks each item, in place of the left rule */
+.s-built li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;padding-left:0;border-left:0}
+.s-built li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:1px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 11.4l2.7 2.7L15.2 8.4' fill='none' stroke='%23c5ff5f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(180deg,#363636,#0b0b0b)}
+/* the sheet's top right: close first, Open live prototype on the far right */
+.work-end .work-x{order:-1}
+/* Back (Services / All projects): the same line arrow, pointing left across the button's left edge */
+.work-back{position:relative;overflow:visible;padding:0 20px 0 30px}
+.work-back > i{position:absolute;left:-12px;top:50%;width:28px;height:12px;margin-top:-6px;font-size:0;color:transparent;background:#111;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.work-back:hover i{transform:translateX(-4px)}
