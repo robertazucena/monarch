@@ -360,20 +360,14 @@
     if (dry) return markup;
     proj = id || null;
     inner.innerHTML = markup;
-    /* the top-left button: back to the services (closes the view), or, inside a project, back to its service */
-    /* "Open live prototype": in the top bar, just before the close button, on project pages only */
+    /* "Open live prototype" and Back (to the service's page) show on project pages only; the hint on service pages */
     $(".work-live", work).hidden = !id;
     if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
-    /* Home: on a service page it takes the left slot (Back would only do the same) and a hint sits on the right; on a
-       project page Back returns to the service and Home sits just before Open live prototype */
-    const home = $(".work-home", work), end = $(".work-end", work);
-    if (id) end.prepend(home); else $(".work-top", work).prepend(home);
-    home.classList.toggle("on-proj", !!id);
     $(".work-hint", work).hidden = !!id;
     const wb = $(".work-back", work);
     wb.hidden = !id;
-    wb.innerHTML = `<i aria-hidden="true">←</i> ${id ? "All " + s.name : "Services"}`;
-    wb.setAttribute("aria-label", id ? `All ${s.name} projects` : "Back to the services");
+    wb.setAttribute("aria-label", `All ${s.name} projects`);
+    wb.title = `All ${s.name} projects`;
     $$("[role=tab]", tabs).forEach(b => { const on = +b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     work.setAttribute("aria-label", s.name + " work");
     scroll.scrollTop = 0;
@@ -506,7 +500,7 @@
   count(0);
   document.addEventListener("ml:service", e => count(e.detail));
 
-  $(".work-back", work).addEventListener("click", () => { if (proj) toGrid(); else leave(); });
+  $(".work-back", work).addEventListener("click", () => { if (proj) toGrid(); });
   $(".work-x", work).addEventListener("click", leave);
   tabs.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) switchTo(+b.dataset.k); });
   tabs.addEventListener("keydown", e => {                    /* arrow keys move along the tabs */

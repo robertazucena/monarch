@@ -226,10 +226,6 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
 .work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-.work-back{justify-self:start;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
-.work-back:hover{background:#f1f1f0}
-.work-back i{font-style:normal;transition:transform .4s var(--ease)}
-.work-back:hover i{transform:translateX(-3px)}
 .work-tabs{display:flex;gap:2px;padding:4px;border-radius:8px;background:#efefee}
 .work-tabs button{height:36px;padding:0 16px;border:0;border-radius:8px;background:none;color:#5c5c5c;transition:background-color .35s ease,color .35s ease}
 .work-tabs button:hover{color:var(--fg)}
@@ -245,18 +241,17 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .work-live:active{translate:0 0}
 .work-live:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 @media (max-width:480px){.work-live span{display:none}.work-live{padding:0 7px}}
-/* Home (was the close button): a white pill with a line icon. On a service page it sits top left with an arched
-   doorway; on a project page it sits before Open live prototype with stacked project frames */
+/* Home (arched doorway, top left) and Back to the service (stacked project frames, before Open live prototype):
+   icon-only white rounded squares */
 .work-back[hidden],.work-hint[hidden]{display:none}
-.work-home{justify-self:start;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
-.work-home:hover{background:#f1f1f0}
-.work-home svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+.work-home{justify-self:start}
+.work-home,.work-back{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
+.work-home:hover,.work-back:hover{background:#f1f1f0}
+.work-home svg,.work-back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
 .work-home svg circle{fill:currentColor;stroke:none}
-.work-home .ic-proj,.work-home.on-proj .ic-door{display:none}
-.work-home.on-proj .ic-proj{display:block}
-.work-home:hover .ic-door{transform:translateY(-2px)}
-.work-home:hover .ic-proj{transform:translate(2px,-2px)}
-@media (prefers-reduced-motion:reduce){.work-home svg{transition:none}}
+.work-home:hover svg{transform:translateY(-2px)}
+.work-back:hover svg{transform:translate(-2px,2px)}
+@media (prefers-reduced-motion:reduce){.work-home svg,.work-back svg{transition:none}}
 /* the service page's right side: a two-line hint about the case studies below */
 .work-hint{display:flex;align-items:center;gap:12px;margin:0;max-width:300px;font:400 13px/1.45 var(--sans);color:#5c5c5c;text-align:right}
 .work-hint b{display:block;font-weight:inherit}   /* two lines: Discover selected projects / through working experiences */
@@ -613,11 +608,3 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .s-built li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;padding-left:0;border-left:0}
 .s-built li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:1px;border-radius:50%;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 11.4l2.7 2.7L15.2 8.4' fill='none' stroke='%23c5ff5f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(180deg,#363636,#0b0b0b)}
-/* the sheet's top right on a project page: Home first, Open live prototype on the far right */
-.work-end .work-x{order:-1}
-/* Back (Services / All projects): the same line arrow, pointing left across the button's left edge */
-.work-back{position:relative;overflow:visible;padding:0 20px 0 30px}
-.work-back > i{position:absolute;left:-12px;top:50%;width:28px;height:12px;margin-top:-6px;font-size:0;color:transparent;background:#111;pointer-events:none;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.work-back:hover i{transform:translateX(-4px)}

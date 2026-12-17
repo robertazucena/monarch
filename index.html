@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
 <script>/* the view from the hash (#studio, #capabilities, #logistics, #contact; anything else is #home), set before the first paint */
 (function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,logistics:1,contact:1}[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=38">
 <link rel="stylesheet" href="studio.css?v=22">
 <link rel="stylesheet" href="living.css?v=4">
 </head>
@@ -492,18 +492,20 @@
   <div class="work-bg" aria-hidden="true"><i></i><i></i></div>
   <div class="sheet">
     <div class="work-top">
-      <button class="work-back" type="button"><i aria-hidden="true">←</i> Services</button>
+      <!-- Home (arched doorway) always sits top left and leaves the work view. On a project page, Back (stacked project
+           frames) sits just before Open live prototype and returns to the service's page; on a service page a hint
+           takes its place -->
+      <button class="work-x work-home" type="button" aria-label="Back to the home page">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 17.5V9a5.5 5.5 0 0 1 11 0v8.5M2.5 17.5h15M8 17.5v-5.2a2 2 0 0 1 4 0v5.2"/><circle cx="10" cy="7.6" r=".9"/></svg>
+      </button>
       <div class="work-tabs" role="tablist" aria-label="Services"></div>
       <div class="work-end">
+        <button class="work-back" type="button" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="8.5" rx="1.6"/><path d="M4.5 5.5v6.9a1.6 1.6 0 0 0 1.6 1.6h8.4"/><path d="M2.5 8.5v6.9A1.6 1.6 0 0 0 4.1 17h8.4"/></svg>
+        </button>
         <a class="work-live" href="#" target="_blank" rel="noopener" hidden><span>Open live prototype</span><i aria-hidden="true">↗</i></a>
         <p class="work-hint"><span>Discover selected projects<b>through working experiences</b></span></p>
       </div>
-      <!-- Home: left on a service page, before Open live prototype on a project page (work.js moves it). Two icons:
-           an arched doorway for the service page, stacked project frames on a project page -->
-      <button class="work-x work-home" type="button" aria-label="Back to the home page">
-        <svg class="ic-door" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 17.5V9a5.5 5.5 0 0 1 11 0v8.5M2.5 17.5h15M8 17.5v-5.2a2 2 0 0 1 4 0v5.2"/><circle cx="10" cy="7.6" r=".9"/></svg>
-        <svg class="ic-proj" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="8.5" rx="1.6"/><path d="M4.5 5.5v6.9a1.6 1.6 0 0 0 1.6 1.6h8.4"/><path d="M2.5 8.5v6.9A1.6 1.6 0 0 0 4.1 17h8.4"/></svg>
-      </button>
     </div>
     <div class="work-scroll" tabindex="-1"><div class="work-in"></div></div>
   </div>
@@ -511,7 +513,7 @@
 <script src="preload.js?v=16" defer></script>
 <script src="hero.js?v=10" defer></script>
 <script src="living.js?v=9" defer></script>
-<script src="work.js?v=10" defer></script>
+<script src="work.js?v=11" defer></script>
 <script src="studio.js?v=11" defer></script>
 <script src="contact.js?v=6" defer></script>
 <script src="sound.js?v=10" defer></script>
