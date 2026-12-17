@@ -1,4 +1,4 @@
-/* Monarch Labs — the living hero (living.js): one word at a time, centred, filled with a moving mesh of colour; a glass form floats in front of it, bends
+/* Monarch — the living hero (living.js): one word at a time, centred, filled with a moving mesh of colour; a glass form floats in front of it, bends
    the letters and turns into a new shape for every service. The light behind takes a tint from that service's photo. */
 @property --c1{syntax:"<color>";inherits:true;initial-value:#cfd3da}
 @property --c2{syntax:"<color>";inherits:true;initial-value:#e3e0e6}

@@ -1,4 +1,4 @@
-/* Monarch Labs — the living form. One mesh, a shape per service: the vertex shader computes both the shape it is leaving
+/* Monarch — the living form. One mesh, a shape per service: the vertex shader computes both the shape it is leaving
    and the one it is becoming and blends them, so it always transforms and never swaps.
    The material is clear glass, drawn in three passes: (1) the words standing behind it are laid out in a
    texture from ready-made sprites, so nothing is redrawn or uploaded while things move; (2) the far side of the form, its

@@ -1,4 +1,4 @@
-# Monarch Labs — website
+# Monarch — website
 
 Static site, no build step. Open `index.html` in a browser or serve the folder.
 

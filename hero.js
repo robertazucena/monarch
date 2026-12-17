@@ -1,4 +1,4 @@
-/* Monarch Labs — service cycle.
+/* Monarch — service cycle.
    One service at a time. Every marker of "which one" moves together: the word reel (steps up a row; the
    neighbours above and below are faded by a mask), the description, the counter and the edge ticks. Inside the current word, its three photos take turns (every 2.4s), drifting slowly and crossfading gently. The h1's aria-label carries every service; the descriptions all stay in the DOM.
    Scrolling, swiping or the arrow / Page / space keys step through the services (down = next, up = back).

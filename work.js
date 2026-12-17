@@ -1,4 +1,4 @@
-/* Monarch Labs — the work behind each service.
+/* Monarch — the work behind each service.
    "See the work" (or the word itself) opens the service's projects the way every page change works here: the preloader's
    panel covers, the work view is drawn under it on the service's own colours, the panel lifts. Closing is the same way back,
    on whichever service was open. The tabs, or "Next service" at the end, switch category with a crossfade.

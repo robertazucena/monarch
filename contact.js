@@ -1,4 +1,4 @@
-/* Monarch Labs — contact: the brief, one question at a time (the Greed reservation console's approach). Next or
+/* Monarch — contact: the brief, one question at a time (the Greed reservation console's approach). Next or
    Enter moves on, Back goes back, a missing answer gets one plain sentence. Each answer is written into the brief
    card beside the form as you go. The last question sends the brief (and the attached file, if any) straight to
    the form service in the form's data-endpoint, as a multipart POST; the page never opens a mail app. */

@@ -1,4 +1,4 @@
-/* Monarch Labs sound: everything is synthesized with Web Audio (no files to load).
+/* Monarch sound: everything is synthesized with Web Audio (no files to load).
    Character: confident and precise, like a studio that knows exactly what it is doing. Tight transients, a sub-bass
    punch under every decision, filtered synth stabs in D minor, deep gliding glass tones as the home page form changes shape, air-and-tone swells for page changes, and a dark,
    driving background pulse (a filtered bass line at 104 bpm over Dm9, Bbmaj7, Gm9, A7sus4, with crisp ticks on top).

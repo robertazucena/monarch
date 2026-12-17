@@ -1,4 +1,4 @@
-/* Monarch Labs — preloader.
+/* Monarch — preloader.
    Real progress where it can be had (fonts, then the window load), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
    once everything is in. Shown for at least MIN ms so the sync reads, never longer than MAX.
    As it fills: the Wings fill from left to right with the moving mesh of the service coming online, the name decodes left to right, the percentage counts up under it.
@@ -238,7 +238,7 @@
   /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
      another view raises the panel from below, swaps the view under it, then lifts off, as between pages. New
      tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
-  const TITLES = { home: document.title, studio: "Studio Lab — Monarch Labs", capabilities: "Capabilities — Monarch Labs", logistics: "Websites for Singapore logistics — Monarch Labs", contact: "Contact — Monarch Labs" };
+  const TITLES = { home: document.title, studio: "Studio Lab — Monarch", capabilities: "Capabilities — Monarch", logistics: "Websites for Singapore logistics — Monarch", contact: "Contact — Monarch" };
   const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
   let view = "";
   const setView = v => {
@@ -353,7 +353,7 @@
     if (!live) return;
     live = false; clearTimeout(nextT); clearInterval(ctrT);
     kLabel.textContent = "System: online"; kNum.textContent = "100%";
-    dl[0].textContent = "All modules ready"; dl[1].textContent = "Welcome to Monarch Labs"; flick(dBox);
+    dl[0].textContent = "All modules ready"; dl[1].textContent = "Welcome to Monarch"; flick(dBox);
     ctr.textContent = "OK";
     type("Ready");
   };

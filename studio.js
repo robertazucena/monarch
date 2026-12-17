@@ -1,4 +1,4 @@
-/* Monarch Labs — the Studio, Capabilities and Contact views (each a main.studio[data-v] in index.html): the
+/* Monarch — the Studio, Capabilities and Contact views (each a main.studio[data-v] in index.html): the
    right edge counter of that view follows the section in view (same ticks as the
    hero's service counter), and the home-base clocks show the time in both studios (Manila and Singapore are both UTC+8). The reveal is in preload.js.
    preload.js switches the views (ml:view); a view opens at its top with the focus in its scroller. */
