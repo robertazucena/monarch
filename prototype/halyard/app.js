@@ -103,6 +103,8 @@
         /* land on the section's content, not on its top spacing */
         var pad = target.classList.contains('ch') && !target.classList.contains('ch--photo') ? parseFloat(getComputedStyle(target).paddingTop) || 0 : 0;
         var y = target.getBoundingClientRect().top + window.scrollY + pad - off;
+        /* the quote desk sits in the hero: when the whole desk fits on screen from the top, land at the top of the page */
+        if (id === 'quote' && target.getBoundingClientRect().bottom + window.scrollY <= window.innerHeight) y = 0;
         if (smooth === 'smooth') slideTo(y); else window.scrollTo(0, y);
         if (id === 'quote' && !first) { var f = $(deskTab === 'track' ? '#t-ref' : '#q-dest'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 450); }
       } else if (!first) { if (smooth === 'smooth') slideTo(0); else window.scrollTo(0, 0); }
@@ -1802,6 +1804,7 @@
     if (r.name === 'track') {
       var ref = decodeURIComponent(r.sub || '').toUpperCase(), s = find(ref);
       html = pgHero({ here: 'Track a shipment', title: 'Track a shipment', lede: 'Every Halyard shipment flies a flag for the step it is on. No account needed.',
+        vid: 'track', alt: 'A time lapse of orange gantry cranes over a container ship at its berth, as dusk turns to night',
         cta: '<form class="pg-trackf" id="pg-trackf" novalidate><label class="fld"><span class="vh">Booking reference or container number</span><span class="trackf__box">' + ico('i-search') + '<input name="ref" value="' + esc(ref || 'HLY-24117') + '" autocomplete="off" spellcheck="false" aria-describedby="pg-track-msg"></span></label><button class="btn btn--blue" type="submit">Find</button><p class="pg-trackf__msg" id="pg-track-msg" role="status">' + (ref && !s ? 'No shipment with that reference. Check it, or call the desk on +65 6018 4720.' : '') + '</p></form>' });
       if (s) {
         html += '<section class="wrap pg-sec"><div class="pg-track"><div class="pt-card pg-track__main"><header class="pg-track__head"><div><p class="pt-ref">' + s.id + ' · ' + esc(s.mode) + '</p><h2>Singapore to ' + esc(s.to) + '</h2></div><span class="status">' + flag(s.f) + FLAG[s.f] + '</span></header>' +
