@@ -223,8 +223,14 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work .s-fade{display:none}
 @media (min-width:1000px){.work .s-scroll{-webkit-mask:linear-gradient(#000 calc(100% - 72px),transparent);mask:linear-gradient(#000 calc(100% - 72px),transparent)}}
 /* the service's name takes its word's colours from the home page (--t1..5, set by work.js from MLMesh) */
-.work .w-word{background:linear-gradient(100deg,var(--t1,var(--fg)) 0%,var(--t3,var(--fg)) 38%,var(--t2,var(--fg)) 70%,var(--t4,var(--fg)) 100%);
+/* and its shine: the prism band that crosses the home word (living.js mesh(): a spectrum a quarter of the word wide, at half
+   strength) sweeps across the name the same way, left to right, about every 8 s */
+.work .w-word{background:linear-gradient(100deg,transparent 45.6%,rgba(29,246,103,.08) 46.7%,rgba(119,242,19,.25) 47.8%,rgba(214,166,4,.42) 48.9%,rgba(255,66,66,.5) 50%,rgba(214,4,166,.42) 51.1%,rgba(119,19,242,.25) 52.2%,rgba(29,103,246,.08) 53.3%,transparent 54.4%) 0 0/300% 100% no-repeat,
+  linear-gradient(100deg,var(--t1,var(--fg)) 0%,var(--t3,var(--fg)) 38%,var(--t2,var(--fg)) 70%,var(--t4,var(--fg)) 100%);
+  animation:w-shine 8s linear infinite;
   -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .16em 0;margin-bottom:-.16em}   /* room for the g, p and y below the tight line */
+@keyframes w-shine{to{background-position:100% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.work .w-word{animation:none;background-position:44% 0,0 0}}
 .work-bg i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform-origin:0 0;opacity:0;
   transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity 1.2s ease}
 .work-bg i.on{opacity:1}
@@ -244,11 +250,17 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
 .work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-.work-tabs{display:flex;gap:2px;padding:4px;border-radius:8px;background:#efefee}
-.work-tabs button{height:36px;padding:0 16px;border:0;border-radius:8px;background:none;color:#5c5c5c;transition:background-color .35s ease,color .35s ease}
+/* no tray behind the tabs: one black pill sits under the open service, slides to whichever tab the pointer is on, and back
+   (or on to the one clicked). work.js moves it (.work-pill) and marks the tab under it .lit */
+.work-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:8px}
+.work-pill{position:absolute;top:4px;left:0;height:36px;width:0;border-radius:8px;background:linear-gradient(180deg,#363636,#0b0b0b);pointer-events:none;
+  transition:translate .45s cubic-bezier(.3,.75,.15,1),width .45s cubic-bezier(.3,.75,.15,1)}
+.work-pill.jump{transition:none}
+.work-tabs button{position:relative;z-index:1;height:36px;padding:0 16px;border:0;border-radius:8px;background:none;color:#5c5c5c;transition:color .3s ease}
 .work-tabs button:hover{color:var(--fg)}
-.work-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#363636,#0b0b0b);color:#fff}
-.work-end{justify-self:end;display:flex;align-items:center;gap:10px}
+.work-tabs button.lit{color:#fff}
+@media (prefers-reduced-motion:reduce){.work-pill{transition:none}}
+.work-end{justify-self:end;display:flex;align-items:center;gap:10px;position:relative;z-index:20}   /* above the page, for the services menu's card */
 /* the live prototype link: Monarch green, right before the close button */
 .work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:8px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
   box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:background-color .35s var(--ease),box-shadow .35s var(--ease),translate .35s var(--ease)}
@@ -263,6 +275,31 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
    icon-only white rounded squares */
 .work-back[hidden],.work-hint[hidden]{display:none}
 .work-home{justify-self:start}
+/* the services menu (phones only, where the tabs do not fit): a white rounded button like Home, with a four-square icon,
+   the open service's name and a chevron; it drops a card listing all six, each with its own colours and its count */
+.work-menu{display:none}   /* the card lines up with the bar's right edge (.work-end), so it has the full width of a phone */
+.work-menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 12px 0 11px;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
+.work-menu-btn:hover,.work-menu.open .work-menu-btn{background:#f1f1f0}
+.work-menu-btn svg{flex:none;width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.work-menu-btn .chev{width:14px;height:14px;transition:transform .35s var(--ease)}
+.work-menu.open .chev{transform:rotate(180deg)}
+.work.w-proj .work-menu-btn b{display:none}   /* on a project page the bar is busy: icon and chevron only */
+.work-menu-btn b{font-weight:500}
+.work-drop{position:absolute;z-index:30;top:calc(100% + 8px);right:0;width:min(272px,calc(100vw - 2 * var(--frame) - 36px));padding:6px;border-radius:14px;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 1px rgba(17,17,17,.07),0 22px 48px -18px rgba(17,17,17,.35);
+  transform-origin:calc(100% - 24px) 0;opacity:0;scale:.96;translate:0 -6px;visibility:hidden;transition:opacity .2s ease,scale .3s var(--ease),translate .3s var(--ease),visibility 0s .3s}
+.work-menu.open .work-drop{opacity:1;scale:1;translate:0 0;visibility:visible;transition:opacity .2s ease,scale .3s var(--ease),translate .3s var(--ease)}
+.work-drop small{display:block;padding:10px 12px 8px;font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.work-drop button{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--fg);text-align:left;font:500 15px/1 var(--sans)}
+.work-drop button:hover{background:#f1f1f0}
+.work-drop button i{flex:none;width:18px;height:18px;border-radius:6px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.work-drop button span{flex:1}
+.work-drop button em{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.08em;color:var(--muted)}
+.work-drop button[aria-current="true"]{background:linear-gradient(180deg,#363636,#0b0b0b);color:#fff}
+.work-drop button[aria-current="true"] em{color:var(--lime)}
+.work-menu.open .work-drop button{animation:wd-in .38s var(--ease) both;animation-delay:calc(var(--n) * 28ms + 40ms)}
+@keyframes wd-in{from{opacity:0;translate:0 6px}}
+@media (prefers-reduced-motion:reduce){.work-drop,.work-menu.open .work-drop{transition:none}.work-menu.open .work-drop button{animation:none}}
 .work-home,.work-back{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
 .work-home:hover,.work-back:hover{background:#f1f1f0}
 .work-home svg,.work-back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
@@ -275,6 +312,7 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work-hint b{display:block;font-weight:inherit}   /* two lines: Discover selected projects / through working experiences */
 .work-hint{max-width:none;white-space:nowrap}
 @media (max-width:640px){.work-hint{font-size:12px}}
+@media (max-width:900px){.work-hint{display:none}}   /* phones: the services menu takes the hint's place on the right */
 
 .work-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 .work-scroll::-webkit-scrollbar{display:none}
@@ -341,6 +379,7 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
   .info{align-items:flex-start;gap:18px}
   .work-top{grid-template-columns:1fr auto;padding:0 18px;height:68px}
   .work-tabs{display:none}
+  .work-menu{display:block}
   .work-in{--pad:20px}
   .w-next i{width:52px;height:52px}
   .w-next span{font-size:calc((100vw - 2 * var(--rim) - 40px) / 7.4)}   /* the longest name still clears the arrow */

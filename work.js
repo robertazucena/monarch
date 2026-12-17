@@ -278,7 +278,21 @@
   const urlOf = img => (img.match(/url\(['"]?([^'")]+)/) || [])[1];
 
   /* ---------- render ---------- */
-  tabs.innerHTML = SV.map((s, k) => `<button type="button" role="tab" data-k="${k}">${s.name}</button>`).join("");
+  tabs.innerHTML = SV.map((s, k) => `<button type="button" role="tab" data-k="${k}">${s.name}</button>`).join("") + `<i class="work-pill" aria-hidden="true"></i>`;
+  /* the black pill: under the open service, sliding to the tab the pointer is on and back (or on to the one clicked) */
+  const pill = $(".work-pill", tabs);
+  let hov = -1;
+  const pillTo = (k, jump) => {
+    const b = $(`[data-k="${k}"]`, tabs);
+    if (!b || !b.offsetWidth) return;
+    if (jump || !pill.offsetWidth) { pill.classList.add("jump"); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove("jump"))); }
+    pill.style.translate = b.offsetLeft + "px 0"; pill.style.width = b.offsetWidth + "px";
+    $$("[data-k]", tabs).forEach(t => t.classList.toggle("lit", t === b));
+  };
+  const pillHome = jump => pillTo(hov >= 0 ? hov : cur, jump);
+  tabs.addEventListener("pointerover", e => { const b = e.target.closest("[data-k]"); if (b && e.pointerType === "mouse") { hov = +b.dataset.k; pillTo(hov); } });
+  tabs.addEventListener("pointerleave", () => { hov = -1; pillTo(cur); });
+  addEventListener("resize", () => pillHome(true));
   /* the bench: the live prototype in a browser window (or a phone), drawn at its real width (1440 or 390) and
      scaled to fit the space it has, so it reads as the product, not a squeezed copy */
   const benchHTML = (id, d) => `<div class="b-bench" data-bench="${id}">
@@ -369,6 +383,9 @@
     wb.setAttribute("aria-label", `All ${s.name} projects`);
     wb.title = `All ${s.name} projects`;
     $$("[role=tab]", tabs).forEach(b => { const on = +b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    requestAnimationFrame(() => pillTo(hov >= 0 ? hov : k));
+    work.classList.toggle("w-proj", !!id);   /* a project page: on a phone the services menu shows its icon only (styles.css) */
+    menuMark(k);
     work.setAttribute("aria-label", s.name + " work");
     /* the service's own colours from the home page: its three lights behind the sheet, its word's mesh in the title */
     (window.MLTint && MLTint[k] || []).forEach((c, n) => root.style.setProperty("--c" + (n + 1), c));
@@ -521,6 +538,26 @@
   $(".work-back", work).addEventListener("click", () => { if (proj) toGrid(); });
   $(".work-x", work).addEventListener("click", leave);
   tabs.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) switchTo(+b.dataset.k); });
+  /* the services menu beside Home (phones): lists the six with their colours and counts; picking one switches to it,
+     picking the open one from a project goes back to its page */
+  const menu = $(".work-menu", work), mBtn = $(".work-menu-btn", work), drop = $(".work-drop", work);
+  drop.innerHTML = `<small>Services</small>` + SV.map((s, k) => {
+    const m = (window.MLMesh && MLMesh[k]) || [];
+    return `<button type="button" role="menuitem" data-m="${k}" style="--n:${k};--sw:linear-gradient(135deg,${m[1] || "#222"},${m[3] || m[2] || "#555"})"><i aria-hidden="true"></i><span>${s.name}</span><em>${pad(BY[k].length)}</em></button>`;
+  }).join("");
+  const menuMark = k => { $("b", mBtn).textContent = SV[k].name; $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); };
+  const menuSet = on => { menu.classList.toggle("open", on); mBtn.setAttribute("aria-expanded", on); if (on) setTimeout(() => $('[aria-current="true"]', drop)?.focus({ preventScroll: true }), 60); };
+  mBtn.addEventListener("click", () => menuSet(!menu.classList.contains("open")));
+  drop.addEventListener("click", e => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    const k = +b.dataset.m; menuSet(false);
+    if (k === cur) { if (proj) toGrid(); } else switchTo(k);
+  });
+  document.addEventListener("pointerdown", e => { if (menu.classList.contains("open") && !menu.contains(e.target)) menuSet(false); });
+  menu.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("open")) { e.stopPropagation(); menuSet(false); mBtn.focus(); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { const all = $$("[data-m]", drop), i = all.indexOf(document.activeElement); if (i < 0 && !menu.classList.contains("open")) return; e.preventDefault(); all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length].focus(); }
+  });
   tabs.addEventListener("keydown", e => {                    /* arrow keys move along the tabs */
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     const k = (cur + (e.key === "ArrowRight" ? 1 : -1) + SV.length) % SV.length;
