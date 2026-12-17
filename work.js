@@ -364,7 +364,14 @@
     /* "Open live prototype": in the top bar, just before the close button, on project pages only */
     $(".work-live", work).hidden = !id;
     if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
+    /* Home: on a service page it takes the left slot (Back would only do the same) and a hint sits on the right; on a
+       project page Back returns to the service and Home sits just before Open live prototype */
+    const home = $(".work-home", work), end = $(".work-end", work);
+    if (id) end.prepend(home); else $(".work-top", work).prepend(home);
+    home.classList.toggle("on-proj", !!id);
+    $(".work-hint", work).hidden = !!id;
     const wb = $(".work-back", work);
+    wb.hidden = !id;
     wb.innerHTML = `<i aria-hidden="true">←</i> ${id ? "All " + s.name : "Services"}`;
     wb.setAttribute("aria-label", id ? `All ${s.name} projects` : "Back to the services");
     $$("[role=tab]", tabs).forEach(b => { const on = +b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
