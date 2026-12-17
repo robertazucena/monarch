@@ -594,7 +594,105 @@
   /* =========================================================
      Find a store: the home finder, full size, with a store card
      ========================================================= */
-  if (page === 'stores') {
+  /* Locations, desktop: list on the left, the picked store's card on the right */
+  if (page === 'stores') (function () {
+    var REG = { 'Makati City': 'Luzon', 'Mandaluyong': 'Luzon', 'Quezon City': 'Luzon', 'Pasig City': 'Luzon', 'Cebu City': 'Visayas', 'Tawi-Tawi': 'Mindanao' };
+    var MORE = [
+      { name: 'Robinsons Galleria', area: 'Quezon City', km: 7.4, open: [10, 21], drive: false, tags: ['Party room', 'Delivery'] },
+      { name: 'BGC High Street', area: 'Taguig City', km: 5.3, open: [7, 23], drive: false, tags: ['Delivery'], reg: 'Luzon' },
+      { name: 'Alabang Zapote', area: 'Las Piñas', km: 18.6, open: [0, 24], drive: true, tags: ['Drive-thru', '24 hours', 'Delivery'], reg: 'Luzon' },
+      { name: 'Session Road', area: 'Baguio City', km: 246, open: [6, 22], drive: false, tags: ['Party room'], reg: 'Luzon' },
+      { name: 'Legazpi Port', area: 'Legazpi City', km: 334, open: [6, 22], drive: false, tags: ['Delivery'], reg: 'Luzon' },
+      { name: 'SM City Iloilo', area: 'Iloilo City', km: 461, open: [10, 21], drive: false, tags: ['Party room'], reg: 'Visayas' },
+      { name: 'Real Street', area: 'Tacloban City', km: 579, open: [0, 24], drive: true, tags: ['Drive-thru', '24 hours'], reg: 'Visayas' },
+      { name: 'Abreeza', area: 'Davao City', km: 958, open: [10, 21], drive: false, tags: ['Party room', 'Delivery'], reg: 'Mindanao' },
+      { name: 'Limketkai', area: 'Cagayan de Oro', km: 785, open: [0, 24], drive: true, tags: ['Drive-thru', '24 hours', 'Delivery'], reg: 'Mindanao' },
+      { name: 'Batanes Basco', area: 'Batanes', km: 668, open: [7, 20], drive: false, tags: [], reg: 'Luzon' }
+    ];
+    var ALL = J.STORES.map(function (s) { return Object.assign({ reg: REG[s.area] || 'Luzon' }, s); }).concat(MORE.map(function (s) { return Object.assign({ reg: 'Luzon' }, s); }))
+      .sort(function (a, b) { return a.km - b.km; });
+    var shr = new Date().getHours(), reg = 'all', fl = {}, pick = ALL[0].name;
+    var sOpen = function (s) { return shr >= s.open[0] && shr < s.open[1]; };
+    var is24 = function (s) { return s.open[1] - s.open[0] === 24; };
+    var h12 = function (h) { return h === 0 || h === 24 ? '12 mn' : h === 12 ? '12 nn' : h > 12 ? h - 12 + ' pm' : h + ' am'; };
+    var kmT = function (s) { return s.km < 10 ? s.km.toFixed(1) : Math.round(s.km).toLocaleString('en-PH'); };
+    var hours = function (s) { return is24(s) ? 'Open 24 hours' : sOpen(s) ? 'Open until ' + h12(s.open[1]) : 'Opens ' + h12(s.open[0]); };
+    var has = function (s, t) { return s.tags.indexOf(t) > -1; };
+    var TEST = { open: sOpen, drive: function (s) { return s.drive; }, '24h': is24, party: function (s) { return has(s, 'Party room'); }, del: function (s) { return has(s, 'Delivery') || s.km < 3; } };
+    /* a drawn street map of the area, different for every store (an illustration, not a real map) */
+    var mapArt = function (s) {
+      var h = 0; for (var i = 0; i < s.name.length; i++) h = (h * 31 + s.name.charCodeAt(i)) >>> 0;
+      var rnd = function () { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
+      var W = 520, H = 210, g = '', x, y;
+      var ox = -20 + rnd() * 30, oy = -10 + rnd() * 20, cw = 86 + rnd() * 14, ch = 62 + rnd() * 10;
+      for (y = oy; y < H; y += ch) for (x = ox; x < W; x += cw) {
+        var r = rnd();
+        g += '<rect x="' + (x + 8).toFixed(1) + '" y="' + (y + 8).toFixed(1) + '" width="' + (cw - 16).toFixed(1) + '" height="' + (ch - 16).toFixed(1) + '" rx="8" fill="' + (r < .12 ? '#DCEBC6' : r < .2 ? '#F7DCAA' : '#FBE7C2') + '"/>';
+      }
+      var ay = 40 + rnd() * 120, by = 40 + rnd() * 120;
+      var px = 300 + rnd() * 120, py = 70 + rnd() * 60, near = s.km < 30;
+      var route = near ? '<path class="scm__route" d="M70 186 C ' + (110 + rnd() * 60).toFixed(0) + ' ' + (120 + rnd() * 40).toFixed(0) + ', ' + (px - 120).toFixed(0) + ' ' + (py + 70).toFixed(0) + ', ' + px.toFixed(0) + ' ' + (py + 6).toFixed(0) + '"/><circle class="scm__you" cx="70" cy="186" r="7"/>' : '';
+      return '<svg class="scm" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="' + W + '" height="' + H + '" fill="#FFF3DA"/>' + g +
+        '<path d="M-10 ' + ay.toFixed(0) + ' L ' + (W + 10) + ' ' + by.toFixed(0) + '" stroke="#fff" stroke-width="16" fill="none"/>' +
+        '<path d="M' + (px - 40).toFixed(0) + ' -10 L ' + (px + 30).toFixed(0) + ' ' + (H + 10) + '" stroke="#fff" stroke-width="11" fill="none"/>' + route +
+        '<g transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ')"><circle class="scm__pulse" r="14"/><path d="M0 8 C -12 -4 -14 -10 -14 -16 A14 14 0 0 1 14 -16 C 14 -10 12 -4 0 8Z" fill="#DA001C"/><circle cx="0" cy="-16" r="5.5" fill="#fff"/></g></svg>';
+    };
+    var pct = function (hr) { return (hr / 24 * 100).toFixed(2) + '%'; };
+    var card = function (s) {
+      var addr = s.name + ', ' + s.area, open = sOpen(s) || is24(s), now = new Date(), nowH = now.getHours() + now.getMinutes() / 60;
+      var svc = [['Dine-in', true, 'dine'], ['Takeout', true, 'bag'], ['Delivery', TEST.del(s), 'ride'], ['Drive-thru', s.drive, 'car'], ['Party room', has(s, 'Party room'), 'cake'], ['24 hours', is24(s), 'clock']];
+      var state = is24(s) ? ['Open 24 hours', 'every day'] : sOpen(s) ? ['Open now', 'until ' + h12(s.open[1])] : ['Closed now', 'opens ' + h12(s.open[0])];
+      $('#stCard').innerHTML =
+        '<div class="sc__map">' + mapArt(s) + '<span class="sc__km"><b>' + kmT(s) + '</b> km away</span><span class="sc__reg">' + s.reg + '</span></div>' +
+        '<div class="sc__body">' +
+          '<div><h2 class="sc__name">Jollibee ' + s.name + '</h2><p class="sc__addr"><svg><use href="#i-pin"/></svg>' + addr + '</p></div>' +
+          '<div class="sc__now' + (open ? ' is-open' : '') + '"><span class="sc__dot" aria-hidden="true"></span><b>' + state[0] + '</b><span>' + state[1] + '</span></div>' +
+          '<div class="sday" role="img" aria-label="Open ' + (is24(s) ? 'all day' : h12(s.open[0]) + ' to ' + h12(s.open[1])) + '"><div class="sday__track"><span class="sday__open" style="left:' + pct(s.open[0]) + ';width:' + pct(s.open[1] - s.open[0]) + '"></span><i class="sday__now' + (nowH < 2.5 ? ' at-s' : nowH > 21.5 ? ' at-e' : '') + '" style="left:' + pct(nowH) + '"><em>Now</em></i></div>' +
+            '<div class="sday__ticks"><span>12 am</span><span>6 am</span><span>12 nn</span><span>6 pm</span><span>12 mn</span></div></div>' +
+          '<ul class="sc__svc">' + svc.map(function (x) { return '<li class="' + (x[1] ? 'on' : 'off') + '"><svg><use href="#i-' + x[2] + '"/></svg><span>' + x[0] + '</span>' + (x[1] ? '' : '<small>Not here</small>') + '</li>'; }).join('') + '</ul>' +
+          '<div class="sc__acts"><a class="btn btn--red sc__go" href="menu.html" data-store="' + s.name + '">Order pickup here<svg><use href="#i-arrow"/></svg></a>' +
+            '<div class="sc__row"><button type="button" class="btn btn--line" data-t="Opening directions to Jollibee ' + s.name + '"><svg><use href="#i-pin"/></svg>Directions</button>' +
+            '<button type="button" class="btn btn--line" id="scCopy"><svg><use href="#i-copy"/></svg>Copy address</button>' +
+            (has(s, 'Party room') ? '<a class="btn btn--line" href="party.html"><svg><use href="#i-cake"/></svg>Book a party</a>' : '') + '</div></div>' +
+        '</div>';
+      $('#scCopy').addEventListener('click', function () { copy('Jollibee ' + addr, 'Address copied'); });
+    };
+    var draw = function () {
+      var q = $('#stQ').value.trim().toLowerCase();
+      var list = ALL.filter(function (s) {
+        if (reg !== 'all' && s.reg !== reg) return false;
+        if (q && (s.name + ' ' + s.area + ' ' + s.reg).toLowerCase().indexOf(q) < 0) return false;
+        return Object.keys(fl).every(function (f) { return !fl[f] || TEST[f](s); });
+      });
+      $('#stCount').innerHTML = list.length ? '<b>' + list.length + (list.length === 1 ? ' store' : ' stores') + '</b>' + (q ? ' for “' + $('#stQ').value.trim().replace(/</g, '&lt;') + '”' : '') + '<span>Nearest first</span>' : '';
+      $('#stList').innerHTML = list.length ? list.map(function (s, i) {
+        return '<li><button type="button" class="store st-row' + (s.name === pick ? ' is-on' : '') + '" data-s="' + s.name + '" aria-pressed="' + (s.name === pick) + '" style="animation-delay:' + Math.min(i, 8) * 30 + 'ms">' +
+          '<span class="store__km">' + kmT(s) + '<small>km</small></span><span class="st-row__b"><b>' + s.name + '</b><span class="store__meta"><span class="' + (sOpen(s) || is24(s) ? 'store__open' : 'store__shut') + '"><i class="st-dot"></i>' + hours(s) + '</span><span>' + s.area + '</span>' +
+          s.tags.filter(function (t) { return t !== '24 hours'; }).map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></span><svg class="st-row__go"><use href="#i-arrow"/></svg></button></li>';
+      }).join('') : '<li class="stores__none">No stores match. Try another city, or clear a filter.</li>';
+      var cur = list.filter(function (s) { return s.name === pick; })[0] || list[0];
+      if (cur) { pick = cur.name; card(cur); $$('#stList .st-row').forEach(function (r) { var on = r.dataset.s === pick; r.classList.toggle('is-on', on); r.setAttribute('aria-pressed', on); }); }
+    };
+    $('#stQ').addEventListener('input', draw);
+    modeSwitch($('#stReg'), function (m) { reg = m; draw(); });
+    $$('#stF .chip').forEach(function (b) { b.addEventListener('click', function () { fl[b.dataset.f] = !fl[b.dataset.f]; b.classList.toggle('is-on', fl[b.dataset.f]); b.setAttribute('aria-pressed', fl[b.dataset.f]); draw(); }); });
+    $('#stList').addEventListener('click', function (e) {
+      var r = e.target.closest('[data-s]'); if (!r) return;
+      pick = r.dataset.s; draw();
+      if (innerWidth < 900) scrollTo({ top: $('#stCard').getBoundingClientRect().top + scrollY - 88, behavior: 'smooth' });
+    });
+    $('#stLoc').addEventListener('click', function () {
+      $('#stQ').value = ''; reg = 'all'; fl = {}; pick = ALL[0].name;
+      $$('#stF .chip').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
+      $$('#stReg .mode__b').forEach(function (x) { var on = x.dataset.mode === 'all'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      draw(); toast('Showing the stores nearest you');
+    });
+    var sq = new URLSearchParams(location.search).get('q'); if (sq) $('#stQ').value = sq;
+    draw();
+  })();
+
+  /* Locations, phone: one search, one switch, one list */
+  if (page === 'stores') (function () {
     var REG = { 'Makati City': 'Luzon', 'Mandaluyong': 'Luzon', 'Quezon City': 'Luzon', 'Pasig City': 'Luzon', 'Cebu City': 'Visayas', 'Tawi-Tawi': 'Mindanao' };
     var MORE = [
       { name: 'Robinsons Galleria', area: 'Quezon City', km: 7.4, open: [10, 21], drive: false, tags: ['Party room', 'Delivery'] },
@@ -629,14 +727,14 @@
         '<button type="button" class="btn btn--line" data-t="Opening directions to Jollibee ' + s.name + '"><svg><use href="#i-pin"/></svg>Directions</button></div></div>';
     };
     var draw = function () {
-      var qv = $('#stQ').value.trim(), q = qv.toLowerCase();
+      var qv = $('#slQ').value.trim(), q = qv.toLowerCase();
       var list = ALL.filter(function (s) {
         if (q && (s.name + ' ' + s.area + ' ' + s.reg).toLowerCase().indexOf(q) < 0) return false;
         return !onlyOpen || openNow(s);
       });
-      $('#stCount').innerHTML = list.length ? '<b>' + list.length + (list.length === 1 ? ' store' : ' stores') + '</b>' + (qv ? ' for “' + qv.replace(/</g, '&lt;') + '”' : ', nearest first') : '';
+      $('#slCount').innerHTML = list.length ? '<b>' + list.length + (list.length === 1 ? ' store' : ' stores') + '</b>' + (qv ? ' for “' + qv.replace(/</g, '&lt;') + '”' : ', nearest first') : '';
       if (!list.some(function (s) { return s.name === pick; })) pick = list.length ? list[0].name : null;
-      $('#stList').innerHTML = list.length ? list.map(function (s) {
+      $('#slList').innerHTML = list.length ? list.map(function (s) {
         var on = s.name === pick;
         return '<li class="sl__item' + (on ? ' is-on' : '') + '"><button type="button" class="sl__row" data-s="' + s.name + '" aria-expanded="' + on + '" aria-controls="sm-' + ALL.indexOf(s) + '">' +
           '<span class="sl__km">' + kmT(s) + '<small>km</small></span>' +
@@ -644,20 +742,20 @@
           '<svg class="sl__chev" aria-hidden="true"><use href="#i-down"/></svg></button>' + (on ? more(s) : '') + '</li>';
       }).join('') : '<li class="sl__none">No stores match. Try another city' + (onlyOpen ? ', or turn off Open now' : '') + '.</li>';
     };
-    $('#stQ').addEventListener('input', draw);
-    $('#stOpen').addEventListener('change', function () { onlyOpen = this.checked; draw(); });
-    $('#stList').addEventListener('click', function (e) {
+    $('#slQ').addEventListener('input', draw);
+    $('#slOpen').addEventListener('change', function () { onlyOpen = this.checked; draw(); });
+    $('#slList').addEventListener('click', function (e) {
       var r = e.target.closest('.sl__row'); if (!r) return;
       pick = r.dataset.s === pick ? null : r.dataset.s; draw();
-      var row = $('#stList .sl__row[data-s="' + r.dataset.s + '"]'); if (row) row.focus({ preventScroll: true });
+      var row = $('#slList .sl__row[data-s="' + r.dataset.s + '"]'); if (row) row.focus({ preventScroll: true });
     });
-    $('#stLoc').addEventListener('click', function () {
-      $('#stQ').value = ''; onlyOpen = false; $('#stOpen').checked = false; pick = ALL[0].name;
+    $('#slLoc').addEventListener('click', function () {
+      $('#slQ').value = ''; onlyOpen = false; $('#slOpen').checked = false; pick = ALL[0].name;
       draw(); toast('Showing the stores nearest you');
     });
-    var sq = new URLSearchParams(location.search).get('q'); if (sq) $('#stQ').value = sq;
+    var sq = new URLSearchParams(location.search).get('q'); if (sq) $('#slQ').value = sq;
     draw();
-  }
+  })();
 
   /* =========================================================
      Careers: a day at the store, then three steps to apply

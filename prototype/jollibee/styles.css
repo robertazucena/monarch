@@ -2121,3 +2121,7 @@ html.is-ready .logo--reveal::after{animation:logoShine 1s ease-in-out 1.15s forw
 @media (min-width:641px){.pv-toc a.is-on{background:#FFF4D6;color:var(--ink)}}
 @media (max-width:640px){.fr-route::before{display:none}}
 @media (max-width:900px){.crh .badge__clip::before{display:none}}
+
+/* Locations: desktop keeps the list-and-card layout; the simple list is for phones only */
+.sl-phone{display:none}
+@media (max-width:900px){.st-desk{display:none}.sl-phone{display:block}}

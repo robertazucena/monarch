@@ -20,16 +20,44 @@
   <h1>Your Jollibee, <span>around the corner.</span></h1>
   <p>Search a city, a mall or a street, or use Near me. Tap a store for its hours and the quickest way to order.</p>
 </div></section>
-<section class="pbody"><div class="wrap sl">
+<section class="pbody st-desk"><div class="wrap">
+  <div class="pgrid st-grid">
+    <div class="pcard st-list">
+      <div class="st-top">
+        <label class="search" style="margin:0;flex:1"><svg><use href="#i-search"/></svg><input id="stQ" type="search" placeholder="Search a city, mall or street" autocomplete="off" aria-label="Search stores"></label>
+        <button type="button" class="chip" id="stLoc" aria-label="Show stores near me"><svg><use href="#i-loc"/></svg>Near me</button>
+      </div>
+      <div class="mode st-reg" role="group" aria-label="Region" id="stReg">
+        <button type="button" class="mode__b is-on" data-mode="all" aria-pressed="true">All</button>
+        <button type="button" class="mode__b" data-mode="Luzon" aria-pressed="false">Luzon</button>
+        <button type="button" class="mode__b" data-mode="Visayas" aria-pressed="false">Visayas</button>
+        <button type="button" class="mode__b" data-mode="Mindanao" aria-pressed="false">Mindanao</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter stores" id="stF">
+        <button type="button" class="chip chip--sm" data-f="open" aria-pressed="false">Open now</button>
+        <button type="button" class="chip chip--sm" data-f="drive" aria-pressed="false">Drive-thru</button>
+        <button type="button" class="chip chip--sm" data-f="24h" aria-pressed="false">24 hours</button>
+        <button type="button" class="chip chip--sm" data-f="party" aria-pressed="false">Party room</button>
+        <button type="button" class="chip chip--sm" data-f="del" aria-pressed="false">Delivery</button>
+      </div>
+      <p class="st-count" id="stCount" aria-live="polite"></p>
+      <ul class="stores st-stores" id="stList"></ul>
+    </div>
+    <aside class="pside st-side">
+      <div class="pcard st-card" id="stCard"></div>
+    </aside>
+  </div>
+</div></section>
+<section class="pbody sl-phone"><div class="wrap sl">
   <div class="sl__bar">
-    <label class="search sl__q"><svg><use href="#i-search"/></svg><input id="stQ" type="search" placeholder="City, mall or street" autocomplete="off" aria-label="Search stores by city, mall or street"></label>
-    <button type="button" class="btn btn--line sl__near" id="stLoc"><svg><use href="#i-loc"/></svg>Near me</button>
+    <label class="search sl__q"><svg><use href="#i-search"/></svg><input id="slQ" type="search" placeholder="City, mall or street" autocomplete="off" aria-label="Search stores by city, mall or street"></label>
+    <button type="button" class="btn btn--line sl__near" id="slLoc"><svg><use href="#i-loc"/></svg>Near me</button>
   </div>
   <div class="sl__sub">
-    <p class="sl__count" id="stCount" aria-live="polite"></p>
-    <label class="sl__open"><input type="checkbox" id="stOpen"><span class="sl__sw" aria-hidden="true"></span>Open now</label>
+    <p class="sl__count" id="slCount" aria-live="polite"></p>
+    <label class="sl__open"><input type="checkbox" id="slOpen"><span class="sl__sw" aria-hidden="true"></span>Open now</label>
   </div>
-  <ul class="sl__list" id="stList"></ul>
+  <ul class="sl__list" id="slList"></ul>
 </div></section>
 </main>
 <script src="shared.js"></script>
