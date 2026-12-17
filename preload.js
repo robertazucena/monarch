@@ -252,6 +252,7 @@
     document.dispatchEvent(new CustomEvent("ml:view", { detail: v }));
   };
   setView(viewOf(location.hash));
+  window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 
   /* the menu on phones: the same links on a sheet inside the frame, coming in one by one like everything else. It stays up
      until the panel of the page change covers it */

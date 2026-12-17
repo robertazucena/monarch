@@ -330,6 +330,8 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .js .lg-work>li.in .lg-ph{transition:scale 1.8s var(--ease) var(--d,0s)}
 .js .lg-work>li.in .lg-card:hover .lg-ph{transition:scale 1.6s var(--ease)}
 @media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-chip,.lg-win,.lg-win img,.lg-logo *{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) :is(.lg-win,.lg-logo *){translate:none!important;scale:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.lg-card:hover .lg-chip{translate:none}}
+.studio .lg-more{grid-column:1/-1;margin:clamp(28px,4vh,40px) 0 0}
+.lg-more .see{height:52px;padding:0 40px 0 22px;font-size:16px;color:var(--fg);text-decoration:none}
 .studio .lg-note{grid-column:1/5;margin:clamp(40px,6vh,64px) 0 0;font:400 14px/1.55 var(--sans);color:var(--muted)}
 .lg-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,1.6vw,28px);align-items:start}
 .lg-faq details{border-top:1px solid var(--rule)}

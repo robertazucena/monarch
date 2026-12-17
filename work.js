@@ -465,6 +465,7 @@
     if (isOpen()) return;
     const p = page(() => {
       fromHome = opener || {};
+      if (window.MLView) MLView("home");   /* opened from another view (a #work-… link on Logistics): Home lands on the home page */
       history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
       open(k);
       if (id) { render(k, id); focusName(); }
@@ -488,6 +489,19 @@
     word.style.transformOrigin = "";
     busy = false; pushed = false;
   } };
+
+  /* a link to #work-<service> anywhere on the page (the Logistics page's See all our projects) opens the work view on
+     that service, through the same page change; Home then leaves to the home page */
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#work-"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const k = SV.findIndex((s, n) => "#work-" + slug(n) === a.getAttribute("href"));
+    if (k < 0) return;
+    e.preventDefault();
+    if (loading()) return;
+    if (window.MLHero) MLHero.jump(k);
+    fromPage(k, null, null);
+  });
 
   /* the word itself: only the letters of the current service count as the target */
   const onWord = e => { const r = tOf(window.MLHero ? MLHero.i : 0).getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
