@@ -35,7 +35,7 @@ ol{padding:0;list-style:none}
 .cols{position:fixed;inset:var(--frame) calc(var(--frame) + var(--edge));display:flex;justify-content:space-between;pointer-events:none;z-index:0}
 .cols i{width:1px;background:var(--hair)}
 .cols i:not(:first-child):not(:last-child){display:none}  /* only the left and right edge lines */
-html.v-home .cols{display:none}  /* the home page has no edge lines */
+.cols{display:none !important}  /* no page has the left and right edge lines */
 
 /* buttons (presentational: this is a hero study, nothing links yet) */
 .btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 32px;font:500 16px/1 var(--sans);border-radius:8px;white-space:nowrap;cursor:default}
