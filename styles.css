@@ -35,6 +35,7 @@ ol{padding:0;list-style:none}
 .cols{position:fixed;inset:var(--frame) calc(var(--frame) + var(--edge));display:flex;justify-content:space-between;pointer-events:none;z-index:0}
 .cols i{width:1px;background:var(--hair)}
 .cols i:not(:first-child):not(:last-child){display:none}  /* only the left and right edge lines */
+html.v-home .cols{display:none}  /* the home page has no edge lines */
 
 /* buttons (presentational: this is a hero study, nothing links yet) */
 .btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 32px;font:500 16px/1 var(--sans);border-radius:8px;white-space:nowrap;cursor:default}
@@ -604,6 +605,13 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .w-next i::after{transition:transform .5s var(--ease)}
 .w-next:hover i::after{transform:translateX(5px)}
 @media (prefers-reduced-motion:reduce){.w-next i::after{transition:none}}
+/* Next project / Next service: the arrow takes the shape of the arrow-only Open live prototype (a 44px rounded square),
+   in black with a Monarch green line arrow, its right edge on the same line; the name clips before it */
+.w-next span{overflow:hidden;text-overflow:clip}
+.w-next i,.w-foot-in .w-next i{width:44px;height:44px;border-radius:8px}
+.w-next i::after{width:22px;height:10px;margin:-5px 0 0 -11px}
+.w-next:hover i::after{transform:translateX(2px)}
+@media (max-width:900px){.w-next i{margin-right:-2px}}   /* the top bar sits 18px in, the footer 20px: line the two arrows up */
 /* What we built: a small black circle with a Monarch green check marks each item, in place of the left rule */
 .s-built li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;padding-left:0;border-left:0}
 .s-built li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:1px;border-radius:50%;
