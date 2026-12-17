@@ -23,6 +23,8 @@
      names (the second half of this file calls tone). The same colours fill the service words on the home page (living.js). */
   const MESH = window.MLMesh = [["#1f4fd8", "#0c9aa6", "#7a5cf5", "#1fae9a", "#2f7bff"], ["#e0368f", "#ff6a3d", "#7a45ff", "#ff4f9e", "#3f5bff"], ["#7a3df0", "#f045b4", "#3f63ff", "#a84dff", "#ff5fa8"],
     ["#0a8f80", "#b98a12", "#0a7fb0", "#14a86f", "#3f6fe0"], ["#c93a6a", "#ff6f4a", "#7d55f0", "#e8508c", "#f08a2c"], ["#c53ad8", "#ff5f8f", "#f58a1f", "#6f5bff", "#ff4fc0"]];
+  /* the three lights behind each service on the home page (living.js), and on that service's pages in the work view (work.js) */
+  window.MLTint = [["#a9c6ff", "#c9f0ee", "#e6dcff"], ["#ffc79f", "#ffb6cf", "#fff0c9"], ["#c2a8ff", "#ffb0dc", "#a8d8ff"], ["#9fe3d6", "#cfe9b8", "#ffe6b0"], ["#ffab9c", "#c3b6ff", "#ffd9c2"], ["#ffb7e4", "#ffd08f", "#b9d2ff"], ["#d2fb8c", "#cfd2ff", "#fff1cf"]];
   const shots = MESH.map(m => { const el = document.createElement("i"); m.forEach((c, n) => el.style.setProperty("--m" + n, c)); wings.appendChild(el); return el; });
   const tone = k => shots.forEach((el, n) => el.classList.toggle("on", n === k));
   const fill = v => wings.style.setProperty("--fill", v.toFixed(3));
@@ -251,6 +253,16 @@
     });
     document.dispatchEvent(new CustomEvent("ml:view", { detail: v }));
   };
+  /* every page opens at its top: on a refresh (or coming back to the tab) the browser must not put back where the visitor
+     was, and moving to another view starts that view from the top too (studio.js resets its own panel on ml:view) */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll("main.studio,.work-scroll,.s-scroll").forEach(el => { el.scrollTop = 0; });
+  };
+  addEventListener("pageshow", toTop);
+  addEventListener("load", () => requestAnimationFrame(toTop));
+  document.addEventListener("ml:view", () => window.scrollTo(0, 0));
   setView(viewOf(location.hash));
   window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 

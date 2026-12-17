@@ -164,7 +164,7 @@
   root.classList.add("living"); hero.appendChild(cv);
 
   /* ---------- colours and photos ---------- */
-  const TINT = [["#a9c6ff", "#c9f0ee", "#e6dcff"], ["#ffc79f", "#ffb6cf", "#fff0c9"], ["#c2a8ff", "#ffb0dc", "#a8d8ff"], ["#9fe3d6", "#cfe9b8", "#ffe6b0"], ["#ffab9c", "#c3b6ff", "#ffd9c2"], ["#ffb7e4", "#ffd08f", "#b9d2ff"], ["#d2fb8c", "#cfd2ff", "#fff1cf"]];
+  const TINT = window.MLTint;                                /* the lights behind each service live in preload.js: the work view uses them too */
   /* the words: a deep base and four lights taken from what each glass form shows, kept dark enough to read on the pale page */
   const MESH = window.MLMesh;                                /* the colours live in preload.js: the Wings fill with them first */
   const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255);

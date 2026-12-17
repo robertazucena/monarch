@@ -13,7 +13,9 @@
 @keyframes lv-drift{to{transform:translate(5vw,4vh) scale(1.12)}}
 
 .living .hero{padding-left:0;padding-right:0}
-.living .word{--base:min(17vw,30vh);--big:min(17vw,34vh);height:calc(var(--base) * 1.5);margin-top:-2vh}
+.living .word{--base:min(17vw,30vh);--big:min(17vw,34vh);height:calc(var(--base) * 1.5);margin-top:0}
+/* the service word and its glass form sit at the exact middle of the screen: even room above and below, no nudge */
+.living .hero{justify-content:center;padding-top:0;padding-bottom:0}
 .living .reel{left:0;width:100vw;top:50%;height:100vh;-webkit-mask:none;mask:none}
 .living.warp .reel{filter:none}
 .living .reel>span{left:50%;transform-origin:50% 50%;--row:1.5em;translate:-50% calc(-50% + var(--p,0) * var(--row) - var(--ink,.088em) * var(--k,1));opacity:0;
@@ -41,7 +43,7 @@
 .living .hero{cursor:grab}.living .hero:active{cursor:grabbing}
 .living .see{cursor:pointer}
 @media (max-width:900px){
-  .living .word{--base:20vw;--big:20vw;margin-top:-8vh}
+  .living .word{--base:20vw;--big:20vw;margin-top:0}
   .living .row{position:absolute;bottom:calc(var(--frame) + 26px);left:calc(var(--frame) + var(--gut));right:calc(var(--frame) + var(--gut))}
   .living .desc{font-size:clamp(12px,3.85vw,20px);line-height:1.5}
   .living .info{flex-direction:column;align-items:flex-start;gap:18px}

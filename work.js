@@ -370,6 +370,9 @@
     wb.title = `All ${s.name} projects`;
     $$("[role=tab]", tabs).forEach(b => { const on = +b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     work.setAttribute("aria-label", s.name + " work");
+    /* the service's own colours from the home page: its three lights behind the sheet, its word's mesh in the title */
+    (window.MLTint && MLTint[k] || []).forEach((c, n) => root.style.setProperty("--c" + (n + 1), c));
+    (window.MLMesh && MLMesh[k] || []).forEach((c, n) => work.style.setProperty("--t" + (n + 1), c));
     scroll.scrollTop = 0;
     size();
     $$("[data-bench]", inner).forEach(b => bench(b, 0, innerWidth < 700 ? "phone" : "desk"));
@@ -463,13 +466,14 @@
   };
   const fromPage = (k, id, opener) => {
     if (isOpen()) return;
+    const away = !root.classList.contains("v-home");   /* from another view: a real page change, under the panel */
     const p = page(() => {
       fromHome = opener || {};
       if (window.MLView) MLView("home");   /* opened from another view (a #work-… link on Logistics): Home lands on the home page */
       history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
       open(k);
       if (id) { render(k, id); focusName(); }
-    }, id ? frameLoad : null);
+    }, id ? frameLoad : null, away);
     if (p && id) p.then(() => unfold(id));
   };
   addEventListener("popstate", () => { if (isOpen() && !/^#work-/.test(location.hash)) leave(); });
@@ -613,11 +617,23 @@
      (MLPre.cover in preload.js). Back lands on the block the project was opened from. */
   let moving = false;
   const focusName = () => { const h = $(".s-name", inner); if (h) h.focus({ preventScroll: true }); };
-  const page = (draw, wait) => {
+  /* home, a service and its projects share one background: moving between them fades the content out, swaps it and
+     fades it back in, with no panel. Coming from another view (Logistics' See all our projects) is a real page change
+     and still goes under the preloader's panel (cover = true) */
+  const page = (draw, wait, cover) => {
     if (moving || busy) return null;
     if (still || !window.MLPre) { draw(); return Promise.resolve(); }
     moving = true;
-    return MLPre.cover(draw, wait).then(() => { moving = false; });
+    if (cover) return MLPre.cover(draw, wait).then(() => { moving = false; });
+    root.classList.add("w-fade");
+    return new Promise(res => setTimeout(() => {
+      draw();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.classList.remove("w-fade");
+        if (window.MLReveal && isOpen()) MLReveal.play(scroll, 60);
+        setTimeout(() => { moving = false; res(); }, 300);
+      }));
+    }, 300));
   };
   const frameLoad = () => { const fr = $(".b-view iframe", inner); return fr && new Promise(r => { fr.addEventListener("load", r, { once: true }); setTimeout(r, 4000); }); };
   /* the project shows only its prototype and screens first; once the page is in, the study unfolds after 3 s
@@ -630,13 +646,10 @@
   const toGrid = () => {
     const was = proj;
     page(() => {
-      render(cur);
+      render(cur);   /* back on the service page, from its top like any other page; focus still returns to the project's block */
+      scroll.scrollTop = 0;
       const c = was && document.getElementById("c-" + was);
-      if (c) {
-        const top = c.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
-        scroll.scrollTop = Math.max(0, top - (scroll.clientHeight - c.offsetHeight) / 2);
-        $("button", c).focus({ preventScroll: true });
-      }
+      if (c) $("button", c).focus({ preventScroll: true });
     });
   };
 

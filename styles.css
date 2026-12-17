@@ -208,6 +208,23 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 /* landing straight on the work view: it is simply there under the loader's wipe */
 .direct :is(.work,.work-bg i,.sheet,.work-top>*,.work-in,.w-intro>*){transition:none!important}
 .work-bg{position:absolute;inset:0;background:#222}
+/* the work view has no background of its own: the home page's grey, its frosted panel and its three lights stay where
+   they are and only the content changes. The lights take the open service's colours (work.js sets --c1..3 from MLTint,
+   the same palette and the same transition as on the home page) */
+.work-bg{background:none}
+.work-bg i{display:none}
+.work .sheet{background:none;box-shadow:none;clip-path:none}
+/* the home page's own content steps aside while the work view is open */
+html.work-open :is(.bar,.hero,.side,.cols){opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+/* a soft change of page (home to a service, a service to a project and back): the content fades out, is swapped,
+   and fades back in over the same background */
+html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;transition:opacity .28s ease!important;transition-delay:0s!important}
+/* the study column's fades were painted in the old white: on the coloured sheet they become a soft mask instead */
+.work .s-fade{display:none}
+@media (min-width:1000px){.work .s-scroll{-webkit-mask:linear-gradient(#000 calc(100% - 72px),transparent);mask:linear-gradient(#000 calc(100% - 72px),transparent)}}
+/* the service's name takes its word's colours from the home page (--t1..5, set by work.js from MLMesh) */
+.work .w-word{background:linear-gradient(100deg,var(--t1,var(--fg)) 0%,var(--t3,var(--fg)) 38%,var(--t2,var(--fg)) 70%,var(--t4,var(--fg)) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .16em 0;margin-bottom:-.16em}   /* room for the g, p and y below the tight line */
 .work-bg i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform-origin:0 0;opacity:0;
   transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity 1.2s ease}
 .work-bg i.on{opacity:1}
@@ -482,7 +499,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .s-fly span{overflow:hidden;font:500 12.5px/1.25 var(--sans);text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 /* settled: the work view is open and still. What is under it is not drawn, the clip masks are gone, and the
    border photo stops breathing (see settleSoon in work.js) */
-html.work-still body>:not(.work):not(.pre){visibility:hidden}
+html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hidden}   /* the panel and its lights stay: they are the work view's background */
 .work.settled .sheet{clip-path:none}
 .work.settled .work-bg i{animation-play-state:paused}
 
