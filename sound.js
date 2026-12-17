@@ -256,14 +256,19 @@
   });
 
   /* ---------- unlock on the first gesture ---------- */
+  /* Phones only let audio start on the END of a tap (touchend, pointerup, click), never on touchstart or a touch
+     pointerdown, so we listen to all of them and only count the sound as unlocked once the context is really running.
+     Every later tap also wakes it again if the phone suspended it (a call, the app switcher, a locked screen). */
   const unlock = () => {
-    if (unlocked) return;
     const c = audio(); if (!c) return;
-    unlocked = true;
-    const go = () => { if (on) ambStart(); };
-    c.state === "running" ? go() : c.resume().then(go);
+    if (c.state === "running") { if (!unlocked) { unlocked = true; if (on) ambStart(); } return; }
+    /* older iPhones also need a sound started inside the gesture itself: one silent sample does it */
+    try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {}
+    const p = c.resume();
+    const go = () => { if (c.state === "running" && !unlocked) { unlocked = true; if (on) ambStart(); } };
+    if (p && p.then) p.then(go, () => {}); else go();
   };
-  ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
 
   /* ---------- the switch in the bar ---------- */
   const btn = document.querySelector(".sound");
@@ -273,7 +278,11 @@
     e.preventDefault();
     on = !on; save(on ? "on" : "off"); paint();
     audio();
-    if (on) { master.gain.setTargetAtTime(1.25, now(), 0.05); unlocked = true; S.toggle(true); ambStart(); }
+    if (on) {
+      master.gain.setTargetAtTime(1.25, now(), 0.05);
+      const start = () => { unlocked = true; S.toggle(true); ambStart(); };
+      ctx.state === "running" ? start() : ctx.resume().then(start, () => {});
+    }
     else { S.toggle(false); ambStop(); master.gain.setTargetAtTime(0, now() + 0.35, 0.15); }
   });
 
