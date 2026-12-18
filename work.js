@@ -256,7 +256,7 @@
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
   const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
-  const BY = [["helion-energy", "cipher", "nowhere"], ["pelorus", "american-club", "jollibee", "halyard", "capture", "dost", "sentron", "deped", "howely", "dfa", "courtly", "steady"], ["pelorus", "halyard", "cipher", "dost", "sentron", "steady", "nowhere"], ["helion-energy", "capture", "dost", "nowhere"], ["helion-energy", "cipher", "sentron", "courtly"], ["american-club", "jollibee", "capture", "howely", "steady", "nowhere"]];
+  const BY = [["helion-energy", "cipher", "nowhere"], ["halyard", "howely", "jollibee", "american-club", "pelorus", "courtly", "sentron", "capture", "dfa", "dost", "deped", "steady"], ["cipher", "halyard", "nowhere", "pelorus", "steady", "sentron", "dost"], ["capture", "dost", "nowhere", "helion-energy"], ["cipher", "helion-energy", "sentron", "courtly"], ["american-club", "jollibee", "howely", "capture", "steady", "nowhere"]];
 
   const root = document.documentElement, work = document.getElementById("work");
   if (!work) return;
@@ -335,19 +335,6 @@
       </div>
     </article>`;
   };
-  /* the service page shows its projects as blocks; a block opens that project */
-  const CARD = { pelorus: ["pelorus-0", 0, "Pelorus freight website home page with a container ship under its bearing dial"], "american-club": ["american-club-0", 0, "The American Club Singapore home page with its three arches"], halyard: ["halyard-0", 0, "Halyard freight website home page with its quote desk"], "helion-energy": ["helion-energy-0", 0, "Helio Energy solar website home page"], cipher: ["cipher-0", 0, "Cipher AI control room with its decoder wheel"], capture: ["capture-0", 0, "Capture photography studio home page"], dost: ["dost-0", 0, "DOST Philippines home page"], sentron: ["sentron-0", 0, "Sentron Ops overview with delivery metrics and live charts"], deped: ["deped-0", 0, "DepEd Philippines home page"], howely: ["howely-0", 0, "Howely home page"], dfa: ["dfa-0", 0, "DFA Philippines home page"], nowhere: ["nowhere-0", 0, "Nowhere landing page"], courtly: ["courtly-phones", 1, "Courtly app screens on three phones"], steady: ["steady-phones", 1, "Steady app screens on three phones"], jollibee: ["jollibee-0", 0, "Jollibee home page with a Chickenjoy plate under the line Langhap-sarap"] };
-  const cardHTML = (id, j) => {
-    const d = S[id], c = CARD[id];
-    const media = c[1] ? `<span class="w-shot phones">${img(c[0] + ".webp", 1200, 750, c[2])}</span>`
-      : `<span class="w-shot win"><span class="w-bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(c[0] + ".webp", 1200, 750, c[2])}</span>`;
-    return `<article class="w-card" id="c-${id}">
-      <button type="button" data-open="${id}" aria-label="Open the ${d.name} project">
-        <span class="w-media">${media}</span>
-        <span class="w-meta"><span><b>${d.name}</b><small>${d.field}</small></span><span class="w-view" aria-hidden="true">( View <i>→</i> )</span></span>
-      </button>
-    </article>`;
-  };
   const footHTML = (k, id, cls) => {
     const ids = BY[k], at = ids.indexOf(id), nxp = id && at < ids.length - 1 ? ids[at + 1] : null, nx = (k + 1) % SV.length;
     return `<footer class="w-foot${cls ? " " + cls : ""}">
@@ -369,7 +356,7 @@
         <h2 class="w-word" id="w-title">${s.name}</h2>
         <p class="w-desc">${s.desc}</p>
       </div>
-      <section class="w-grid" aria-label="${s.name} projects">${ids.map(cardHTML).join("")}</section>
+      <section class="w-grid x-grid" aria-label="${s.name} projects">${ids.map(id => MLCards.card(id, S[id], k)).join("")}</section>
       ${footHTML(k)}`;
     if (dry) return markup;
     proj = id || null;
@@ -397,6 +384,7 @@
     clearTimeout(reveal);
     if (id && (mini || split.matches)) minimise(true, true);   /* a project opens on its screens only; the study unfolds 3 s later (toProject) */
     watch();
+    MLCards.watch(inner, scroll);   /* the project displays: cards.js */
   };
   /* what is on the page fades in one by one, left to right, as everywhere else (preload.js): held here, played as the panel
      lifts, or straight away after a switch of service */

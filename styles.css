@@ -356,24 +356,13 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 /* project blocks (the robertazucena.com work grid): a light panel with the screens, then name, field and ( View → ) */
 .w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,7vw,112px) clamp(24px,3vw,44px);padding:clamp(32px,4vw,64px) var(--pad) clamp(48px,6vw,96px);border-top:1px solid var(--rule)}
 .w-card button{display:grid;gap:18px;width:100%;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.w-media{display:grid;place-items:center;aspect-ratio:16/11;border-radius:18px;border:1px solid var(--rule);background:linear-gradient(160deg,#fffc,#e6e8eb99);overflow:hidden}
-.w-shot{display:block;width:84%;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.w-shot img{display:block;width:100%;height:auto}
-.w-shot.win{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(17,17,17,.06),0 24px 48px -24px rgba(17,17,17,.35)}
-.w-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hair);background:#f6f6f4}
-.w-bar i{width:8px;height:8px;border-radius:50%;background:#d6d6d3}
-.w-shot.phones{width:96%;mix-blend-mode:multiply}
-.w-card button:hover .w-shot{transform:translateY(-1.5%) scale(1.03)}
-.w-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline}
-.w-meta b{display:block;font:600 clamp(20px,1.7vw,26px)/1.15 var(--display);letter-spacing:-.03em}
-.w-meta small{display:block;margin-top:6px;font:400 14px/1.4 var(--sans);color:var(--muted)}
 .w-view{font:500 13px/1 var(--sans);color:#4a4a4a;white-space:nowrap}
 .w-view i{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .w-card button:hover .w-view{color:var(--fg)}
 .w-card button:hover .w-view i{transform:translateX(4px)}
 .w-card button:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:20px}
 @media (max-width:700px){.w-grid{grid-template-columns:1fr}.w-view{display:none}}
-@media (prefers-reduced-motion:reduce){.w-shot,.w-view i{transition:none}}
+@media (prefers-reduced-motion:reduce){.w-view i{transition:none}}
 .pc:not(.pc-on){opacity:0}   /* waiting for its turn in the reveal (preload.js) */
 @media print{.pc:not(.pc-on){opacity:1}}
 
