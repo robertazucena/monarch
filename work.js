@@ -483,14 +483,13 @@
   };
   const fromPage = (k, id, opener) => {
     if (isOpen()) return;
-    const away = !root.classList.contains("v-home");   /* from another view: a real page change, under the panel */
     const p = page(() => {
       fromHome = opener || {};
       if (window.MLView) MLView("home");   /* opened from another view (a #work-… link on Logistics): Home lands on the home page */
       history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
       open(k);
       if (id) { render(k, id); focusName(); }
-    }, id ? frameLoad : null, away);
+    }, id ? frameLoad : null, true);   /* going in: always under the preloader's panel */
     if (p && id) p.then(() => unfold(id));
   };
   addEventListener("popstate", () => { if (isOpen() && !/^#work-/.test(location.hash)) leave(); });
@@ -654,9 +653,9 @@
      (MLPre.cover in preload.js). Back lands on the block the project was opened from. */
   let moving = false;
   const focusName = () => { const h = $(".s-name", inner); if (h) h.focus({ preventScroll: true }); };
-  /* home, a service and its projects share one background: moving between them fades the content out, swaps it and
-     fades it back in, with no panel. Coming from another view (Logistics' See all our projects) is a real page change
-     and still goes under the preloader's panel (cover = true) */
+  /* going in (home to a service, a service to a project) is a real page change under the preloader's panel (cover = true),
+     like the nav; the panel's percentage counts a project's live prototype in. Going back (a project to its service, a
+     service to home) only fades the content out, swaps it and fades it back in, so browsing stays quick (2026-12-18) */
   const page = (draw, wait, cover) => {
     if (moving || busy) return null;
     if (still || !window.MLPre) { draw(); return Promise.resolve(); }
@@ -677,7 +676,7 @@
      (unless the visitor folded or unfolded it themselves, or left, in the meantime) */
   const unfold = id => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); };
   const toProject = id => {
-    const p = page(() => { render(cur, id); scroll.scrollTop = 0; focusName(); }, frameLoad);
+    const p = page(() => { render(cur, id); scroll.scrollTop = 0; focusName(); }, frameLoad, true);   /* going in: the panel counts the prototype in */
     if (p) p.then(() => unfold(id));
   };
   const toGrid = () => {

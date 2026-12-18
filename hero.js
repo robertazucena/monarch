@@ -28,9 +28,10 @@
     const edge = side && side.offsetWidth ? side.getBoundingClientRect().left - 16
       : hr ? hr.right - parseFloat(getComputedStyle(hero).paddingRight) - 4 : innerWidth - 24;   /* phone: the hero's own right margin */
     const stop = edge - R.left - (parseFloat(getComputedStyle(words[0]).left) || 0);   /* room up to the right edge column */
+    if (!reelBox.offsetWidth) return;                    /* home hidden: nothing to measure; ml:view measures on the way back */
     words.forEach(w => { const t = w.querySelector(".t") || w; w.style.setProperty("--fit", Math.max(1, Math.min(1.3, stop / (t.scrollWidth || 1))).toFixed(3)); }); };
   words.forEach(w => w.classList.toggle("mid", getComputedStyle(w).getPropertyValue("--p").trim() === "0"));
-  fit(); (document.fonts && document.fonts.ready || Promise.resolve()).then(fit); addEventListener("resize", fit);
+  fit(); (document.fonts && document.fonts.ready || Promise.resolve()).then(fit); addEventListener("resize", fit); document.addEventListener("ml:view", () => requestAnimationFrame(fit));
   /* the current word's photos take turns inside its letters */
   const layers = words.map(w => [...w.querySelectorAll(".t>b")]);
   /* each photo's drift (Nowhere hero moves): size + position at the start → at the end. Dealt in turn across

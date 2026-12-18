@@ -112,7 +112,7 @@
       : el.matches(".bf-form") ? [...el.querySelectorAll(".bf-q.on,.bf-nav>*")]
       : el.matches("li,.st-stats>div,.cp-list,.st-home,.st-tags,.st-cta-row,.st-foot,.tm") ? [...el.children] : [el]);
 
-  const PARTS = ".nav a,.menu,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
+  const PARTS = ".nav a,.menu,.sysb,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
     ".work-back,.work-tabs button,.work-live,.work-x,.b-bench,.s-four button,.s-tab,.s-min";
   const arrive = () => {
     if (still) return;
@@ -157,6 +157,8 @@
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   const win = document.readyState === "complete" ? Promise.resolve() : new Promise(r => addEventListener("load", r, { once: true }));
   Promise.all([fonts, win]).then(() => { loaded = true; });
+  let sysOk = !/^#systems/.test(location.hash);           /* arriving on #systems: the panel holds until the clip is ready */
+  win.then(() => { if (!sysOk && window.MLSysReady) MLSysReady().then(() => { sysOk = true; }); else sysOk = true; });
 
   const esc = c => c === " " ? "&nbsp;" : c;
   const decode = p => {                     /* letters settle left to right; the rest keep shuffling. Every letter sits in a fixed-width slot so the centred name never shifts */
@@ -173,7 +175,7 @@
   let shown = 0, last = 0;
   const tick = now => {
     const t = now - t0;
-    const done = (loaded && t >= MIN) || t >= MAX;
+    const done = (loaded && sysOk && t >= MIN) || t >= (sysOk ? MAX : 9000);
     /* while waiting, approach 0.9 on a slow curve; once done, close the gap quickly */
     const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
     shown += (target - shown) * (done ? 0.2 : 0.09);
@@ -196,7 +198,7 @@
      from below exactly as for a link, task() draws the new view under it, the name decodes and the percentage
      counts up while wait() (the project's live page) loads, at least MIN, at most MAX, then the panel lifts
      off as on arrival */
-  const cover = (task, wait) => new Promise(res => {
+  const cover = (task, wait, max = MAX) => new Promise(res => {
     if (still) { task(); res(); return; }
     clearTimeout(goneT);   /* a page change right after another: the last one must not take the panel away now */
     root.classList.remove("direct");
@@ -212,9 +214,9 @@
       task();
       let ok = false, shown = 0, lastD = 0;
       const s0 = performance.now();
-      Promise.race([Promise.resolve(wait ? wait() : null), new Promise(r => setTimeout(r, MAX))]).then(() => { ok = true; });
+      Promise.race([Promise.resolve(wait ? wait() : null), new Promise(r => setTimeout(r, max))]).then(() => { ok = true; });
       const step = now => {
-        const t = now - s0, done = (ok && t >= TURN) || t >= MAX;
+        const t = now - s0, done = (ok && t >= TURN) || t >= max;
         const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
         shown += (target - shown) * (done ? 0.2 : 0.09);
         if (done && 1 - shown < 0.004) shown = 1;
@@ -235,10 +237,49 @@
   });
   window.MLPre = { cover, tone };
 
+  /* Systems: the icon beside the sound switch opens the view; there it widens into the clip's own control, Skip intro while
+     the clip plays and Replay once it has ended. system.html (framed in the view) says which, and takes the order back */
+  (() => {
+    const b = document.querySelector(".sysb"), f = document.querySelector(".sysv-f"); if (!b || !f) return;
+    const t = b.querySelector(".sysb-t"), here = () => root.classList.contains("v-systems");
+    let state = "intro", ready = false, played = false, waiters = [];
+    const pre = document.getElementById("pre");
+    /* the page change waits on this (goTo): the panel's percentage counts the clip in */
+    window.MLSysReady = () => new Promise(r => { if (ready) r(); else waiters.push(r); });
+    const lifted = () => pre && pre.classList.contains("done") && !pre.classList.contains("leave");
+    /* the panel takes about .8s to lift off: the clip's first beat waits until it is clear */
+    const play = () => { if (here() && ready && !played && lifted() && f.contentWindow) { played = true; setTimeout(() => { if (here() && f.contentWindow) f.contentWindow.postMessage({ ml: "play" }, "*"); }, 750); } };
+    if (pre) new MutationObserver(play).observe(pre, { attributes: true, attributeFilter: ["class"] });
+    const paint = () => {
+      const on = here(), end = state === "ended";
+      b.classList.toggle("is-x", on); b.classList.toggle("is-end", on && end);
+      t.textContent = end ? "Replay" : "Skip intro";
+      b.setAttribute("aria-label", !on ? "Design system" : end ? "Replay the design system intro" : "Skip the design system intro");
+    };
+    document.addEventListener("ml:view", () => { if (!here()) { state = "intro"; played = false; } paint(); play(); });
+    /* load it early and quietly: a few seconds after the site has settled, the Systems page loads out of sight, renders its
+       music and decodes its screens, so a click on the icon finds it ready (it stays loaded; leaving only stops the clip) */
+    addEventListener("load", () => setTimeout(() => {
+      const go = () => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
+      window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : go();
+    }, 3000));
+    addEventListener("message", e => {
+      if (e.source !== f.contentWindow || !e.data) return;
+      if (e.data.ml === "sys-state") { state = e.data.s; paint(); }
+      if (e.data.ml === "ready") { ready = true; waiters.splice(0).forEach(r => r()); play(); }
+    });
+    b.addEventListener("click", e => {
+      if (!here()) return;                                    /* elsewhere it is a link: the view change takes it */
+      e.preventDefault();
+      if (f.contentWindow) f.contentWindow.postMessage({ ml: state === "ended" ? "replay" : "skip" }, "*");
+    });
+    paint();
+  })();
+
   /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
      another view raises the panel from below, swaps the view under it, then lifts off, as between pages. New
      tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
-  const TITLES = { home: document.title, studio: "Studio Lab — Monarch", capabilities: "Capabilities — Monarch", logistics: "Websites for Singapore logistics — Monarch", contact: "Contact — Monarch" };
+  const TITLES = { home: document.title, studio: "Studio Lab — Monarch", capabilities: "Capabilities — Monarch", systems: "Design System — Monarch", logistics: "Websites for Singapore logistics — Monarch", contact: "Contact — Monarch" };
   const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
   let view = "";
   const setView = v => {
@@ -251,6 +292,9 @@
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       if (a.classList.contains("btn")) { if (on) { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } else { a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } }
     });
+    /* Systems: its page is framed only while the view is open, so its clip and music stop the moment the visitor leaves */
+    const sf = document.querySelector(".sysv-f");
+    if (sf) { if (v === "systems") { if (!sf.getAttribute("src")) sf.src = sf.dataset.src; } else if (sf.getAttribute("src") && sf.contentWindow) sf.contentWindow.postMessage({ ml: "stop" }, "*"); }
     document.dispatchEvent(new CustomEvent("ml:view", { detail: v }));
   };
   /* every page opens at its top: on a refresh (or coming back to the tab) the browser must not put back where the visitor
@@ -308,7 +352,7 @@
     document.querySelector(".bar .btn").addEventListener("click", () => { if (view === "contact") set(false); });
   }
   if (!location.hash) history.replaceState(null, "", "#home");   /* the address always names the view */
-  const goTo = v => { if (v !== view) cover(() => setView(v)); };
+  const goTo = v => { if (v !== view) cover(() => setView(v), v === "systems" && window.MLSysReady ? window.MLSysReady : null, v === "systems" ? 9000 : undefined); };
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;

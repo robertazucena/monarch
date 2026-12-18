@@ -216,7 +216,9 @@
     W = hero.clientWidth || innerWidth; H = hero.clientHeight || innerHeight; const d = Math.min(W > 900 ? 1.5 : 2, devicePixelRatio || 1) * scale; cv.width = W * d; cv.height = H * d; if (W !== drawnW || H !== drawnH) { sprites.forEach(x => { gl.deleteTexture(x.t); gl.deleteVertexArray(x.v); gl.deleteBuffer(x.b); }); sprites.clear(); drawnW = W; drawnH = H; }   /* the letters are redrawn only when the window really changes */ targets();
     /* every word as wide as the screen allows, so the form always has letters to bend */
     const room = W - (W > 900 ? 2 * (parseFloat(getComputedStyle(document.querySelector(".side-r")).right) || 60) + 100 : 44);
-    words.forEach(w => { const t = w.querySelector(".t"); w.style.setProperty("--wide", Math.min(W > 900 ? 1.12 : 1.25, room / (t.offsetWidth - parseFloat(getComputedStyle(t).paddingLeft) * 2 || 1)).toFixed(3)); }); until = performance.now() + 1600; wake();
+    /* only while the home view is showing: hidden (another view open) the words measure 0 wide, and the scale would come out
+       absurd (a resize on Systems once left "Knowledge" 30x too big); ml:view below measures again on the way back */
+    if (root.classList.contains("v-home") && wordBox.offsetWidth) words.forEach(w => { const t = w.querySelector(".t"); w.style.setProperty("--wide", Math.min(W > 900 ? 1.12 : 1.25, room / (t.offsetWidth - parseFloat(getComputedStyle(t).paddingLeft) * 2 || 1)).toFixed(3)); }); until = performance.now() + 1600; wake();
   };
 
   /* ---------- motion ---------- */
@@ -278,6 +280,8 @@
   if (window.MLReady) start(); else document.addEventListener("ml:ready", start, { once: true });
   addEventListener("resize", size); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { cuts.clear(); drawnW = 0; size(); }); size();
   ["ml:view", "visibilitychange"].forEach(v => document.addEventListener(v, () => setTimeout(() => { until = performance.now() + 900; wake(); }, 30)));
+  let wasHome = root.classList.contains("v-home");   /* back on home after the window changed size elsewhere: measure again */
+  document.addEventListener("ml:view", () => { const h = root.classList.contains("v-home"); if (h && !wasHome) requestAnimationFrame(size); wasHome = h; });
   new MutationObserver(() => { if (vis()) { until = performance.now() + 1500; wake(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
   /* the pointer: it leans toward you, gives a little where you pass, and can be spun */
   addEventListener("pointermove", e => { if (!vis()) return; felt = performance.now(); const nx = e.clientX / W * 2 - 1, ny = e.clientY / H * 2 - 1; pkT = Math.min(1, pkT + Math.hypot(nx - px, ny - py) * 1.6); px = nx; py = ny; if (hold) { vs += (e.clientX - lx) * .0011; lx = e.clientX; } wake(); }, { passive: true });

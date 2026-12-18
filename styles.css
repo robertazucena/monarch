@@ -14,7 +14,7 @@
 *,*::before,*::after{box-sizing:border-box}
 /* one page, four views: html.v-home / .v-studio / .v-capabilities / .v-logistics / .v-contact (set from the hash in the head, then by
    preload.js) shows only the [data-v] blocks of that view */
-html:not(.v-home) [data-v="home"],html:not(.v-studio) [data-v="studio"],html:not(.v-capabilities) [data-v="capabilities"],html:not(.v-logistics) [data-v="logistics"],html:not(.v-contact) [data-v="contact"]{display:none!important}
+html:not(.v-home) [data-v="home"],html:not(.v-studio) [data-v="studio"],html:not(.v-capabilities) [data-v="capabilities"],html:not(.v-logistics) [data-v="logistics"],html:not(.v-systems) [data-v="systems"],html:not(.v-contact) [data-v="contact"]{display:none!important}
 html{height:100%;overflow:hidden;background:#e6e6e6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:linear-gradient(155deg,#f3f3f3 0%,#e7e7e7 48%,#d9d9d9 100%) fixed;color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;height:100%;overflow:hidden}  /* one screen, no scroll */
 h1,p,ol{margin:0}
@@ -28,7 +28,10 @@ ol{padding:0;list-style:none}
 .aura i:nth-child(2){width:38vw;height:38vw;left:-10vw;bottom:-16vw;background:radial-gradient(circle,rgba(120,120,120,.5),rgba(120,120,120,0) 70%)}
 .aura i:nth-child(3){width:30vw;height:30vw;left:38%;top:30%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
 /* the static pages (Studio Lab, Capabilities, Logistics, Contact) keep only a breath of the dark top-right light, so the page reads clean */
-:is(.v-studio,.v-capabilities,.v-logistics,.v-contact) .aura i:nth-child(1){opacity:.28}
+:is(.v-studio,.v-capabilities,.v-systems,.v-logistics,.v-contact) .aura i:nth-child(1){opacity:.28}
+/* Systems: the design system page (system.html) fills the frame under the bar */
+.sysv{position:fixed;z-index:1;inset:calc(var(--frame) + var(--bar)) var(--frame) var(--frame);border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
+.sysv-f{display:block;width:100%;height:100%;border:0;background:transparent}
 
 /* the frosted panel the whole hero sits on */
 .frame{position:fixed;inset:var(--frame);z-index:0;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 55%,rgba(255,255,255,.44));-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),0 40px 90px -40px rgba(0,0,0,.28)}
@@ -191,7 +194,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 
 /* after every page change the panel lifts first, then the page's elements fade in one by one, left to right (preload.js arrive).
    On the first load they are kept hidden under the panel until that starts */
-.pre-intro :is(.nav a,.nav-pill,.menu,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
+.pre-intro :is(.nav a,.nav-pill,.menu,.sysb,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
 
 
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
@@ -321,16 +324,14 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work-home:hover svg{transform:translateY(-2px)}
 .work-back:hover svg{transform:translate(-2px,2px)}
 @media (prefers-reduced-motion:reduce){.work-home svg,.work-back svg{transition:none}}
-/* phones (2026-12-18): Home loses its white square and shows the Monarch M, which morphs into an arched doorway and
-   back every few seconds (the SVG's own animate: both shapes are drawn from the same points). It is filled with the
-   home page mark's moving mesh, in the open service's colours (--t1..5, work.js) */
-.work-home .wh-mo{display:none}
-@media (max-width:900px){
-  .work-home{border:0;background:none;-webkit-tap-highlight-color:transparent;--m0:var(--t1);--m1:var(--t2);--m2:var(--t3);--m3:var(--t4);--m4:var(--t5)}
-  .work-home:hover{background:none}
-  .work-home .wh-h{display:none}
-  .work-home .wh-mo{display:block;width:26.5px;height:22px;stroke:none}
-}
+/* Home, on every screen (phones 2026-12-18, desktop too since): no white square, the Monarch M instead, which morphs into
+   an arched doorway and back every few seconds (the SVG's own animate: both shapes are drawn from the same points). It is
+   filled with the home page mark's moving mesh, in the open service's colours (--t1..5, work.js) */
+.work-home{border:0;background:none;-webkit-tap-highlight-color:transparent;--m0:var(--t1);--m1:var(--t2);--m2:var(--t3);--m3:var(--t4);--m4:var(--t5)}
+.work-home:hover{background:none}
+.work-home .wh-h{display:none}
+.work-home .wh-mo{display:block;width:26.5px;height:22px;stroke:none}
+@media (min-width:901px){.work-home .wh-mo{width:32px;height:26.5px}}
 /* the service page's right side: a two-line hint about the case studies below */
 .work-hint{display:flex;align-items:center;gap:12px;margin:0;max-width:300px;font:400 13px/1.45 var(--sans);color:#5c5c5c;text-align:right}
 .work-hint b{display:block;font-weight:inherit}   /* two lines: Discover selected projects / through working experiences */
@@ -579,6 +580,18 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
 /* the same white rounded square as the work view's Home button */
 .sound{display:grid;place-items:center;width:44px;height:44px;margin-right:-20px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer;transition:transform .16s ease-out,background-color .3s}
 .sound:hover{background:#f1f1f0}
+/* Systems: an icon in the same white square as the sound switch. On the Systems view it widens to carry the clip's control:
+   Skip intro while it plays, Replay once it has ended (preload.js, told by system.html) */
+.sysb{display:inline-flex;align-items:center;height:44px;min-width:44px;margin-right:-20px;padding:0 11px;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--fg);text-decoration:none;
+  font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:transform .16s ease-out,background-color .3s}
+.sysb:hover{background:#f1f1f0}.sysb:active{transform:scale(.95)}
+.sysb:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
+.sysb svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sysb .f{fill:var(--lime);stroke:var(--fg)}
+.sysb-k,.sysb-r{display:none}
+.sysb-t{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s cubic-bezier(.32,.72,0,1),opacity .3s ease,margin .5s cubic-bezier(.32,.72,0,1)}
+.sysb.is-x .sysb-t{max-width:9em;opacity:1;margin:0 4px 0 9px}
+@media (prefers-reduced-motion:reduce){.sysb-t{transition:none}}
 .sound:active{transform:scale(.95)}
 .sound:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
 .sound span{display:flex;align-items:center;gap:2px;height:14px}
@@ -615,6 +628,7 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
         mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 27%,#000 73%,rgba(0,0,0,.35) 91%,transparent 100%)}
   .row{margin-top:64px}
   .sound{margin-left:auto;margin-right:-20px}
+  .sysb{margin-left:auto;margin-right:0}
 }
 
 /* phones and small tablets: the links move into a full sheet inside the frame, opened by the two-line button (preload.js, menu) */
@@ -626,7 +640,10 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
   .menu[aria-expanded="true"] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
   .menu:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
   .bar{gap:8px}
-  .bar .sound{order:2;margin:0 0 0 auto}.bar .btn{order:3}
+  .bar .sysb{order:2;margin:0 0 0 auto}.bar .sound{order:2;margin:0}.bar .btn{order:3}
+  /* phones: no room for the words, so the icon itself turns into skip, then replay */
+  .sysb .sysb-t{display:none}
+  .sysb.is-x .sysb-i{display:none}.sysb.is-x:not(.is-end) .sysb-k,.sysb.is-x.is-end .sysb-r{display:block}
   .nav{position:fixed;z-index:-1;inset:var(--frame);margin:0;padding:calc(var(--bar) + 4vh) var(--gut) 26px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow-y:auto;
     border-radius:var(--radius);background:linear-gradient(160deg,#fafafa,#ececec);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
   .menu-open .nav{visibility:visible;opacity:1;transition:opacity .35s ease}

@@ -239,7 +239,7 @@
     }
   };
   const ambStart = () => {
-    if (ambOn || !ready()) return;
+    if (ambOn || !ready() || quiet()) return;
     ambOn = true; stepN = 0; nextT = now() + 0.1;
     amb.gain.cancelScheduledValues(now()); amb.gain.setValueAtTime(0.0001, now()); amb.gain.exponentialRampToValueAtTime(0.5, now() + 4);   /* fades in over a bar or two */
     schedule(); sched = setInterval(schedule, 60);
@@ -254,6 +254,10 @@
     if (document.hidden) { clearInterval(sched); amb.gain.setTargetAtTime(0.0001, now(), 0.2); }
     else { nextT = now() + 0.1; schedule(); sched = setInterval(schedule, 60); amb.gain.setTargetAtTime(0.5, now(), 0.8); }
   });
+
+  /* Systems has its own score (system.html): the background pulse rests there and comes back on the way out */
+  const quiet = () => document.documentElement.classList.contains("v-systems");
+  document.addEventListener("ml:view", () => { if (quiet()) ambStop(); else if (on && unlocked) ambStart(); });
 
   /* ---------- unlock on the first gesture ---------- */
   /* Phones only let audio start on the END of a tap (touchend, pointerup, click), never on touchstart or a touch
@@ -395,4 +399,47 @@
     }).observe(warp, { attributes: true, attributeFilter: ["class"] });
   }
   window.MLSound = { play: (k, ...a) => S[k] && S[k](...a) };
+  /* ---------- the Systems clip's music ---------- */
+  /* system.html renders its soundtrack and hands it here; the click that opened Systems has already woken this context, so
+     the music starts with the picture (a context of the frame's own would wait for a tap inside the frame). The frame says
+     when (track, on its first beat; hit, on Skip; track-stop); if sound is not allowed yet, the track waits and joins in at
+     the right point on the first tap. The levels go back to the frame for its bars. */
+  (() => {
+    const fr = () => document.querySelector(".sysv-f");
+    const bufs = {}; let want = null, src = null, g = null, an = null, lv = null, loop = 0, hooked = false;
+    const cut = () => {
+      if (!src) return; const s = src, gg = g; src = g = null;
+      gg.gain.setTargetAtTime(0, ctx.currentTime, 0.06); setTimeout(() => { try { s.stop(); } catch (e) {} gg.disconnect(); }, 600);
+    };
+    const levels = () => {
+      const f = fr();
+      if (!src || !f || !f.contentWindow) { loop = 0; return; }
+      g.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.05);
+      an.getByteFrequencyData(lv); f.contentWindow.postMessage({ ml: "eq", f: lv }, "*");
+      loop = requestAnimationFrame(levels);
+    };
+    const go = () => {
+      if (!want || !ctx || ctx.state !== "running" || !bufs[want.k]) return;
+      const b = bufs[want.k], late = (performance.now() - want.at) / 1000; want = null;
+      cut(); if (late > b.duration - 0.2) return;
+      g = ctx.createGain(); g.gain.value = on ? 1 : 0; g.connect(ctx.destination);
+      if (!an) { an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = 0.55; lv = new Uint8Array(an.frequencyBinCount); }
+      g.connect(an);
+      const s = src = ctx.createBufferSource(); s.buffer = b; s.connect(g);
+      s.start(ctx.currentTime + Math.max(0, -late), Math.max(0, late));
+      s.onended = () => { if (src === s) { src = null; g = null; } };
+      if (!loop) loop = requestAnimationFrame(levels);
+    };
+    addEventListener("message", e => {
+      const f = fr(), d = e.data; if (!f || e.source !== f.contentWindow || !d || !d.ml) return;
+      if (d.ml === "music") {
+        const c = audio(); if (!c) return;
+        if (!hooked) { hooked = true; c.addEventListener("statechange", go); }
+        ["score", "hit"].forEach(k => { const a = d[k]; if (!a || !a.length) return; const b = c.createBuffer(a.length, a[0].length, d.sr); a.forEach((ch, i) => b.copyToChannel(ch, i)); bufs[k] = b; });
+      }
+      else if (d.ml === "track") { want = { k: d.k, at: performance.now() + d.delay * 1000 }; if (d.k === "hit") cut(); go(); }
+      else if (d.ml === "track-stop") { want = null; cut(); }
+      else if (d.ml === "wake") unlock();
+    });
+  })();
 })();
