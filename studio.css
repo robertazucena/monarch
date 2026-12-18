@@ -294,20 +294,39 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
   font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--fg);transition:translate .6s var(--ease)}
 .lg-chip img{display:block;width:22px;height:22px;border-radius:6px}
 .lg-card:hover .lg-chip{translate:4px 0}
-/* Halyard: its home page, filling the card */
-.lg-ui{aspect-ratio:16/10}
-.lg-ui .lg-ph{object-position:top;transform-origin:50% 0}
-/* Sentron: the product itself, a console window on a soft teal mesh, cycling its screens while in view (studio.js) */
-.lg-dash{background:linear-gradient(140deg,#dff3f5 0%,#f4f8f9 45%,#c9e9ee 100%);aspect-ratio:16/10}
-.lg-win{position:absolute;left:9%;right:9%;top:17%;bottom:-6%;overflow:hidden;border-radius:12px;background:#fff;
-  box-shadow:0 30px 60px -30px rgba(16,24,29,.45),0 0 0 1px rgba(16,24,29,.08);transition:translate 1s var(--ease)}
-.lg-win>i{display:block;height:22px;border-bottom:1px solid rgba(16,24,29,.08);background:radial-gradient(circle at 12px 11px,#d5dcdf 3px,transparent 3.5px),radial-gradient(circle at 24px 11px,#d5dcdf 3px,transparent 3.5px),radial-gradient(circle at 36px 11px,#d5dcdf 3px,transparent 3.5px) #fbfcfc}
-.lg-win img{position:absolute;left:0;top:22px;width:100%;height:auto;opacity:0;scale:1.02;transition:opacity .9s ease,scale 1.4s var(--ease)}
-.lg-win img.on{opacity:1;scale:1}
-.lg-card:hover .lg-win,.lg-card:focus-visible .lg-win{translate:0 -4%}
-.js .lg-work>li:not(.in) .lg-win{translate:0 14%}
-.js .lg-work>li.in .lg-win{transition:translate 1.4s var(--ease) var(--d,0s)}
-.js .lg-work>li.in .lg-card:hover .lg-win{transition:translate 1s var(--ease)}
+/* Halyard and Sentron: the product on a device, drawn in CSS (Halyard's site on a MacBook, Sentron's console on an
+   iMac), each on a light mesh in its brand colour; the device rises in with the card and lifts on hover */
+.lg-ui{aspect-ratio:16/10;background:radial-gradient(70% 90% at 88% 8%,#fcdccf 0%,transparent 60%),radial-gradient(60% 80% at 6% 100%,#e6e9f1 0%,transparent 70%),#f6f6f8}
+.lg-dash{aspect-ratio:16/10;background:linear-gradient(140deg,#dff3f5 0%,#f4f8f9 45%,#c9e9ee 100%)}
+.lg-scr{position:relative;display:block;overflow:hidden;background:#fff}
+.lg-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;scale:1.02;transition:opacity .9s ease,scale 1.4s var(--ease)}
+.lg-scr img.on{opacity:1;scale:1}
+.lg-mb,.lg-imac{position:absolute;left:50%;translate:-50% 0;transition:translate 1s var(--ease)}
+/* MacBook: black bezel with a notch, a thin silver deck that overhangs the lid, a thumb notch at its front */
+.lg-mb{bottom:13%;width:70%}
+.lg-mb>.lg-scr{aspect-ratio:16/10;border:clamp(4px,.55vw,8px) solid #0d0e10;border-bottom-width:clamp(6px,.8vw,12px);border-radius:clamp(8px,1vw,14px) clamp(8px,1vw,14px) 2px 2px;
+  box-shadow:0 0 0 1px #3a3d42}
+.lg-mb>.lg-scr::before{content:"";position:absolute;z-index:2;top:0;left:50%;translate:-50% 0;width:11%;height:3.2%;min-height:5px;border-radius:0 0 5px 5px;background:#0d0e10}
+.lg-mb-base{position:absolute;left:-9%;right:-9%;top:100%;height:clamp(8px,1vw,14px);border-radius:1px 1px 40% 40%/1px 1px 100% 100%;
+  background:linear-gradient(#e3e5e8,#c3c6cb 55%,#9a9da3);box-shadow:0 24px 40px -18px rgba(14,17,22,.5)}
+.lg-mb-base::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:14%;height:40%;border-radius:0 0 6px 6px;background:linear-gradient(#b4b7bc,#cfd2d6)}
+/* iMac 24": drawn to the real proportions (54.7 cm wide, 46.1 cm tall): a 16:9 panel behind a white bezel 2% of the
+   width, a coloured chin 11% of the width, a stand 27% wide and 17% tall that turns into a foot the same width.
+   Sized in card widths (cqw) so the proportions hold at every card size */
+.lg-dev{container-type:inline-size}
+.lg-imac{bottom:3.5cqw;width:62cqw}
+.lg-imac>.lg-scr{aspect-ratio:16/9;box-sizing:content-box;width:calc(100% - 2.48cqw);border:1.24cqw solid #fbfbfb;border-bottom:0;border-radius:1.4cqw 1.4cqw 0 0;
+  box-shadow:0 0 0 1px rgba(16,24,29,.08)}
+.lg-imac-chin{display:block;height:6.8cqw;border-radius:0 0 1.4cqw 1.4cqw;background:linear-gradient(#c3e6ea,#b0dce2);
+  box-shadow:0 0 0 1px rgba(16,24,29,.07),0 34cqw 60px -30cqw rgba(16,24,29,.4)}
+.lg-imac-stand{display:block;position:relative;width:16.7cqw;height:10.2cqw;margin:0 auto;
+  background:linear-gradient(90deg,#9ccdd4,#bfe3e8 30%,#c9e8ec 70%,#9ccdd4);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.lg-imac-stand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.7cqw;background:#8fc2ca}
+.lg-imac::after{content:"";position:absolute;left:18%;right:18%;bottom:-1cqw;height:2cqw;border-radius:50%;background:rgba(16,24,29,.28);filter:blur(1cqw);z-index:-1}
+.lg-card:hover :is(.lg-mb,.lg-imac),.lg-card:focus-visible :is(.lg-mb,.lg-imac){translate:-50% -4%}
+.js .lg-work>li:not(.in) :is(.lg-mb,.lg-imac){translate:-50% 14%;opacity:0}
+.js .lg-work>li.in :is(.lg-mb,.lg-imac){transition:translate 1.4s var(--ease) var(--d,0s),opacity .9s ease var(--d,0s)}
+.js .lg-work>li.in .lg-card:hover :is(.lg-mb,.lg-imac){transition:translate 1s var(--ease)}
 /* Howely: one big animated mark. The pillars rise, the parcel drops in between them; on hover it slides out through one
    side and back in through the other */
 .lg-logo{display:grid;place-items:center;align-content:center;gap:22px;padding:24px;background:#0e0f11}
@@ -328,7 +347,7 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .js .lg-work>li:not(.in) .lg-ph{scale:1.14}
 .js .lg-work>li.in .lg-ph{transition:scale 1.8s var(--ease) var(--d,0s)}
 .js .lg-work>li.in .lg-card:hover .lg-ph{transition:scale 1.6s var(--ease)}
-@media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-chip,.lg-win,.lg-win img,.lg-logo *{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) :is(.lg-win,.lg-logo *){translate:none!important;scale:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.lg-card:hover .lg-chip{translate:none}}
+@media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-chip,.lg-mb,.lg-imac,.lg-scr img,.lg-logo *{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) .lg-logo *{translate:none!important;scale:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.lg-card:hover .lg-chip{translate:none}.js .lg-work>li:not(.in) :is(.lg-mb,.lg-imac),.lg-card:hover :is(.lg-mb,.lg-imac){translate:-50% 0!important;opacity:1!important}}
 .studio .lg-more{grid-column:1/-1;margin:clamp(28px,4vh,40px) 0 0}
 .lg-more .see{height:52px;padding:0 40px 0 22px;font-size:16px;color:var(--fg);text-decoration:none}
 .studio .lg-note{grid-column:1/5;margin:clamp(40px,6vh,64px) 0 0;font:400 14px/1.55 var(--sans);color:var(--muted)}
