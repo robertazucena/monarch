@@ -132,14 +132,4 @@
   ["pointerdown", "keydown", "focusin"].forEach(t => form.addEventListener(t, () => { touched = true; }));
   go(0);
 
-  /* "Start a brief" in the Write to us card: the contact view is already open, so scroll its panel back up to the
-     brief and put the cursor in the current step's first field */
-  document.addEventListener("click", e => {
-    const a = e.target.closest("[data-to-brief]"); if (!a) return;
-    e.preventDefault();
-    const sc = form.closest("main") || document.scrollingElement;
-    sc.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
-    touched = true;
-    setTimeout(() => go(at), still ? 0 : 600);   /* go() focuses the current step's field once touched */
-  });
 })();

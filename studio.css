@@ -267,7 +267,6 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .ct-time time{margin-left:8px;font-size:13px;letter-spacing:.06em;color:var(--fg);font-variant-numeric:tabular-nums}
 .ct-places a{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule);transition:text-decoration-color .25s ease}
 .ct-places a:hover{text-decoration-color:var(--fg)}
-.ct-links{display:flex;gap:20px}
 
 /* logistics: the four concepts as screenshot cards two per row (each opens its prototype), a quiet note that they are
    concepts, the six inclusions in the services grid, and the owners' questions as hairline disclosures */
