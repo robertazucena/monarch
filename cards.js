@@ -129,7 +129,7 @@
       <button type="button" data-open="${id}" aria-label="Open the ${d.name} project">
         <span class="x x-${id}" aria-hidden="true">${scene}</span>
         <span class="x-name">${d.name}<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">${line}</span>
-        <span class="x-tags">${d.field.split(" · ")[1]} · ${d.status.split(" · ")[0]}</span>
+        <span class="x-tags">${d.field.split(" · ")[1]}</span>
       </button></article>`;
   };
 
