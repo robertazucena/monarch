@@ -51,9 +51,9 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter
 .tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(14,27,44,.12)}
 .map{display:grid;grid-template-columns:1.5fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .map svg{width:100%;height:auto;display:block;background:#E9EEF3}
-.zone{transition:opacity .35s}
-.map.dim .zone{opacity:.28}
-.map .zone.hot{opacity:1}
+.zone>*{transition:opacity .35s}
+.map.dim .zone>:not(text){opacity:.28}
+.map.dim .zone.hot>*,.map .zone.hot>*{opacity:1}
 .info{padding:36px;display:flex;flex-direction:column}
 .info small{font:600 13px var(--body);color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
 .info h3{font-size:40px;color:var(--navy);margin:10px 0 14px}
