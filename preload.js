@@ -245,7 +245,7 @@
     let state = "intro", ready = false, played = false, waiters = [];
     const pre = document.getElementById("pre");
     /* the page change waits on this (goTo): the panel's percentage counts the clip in */
-    window.MLSysReady = () => new Promise(r => { if (ready) r(); else waiters.push(r); });
+    window.MLSysReady = () => new Promise(r => { load(); if (ready) r(); else waiters.push(r); });
     const lifted = () => pre && pre.classList.contains("done") && !pre.classList.contains("leave");
     /* the panel takes about .8s to lift off: the clip's first beat waits until it is clear */
     const play = () => { if (here() && ready && !played && lifted() && f.contentWindow) { played = true; setTimeout(() => { if (here() && f.contentWindow) f.contentWindow.postMessage({ ml: "play" }, "*"); }, 750); } };
@@ -257,12 +257,11 @@
       b.setAttribute("aria-label", !on ? "Design system" : end ? "Replay the design system intro" : "Skip the design system intro");
     };
     document.addEventListener("ml:view", () => { if (!here()) { state = "intro"; played = false; } paint(); play(); });
-    /* load it early and quietly: a few seconds after the site has settled, the Systems page loads out of sight, renders its
-       music and decodes its screens, so a click on the icon finds it ready (it stays loaded; leaving only stops the clip) */
-    addEventListener("load", () => setTimeout(() => {
-      const go = () => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
-      window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : go();
-    }, 3000));
+    /* the Systems page is heavy (it renders its music and fetches fifteen screens), so it loads only when wanted: a pointer, a
+       finger or the focus on the icon gives it a head start, and the page change waits for the rest (MLSysReady). It stays
+       loaded after that; leaving only stops the clip */
+    const load = () => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
+    ["pointerenter", "pointerdown", "focus"].forEach(t => b.addEventListener(t, load, { passive: true }));
     addEventListener("message", e => {
       if (e.source !== f.contentWindow || !e.data) return;
       if (e.data.ml === "sys-state") { state = e.data.s; paint(); }

@@ -13,10 +13,10 @@
 <script>/* the view from the hash (#studio, #capabilities, #logistics, #contact; anything else is #home), set before the first paint */
 (function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,systems:1,logistics:1,contact:1}[v]?v:"home"))})();</script>
 <link rel="stylesheet" href="styles.css?v=47">
-<link rel="stylesheet" href="studio.css?v=25">
+<link rel="stylesheet" href="studio.css?v=30">
 <link rel="stylesheet" href="living.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
-<link rel="stylesheet" href="cards.css?v=7">
+<link rel="stylesheet" href="cards.css?v=8">
 </head>
 <body>
 <!-- preloader: the Wings fill with the service colours as the page syncs, the name decodes, the percentage counts up (preload.js) -->
@@ -304,13 +304,13 @@
   <section class="st-sec" data-sec aria-labelledby="h-lg-work">
     <h2 class="st-label rv" id="h-lg-work"><small>01</small>Logistics work</h2>
     <p class="st-big rv">Four ways a freight business can look online.</p>
-    <!-- Clay-style variety: each row pairs a wide card with a tall one, the sides swapping row to row. Three tiles show
-         the product itself and Howely is one big animated mark: Halyard's home page on a MacBook, Pelorus' quote lowered on crane cables over a port at dusk, Sentron's console as a window with one panel lifted out -->
-    <ol class="lg-work">
-      <li class="rv lg-wide"><a class="lg-card" href="prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="lg-shot lg-dev lg-ui"><span class="lg-mb"><span class="lg-scr"><img src="work/halyard-0.webp" alt="Halyard freight website home page with its quote desk, on a laptop" width="1200" height="750" loading="lazy" class="on"></span><i class="lg-mb-base" aria-hidden="true"></i></span></span><small>Freight forwarder <span>Concept · Open ↗</span></small><h3>Halyard</h3><p>A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</p></a></li>
-      <li class="rv lg-tall"><a class="lg-card" href="prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="lg-shot lg-logo" role="img" aria-label="The Howely mark: a parcel between two warehouse pillars"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg-p1" d="M10 10h6.5v28H10z"/><path class="lg-p2" d="M31.5 10H38v28h-6.5z"/><rect class="lg-box" x="18.5" y="18.5" width="11" height="11" rx="1.5"/></svg><b>Howely</b></span><small>3PL and warehousing <span>Concept · Open ↗</span></small><h3>Howely</h3><p>A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</p></a></li>
-      <li class="rv lg-tall"><a class="lg-card" href="prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="lg-shot"><img class="lg-ph" src="work/lg-pelorus.webp" alt="A port crane against a pink dusk sky, for Pelorus" width="900" height="1125" loading="lazy"><span class="lg-hoist" aria-hidden="true"><span class="lg-quote"><em>Best fit</em><span>Sea LCL</span><b>S$ 486</b><span>Tuas → Jakarta</span><span>Lands 16 Dec</span></span></span><span class="lg-ask" aria-hidden="true"><span>6 pallets to Jakarta by the 18th</span><i><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></i></span></span><small>Freight platform with AI <span>Concept · Open ↗</span></small><h3>Pelorus</h3><p>A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</p></a></li>
-      <li class="rv lg-wide"><a class="lg-card" href="prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="lg-shot lg-dash"><span class="lg-win"><i aria-hidden="true"></i><img src="work/sentron-0.webp" alt="Sentron Ops overview with delivery metrics, alarms and live events" width="1200" height="750" loading="lazy"></span><span class="lg-kpi" aria-hidden="true"><img src="work/sentron-0.webp" alt="" width="1200" height="750" loading="lazy"></span></span><small>Operations dashboard <span>Concept · Open ↗</span></small><h3>Sentron Ops</h3><p>An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</p></a></li>
+    <!-- the same animated displays and loose collage as the service pages: the scenes come from cards.js (data-x), their looks from cards.css;
+         --c, --s and --y are the first column, how many columns, and how far down: each project's place on the Experience page, the second pair moved up and Sentron brought in beside Pelorus -->
+    <ol class="x-grid lg-work">
+      <li class="rv x-card x-wide" data-z="0.04" style="--c:1;--s:6;--y:1"><a href="prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="x x-halyard" data-x="halyard" aria-hidden="true"></span><h3 class="x-name">Halyard<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</span><span class="x-tags">Freight forwarder · Concept</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.1" style="--c:9;--s:3;--y:7"><a href="prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="x x-howely" data-x="howely" aria-hidden="true"></span><h3 class="x-name">Howely<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</span><span class="x-tags">3PL and warehousing · Concept</span></a></li>
+      <li class="rv x-card x-tall" data-z="-0.07" style="--c:1;--s:3;--y:29"><a href="prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="x x-pelorus" data-x="pelorus" aria-hidden="true"></span><h3 class="x-name">Pelorus<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</span><span class="x-tags">Freight platform with AI · Concept</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.02" style="--c:6;--s:4;--y:26"><a href="prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="x x-sentron" data-x="sentron" aria-hidden="true"></span><h3 class="x-name">Sentron Ops<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</span><span class="x-tags">Operations dashboard · Concept</span></a></li>
     </ol>
     <p class="lg-note rv">These are concept studies for fictional Singapore companies, built to the standard we build for clients. Each opens as a working prototype.</p>
     <!-- opens the work view on Experience, which holds all twelve projects (work.js handles #work-… links) -->
@@ -347,15 +347,17 @@
     </ol>
   </section>
 
-  <section class="st-sec" data-sec aria-labelledby="h-lg-faq">
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-faq">
     <h2 class="st-label rv" id="h-lg-faq"><small>04</small>Questions owners ask</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">What owners ask us first.</p>
+      <p class="st-text rv">Something else on your mind? Ask on WhatsApp, we reply within 24 hours.</p>
+    </div>
+    <!-- every answer is open: they are short, and nobody should have to click to read them -->
     <div class="lg-faq">
-      <details class="rv"><summary>Is the sample really free?</summary><p>Yes. We design your homepage first so you can judge the work, not a pitch. If it isn’t right for you, you owe nothing.</p></details>
-      <details class="rv"><summary>Do we own the website?</summary><p>Yes. The site, the domain and the content are yours. If you ever move on, we hand everything over.</p></details>
-      <details class="rv"><summary>Can our team change things ourselves?</summary><p>Small edits are included in the care plan, sent by WhatsApp or email. If your team would rather edit pages themselves, tell us and we’ll set the site up for it.</p></details>
-      <details class="rv"><summary>What does it cost to keep running?</summary><p>The optional care plan is S$120 a month: hosting, domain, HTTPS, updates, backups and small text and photo edits. The AI assistant, if you add it, has its own monthly fee for usage and upkeep.</p></details>
-      <details class="rv"><summary>Will we lose our Google ranking?</summary><p>No. When we replace a site, every old page is redirected to its new address, so the ranking it earned carries over.</p></details>
-      <details class="rv"><summary>What about customer data and the PDPA?</summary><p>Quote forms and the AI assistant carry a consent line under Singapore’s PDPA, and enquiries go only to your own email and WhatsApp.</p></details>
+      <div class="lg-q rv"><p class="lg-q-t">Before you start</p><div><h3>Is the sample really free?</h3><p><strong>Yes.</strong> We design your homepage first so you can judge the work, not a pitch. If it isn’t right for you, you owe nothing.</p></div><div><h3>Do we own the website?</h3><p><strong>Yes.</strong> The site, the domain and the content are yours. If you ever move on, we hand everything over.</p></div></div>
+      <div class="lg-q rv"><p class="lg-q-t">When we replace your site</p><div><h3>Will we lose our Google ranking?</h3><p><strong>No.</strong> When we replace a site, every old page is redirected to its new address, so the ranking it earned carries over.</p></div><div><h3>What about customer data and the PDPA?</h3><p>Quote forms and the AI assistant carry a consent line under Singapore’s PDPA, and enquiries go only to your own email and WhatsApp.</p></div></div>
+      <div class="lg-q rv"><p class="lg-q-t">After it’s live</p><div><h3>What does it cost to keep running?</h3><p>The optional care plan is S$120 a month: hosting, domain, HTTPS, updates, backups and small text and photo edits. The AI assistant, if you add it, has its own monthly fee for usage and upkeep.</p></div><div><h3>Can our team change things ourselves?</h3><p>Small edits are included in the care plan, sent by WhatsApp or email. If your team would rather edit pages themselves, tell us and we’ll set the site up for it.</p></div></div>
     </div>
   </section>
 
@@ -376,7 +378,7 @@
 
 <!-- ============ #contact ============ -->
 <!-- Systems: the Monarch design system, its intro clip first (system.html, framed here; loaded only while this view is open) -->
-<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="system.html?embed&amp;v=19"></iframe></main>
+<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="system.html?embed&amp;v=20"></iframe></main>
 
 <p class="side side-l" data-v="contact" aria-hidden="true">Contact — Manila / Singapore</p>
 <div class="side side-r" data-v="contact" aria-hidden="true">
@@ -527,10 +529,10 @@
     <div class="work-scroll" tabindex="-1"><div class="work-in"></div></div>
   </div>
 </section>
-<script src="preload.js?v=25" defer></script>
+<script src="preload.js?v=26" defer></script>
 <script src="hero.js?v=11" defer></script>
 <script src="living.js?v=11" defer></script>
-<script src="cards.js?v=5" defer></script>
+<script src="cards.js?v=6" defer></script>
 <script src="work.js?v=21" defer></script>
 <script src="studio.js?v=11" defer></script>
 <script src="contact.js?v=6" defer></script>

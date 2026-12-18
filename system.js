@@ -71,7 +71,12 @@
     return r && r.then ? r : new Promise((res, rej) => { oc.oncomplete = e => res(e.renderedBuffer); oc.onerror = rej; });
   };
   let scoreBuf = null, hitBuf = null;
-  const renderScore = () => OAC ? offline(40 * B + 7, () => score(LEAD)).then(buf => { scoreBuf = buf; return offline(6, () => hit(LEAD)); }).then(buf => { hitBuf = buf; }).catch(() => {}) : Promise.resolve();
+  const compose = () => offline(40 * B + 7, () => score(LEAD)).then(buf => { scoreBuf = buf; return offline(6, () => hit(LEAD)); }).then(buf => { hitBuf = buf; });
+  /* the soundtrack as files: compose() recorded once (sound/system-*.m4a), because rendering it here held the page back for seconds
+     on every visit. After a change to the music above, record it again; without the files (or opened from disk) it is composed live */
+  const track = k => fetch(`sound/system-${k}.m4a?v=1`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(d => new Promise((res, rej) => { const p = new OAC(2, 1, SR).decodeAudioData(d, res, rej); if (p && p.catch) p.catch(rej); }));
+  const renderScore = () => OAC ? Promise.all([track("score"), track("hit")]).then(([a, b]) => { scoreBuf = a; hitBuf = b; }).catch(compose).catch(() => {}) : Promise.resolve();
   /* the live side: a rendered track into its own gain, so Skip or Replay can fade one take out cleanly */
   let take = null, takeSrc = null;
   const stopTake = () => {

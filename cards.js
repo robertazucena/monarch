@@ -135,17 +135,16 @@
 
   /* play a scene while it is on screen, once its card has faded in (preload.js marks that with .pc-on) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let io = null, drift = null;
+  const live = new Map();   /* scroller: what stops the scenes watched in it (the work view is watched anew for every service) */
   /* the drift: each card runs a little ahead of the scroll or behind it, easing into place; it stops when nothing moves */
   const drifting = (inner, scroll) => {
-    if (drift) { drift(); drift = null; }
     const cards = [...inner.querySelectorAll(".x-card")].map(el => ({ el, b: el.firstElementChild, z: +el.dataset.z, at: null }));
     const wide = matchMedia("(min-width:1101px)");
-    if (!cards.length || still) return;
+    if (!cards.length || still) return { ask() {}, stop() {} };
     let raf = 0;
     const step = () => {
       raf = 0;
-      if (!cards[0].el.isConnected) return;
+      if (!cards[0].el.isConnected || !scroll.clientHeight) return;
       const mid = scroll.clientHeight / 2; let more = false;
       const to = cards.map(c => { const r = c.el.getBoundingClientRect(); return wide.matches ? Math.max(-70, Math.min(70, (r.top + r.height / 2 - mid) * c.z)) : 0; });
       cards.forEach((c, i) => {
@@ -157,21 +156,23 @@
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(step); };
     scroll.addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); ask();
-    drift = () => { cancelAnimationFrame(raf); scroll.removeEventListener("scroll", ask); removeEventListener("resize", ask); };
+    return { ask, stop() { cancelAnimationFrame(raf); scroll.removeEventListener("scroll", ask); removeEventListener("resize", ask); } };
   };
   const watch = (inner, scroll) => {
-    if (io) { io.disconnect(); io = null; }
-    drifting(inner, scroll);
+    if (live.has(scroll)) live.get(scroll)();
+    const drift = drifting(inner, scroll);
+    live.set(scroll, drift.stop);
     const all = [...inner.querySelectorAll(".x")];
     if (!all.length || still) return;
     const set = (x, on) => {
       clearTimeout(x._t);
-      const c = x.closest(".x-card");
-      if (on && c.classList.contains("pc") && !c.classList.contains("pc-on")) { x._t = setTimeout(() => set(x, true), 120); return; }
-      x.classList.toggle("run", on);
+      const c = x.closest(".pc");
+      if (on && c && !c.classList.contains("pc-on")) { x._t = setTimeout(() => set(x, true), 120); return; }
+      x.classList.toggle("run", on); if (on) drift.ask();
     };
-    io = new IntersectionObserver(es => es.forEach(e => set(e.target, e.isIntersecting && e.intersectionRatio > .2)), { root: scroll, threshold: [0, .25, .5] });
+    const io = new IntersectionObserver(es => es.forEach(e => set(e.target, e.isIntersecting && e.intersectionRatio > .2)), { root: scroll, threshold: [0, .25, .5] });
     all.forEach(x => io.observe(x));
+    live.set(scroll, () => { drift.stop(); io.disconnect(); });
     /* the scene leans a little towards the pointer */
     if (matchMedia("(hover:hover)").matches) all.forEach(x => {
       x.addEventListener("pointermove", e => { const r = x.getBoundingClientRect(); x.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); x.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
@@ -179,4 +180,8 @@
     });
   };
   window.MLCards = { card, watch };
+
+  /* the Logistics page: its four cards are written in index.html (their own words, links and places); only the scene goes in here */
+  const lg = document.querySelector(".lg-work");
+  if (lg) { lg.querySelectorAll("[data-x]").forEach(x => { x.innerHTML = SHOW[x.dataset.x][1]; }); watch(lg, lg.closest(".studio")); }
 })();
