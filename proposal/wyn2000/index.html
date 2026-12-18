@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WYN2000 · Container haulage, warehousing and project cargo in Tuas</title>
+<meta name="description" content="Homepage concept for WYN2000, prepared by Monarch.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,600..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181d;--ink2:#4c5661;--line:#dbe2e8;--red:#e21c24;--red2:#b9121a;--sky:#e9eff3;--skew:-18deg;--f:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.6 var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1280px,100% - 64px);margin-inline:auto}
+h1,h2,h3{font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,58px)}
+.ribbon{background:var(--ink);color:#cfd6dc;font-size:13px;text-align:center;padding:8px 16px}.ribbon a{color:#fff}
+.hd{height:78px;display:flex;align-items:center;gap:36px}
+.hd img{width:178px}.hd nav{margin-left:auto;display:flex;gap:30px;font-size:15.5px;font-weight:550}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--red2)}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;transition:background .2s}.bt:hover{background:var(--red2)}
+.bt.s{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.top{position:relative;background:linear-gradient(#fff 0,#f4f7f9 40%,var(--sky))}
+.hero{position:relative;padding-top:44px}
+.hero .wrap{position:relative;z-index:3}
+h1{font-size:clamp(42px,6.1vw,90px);max-width:13.5em}
+.lead{display:flex;align-items:center;gap:32px;margin-top:24px}
+.lead p{max-width:33em;color:#333c45;font-size:18.5px;line-height:1.5}
+.lead .bt{flex:none}
+.fleet{position:relative;margin-top:-6.5vw}
+.fleet>img{width:100%;-webkit-mask:linear-gradient(transparent 0,#000 34%);mask:linear-gradient(transparent 0,#000 34%)}
+.bars{position:absolute;left:0;bottom:2.4%;width:100%;height:28.5%;display:grid;grid-template-rows:repeat(3,1fr);gap:3.5%;z-index:2}
+.bars a{position:relative;display:flex;align-items:center;text-decoration:none;color:#fff;font-weight:650;font-size:clamp(15px,1.35vw,20px);padding-left:max(32px,calc((100vw - 1280px)/2));isolation:isolate}
+.bars a::before{content:"";position:absolute;inset:0 auto 0 -60px;width:calc(var(--w) + 60px);background:var(--red);transform:skewX(var(--skew));transform-origin:bottom;border-radius:0 6px 6px 0;z-index:-1;transition:width .45s cubic-bezier(.2,.8,.2,1),background .2s;animation:shoot .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:var(--d)}
+.bars a:hover::before{width:calc(var(--w) + 100px);background:var(--red2)}
+.bars span{animation:in .5s .7s backwards}.bars span+span{margin-left:auto;font-weight:450;font-size:.86em;width:calc(100% - var(--w) + 15vw);white-space:nowrap}
+.bars a{--pad:max(32px,calc((100vw - 1280px)/2))}
+.bars b{position:absolute;left:calc(var(--w) - 5.5vw);transform:translateX(-100%);font-weight:450;font-size:.88em;white-space:nowrap;animation:in .5s .8s backwards}
+@keyframes shoot{from{width:0}}@keyframes in{from{opacity:0}}
+/* lanes */
+.sec{padding:120px 0}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:540px;margin-top:52px;transition:grid-template-columns .6s cubic-bezier(.2,.8,.2,1)}
+.lanes[data-on="0"]{grid-template-columns:3fr 1fr 1fr}.lanes[data-on="1"]{grid-template-columns:1fr 3fr 1fr}.lanes[data-on="2"]{grid-template-columns:1fr 1fr 3fr}
+.lane{position:relative;overflow:hidden;border-radius:8px;text-align:left;color:#fff;background:#222;min-width:0}
+.lane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.lane::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,13,16,.86))}
+.lane>div{position:absolute;z-index:2;left:26px;right:26px;bottom:24px}
+.lane h3{font-size:27px}.lane p{width:31em;max-width:100%;margin-top:12px;font-size:16.5px;line-height:1.5;display:none}
+.lane ul{display:none;list-style:none;padding:0;margin-top:16px;gap:8px 22px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.lane li{display:flex;align-items:center;gap:9px}.lane li::before{content:"";width:16px;height:5px;background:var(--red);transform:skewX(var(--skew))}
+.lane[aria-expanded=true] p{display:block;animation:in .5s .25s backwards}.lane[aria-expanded=true] ul{display:flex;animation:in .5s .35s backwards}
+.lane[aria-expanded=true] h3{font-size:40px}
+.lane:focus-visible{outline-offset:-6px;outline-color:#fff}
+/* space */
+.space{background:var(--sky);overflow:hidden}
+.space .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.space p{margin-top:22px;color:var(--ink2);max-width:31em}
+.plots{display:flex;align-items:flex-end;gap:18px}
+.plot{position:relative;border-radius:8px;overflow:hidden;color:#fff;aspect-ratio:1}
+.plot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,13,16,.82))}
+.plot div{position:absolute;z-index:2;left:20px;bottom:18px;right:16px;line-height:1.3;font-size:15.5px}.plot b{display:block;font-size:clamp(26px,2.9vw,40px);font-stretch:112%;letter-spacing:-.03em;line-height:1.1;font-weight:750}
+.plot:nth-child(1){flex:1.0926}.plot:nth-child(2){flex:1}
+/* bonded */
+.bond .wrap{display:grid;grid-template-columns:7fr 5fr;gap:88px;align-items:center}
+.calc{border-top:5px solid var(--red);padding-top:28px}
+.calc label{font-weight:600;display:flex;justify-content:space-between;align-items:baseline}.calc output{font-weight:750;font-size:26px;font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:34px;background:none;margin:12px 0 26px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p,40%),var(--line) var(--p,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:34px;margin-top:-13px;border-radius:5px;background:var(--ink);transform:skewX(var(--skew))}
+input[type=range]::-moz-range-thumb{width:26px;height:34px;border:0;border-radius:5px;background:var(--ink)}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:0;border-block:1px solid var(--line)}
+.keep div{padding:22px 0}.keep div+div{border-left:1px solid var(--line);padding-left:28px}
+.keep b{display:block;font-size:clamp(34px,4vw,54px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}.keep div+div b{color:var(--red2)}
+.keep span{font-size:15.5px;color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);margin-top:16px}
+.bond .copy p{margin-top:22px;color:var(--ink2)}
+/* trust */
+.trust{border-top:1px solid var(--line);padding:84px 0}
+.trust .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px}.trust h2{font-size:clamp(28px,3vw,42px)}
+.certs{columns:3;column-gap:36px;list-style:none;padding:0}.certs li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.certs small{display:block;font-weight:400;font-size:14px;color:var(--ink2);line-height:1.35}
+/* quote */
+.ask{position:relative;background:var(--ink);color:#fff}
+.ask .wrap{display:grid;grid-template-columns:6fr 6fr;gap:72px;align-items:stretch}
+.pic{position:relative;min-height:600px;margin-left:calc((100vw - min(1280px,100vw - 64px))/-2);overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+form{padding:88px 0}form p.s{margin:16px 0 30px;color:#b9c2ca}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.fl label{font-size:14.5px;font-weight:550;color:#d8dee3}.fl .w{grid-column:1/-1}
+.fl input,.fl select,.fl textarea{width:100%;margin-top:7px;font:inherit;font-size:16px;color:#fff;background:#222930;border:1px solid #47515b;border-radius:8px;padding:12px 14px;min-height:50px}
+.fl input::placeholder,.fl textarea::placeholder{color:#98a3ad}
+form .bt{margin-top:24px}.ok{display:none;margin-top:16px}
+/* footer */
+footer{position:relative;background:#fff;padding:64px 0 44px;overflow:hidden}
+.ft{display:grid;grid-template-columns:auto 1fr auto;gap:64px;align-items:start;font-size:15.5px}.ft img{width:190px}
+.ft p{color:var(--ink2)}.ft a{text-decoration:none;font-weight:600}
+.road{height:44px;margin-top:48px;position:relative;display:grid;gap:5px;grid-template-rows:repeat(3,1fr)}
+.road i{display:block;background:var(--red);transform:skewX(var(--skew));border-radius:0 3px 3px 0;margin-left:-40px;width:calc(40px + var(--x,20%));transition:width 1s linear}
+.road time{position:absolute;left:calc(var(--x,20%) + 18px);top:8px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cr{margin-top:30px;font-size:14px;color:var(--ink2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){
+ .wrap{width:calc(100% - 40px)}.hd{height:68px}.hd img{width:146px}.hd nav{display:none}.hd .bt{margin-left:auto}
+ .ribbon{font-size:12.5px}.hero{padding-top:30px}h1{font-size:clamp(39px,11.4vw,60px)}
+ .lead{flex-direction:column;align-items:flex-start;gap:20px;margin-top:18px}.lead p{font-size:17px}
+ .fleet{margin-top:-16px}.fleet>img{aspect-ratio:1.16;height:auto;object-fit:cover;object-position:100% 50%}
+ .bars{position:relative;height:auto;bottom:0;margin-top:-34px;grid-template-rows:none;gap:6px;padding-bottom:26px}.bars{overflow:hidden}.bars a{height:50px;padding-left:20px;font-size:16.5px}.bars a::before{width:calc(var(--m) + 60px)}.bars a:hover::before{width:calc(var(--m) + 70px)}.bars b{left:auto;right:calc(100vw - var(--m) + 26px);transform:none;font-size:14px}
+ .sec{padding:76px 0}.lanes,.lanes[data-on]{grid-template-columns:1fr;height:auto;margin-top:32px}.lane{height:118px;transition:height .5s cubic-bezier(.2,.8,.2,1)}.lane[aria-expanded=true]{height:430px}.lane[aria-expanded=true] h3{font-size:31px}.lane>div{left:20px;right:20px;bottom:20px}.lane:not([aria-expanded=true])::after{background:rgba(10,13,16,.5)}
+ .space .wrap,.bond .wrap,.trust .wrap,.ask .wrap{grid-template-columns:1fr;gap:40px}.plots{gap:10px}.plot div{left:13px;bottom:12px;right:8px;font-size:13.5px}
+ .bond .copy{order:-1}.certs{columns:2;column-gap:22px}.keep div+div{padding-left:18px}
+ .pic{min-height:300px;margin:0 -20px}form{padding:0 0 64px}.trust{padding:64px 0}.ft{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:430px){.fl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">A homepage concept for WYN2000 by <a href="https://www.mnrch-studio.com" target="_blank" rel="noopener">Monarch</a>. Not the live site.</div>
+<div class="top">
+<header class="wrap hd"><a href="#top" aria-label="WYN2000 home"><img src="media/logo.png" alt="WYN2000" width="818" height="85"></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#space">Space</a><a href="#bonded">Bonded storage</a><a href="#trust">Certifications</a></nav><a class="bt s" href="#quote">Get a quote</a></header>
+<main id="top">
+<section class="hero">
+ <div class="wrap"><h1>Hauled, stored and delivered, day or night.</h1>
+ <div class="lead"><p>Container haulage, warehousing and project cargo from one team in Tuas, serving Singapore’s SMEs and multinationals since 1999.</p></div></div>
+ <div class="fleet"><img src="media/fleet.webp" width="2000" height="780" alt="A WYN2000 van, lorry and prime mover lined up outside the company’s building">
+ <div class="bars">
+  <a href="#services" data-go="0" style="--w:50vw;--m:96vw;--d:.1s"><span>Container haulage</span><b>Runs 24/7</b></a>
+  <a href="#services" data-go="1" style="--w:47.5vw;--m:91vw;--d:.2s"><span>Warehousing</span><b>19,100 m² covered</b></a>
+  <a href="#services" data-go="2" style="--w:45vw;--m:86vw;--d:.3s"><span>Project cargo</span><b>Oversized loads</b></a>
+ </div></div>
+</section>
+</div>
+
+<section class="sec" id="services"><div class="wrap">
+ <h2>From a spare part to a lifeboat.</h2>
+ <div class="lanes" data-on="2">
+  <button class="lane" aria-expanded="false"><img src="media/haul.webp" alt="A container being loaded onto a prime mover between tall container stacks"><div><h3>Container haulage</h3><p>Full containers moved for import or export at any hour. Dispatch tracks every prime mover by GPS, so drivers get to the next job quickly.</p><ul><li>24/7 haulage</li><li>Permit declaration</li><li>Fumigation arranged</li></ul></div></button>
+  <button class="lane" aria-expanded="false"><img src="media/ware.webp" alt="A long warehouse aisle with racking on both sides"><div><h3>Warehousing</h3><p>Stuffing, repacking, labelling and stock counts, tracked on one warehouse system and guarded around the clock.</p><ul><li>Halal food-grade</li><li>Bonded storage</li><li>Guarded 24/7</li></ul></div></button>
+  <button class="lane" aria-expanded="true"><img src="media/boat.webp" alt="A lifeboat being lowered onto a WYN2000 trailer"><div><h3>Project cargo</h3><p>Over-height and over-width loads on the right trailer, with the cargo preparation and any police escort coordinated for you.</p><ul><li>Many trailer types</li><li>Police escorts</li><li>Events and exhibitions</li></ul></div></button>
+ </div>
+</div></section>
+
+<section class="sec space" id="space"><div class="wrap">
+ <div><h2>Room under the roof, and room outside.</h2><p>Three facilities in Jurong, drawn here to scale. Keep pallets and food-grade goods indoors, and containers or odd-sized cargo in the open yard.</p></div>
+ <div class="plots"><div class="plot"><img src="media/gate.webp" alt="A truck leaving the WYN2000 Logistics Centre"><div><b>19,100 m²</b>covered storage</div></div><div class="plot"><img src="media/yard.webp" alt="A reach stacker stacking containers in an open yard"><div><b>16,000 m²</b>open yard</div></div></div>
+</div></section>
+
+<section class="sec bond" id="bonded"><div class="wrap">
+ <div class="calc"><label for="v">Value of your goods <output id="vo">S$200,000</output></label><input id="v" type="range" min="20000" max="500000" step="10000" value="200000">
+  <div class="keep" aria-live="polite"><div><b>S$0</b><span>GST while goods stay in bonded storage</span></div><div><b id="g">S$18,000</b><span>GST only when you bring them into Singapore</span></div></div>
+  <p class="note">Example at 9% GST, before any duty. Goods that are exported from the warehouse pay neither.</p></div>
+ <div class="copy"><h2>Pay the tax when the goods leave.</h2><p>Duty and GST are suspended while your imports sit in our licensed warehouse, for as long as you need. Our own team handles the import and export permits.</p></div>
+</div></section>
+
+<section class="trust" id="trust"><div class="wrap">
+ <h2>Certified for food, safety and customs.</h2>
+ <ul class="certs"><li>ISO 9001<small>Quality</small></li><li>ISO 45001<small>Health and safety</small></li><li>ISO 14001<small>Environment</small></li><li>SS 620<small>Good distribution practice</small></li><li>Secure Trade Partnership<small>Singapore Customs, since 2021</small></li><li>TradeFIRST<small>Singapore Customs</small></li><li>bizSAFE STAR<small>Workplace safety</small></li><li>Halal<small>Food-grade warehouses</small></li><li>SLA, STA and CDAS<small>Industry member</small></li></ul>
+</div></section>
+
+<section class="ask" id="quote"><div class="wrap">
+ <div class="pic"><img src="media/stack.webp" alt="Rows of containers and yard cranes at a Singapore port"></div>
+ <form id="f"><h2>What needs moving?</h2><p class="s">Tell us the load and where it’s going. We’ll come back with a plan and a quote.</p>
+  <div class="fl"><label>Service<select id="sv"><option>Container haulage</option><option>Warehousing</option><option>Project cargo</option><option>Bonded storage</option></select></label><label>When<input placeholder="Date or month"></label><label>From<input placeholder="Port, depot or address"></label><label>To<input placeholder="Address or our warehouse"></label><label class="w">The load<textarea rows="2" placeholder="Container size, weight, or length × width × height"></textarea></label><label>Company<input autocomplete="organization"></label><label>Email<input type="email" required autocomplete="email"></label></div>
+  <button class="bt" type="submit">Send for a quote</button><p class="ok" id="ok" role="status">Received. (Concept only: nothing was sent.)</p></form>
+</div></section>
+</main>
+
+<footer><div class="wrap ft"><img src="media/logo.png" alt="WYN2000" width="818" height="85"><p>21 Tuas Ave 9, WYN2000 Logistics Centre<br>Singapore 639196</p><p><a href="tel:+6562660566">+65 6266 0566</a><br><a href="mailto:info@wyn2000.com.sg">info@wyn2000.com.sg</a></p></div>
+<div class="road" id="road"><i></i><i></i><i></i><time id="t"></time></div>
+<div class="wrap cr"><span>WYN2000 Transport &amp; Container Services Pte Ltd</span><span>Concept by Monarch · mnrch-studio.com</span></div></footer>
+<script>
+const L=document.querySelector('.lanes'),B=[...L.children],open=i=>{L.dataset.on=i;B.forEach((b,k)=>b.setAttribute('aria-expanded',k==i));sv.selectedIndex=i};
+B.forEach((b,i)=>b.onclick=()=>open(i));document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>open(+a.dataset.go)));
+const $=n=>'S$'+Math.round(n).toLocaleString('en-SG'),c=()=>{vo.textContent=$(v.value);g.textContent=$(v.value*.09);v.style.setProperty('--p',(v.value-v.min)/(v.max-v.min)*100+'%')};v.oninput=c;c();
+f.onsubmit=e=>{e.preventDefault();ok.style.display='block'};
+const k=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()),[h,m]=p.split(':');road.style.setProperty('--x',(6+(h*60+ +m)/1440*(innerWidth<900?28:66))+'%');t.textContent=p+(innerWidth<900?' in Tuas':' in Tuas. Haulage runs 24/7.')};k();setInterval(k,15000);
+</script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
