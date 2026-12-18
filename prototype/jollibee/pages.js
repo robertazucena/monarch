@@ -1,4 +1,4 @@
-/* Jollibee concept · Monarch Labs
+/* Jollibee concept · Monarch
  * pages.js: the inner pages. Every price, name and store comes from shared.js,
  * so the home page, checkout, order, Ambagan, Big Order and party pages agree. */
 (function () {

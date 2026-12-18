@@ -1,4 +1,4 @@
-/* Jollibee concept · Monarch Labs
+/* Jollibee concept · Monarch
  * shared.js: the one catalogue, store list, bag and order record every page reads,
  * plus the header and footer for the inner pages, so all pages show the same things. */
 (function () {
@@ -224,7 +224,7 @@
       '<nav aria-label="Order"><h3>Order</h3><a href="menu.html">Full menu</a><a href="index.html#table-sec">Set a table</a><a href="bigorder.html">Big Orders</a><a href="egift.html">e-Gifts</a></nav>' +
       '<nav aria-label="Visit"><h3>Visit</h3><a href="stores.html">Find a store</a><a href="party.html">Kids parties</a><a href="menu.html#breakfast">Breakfast</a></nav>' +
       '<nav aria-label="Company"><h3>Company</h3><a href="about.html">About Jollibee</a><a href="careers.html">Careers</a><a href="franchise.html">Franchising</a><a href="privacy.html">Privacy</a></nav></div>' +
-      '<p class="foot__fine">A redesign concept by Monarch Labs. Not affiliated with Jollibee Foods Corporation. Logo and product photos from jollibee.com.ph. Prices are sample figures.</p>' +
+      '<p class="foot__fine">A redesign concept by Monarch. Not affiliated with Jollibee Foods Corporation. Logo and product photos from jollibee.com.ph. Prices are sample figures.</p>' +
       '</div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>');
     var b = $('.bar');
     addEventListener('scroll', function () { b.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true });

@@ -1,4 +1,4 @@
-/* Jollibee concept · Monarch Labs */
+/* Jollibee concept · Monarch */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
