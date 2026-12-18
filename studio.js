@@ -44,14 +44,6 @@
     const tick = () => { const v = fmt.format(new Date()); clocks.forEach(c => { c.textContent = v; }); };
     tick(); setInterval(tick, 15000);
   }
-  /* logistics work: Sentron's console (on the iMac) turns through its screens every 3.2s while it is on screen */
-  document.querySelectorAll("[data-lg-dash]").forEach(box => {
-    const shots = [...box.querySelectorAll(".lg-scr img")];
-    if (shots.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    let k = 0, t = 0;
-    const turn = () => { shots[k].classList.remove("on"); k = (k + 1) % shots.length; shots[k].classList.add("on"); };
-    new IntersectionObserver(es => es.forEach(e => { clearInterval(t); if (e.isIntersecting) t = setInterval(turn, 3200); })).observe(box);
-  });
   /* testimonials: split each voice into words, then the arrows (or the arrow keys inside the rotator) turn the
      voice and the person together */
   document.querySelectorAll("[data-tm]").forEach(tm => {
