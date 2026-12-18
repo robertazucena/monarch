@@ -284,16 +284,10 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .lg-wide{grid-column:span 4}
 .lg-tall{grid-column:span 2}
 .lg-shot{position:relative;isolation:isolate}
-.lg-tall .lg-shot{aspect-ratio:4/5}
+.lg-tall .lg-shot{aspect-ratio:4/5;container-type:inline-size}
 .lg-shot .lg-ph{width:100%;height:100%;aspect-ratio:auto;transition:scale 1.6s var(--ease)}
 .lg-card:hover .lg-shot .lg-ph,.lg-card:focus-visible .lg-shot .lg-ph{scale:1.06}
 .lg-tall:nth-child(3) .lg-ph{transform-origin:50% 20%}            /* Pelorus: up towards the crane */
-/* the mark on a glass chip, top left */
-.lg-chip{position:absolute;z-index:3;top:16px;left:16px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:8px;
-  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 8px 24px -12px rgba(0,0,0,.4);
-  font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--fg);transition:translate .6s var(--ease)}
-.lg-chip img{display:block;width:22px;height:22px;border-radius:6px}
-.lg-card:hover .lg-chip{translate:4px 0}
 /* Halyard: its home page on a MacBook drawn in CSS, on a light mesh in its brand colour; the laptop rises in with the
    card and lifts on hover */
 .lg-ui{aspect-ratio:16/10;background:radial-gradient(70% 90% at 88% 8%,#fcdccf 0%,transparent 60%),radial-gradient(60% 80% at 6% 100%,#e6e9f1 0%,transparent 70%),#f6f6f8}
@@ -331,27 +325,42 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .js .lg-work>li:not(.in) .lg-mb{translate:-50% 14%;opacity:0}
 .js .lg-work>li.in .lg-mb{transition:translate 1.4s var(--ease) var(--d,0s),opacity .9s ease var(--d,0s)}
 .js .lg-work>li.in .lg-card:hover .lg-mb{transition:translate 1s var(--ease)}
-/* Howely: one big animated mark. The pillars rise, the parcel drops in between them; on hover it slides out through one
-   side and back in through the other */
-.lg-logo{display:grid;place-items:center;align-content:center;gap:22px;padding:24px;background:#0e0f11}
-.lg-logo svg{width:46%;overflow:visible}
-.lg-logo .lg-p1,.lg-logo .lg-p2{fill:#eeece6;transform-box:fill-box;transform-origin:50% 100%;transition:scale 1s cubic-bezier(.65,0,.25,1)}
-.lg-logo .lg-box{fill:#ff4f17;transform-box:fill-box;transform-origin:50% 50%;transition:translate 1s cubic-bezier(.34,1.4,.5,1),opacity .4s ease}
-.lg-logo b{font:600 clamp(18px,1.6vw,24px)/1 var(--sans);letter-spacing:-.02em;color:#eeece6;transition:opacity .8s ease,translate .8s var(--ease)}
-.js .lg-work>li:not(.in) .lg-logo :is(.lg-p1,.lg-p2){scale:1 0}
-.js .lg-work>li:not(.in) .lg-logo .lg-box{translate:0 -30px;opacity:0}
-.js .lg-work>li:not(.in) .lg-logo b{opacity:0;translate:-16px 0}
-.js .lg-work>li.in .lg-logo .lg-p1{transition-delay:calc(var(--d,0s) + .1s)}
-.js .lg-work>li.in .lg-logo .lg-p2{transition-delay:calc(var(--d,0s) + .18s)}
-.js .lg-work>li.in .lg-logo .lg-box{transition-delay:calc(var(--d,0s) + .6s),calc(var(--d,0s) + .6s)}
-.js .lg-work>li.in .lg-logo b{transition-delay:calc(var(--d,0s) + .85s),calc(var(--d,0s) + .85s)}
-.lg-card:hover .lg-logo .lg-box{animation:lg-pass 1.3s cubic-bezier(.65,0,.35,1)}
-@keyframes lg-pass{0%{translate:0 0}45%{translate:40px 0;opacity:0}46%{translate:-40px 0;opacity:0}100%{translate:0 0;opacity:1}}
+/* Howely: its home page on a phone running off the bottom edge, the site's travelling parcel lifted out in front */
+.lg-how{background:radial-gradient(80% 60% at 100% 0%,#ffd2c0 0%,transparent 62%),radial-gradient(70% 60% at 0% 100%,#e4dfd2 0%,transparent 70%),#f4f2ec}
+.lg-phone{position:absolute;left:27%;top:10%;width:64%;overflow:hidden;border:clamp(5px,.5vw,7px) solid #0d0e10;border-radius:clamp(26px,2.6vw,36px);background:#f4f2ec;
+  box-shadow:0 40px 60px -30px rgba(40,26,16,.5);transition:translate 1s var(--ease)}
+.lg-phone img{display:block;width:100%;height:auto}
+.lg-parcel{position:absolute;z-index:2;left:5%;bottom:4%;width:40%;height:auto;filter:drop-shadow(0 24px 20px rgba(40,26,16,.32));transition:translate 1s var(--ease),rotate 1s var(--ease)}
+.lg-card:hover .lg-phone,.lg-card:focus-visible .lg-phone{translate:0 -2%}
+.lg-card:hover .lg-parcel,.lg-card:focus-visible .lg-parcel{translate:3% -9%;rotate:-4deg}
+.js .lg-work>li:not(.in) .lg-phone{translate:0 14%;opacity:0}
+.js .lg-work>li:not(.in) .lg-parcel{translate:-20% -50%;rotate:-14deg;opacity:0}
+.js .lg-work>li.in .lg-phone{transition:translate 1.4s var(--ease) var(--d,0s),opacity .9s ease var(--d,0s)}
+.js .lg-work>li.in .lg-parcel{transition:translate 1.2s var(--ease) calc(var(--d,0s) + .4s),rotate 1.2s var(--ease) calc(var(--d,0s) + .4s),opacity .5s ease calc(var(--d,0s) + .4s)}
+.js .lg-work>li.in .lg-card:hover :is(.lg-phone,.lg-parcel){transition:translate 1s var(--ease),rotate 1s var(--ease)}
+/* Pelorus: the message at the foot of the photo, and its quote lowered from above like a container: two cables, a yellow
+   spreader bar, the card. It comes down with a small sway, and a little further on hover */
+.lg-hoist{position:absolute;z-index:2;left:7%;top:0;width:47%;padding-top:34cqw;transform-origin:50% -60%;transition:translate 1.2s var(--ease)}
+.lg-hoist::before{content:"";position:absolute;left:14%;right:14%;top:-400px;height:calc(400px + 34cqw);border:solid rgba(255,255,255,.75);border-width:0 1.5px}
+.lg-quote{position:relative;display:grid;gap:7px;padding:20px 16px 16px;border-radius:12px;background:#fff;color:#3f4f59;font:500 13px/1.2 var(--sans);box-shadow:0 30px 44px -20px rgba(10,27,38,.6)}
+.lg-quote::before{content:"";position:absolute;left:8%;right:8%;top:-7px;height:7px;border-radius:3px 3px 0 0;background:#ffc83d}
+.lg-quote em{justify-self:start;padding:4px 8px;border-radius:6px;background:#ffc83d;color:#0a1b26;font:600 12px/1 var(--sans)}
+.lg-quote b{margin-bottom:4px;font:600 clamp(26px,2.3vw,34px)/1 var(--display);letter-spacing:-.03em;color:#0a1b26}
+.lg-ask{position:absolute;z-index:2;left:5%;right:5%;bottom:4%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 7px 7px clamp(14px,4.6cqw,18px);border-radius:99px;background:#fff;color:#0a1b26;font:500 clamp(12px,3.6cqw,14px)/1.25 var(--sans);white-space:nowrap;box-shadow:0 20px 40px -16px rgba(10,27,38,.6)}
+.lg-ask i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffc83d}
+.lg-ask svg{width:16px;fill:none;stroke:#0a1b26;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-card:hover .lg-hoist,.lg-card:focus-visible .lg-hoist{translate:0 12px}
+.js .lg-work>li:not(.in) .lg-ask{translate:0 24px;opacity:0}
+.js .lg-work>li.in .lg-ask{transition:translate .9s var(--ease) calc(var(--d,0s) + .3s),opacity .6s ease calc(var(--d,0s) + .3s)}
+.js .lg-work>li:not(.in) .lg-hoist{translate:0 -110%}
+.js .lg-work>li.in .lg-hoist{transition:translate 1.8s var(--ease) calc(var(--d,0s) + .9s);animation:lg-sway 3.2s ease-in-out calc(var(--d,0s) + .9s) 1}
+.js .lg-work>li.in .lg-card:hover .lg-hoist{transition:translate 1.2s var(--ease)}
+@keyframes lg-sway{0%,100%{rotate:0deg}25%{rotate:1.6deg}50%{rotate:-1deg}75%{rotate:.4deg}}
 /* on its turn in the reveal (preload.js adds .in, with its delay in --d) the photo settles from a slight zoom */
 .js .lg-work>li:not(.in) .lg-ph{scale:1.14}
 .js .lg-work>li.in .lg-ph{transition:scale 1.8s var(--ease) var(--d,0s)}
 .js .lg-work>li.in .lg-card:hover .lg-ph{transition:scale 1.6s var(--ease)}
-@media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-chip,.lg-mb,.lg-win,.lg-kpi,.lg-scr img,.lg-logo *{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) :is(.lg-win,.lg-kpi,.lg-logo *){translate:none!important;scale:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.lg-card:hover .lg-chip{translate:none}.js .lg-work>li:not(.in) .lg-mb,.lg-card:hover .lg-mb{translate:-50% 0!important;opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.lg-shot .lg-ph,.lg-mb,.lg-win,.lg-kpi,.lg-scr img,.lg-phone,.lg-parcel,.lg-hoist,.lg-ask{transition:none!important;animation:none!important}.js .lg-work>li:not(.in) :is(.lg-win,.lg-kpi,.lg-phone,.lg-parcel,.lg-hoist,.lg-ask){translate:none!important;rotate:none!important;opacity:1!important}.js .lg-work>li:not(.in) .lg-ph,.lg-card:hover .lg-shot .lg-ph{scale:1}.js .lg-work>li:not(.in) .lg-mb,.lg-card:hover .lg-mb{translate:-50% 0!important;opacity:1!important}}
 .studio .lg-more{grid-column:1/-1;margin:clamp(28px,4vh,40px) 0 0}
 .lg-more .see{height:52px;padding:0 40px 0 22px;font-size:16px;color:var(--fg);text-decoration:none}
 .studio .lg-note{grid-column:1/5;margin:clamp(40px,6vh,64px) 0 0;font:400 14px/1.55 var(--sans);color:var(--muted)}
@@ -365,6 +374,7 @@ textarea.bf-in{min-height:2.7em;field-sizing:content;max-height:8em}
 .lg-faq details p{margin:0;padding:0 48px 26px 0;font:400 16px/1.55 var(--sans);color:#3d3d3d;max-width:34em}
 .st-foot a{color:inherit}
 @media (max-width:900px){.lg-work,.lg-faq{grid-template-columns:1fr}.lg-wide,.lg-tall{grid-column:1/-1}.lg-tall .lg-shot{aspect-ratio:1}.studio .lg-note{grid-column:1/-1}}
+@media (max-width:560px){.lg-tall .lg-shot{aspect-ratio:4/5}}
 
 /* reveal (preload.js): the pieces waiting for their turn; the hairlines of a block show with its first piece */
 .wd{display:inline-block}
