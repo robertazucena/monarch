@@ -52,7 +52,7 @@ h2{font-size:clamp(36px,4.4vw,62px)}
 
 /* hero */
 .hero{position:relative;margin:0 14px;border-radius:8px;overflow:hidden;height:calc(100vh - 112px);min-height:640px;max-height:900px;color:#fff}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.7) 0%,rgba(10,12,16,.35) 55%,rgba(10,12,16,.1) 100%)}
 .h-in{position:absolute;inset:0;z-index:2;max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
 .hero h1{font-size:clamp(44px,5vw,80px);font-stretch:112%;line-height:1.1}
@@ -233,7 +233,7 @@ footer{background:var(--ink);color:#fff;overflow:hidden}
 </div></header>
 
 <section class="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="media/hero.webp" aria-label="A mover stacking boxes onto a trolley at a front door"><source src="media/hero.mp4" type="video/mp4"></video>
+  <img src="media/hero.webp" alt="Packed moving boxes stacked by a sunlit window" fetchpriority="high">
   <div class="h-in">
     <div>
       <h1><span class="ln">Big and small.</span><span class="ln"><span class="hl">We move it all.</span></span></h1>
@@ -285,9 +285,9 @@ footer{background:var(--ink);color:#fff;overflow:hidden}
 <section class="story" id="story"><div class="wrap">
   <div class="story-hd reveal"><div><span class="kick">Reviews</span><h2>In our<br>customers' words.</h2></div><p>From homes, offices and a school. People come back, and they send their friends.</p></div>
   <div class="cards">
-    <article class="card reveal"><img src="media/moving.webp" alt="A mover wheeling a stack of boxes to a van" loading="lazy"><div><b>Mee Ken Lee</b><h3>Two pairs of stone lions</h3><p>Moved to Dunman High School. "Very helpful and courteous."</p></div></article>
+    <article class="card reveal"><img src="media/moving.webp" alt="A lorry loaded with boxes at the kerb" loading="lazy"><div><b>Mee Ken Lee</b><h3>Two pairs of stone lions</h3><p>Moved to Dunman High School. "Very helpful and courteous."</p></div></article>
     <article class="card reveal"><img src="media/storage.webp" alt="A warehouse aisle with stacked racks" loading="lazy"><div><b>Jeffrey Lim</b><h3>Extra care, in the rain</h3><p>"Our heartfelt thanks to the Boss Kenny, Mani and the awesome team."</p></div></article>
-    <article class="card reveal"><img src="media/hero.webp" alt="A mover stacking boxes at a front door" loading="lazy"><div><b>Jaslyn Gao</b><h3>Delicate items, handled</h3><p>"I can fully trust them to handle my delicate items well."</p></div></article>
+    <article class="card reveal"><img src="media/hero.webp" alt="Packed boxes stacked by a window" loading="lazy"><div><b>Jaslyn Gao</b><h3>Delicate items, handled</h3><p>"I can fully trust them to handle my delicate items well."</p></div></article>
   </div>
 </div></section>
 
