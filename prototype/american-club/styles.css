@@ -209,9 +209,16 @@ html { scrollbar-color: var(--ink-3) var(--paper-2); scrollbar-width: thin; }
   .ix__foot .btn { margin-left: 0; width: 100%; }
 }
 
-/* ---------- hero: three bands between two rules, an arch in each, shifted against the others ---------- */
+/* ---------- the Club's picture shape: a plaque, straight sides with the four corners scooped out. --sc is the scoop's radius ---------- */
+.hr__arch, .duo__side, .duo__main, .wk__frame, .wk__inline, .dr__img, .ow__img, .tr__arch, .vn__arch, .gal figure:nth-child(3n + 2) {
+  --sc: clamp(20px, 2.7vw, 40px); border-radius: 0;
+  -webkit-mask: radial-gradient(circle at 0 0, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 100% 100% / 51% 51% no-repeat;
+  mask: radial-gradient(circle at 0 0, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent calc(var(--sc) - .5px), #000 calc(var(--sc) + .5px)) 100% 100% / 51% 51% no-repeat;
+}
+
+/* ---------- hero: three bands between two rules, a plaque in each, shifted against the others ---------- */
 .hr { position: relative; }
-.hr__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); --stage: 41vw; --pad: 4vw; --tp: clamp(14px, 1.6vw, 24px); --yf: min(10vw, 16svh); --h: min(calc(var(--w) * 1.46), calc(89svh - var(--yf) * .78 - 200px)); --bh: var(--h); --wb: clamp(40px, 6svh, 64px); --w: min(calc(27vw - 28px), 38svh); --panel: calc((var(--w) + 2 * var(--pad)) * .693); --o: max(calc(var(--w) * .2), calc((2 * var(--w) + var(--panel) - 100vw + var(--stage) + 24px) / 2)); --bt: calc(11% - clamp(30px, 6svh, 64px)); --foot: 14px; }
+.hr__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); --stage: 41vw; --pad: 4vw; --tp: clamp(14px, 1.6vw, 24px); --yf: min(10vw, 16svh); --h: min(calc(var(--w) * 1.46), calc(89svh - var(--yf) * .78 - 200px)); --bh: var(--h); --wb: clamp(40px, 6svh, 64px); --w: min(calc(27vw - 28px), 38svh); --panel: calc((var(--w) + 2 * var(--pad)) * .693); --o: max(calc(var(--w) * .2), calc((2 * var(--w) + var(--panel) - 100vw + var(--stage) + 24px) / 2)); --bt: calc(11% - clamp(30px, 6svh, 64px)); }
 .hr__say { position: absolute; z-index: 2; left: var(--edge); bottom: clamp(24px, 5.4svh, 56px); top: calc(clamp(70px, 6.4vw, 92px) + clamp(12px, 3svh, 32px)); width: calc(var(--stage) - var(--edge) - 12px); display: flex; flex-direction: column; justify-content: flex-end; }
 .hr__clocks { display: flex; gap: 26px; margin-bottom: auto; font-size: 13px; line-height: 1.35; color: var(--muted); }
 .hr__clocks dd { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -232,16 +239,16 @@ html { scrollbar-color: var(--ink-3) var(--paper-2); scrollbar-width: thin; }
 .hr__band--b::before, .hr__band--b::after { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 1px; background: var(--ink); transform-origin: top; }
 .hr__band--b::after { left: auto; right: 0; }
 .hr__frame { position: absolute; inset: 0; overflow: hidden; }
-/* three identical arches read as one eagle: the centre stands high and in front as the body, the two wings sit lower against the rules, and it overlaps both */
-.hr__arch { position: absolute; width: var(--w); height: var(--h); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) var(--foot) var(--foot); overflow: hidden; background: var(--paper-2); will-change: transform; }
+/* three identical plaques read as one eagle: the centre stands high and in front as the body, the two wings sit lower against the rules, and it overlaps both */
+.hr__arch { position: absolute; width: var(--w); height: var(--h); overflow: hidden; background: var(--paper-2); will-change: transform; }
 .hr__band--a .hr__arch { left: 0; bottom: var(--wb); }
 .hr__band--b .hr__frame { overflow: visible; }
-.hr__band--b .hr__arch { left: 0; top: var(--bt); width: var(--panel); height: var(--bh); border-radius: calc(var(--panel) / 2) calc(var(--panel) / 2) var(--foot) var(--foot); }
+.hr__band--b .hr__arch { left: 0; top: var(--bt); width: var(--panel); height: var(--bh); }
 .hr__band--c .hr__arch { left: 0; top: calc(11% + 15svh); }
 .hr__arch img, .hr__arch video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--x, 50%) var(--y, 50%); transform-origin: 50% 100%; }
 .hr__arch video { opacity: 0; transition: opacity .5s ease; }
 .hr__arch video.is-on { opacity: 1; }
-/* 1948, cut out of the clubhouse and split across the first rule: 19 stands on the first arch, 48 under the second */
+/* 1948, cut out of the clubhouse and split across the first rule: 19 stands on the first plaque, 48 under the second */
 .hr__yr { position: absolute; font: 700 var(--yf)/.78 var(--display); letter-spacing: -.05em; color: var(--ink); background: url("media/clubhouse-1280.webp") 18% 42% / 620% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; user-select: none; }
 .hr__yr--a { left: 0; bottom: calc(var(--wb) + var(--h) + .1em); }
 .hr__yr--c { display: none; }
@@ -283,7 +290,7 @@ a.hr__cue:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; 
 .hr__cue path { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 22px 22px; }
 
 @media (max-width: 900px) {
-  .hr__pin { --stage: 0px; --bh: var(--h); --h: min(calc(var(--w) * 1.46), calc(100svh - var(--say, 280px) - 26px - var(--yf) * .78 - 185px)); --pad: 3.5vw; --panel: calc(var(--w) + 2 * var(--pad)); --tp: 10px; --yf: 13vw; --wb: 28px; --w: min(46vw, calc((100svh - var(--say, 280px) - 260px) / 1.27)); --bt: max(3%, 26px); --foot: 10px; }
+  .hr__pin { --stage: 0px; --bh: var(--h); --h: min(calc(var(--w) * 1.46), calc(100svh - var(--say, 280px) - 26px - var(--yf) * .78 - 185px)); --pad: 3.5vw; --panel: calc(var(--w) + 2 * var(--pad)); --tp: 10px; --yf: 13vw; --wb: 28px; --w: min(46vw, calc((100svh - var(--say, 280px) - 260px) / 1.27)); --bt: max(3%, 26px); }
   .hr__say { top: calc(clamp(70px, 6.4vw, 92px) + 8px); bottom: auto; width: auto; right: var(--edge); }
   .hr__clocks, .hr__deck { display: none; }
   .hr__h { font-size: min(1.95rem, calc((100vw - 2 * var(--edge)) / 13.2)); }
@@ -291,7 +298,7 @@ a.hr__cue:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; 
   .hr__cta .btn { min-height: 46px; padding: 0 20px; }
   .hr__stage { inset: var(--say, 280px) 0 0 0; }
   .hr__band--c .hr__arch { top: calc(var(--bt) + var(--w) * .4); }
-  /* phones: two arches, like the inner-page heroes; the left one drops out and its 19 moves over the right arch */
+  /* phones: two plaques, like the inner-page heroes; the left one drops out and its 19 moves over the right one */
   .hr__pin { --o: calc(var(--w) * .3); }
   .hr__stage { grid-template-columns: var(--panel) calc(var(--w) - var(--o)); }
   .hr__band--a { display: none; }
@@ -533,14 +540,14 @@ html.js .pc.is-settled { transition: none; }
 .svc__sm p { margin-top: 10px; color: var(--muted); max-width: 46ch; }
 @media (max-width: 960px) { .svc__grid { grid-template-columns: 1fr; } .svc__big { grid-row: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 
-/* ---------- one white panel between two lines, covering part of a second arch: the hero's shape at smaller sizes ---------- */
-/* the right-hand arch (the one that carries the video) is 10% narrower than the side arch, same height, matching the home hero's centre arch */
+/* ---------- one white panel between two lines, covering part of a second plaque: the hero's shape at smaller sizes ---------- */
+/* the right-hand plaque (the one that carries the video) is 10% narrower than the side one, same height, matching the home hero's centre */
 .duo { --w: min(24vw, 46svh); --mw: calc(var(--w) * .9); --o: calc(var(--w) * .3); --top: 0px; position: relative; flex: none; width: calc(var(--w) + var(--mw) - var(--o)); }
-.duo__side, .duo__main { aspect-ratio: 1 / 1.3; border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 14px 14px; overflow: hidden; background: var(--paper-2); }
+.duo__side, .duo__main { aspect-ratio: 1 / 1.3; overflow: hidden; background: var(--paper-2); }
 .duo__side { position: absolute; left: 0; bottom: 6%; width: var(--w); }
 .duo__side img, .duo__main img, .duo__main video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--x, 50%) var(--y, 50%); }
 .duo__panel { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: var(--mw); padding-top: var(--top); background: var(--paper); border-inline: 1px solid var(--ink); }
-.duo__main { position: relative; aspect-ratio: auto; height: calc(var(--w) * 1.3); border-radius: calc(var(--mw) / 2) calc(var(--mw) / 2) 14px 14px; }
+.duo__main { position: relative; aspect-ratio: auto; height: calc(var(--w) * 1.3); }
 .duo__main video { opacity: 0; transition: opacity .5s ease; }
 .duo__main video.is-on { opacity: 1; }
 .duo__note { padding: 18px 16px 24px; font-size: 15px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }

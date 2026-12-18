@@ -14,7 +14,7 @@
     ['media/rooms/spa.webp', '50%', '42%'], ['media/rooms/kids.webp', '42%', '45%'], ['media/rooms/ballroom.webp', '50%', '42%'], ['media/rooms/family.webp', '48%', '30%']
   ];
   const N = ROOMS.length, wrapI = i => ((i % N) + N) % N;
-  // silent stock loops for the centre arch, one per room; desktop only, the photo stays underneath
+  // silent stock loops for the centre plaque, one per room; desktop only, the photo stays underneath
   const REELS = ['club', 'dining', 'aquatics', 'spa', 'kids', 'events', 'membership'].map(n => `media/reels/${n}.mp4`);
   const reelMQ = matchMedia('(min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
   const clamp01 = v => Math.min(1, Math.max(0, v));

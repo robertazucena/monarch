@@ -31,7 +31,7 @@
     count.textContent = `${n} ${n === 1 ? 'place' : 'places'}`;
   }));
 
-  /* ---------- membership: one arch, a week of days ---------- */
+  /* ---------- membership: one plaque, a week of days ---------- */
   const days = $$('.wk__day'), pics = $$('.wk__pic');
   if (days.length) {
     const io = new IntersectionObserver(ens => ens.forEach(en => {
