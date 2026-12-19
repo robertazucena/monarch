@@ -532,6 +532,13 @@
     const m = (window.MLMesh && MLMesh[k]) || [];
     return `<button type="button" role="menuitem" data-m="${k}" style="--n:${k};--sw:linear-gradient(135deg,${m[1] || "#222"},${m[3] || m[2] || "#555"})"><i aria-hidden="true"></i><span>${s.name}</span><em>${pad(BY[k].length)}</em></button>`;
   }).join("");
+  /* the same six in the phone menu: each gets its service's three lights and its count */
+  $$(".nav-sub a").forEach((a, n) => {
+    const k = kOf(a.getAttribute("href")); if (!(k >= 0)) return;
+    ((window.MLTint && MLTint[k]) || []).forEach((c, i) => a.style.setProperty("--" + "abc"[i], c));
+    a.style.setProperty("--n", n);
+    a.insertAdjacentHTML("beforeend", `<em aria-hidden="true">${pad(BY[k].length)}</em>`);
+  });
   const menuMark = k => { $("b", mBtn).textContent = k < 0 ? "Services" : SV[k].name; mBtn.setAttribute("aria-label", k < 0 ? "Services" : `Services, now ${SV[k].name}`); $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); $$(".nav-sub a").forEach(a => { if (kOf(a.getAttribute("href")) === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); };
   document.addEventListener("ml:work", e => menuMark(e.detail.on ? e.detail.k : -1));
   const menuSet = on => { menu.classList.toggle("open", on); mBtn.setAttribute("aria-expanded", on); if (on) setTimeout(() => ($('[aria-current="true"]', drop) || $("[data-m]", drop)).focus({ preventScroll: true }), 60); };
