@@ -7,15 +7,19 @@
 (() => {
   const phone = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   if (phone) return;
-  document.querySelectorAll('a[href^="https://api.whatsapp.com/send"]').forEach(a => {
+  const web = () => document.querySelectorAll('a[href^="https://api.whatsapp.com/send"]').forEach(a => {
     a.href = "https://web.whatsapp.com/send" + new URL(a.href).search;
   });
+  web(); document.addEventListener("ml:mount", web);
 })();
 
 (() => {
   "use strict";
+  let on = false;
+  const brief = () => {
   const form = document.querySelector("[data-bf]");
-  if (!form) return;
+  if (!form || on) return;
+  on = true;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, MAX = 10 * 1024 * 1024;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const qs = $$(".bf-q", form), err = $("[data-bf-err]", form), next = $("[data-bf-next]", form), back = $("[data-bf-back]", form);
@@ -132,4 +136,6 @@
   ["pointerdown", "keydown", "focusin"].forEach(t => form.addEventListener(t, () => { touched = true; }));
   go(0);
 
+  };
+  brief(); document.addEventListener("ml:mount", brief);   /* the form may join the page later (index.html, MLMount) */
 })();

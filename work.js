@@ -254,7 +254,7 @@
   /* the four screens under the prototype (indexes into pages; the prototype opens on page 0) */
   const FOUR = { pelorus: [1, 2, 3, 5], "american-club": [1, 3, 4, 5], halyard: [1, 2, 4, 5], "helion-energy": [1, 3, 4, 5], cipher: [1, 2, 3, 4], capture: [1, 2, 4, 5], dost: [1, 2, 3, 4], sentron: [1, 2, 3, 5], deped: [1, 2, 3, 4], howely: [1, 2, 3, 4], dfa: [1, 2, 3, 5], nowhere: [1, 2, 5, 6], courtly: [1, 2, 3, 4], steady: [1, 2, 3, 4], jollibee: [1, 3, 4, 5] };
   const PHASE = ["Frame", "Find", "Form", "Field"], STORY = ["Challenge", "Insight", "Solution"];
-  const img = (f, w, h, alt) => `<img src="work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
+  const img = (f, w, h, alt) => `<img src="/work/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
   /* service → projects (a project can sit in more than one); order: Strategy, Experience, Intelligence, Knowledge, Automation, Creative */
   const BY = [["helion-energy", "cipher", "nowhere"], ["halyard", "howely", "jollibee", "american-club", "pelorus", "courtly", "sentron", "capture", "dfa", "dost", "deped", "steady"], ["cipher", "halyard", "nowhere", "pelorus", "steady", "sentron", "dost"], ["capture", "dost", "nowhere", "helion-energy"], ["cipher", "helion-energy", "sentron", "courtly"], ["american-club", "jollibee", "howely", "capture", "steady", "nowhere"]];
 
@@ -284,7 +284,7 @@
       <div class="b-stage">
         <div class="b-win">
           <div class="b-chrome"><span aria-hidden="true"><i></i><i></i><i></i></span><em>${d.name.toLowerCase()}<b>/</b></em></div>
-          <div class="b-view" style="--poster:url('work/${id}-0.webp')"><iframe title="${d.name}, live prototype: ${d.pages[0][0]}" src="prototype/${id}/${d.pages[0][1]}"></iframe>
+          <div class="b-view" style="--poster:url('/work/${id}-0.webp')"><iframe title="${d.name}, live prototype: ${d.pages[0][0]}" src="/prototype/${id}/${d.pages[0][1]}"></iframe>
             <button type="button" class="b-shield"><span>Tap to try the prototype</span></button></div>
         </div>
       </div>
@@ -327,12 +327,13 @@
           : `<button class="w-next" type="button" data-k="${nx}"><small>Next service</small><span>${SV[nx].name}</span><i aria-hidden="true">→</i></button>`}
         <div class="w-foot-row">
           <p class="w-note">Selected projects. Each one opens as a working prototype.</p>
-          <a class="btn dark" href="#contact">Start a project <i aria-hidden="true">↗</i></a>
+          <a class="btn dark" href="/contact/">Start a project <i aria-hidden="true">↗</i></a>
         </div>
       </footer>`;
   };
   const live = (url, name) => { const a = $(".work-live", work); if (!a) return; a.href = url; a.setAttribute("aria-label", `Open the ${name} live prototype in a new tab`); };
   let proj = null, reveal = 0;   /* reveal: the timer that unfolds a project's study */
+  const titleOf = (k, id) => `${id ? S[id].name + ", " + S[id].field.split(" · ")[1] : SV[k].name} — Monarch`;
   const render = (k, id, dry) => {
     const ids = BY[k], s = SV[k];
     const markup = id ? `${studyHTML(id, ids.indexOf(id), k)}
@@ -345,9 +346,9 @@
       ${footHTML(k)}`;
     if (dry) return markup;
     proj = id || null;
-    document.title = `${id ? S[id].name : s.name} — Monarch`;   /* the tab names the open service or project; preload.js puts the view's own name back */
+    document.title = titleOf(k, id);   /* the tab names the open service or project; preload.js puts the view's own name back */
     inner.innerHTML = markup;
-    if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
+    if (id) live(`/prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
     work.classList.toggle("w-proj", !!id);
     menuMark(k); if (isOpen()) tell();
     work.setAttribute("aria-label", s.name + " work");
@@ -431,12 +432,12 @@
   const full = () => "inset(0px 0px 0px 0px round 0px)";
   const loading = () => { const p = document.getElementById("pre"); return p && !p.classList.contains("done"); };
 
-  /* always drawn under the preloader's panel (see fromPage), or on landing straight on a #work-… link: simply there */
-  const open = k => {
+  /* always drawn under the preloader's panel (see fromPage), or on landing straight on its address: simply there */
+  const open = (k, id) => {
     if (busy || isOpen()) return;
     cur = k;
     if (window.MLHero) MLHero.stop();
-    render(k);
+    render(k, id);
     work.hidden = false;
     const L = setBg(shownImg(k), false);
     L.style.transform = "none"; work.style.clipPath = still ? "" : full();
@@ -444,9 +445,11 @@
     scroll.focus({ preventScroll: true }); settleSoon(); tell();
   };
 
-  const switchTo = k => {
+  /* the address of what is open. back: the browser's own back or forward brought us here, so it is already right */
+  const address = (key, k, back) => { const u = MLRoute.path(key); if (!back && location.pathname !== u) history.pushState(k == null ? null : { work: k }, "", u); };
+  const switchTo = (k, back) => {
     if (busy || k === cur) return;
-    busy = true; cur = k;
+    busy = true; cur = k; address("work-" + slug(k), k, back);
     const L = setBg(shownImg(k), true);
     L.style.transform = "";
     work.classList.add("swap");                               /* the sheet stays; only its content crossfades */
@@ -457,40 +460,53 @@
       if (window.MLReveal && !still) MLReveal.play(scroll, 80);
       scroll.focus({ preventScroll: true });
     }, still ? 0 : 380);
-    history.replaceState({ work: k }, "", "#work-" + slug(k));
   };
 
   /* ---------- wiring ---------- */
   const openHere = () => { if (!loading()) fromPage(window.MLHero ? MLHero.i : 0, null, see); };
   /* close directly, never with history.back(): the live prototype's own navigation shares the tab's history, so
-     "back" would only step the iframe to its previous screen (Courtly does this). goHome() strips the #work- hash. */
-  const leave = () => goHome();
+     "back" would only step the iframe to its previous screen (Courtly does this). goHome() puts the home address back. */
+  const leave = byBack => goHome(byBack);
   /* from the home page (home.js): the panel covers, the work view is simply open under it; leaving is the same page
      change back, to the place on the home page it was opened from */
   let fromHome = null;
-  const goHome = () => {
+  const goHome = byBack => {
     const back = fromHome || { focus: () => see && see.focus({ preventScroll: true }) };
-    const p = page(() => { fromHome = null; MLWork.shut(); if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home"); if (back.focus) back.focus({ preventScroll: true }); });
+    const p = page(() => { fromHome = null; MLWork.shut(); address("home", null, byBack); if (back.focus) back.focus({ preventScroll: true }); });
     if (p) p.then(() => setTimeout(() => { if (window.MLHero && !isOpen()) MLHero.start(); }, 1800));   /* the services turn again once the page has arrived */
   };
   const fromPage = (k, id, opener, back) => {   /* back: arrived with the browser's own back or forward, so the address is already right */
     if (isOpen()) return;
     const p = page(() => {
       fromHome = opener || {};
-      if (window.MLView) MLView("home");   /* opened from another view (a #work-… link on Logistics): Home lands on the home page */
-      if (!back) history.pushState({ work: k }, "", "#work-" + slug(k));
-      open(k);
-      if (id) { render(k, id); focusName(); }
+      if (window.MLView) MLView("home");   /* opened from another view (a service link on Logistics): Home lands on the home page */
+      address(id ? "p-" + id : "work-" + slug(k), k, back);
+      open(k, id);
+      if (id) focusName();
     }, id ? frameLoad : null, true);   /* going in: always under the preloader's panel */
     if (p && id) p.then(() => unfold(id));
   };
-  addEventListener("popstate", () => { if (isOpen() && /^(#home)?$/.test(location.hash)) leave(); });   /* any other page: preload.js turns to it */
-  /* for preload.js: going to another view (#studio, #capabilities, #contact) shuts the work view at once, under the
+  /* for preload.js: going to another view (Studio Lab, Capabilities, Contact) shuts the work view at once, under the
      loader panel, leaving the hero on the service it was showing */
-  const kOf = h => SV.findIndex((s, n) => "#work-" + slug(n) === h);
+  const kOf = h => SV.findIndex((s, n) => MLRoute.path("work-" + slug(n)) === h);
+  /* a key (work-strategy, p-nowhere) → service and project. A project sits in several services: the one it was opened from, else its first */
+  const spot = (key, st) => { const id = /^p-/.test(key) ? key.slice(2) : null; return id ? { id, k: st && BY[st.work] && BY[st.work].includes(id) ? st.work : BY.findIndex(b => b.includes(id)) } : { id, k: kOf(MLRoute.path(key)) }; };
   window.MLWork = { open: fromPage, leave,
-    at: h => { const k = kOf(h); if (k < 0 || loading()) return; if (isOpen()) { switchTo(k); return; } if (window.MLHero) MLHero.jump(k); fromPage(k, null, null, true); },
-    screens: id => [0, ...FOUR[id]].map(n => ({ src: `work/${id}-${n}.webp`, name: S[id].pages[n][0] })),
+    busy: () => moving || busy,
+    markup: key => { const { id, k } = spot(key); return render(k, id, true); },   /* for build.py: the words a page carries before any script runs */
+    keys: () => [...SV.map((s, k) => "work-" + slug(k)), ...Object.keys(S).map(id => "p-" + id)],
+    title: key => { const { id, k } = spot(key); return titleOf(k, id); },
+    about: key => { const { id, k } = spot(key); return id ? S[id].title : SV[k].desc; },
+    at: (key, st) => {                                         /* back or forward to a service or a project (preload.js) */
+      const { id, k } = spot(key, st);
+      if (k < 0 || loading()) return;
+      if (!isOpen()) { if (window.MLHero) MLHero.jump(k); fromPage(k, id, null, true); }
+      else if (k === cur && proj === id) return;
+      else if (id) toProject(id, k, true);
+      else if (k === cur) toGrid(true);
+      else switchTo(k, true);
+    },
+    screens: id => [0, ...FOUR[id]].map(n => ({ src: `/work/${id}-${n}.webp`, name: S[id].pages[n][0] })),
     shut: () => {
     if (!isOpen()) return;
     fromHome = null;
@@ -504,10 +520,10 @@
     busy = false; tell();
   } };
 
-  /* a link to #work-<service> anywhere on the page (the Logistics page's See all our projects) opens the work view on
+  /* a link to a service anywhere on the page (the Logistics page's See all our projects) opens the work view on
      that service, through the same page change; Home then leaves to the home page */
   document.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#work-"]');
+    const a = e.target.closest('a[href^="/services/"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
     const k = kOf(a.getAttribute("href"));
     if (k < 0) return;
@@ -557,7 +573,7 @@
   });
   inner.addEventListener("click", e => {
     const op = e.target.closest("[data-open]"), bk = e.target.closest("[data-back]");
-    if (op) { toProject(op.dataset.open); return; }
+    if (op) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); toProject(op.dataset.open); return; }
     if (bk) { toGrid(); return; }
     const to = e.target.closest("[data-to]"), nx = e.target.closest(".w-next[data-k]");
     if (to) { const el = document.getElementById(to.dataset.to); if (el) scroll.scrollTo({ top: el.offsetTop - 12, behavior: still ? "auto" : "smooth" }); }
@@ -585,7 +601,7 @@
       $$("[data-bdev]", box).forEach(b => b.setAttribute("aria-pressed", b.dataset.bdev === dev));
     }
     if (n != null && d.pages[n]) {
-      const p = d.pages[n], url = `prototype/${box.dataset.bench}/${p[1]}`;
+      const p = d.pages[n], url = `/prototype/${box.dataset.bench}/${p[1]}`;
       if (fr.getAttribute("src") !== url) fr.setAttribute("src", url);
       fr.title = `${d.name}, live prototype: ${p[0]}`;
       $(".b-chrome b", box).textContent = "/" + p[1].replace("index.html", "").replace(/\.html.*$/, "");
@@ -668,17 +684,18 @@
   /* the project shows only its prototype and screens first; once the page is in, the study unfolds after 3 s
      (unless the visitor folded or unfolded it themselves, or left, in the meantime) */
   const unfold = id => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); };
-  const toProject = id => {
-    const p = page(() => { render(cur, id); scroll.scrollTop = 0; focusName(); }, frameLoad, true);   /* going in: the panel counts the prototype in */
+  const toProject = (id, k = cur, back) => {
+    const p = page(() => { if (k !== cur) { cur = k; setBg(shownImg(k), false); } address("p-" + id, k, back); render(k, id); scroll.scrollTop = 0; focusName(); }, frameLoad, true);   /* going in: the panel counts the prototype in */
     if (p) p.then(() => unfold(id));
   };
-  const toGrid = () => {
+  const toGrid = back => {
     const was = proj;
     page(() => {
+      address("work-" + slug(cur), cur, back);
       render(cur);   /* back on the service page, from its top like any other page; focus still returns to the project's block */
       scroll.scrollTop = 0;
       const c = was && document.getElementById("c-" + was);
-      if (c) $("button", c).focus({ preventScroll: true });
+      if (c) $("a", c).focus({ preventScroll: true });
     });
   };
 
@@ -757,8 +774,12 @@
   /* the top bar turns to a darker glass once the studies scroll under it */
   scroll.addEventListener("scroll", () => work.classList.toggle("under", scroll.scrollTop > 4), { passive: true });
 
-  /* a link straight to #work-intelligence (or a refresh there) lands on the work view already open, with no zoom:
+  /* a link straight to a service or a project (or a refresh there) lands on the work view already open, with no zoom:
      the loader panel just wipes off it (html.direct, set by preload.js, holds the opening transitions back) */
-  const m = location.hash.match(/^#work-(\w+)/), dk = m ? SV.findIndex(s => s.name.toLowerCase() === m[1]) : -1;
-  if (dk >= 0) { if (window.MLHero) MLHero.jump(dk); open(dk); }
+  const key = MLRoute.now(), to = /^(work|p)-/.test(key) ? spot(key, history.state) : null;
+  if (to && to.k >= 0) {
+    if (window.MLHero) MLHero.jump(to.k);
+    open(to.k, to.id);
+    if (to.id) { const t = setInterval(() => { if (!loading()) { clearInterval(t); unfold(to.id); } }, 200); }
+  }
 })();

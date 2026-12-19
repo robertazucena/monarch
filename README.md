@@ -1,12 +1,18 @@
 # Monarch — website
 
-Static site, no build step. Open `index.html` in a browser or serve the folder.
+Static site. Serve the folder (`python3 -m http.server 8123`); addresses start from the root, so opening the file directly does not work.
+
+`index.html` is the source. Every view, service and project also has a page of its own (`/studio/`, `/services/strategy/`,
+`/work/nowhere/` ...), written from it by `build.py`. After any change to `index.html`, `work.js` or `cards.js`:
+
+    python3 build.py          # rewrite the pages, share pictures, sitemap.xml and robots.txt
+    python3 build.py --check  # only say whether they are out of date
 
 ```
 index.html          Hero: service reel (Strategy, Experience, Intelligence, Knowledge, Automation, Creative)
-capabilities.html   Capabilities
-studio.html         Studio
-contact.html        Contact
+build.py            Writes the pages below
+services/ studio/ capabilities/ logistics/ contact/ design-system/ work/<id>/   Written pages: do not edit
+capabilities.html, studio.html, contact.html   Older addresses, forwarding to the new ones
 styles.css          Site styles      studio.css  Inner-page styles
 preload.js          Preloader        hero.js     Reel, menu, scroll steps
 work.js             Work view: projects by service   studio.js / contact.js  Inner pages

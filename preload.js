@@ -5,7 +5,7 @@
    Then the panel lifts off upwards with a curved edge, the page's elements rise in one by one from the top down, and
    "ml:ready" tells hero.js to start the cycle.
    Reduced motion: no decoding, no wipe; a short fade.
-   Straight onto the work view (a #work-… link or a refresh there): no flicker, decode, count or hero intro; the panel
+   Straight onto the work view (a service or project address, or a refresh there): no flicker, decode, count or hero intro; the panel
    simply wipes off the work view, as between pages, once the fonts are in. */
 (() => {
   "use strict";
@@ -16,7 +16,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wings = pre.querySelector(".pre-wings"), num = pre.querySelector(".pre-num"), name = pre.querySelector(".pre-name");
   const WORD = name.dataset.w || name.textContent, GLYPHS = "ABCDEFGHJKMNPQRSTUVWXYZ0123456789/<>_+";
-  const direct = /^#work-\w/.test(location.hash);
+  const direct = /^(work|p)-/.test(MLRoute.now());
   const MIN = still ? 300 : 1400, TURN = 700, MAX = 4200, t0 = performance.now();
 
   /* the Wings: pale when empty, filled by the progress with a moving mesh in the colours of the service the readout
@@ -165,7 +165,7 @@
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   const win = document.readyState === "complete" ? Promise.resolve() : new Promise(r => addEventListener("load", r, { once: true }));
   Promise.all([fonts, win]).then(() => { loaded = true; });
-  let sysOk = !/^#systems/.test(location.hash);           /* arriving on #systems: the panel holds until the clip is ready */
+  let sysOk = MLRoute.now() !== "systems";           /* arriving on the Design System page: the panel holds until the clip is ready */
   win.then(() => { if (!sysOk && window.MLSysReady) MLSysReady().then(() => { sysOk = true; }); else sysOk = true; });
 
   const esc = c => c === " " ? "&nbsp;" : c;
@@ -269,7 +269,7 @@
        finger or the focus on the icon gives it a head start, and the page change waits for the rest (MLSysReady). It stays
        loaded after that; leaving only stops the clip */
     const load = () => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
-    document.querySelectorAll('a[href="#systems"]').forEach(a => ["pointerenter", "pointerdown", "focus"].forEach(t => a.addEventListener(t, load, { passive: true })));
+    document.querySelectorAll('a[href="/design-system/"]').forEach(a => ["pointerenter", "pointerdown", "focus"].forEach(t => a.addEventListener(t, load, { passive: true })));
     addEventListener("message", e => {
       if (e.source !== f.contentWindow || !e.data) return;
       if (e.data.ml === "sys-state") { state = e.data.s; paint(); }
@@ -283,19 +283,20 @@
     paint();
   })();
 
-  /* the views: one page, #studio, #capabilities, #logistics and #contact (#home, and anything else, #work-… included, is home). A link to
+  /* the views: one page, /studio/, /capabilities/, /logistics/ and /contact/ (a service or a project opens over home). A link to
      another view raises the panel from below, swaps the view under it, then lifts off, as between pages. New
      tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
-  const TITLES = { home: document.title, studio: "Studio Lab — Monarch", capabilities: "Capabilities — Monarch", systems: "Design System — Monarch", logistics: "Websites for Singapore logistics — Monarch", contact: "Contact — Monarch" };
-  const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
+  const TITLES = { home: "Monarch — Creative Technology Studio, Manila / Singapore", studio: "Studio Lab — Monarch", capabilities: "Capabilities — Monarch", systems: "Design System — Monarch", logistics: "Websites for Singapore logistics — Monarch", contact: "Contact — Monarch" };
+  const viewOf = k => TITLES[k] ? k : "home";
   let view = "";
   const setView = v => {
+    if (view) MLMount();                                      /* not on arrival: the page already holds its own view */
     if (v !== "home" && window.MLWork) MLWork.shut();
     Object.keys(TITLES).forEach(k => root.classList.toggle("v-" + k, k === v));
     view = v; document.title = TITLES[v];
     const box = document.querySelector(`main.studio[data-v="${v}"]`); if (box) hold(box, pieces(box));
-    document.querySelectorAll('.bar a[href^="#"]').forEach(a => {
-      const on = a.getAttribute("href") === "#" + v;
+    document.querySelectorAll('.bar a[href^="/"]').forEach(a => {
+      const on = a.getAttribute("href") === MLRoute.path(v);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       if (a.classList.contains("btn")) { if (on) { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } else { a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } }
     });
@@ -314,7 +315,7 @@
   addEventListener("pageshow", toTop);
   addEventListener("load", () => requestAnimationFrame(toTop));
   document.addEventListener("ml:view", () => window.scrollTo(0, 0));
-  setView(viewOf(location.hash));
+  setView(viewOf(MLRoute.now()));
   document.addEventListener("ml:work", e => { if (!e.detail.on) document.title = TITLES[view]; });   /* the work view has closed: back to the view's own name */
   window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 
@@ -331,10 +332,10 @@
       if (up && !still) [...menu.children].forEach((el, n) => el.animate([{ opacity: 0, translate: "0 24px" }, {}], { duration: 600, delay: 120 + n * 70, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" }));
     };
     menuB.addEventListener("click", () => set(!isUp()));
-    menu.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === "#" + view) set(false); });
+    menu.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === MLRoute.path(view)) set(false); });
     document.addEventListener("ml:view", () => set(false));
     document.addEventListener("ml:work", e => {              /* a service or a project is none of the menu's pages: no link is the current one */
-      set(false); const a = menu.querySelector('a[href="#home"]');
+      set(false); const a = menu.querySelector('a[href="/"]');
       if (e.detail.on) a.removeAttribute("aria-current"); else if (view === "home") a.setAttribute("aria-current", "page");
     });
     addEventListener("keydown", e => { if (e.key === "Escape" && isUp()) { set(false); menuB.focus(); } });
@@ -342,20 +343,30 @@
     document.querySelector(".bar .btn").addEventListener("click", () => { if (view === "contact") set(false); });
     document.querySelector("a.bar-t").addEventListener("click", () => { if (view === "systems") set(false); });
   }
-  if (!location.hash) history.replaceState(null, "", "#home");   /* the address always names the view */
   const goTo = v => { if (v !== view) cover(() => setView(v), v === "systems" && window.MLSysReady ? window.MLSysReady : null, v === "systems" ? 9000 : undefined); };
   document.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#"]');
+    const a = e.target.closest("a[href]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    const k = a.getAttribute("href").slice(1);
+    const k = MLRoute.key(a);
     if (!TITLES[k]) return;
     e.preventDefault();
     if (k === "home" && root.classList.contains("work-open")) { if (window.MLWork) MLWork.leave(); return; }   /* the logo, from a service or a project */
     if (k === view || !pre.classList.contains("done") || pre.classList.contains("leave")) return;
-    history.pushState(null, "", "#" + k);
+    history.pushState(null, "", MLRoute.path(k));
     goTo(k);
   });
-  addEventListener("popstate", () => { if (/^#work-\w/.test(location.hash) && window.MLWork) MLWork.at(location.hash); else goTo(viewOf(location.hash)); });
+  /* back and forward: the page follows the address. While a page change is still running it waits for it to end, so pressing
+     Back quickly never leaves the page and its address apart */
+  let syncT = 0;
+  const sync = () => {
+    clearTimeout(syncT);
+    if (!pre.classList.contains("done") || pre.classList.contains("leave") || (window.MLWork && MLWork.busy())) { syncT = setTimeout(sync, 120); return; }
+    const k = MLRoute.now();
+    if (!TITLES[k]) { if (window.MLWork) MLWork.at(k, history.state); }
+    else if (k === "home" && root.classList.contains("work-open")) MLWork.leave(true);
+    else goTo(k);
+  };
+  addEventListener("popstate", sync);
 
   /* back/forward from the page cache: lift the panel again instead of staying covered */
   addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-below"); pre.classList.add("done"); } });

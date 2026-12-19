@@ -300,12 +300,12 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
 /* a study */
 /* project blocks (the robertazucena.com work grid): a light panel with the screens, then name, field and ( View → ) */
 .w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,7vw,112px) clamp(24px,3vw,44px);padding:clamp(32px,4vw,64px) var(--pad) clamp(48px,6vw,96px);border-top:1px solid var(--rule)}
-.w-card button{display:grid;gap:18px;width:100%;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.w-card :is(button,a){text-decoration:none;display:grid;gap:18px;width:100%;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .w-view{font:500 13px/1 var(--sans);color:#4a4a4a;white-space:nowrap}
 .w-view i{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.w-card button:hover .w-view{color:var(--fg)}
-.w-card button:hover .w-view i{transform:translateX(4px)}
-.w-card button:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:20px}
+.w-card :is(button,a):hover .w-view{color:var(--fg)}
+.w-card :is(button,a):hover .w-view i{transform:translateX(4px)}
+.w-card :is(button,a):focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:20px}
 @media (max-width:700px){.w-grid{grid-template-columns:1fr}.w-view{display:none}}
 @media (prefers-reduced-motion:reduce){.w-view i{transition:none}}
 .pc:not(.pc-on){opacity:0}   /* waiting for its turn in the reveal (preload.js) */
@@ -402,7 +402,7 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
 .b-cap .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(17,17,17,.18)}
 .b-dev{display:flex;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:8px;background:#fff}
 .b-dev button{height:30px;padding:0 14px;border:0;border-radius:8px;background:none;font:500 13px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background-color .25s,color .25s}
-.b-dev button:hover{color:var(--fg)}
+.b-dev button:not([aria-pressed="true"]):hover{color:var(--fg)}
 .b-dev [aria-pressed="true"]{background:var(--fg);color:#fff}
 .b-dev button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 .b-done{display:none;height:32px;padding:0 16px;border:0;border-radius:8px;background:var(--fg);font:500 12px/1 var(--sans);letter-spacing:.06em;color:#fff;cursor:pointer}
@@ -604,11 +604,11 @@ html:not(.v-systems) .sysb{display:none}
 @media (prefers-reduced-motion:reduce){.btn > i,.see > i,.work-live > i{transition:none}}
 .see{white-space:nowrap}
 /* Start a project and the brief form's Next / Skip / Send: Monarch green with black text and a black arrow (the switched-off state on the contact page stays grey) */
-a.btn.dark[href="#contact"]:not([aria-current="page"]),.btn.dark[data-bf-next]{color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
+a.btn.dark[href="/contact/"]:not([aria-current="page"]),.btn.dark[data-bf-next]{color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(60,100,0,.18),0 16px 30px -14px rgba(70,110,0,.45)}
-a.btn.dark[href="#contact"]:not([aria-current="page"]) > i,.btn.dark[data-bf-next] > i{background:#111}
+a.btn.dark[href="/contact/"]:not([aria-current="page"]) > i,.btn.dark[data-bf-next] > i{background:#111}
 /* on the contact page the bar's Start a project becomes Ask on WhatsApp: white glass, black text and arrow, fully clickable */
-html.v-contact .bar a.btn.dark[href="#contact"]{display:none}
+html.v-contact .bar a.btn.dark[href="/contact/"]{display:none}
 .bar a.btn.bar-wa{display:none;color:#111;background:linear-gradient(180deg,#fff 0%,#f6f6f6 100%);border:1px solid rgba(17,17,17,.08);
   box-shadow:inset 0 1px 0 #fff,0 16px 30px -16px rgba(0,0,0,.35)}
 .bar a.btn.bar-wa > i{background:#111}

@@ -1,0 +1,599 @@
+<!doctype html>
+<!-- written by build.py from index.html: edit that, not this -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knowledge — Monarch</title>
+<meta name="description" content="Assistants that answer from your own documents and data, and search all you know.">
+<link rel="canonical" href="https://www.mnrch-studio.com/services/knowledge/">
+<!-- the preview shown when the site's link is shared (LinkedIn, WhatsApp, email) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monarch">
+<meta property="og:url" content="https://www.mnrch-studio.com/services/knowledge/">
+<meta property="og:title" content="Knowledge — Monarch">
+<meta property="og:description" content="Assistants that answer from your own documents and data, and search all you know.">
+<meta property="og:image" content="https://www.mnrch-studio.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monarch, a creative technology studio. Three animated project displays: a solar island, a decoder wheel and a basketball court.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6e6e6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
+<script>/* addresses: every view, service and project has its own (/studio/, /services/strategy/, /work/nowhere/). MLRoute turns an
+   address into a key (studio, work-strategy, p-nowhere; anything unknown is home) and back. Older links (#studio, #work-strategy)
+   still work: they are rewritten to the new address. The view is set on <html> before the first paint */
+(function(){
+  var V={home:"/",studio:"/studio/",capabilities:"/capabilities/",systems:"/design-system/",logistics:"/logistics/",contact:"/contact/"};
+  var path=function(k){return V[k]||(/^work-/.test(k)?"/services/"+k.slice(5)+"/":"/work/"+k.slice(2)+"/")};
+  var of=function(p){p=p.replace(/index\.html$/,"").replace(/\/?$/,"/");for(var k in V)if(V[k]===p)return k;
+    var m=p.match(/^\/(services|work)\/([\w-]+)\/$/);return m?(m[1]==="work"?"p-":"work-")+m[2]:p==="/"?"home":""};
+  window.MLRoute={path:path,
+    key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
+    now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
+  var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
+<link rel="stylesheet" href="/styles.css?v=58">
+<link rel="stylesheet" href="/studio.css?v=33">
+<link rel="stylesheet" href="/living.css?v=5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
+<link rel="stylesheet" href="/cards.css?v=10">
+</head>
+<body>
+<!-- preloader: the Wings fill with the service colours as the page syncs, the name decodes, the percentage counts up (preload.js) -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-core">
+    <div class="pre-wings"></div>
+    <p class="pre-name" data-w="MONARCH"><i>M</i><i>O</i><i>N</i><i>A</i><i>R</i><i>C</i><i>H</i></p>
+    <p class="pre-num">0%</p>
+    <div class="pre-log"><p class="pre-log-k"><span>Standby: initializing</span><em>0%</em></p><p class="pre-log-s"><span></span><b></b></p><p class="pre-log-d"><span></span><span></span><em></em></p></div>
+  </div>
+</div>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="Monarch, home">
+    <svg class="sym" viewBox="28 46 200 166" aria-hidden="true"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg>
+    <!-- the logo turns into a sharp-edged house and back, in the colours of the service on show (preload.js, ink) -->
+    <span class="mark-mo" aria-hidden="true"><svg class="wh-mo" viewBox="28 46 200 166" aria-hidden="true"><defs><radialGradient id="wh-m1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></radialGradient><radialGradient id="wh-m2"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:0"/></radialGradient><radialGradient id="wh-m3"><stop offset="0" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:0"/></radialGradient><radialGradient id="wh-m4"><stop offset="0" style="stop-color:var(--m4)"/><stop offset="1" style="stop-color:var(--m4);stop-opacity:0"/></radialGradient><clipPath id="wh-clip"><path d="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z"><animate attributeName="d" values="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines="0 0 1 1;.76 0 .24 1;0 0 1 1;.76 0 .24 1" dur="6s" repeatCount="indefinite"/></path></clipPath></defs><g clip-path="url(#wh-clip)"><rect x="28" y="46" width="200" height="166" style="fill:var(--m0)"/><rect width="300" height="249" fill="url(#wh-m1)"><animate attributeName="x" values="118;-2;118" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-53.6;112.4;-53.6" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m2)"><animate attributeName="x" values="88;-92;88" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="79.2;21.1;79.2" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m3)"><animate attributeName="x" values="-12;98;-12" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-95.1;-3.8;-95.1" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m4)"><animate attributeName="x" values="-162;-62;-162" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="37.7;-78.5;37.7" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect></g></svg></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <nav class="nav" id="menu" aria-label="Primary">
+    <a href="/">Innovations</a>
+    <!-- phones: the six services under Innovations, in place of the bar's dropdown (work.js) -->
+    <div class="nav-sub" role="group" aria-label="Services"><a href="/services/strategy/">Strategy</a><a href="/services/experience/">Experience</a><a href="/services/intelligence/">Intelligence</a><a href="/services/knowledge/">Knowledge</a><a href="/services/automation/">Automation</a><a href="/services/creative/">Creative</a></div>
+    <a href="/studio/">Studio Lab</a>
+    <a href="/capabilities/">Capabilities</a>
+    <a href="/logistics/">Logistics</a>
+    <a href="/contact/">Contact</a>
+    <p class="nav-foot"><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a><span>Manila / Singapore</span></p>
+  </nav>
+  <!-- the bar is the same on every page. Left: the logo, the menu, the services dropdown (work.js). Right: Design System, Sound, Start a brief -->
+  <div class="work-menu">
+    <button class="work-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="All services">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.4"/></svg>
+      <b>Services</b>
+      <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+    </button>
+    <div class="work-drop" role="menu" aria-label="Services"></div>
+  </div>
+  <!-- on the Design System view only: the clip's control, Skip intro, then Replay (preload.js) -->
+  <a class="sysb" href="/design-system/" aria-label="Design system intro"><svg class="sysb-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><svg class="sysb-k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6.5 5L4 15zM10.5 5l6 5-6 5"/></svg><svg class="sysb-r" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 8.2A6 6 0 1 1 4 11.6"/><path d="M4 3.6v4.8h4.8"/></svg><span class="sysb-t" aria-hidden="true">Skip intro</span></a>
+  <!-- the design system and the sound switch (sound.js), as text; on phones each is an icon -->
+  <a class="bar-t" href="/design-system/" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
+  <button class="bar-t sound" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8z"/><path class="s-on" d="M12.4 7.6a3.4 3.4 0 0 1 0 4.8M14.7 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="s-off" d="M12.8 7.9l4.2 4.2M17 7.9l-4.2 4.2"/></svg><span class="bar-l">Sound <span aria-hidden="true"><b>On</b><i>/</i><b>Off</b></span></span></button>
+  <a class="btn dark" href="/contact/">Start a brief <i aria-hidden="true">↗</i></a>
+  <a class="btn bar-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Ask on WhatsApp, +65 8927 5568 (opens WhatsApp)"><span class="wa-l">Ask on&nbsp;</span>WhatsApp <i aria-hidden="true">↗</i></a>
+</header>
+
+<p class="side side-l" data-v="home" aria-hidden="true">Manila — Singapore</p>
+<div class="side side-r" data-v="home" aria-hidden="true">
+  <span class="count"><b>03</b></span>
+  <span class="ticks"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span>
+  <span class="lbl">Services</span>
+</div>
+
+<main class="hero" data-v="home">
+  <!-- Images in the service words: Unsplash (hotlinked), twelve free abstract colour studies chosen by the client, three per
+       service, never twice in one service (six appear in two services): A 1636690636968 (neon fluid), B 1636690598773 (chrome
+       waves), C 1636690619068 (light streaks on navy), D 1674305281997 (paper petals), E 1741447096121 (violet lines),
+       F 1665186096440 (geometric shapes), G 1690382285917 (magenta folds), H 1688141585058 (teal paper), I 1674371602318 (gold
+       motion blur), J 1694205116354 (curved gradient), K 1652654223242 (pink and blue paint), L 1565502233712 (red streaks).
+       Strategy B H E · Experience J F A · Intelligence C K G · Knowledge H I B · Automation L C F · Creative D K A. -->
+  <h1 class="word" aria-label="Strategy, Experience, Intelligence, Knowledge, Automation, Creative."><span class="reel">
+    <span aria-hidden="true" style="--p:4"><span class="t" style="--lsb:.045">Strategy<b>Strategy</b><b>Strategy</b><b>Strategy</b></span></span>
+    <span aria-hidden="true" style="--p:-1"><span class="t" style="--lsb:.071">Experience<b>Experience</b><b>Experience</b><b>Experience</b></span></span>
+    <span aria-hidden="true" style="--p:0"><span class="t" style="--lsb:.071">Intelligence<b class="on">Intelligence</b><b>Intelligence</b><b>Intelligence</b></span></span>
+    <span aria-hidden="true" style="--p:1"><span class="t" style="--lsb:.071">Knowledge<b>Knowledge</b><b>Knowledge</b><b>Knowledge</b></span></span>
+    <span aria-hidden="true" style="--p:2"><span class="t" style="--lsb:.025">Automation<b>Automation</b><b>Automation</b><b>Automation</b></span></span>
+    <span aria-hidden="true" style="--p:3"><span class="t" style="--lsb:.046">Creative<b>Creative</b><b>Creative</b><b>Creative</b></span></span>
+  </span></h1>
+
+  <div class="row">
+    <div class="info">
+    <p class="desc">
+      <span>AI readiness audits, use-case discovery, roadmaps, and build-versus-buy advice.</span>
+      <span>Websites, digital experiences, branding, interactive storytelling, and campaigns.</span>
+      <span class="on">AI applications, intelligent dashboards, enterprise interfaces, and AI-enabled products.</span>
+      <span>Assistants that answer from your own documents and data, and search all you know.</span>
+      <span>AI agents, workflow automation, business process optimization, and system integrations.</span>
+      <span>AI-assisted production, 3D content, product visualization, and cinematic campaigns.</span>
+    </p>
+    <button class="see" type="button" aria-haspopup="dialog" aria-controls="work"><span>See the work</span><b>01</b><i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ #studio ============ -->
+<p class="side side-l" data-v="studio" aria-hidden="true">Studio Lab — Manila / Singapore</p>
+<div class="side side-r" data-v="studio" aria-hidden="true">
+  <span class="count"><b>01</b></span>
+  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">Studio Lab</span>
+</div>
+
+<!-- Copy from the earlier Monarch site (mnrch-studio.com, Studio / Point of view / Working method / Built to
+     transfer / Start a conversation), with the studio named Monarch -->
+<template class="later"><main class="studio" data-v="studio" tabindex="-1">
+
+  <section class="st-intro" data-sec>
+    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>AI-native design studio <span>/</span> Manila <span>/</span> Singapore <span>/</span> Accepting Q1 projects</p>
+    <h1 class="st-title rv">From Manila and Singapore, we design what Southeast Asia uses next.</h1>
+    <div class="st-under">
+      <div class="st-home rv">
+        <p><b>PH</b> Manila <span>14.5995° N, 120.9842° E</span></p>
+        <p><b>SG</b> Singapore <span>1.3521° N, 103.8198° E</span></p>
+        <p class="st-time">UTC +8 <time id="pht">--:--</time> in both studios</p>
+      </div>
+      <p class="st-lede rv">An independent agency for AI, creative and digital growth across the Philippines and Singapore: strategists, creatives, engineers and AI specialists turning bold ideas into brands, products and experiences, then taking that standard to the world.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-principles">
+    <h2 class="st-label rv" id="h-principles"><small>01</small>How we work</h2>
+    <ol class="st-principles">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" pathLength="1"/><circle cx="24" cy="24" r="6" pathLength="1"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6M5 18h6M5 30h6M37 18h6M37 30h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01</small><h3>AI-native, not AI-added</h3><p>AI is built in from day one, not bolted on at the end: models chosen for the job, answers that show their sources, with guardrails and human review.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><ellipse cx="24" cy="24" rx="7.5" ry="17" pathLength="1"/><path d="M7 24h34M10 15h28M10 33h28" pathLength="1"/><circle class="a" cx="31.5" cy="27.5" r="2.4"/></svg></span><small>02</small><h3>Southeast Asia–first, world-ready</h3><p>Products in Filipino, English and Taglish, built for every island of the Philippines, for Singapore’s pace, and for global scale.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 9h-19a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2v-19" pathLength="1"/><path d="M22 26L40 8M29 8h11v11" pathLength="1"/><circle class="a" cx="17" cy="31" r="2.4"/></svg></span><small>03</small><h3>Shipped, not pitched</h3><p>Small senior teams that prototype in week one and launch in slices, with outcomes measured from day one.</p></li>
+    </ol>
+    <p class="st-now rv"><svg class="st-now-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.8h4M6.6 1.8v4.4L2.9 12.6a1.1 1.1 0 0 0 1 1.6h8.2a1.1 1.1 0 0 0 1-1.6L9.4 6.2V1.8M4.6 9.8h6.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Now in the studio</b> Prototyping a bilingual AI intake for a clinic network</p>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-pov">
+    <h2 class="st-label rv" id="h-pov"><small>02</small>Point of view</h2>
+    <p class="st-quote rv">Technology becomes valuable only when people can understand, trust and use it.</p>
+    <p class="st-quote-2 rv">We don’t decorate complexity. We edit it into a clear advantage.</p>
+    <dl class="st-stats">
+      <div class="rv"><dt>04×</dt><dd><b>Faster discovery</b>With human-guided AI research</dd></div>
+      <div class="rv"><dt>+186%</dt><dd><b>Qualified visibility</b>Across semantic search surfaces</dd></div>
+      <div class="rv"><dt>8.7<small>/10</small></dt><dd><b>Product usefulness</b>Average post-launch user score</dd></div>
+    </dl>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-method">
+    <h2 class="st-label rv" id="h-method"><small>03</small>Working method</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">Four moves. No black box.</p>
+      <p class="st-text rv">We make progress visible, invite the right friction early, and leave teams with a system they can own. A website moves through all four in 3–4 weeks; the times below are for larger products.</p>
+    </div>
+    <ol class="st-steps">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17V8h9M31 8h9v9M40 31v9h-9M17 40H8v-9" pathLength="1"/><rect x="17" y="17" width="14" height="14" rx="1" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>1–2 weeks</span></small><h3>Frame</h3><p>Define the consequential problem, users, evidence and a measurable definition of useful.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" pathLength="1"/><path d="M30 30l10 10" pathLength="1"/><path d="M15 21h12M21 15v12" pathLength="1"/><circle class="a" cx="21" cy="21" r="2.2"/></svg></span><small>02 <span>2–3 weeks</span></small><h3>Find</h3><p>Research behaviour and systems; model the opportunity before polishing the answer.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="20" height="20" rx="3" pathLength="1"/><circle cx="30" cy="30" r="11" pathLength="1"/><path d="M7 41h12" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>03 <span>3–6 weeks</span></small><h3>Form</h3><p>Prototype content, interactions and technology together until the whole system clicks.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 7v34" pathLength="1"/><path d="M12 33l8-8 6 5 12-14" pathLength="1"/><path d="M32 16h6v6" pathLength="1"/><circle class="a" cx="20" cy="25" r="2.4"/></svg></span><small>04 <span>4–12 weeks</span></small><h3>Field</h3><p>Ship in slices, instrument outcomes and improve with the people who use it.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-transfer">
+    <h2 class="st-label rv" id="h-transfer"><small>04</small>Built to transfer</h2>
+    <p class="st-big rv">We leave behind more than a launch: clear decisions, capable teams and a living system.</p>
+    <p class="st-tags rv"><span>Small core team</span><span>Embedded with yours</span><span>No junior hand-off</span></p>
+  </section>
+
+  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-studio">
+    <h2 class="st-label rv" id="h-cta-studio"><small>05</small>Start a conversation</h2>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
+    <div class="st-cta-row rv">
+      <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
+      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
+    </div>
+    <footer class="st-foot">
+      <span>© Monarch 2026 · Manila / Singapore</span>
+      <span>PHT / SGT · UTC +8</span>
+    </footer>
+  </section>
+
+</main></template>
+
+<!-- ============ #capabilities ============ -->
+<p class="side side-l" data-v="capabilities" aria-hidden="true">Capabilities — Manila / Singapore</p>
+<div class="side side-r" data-v="capabilities" aria-hidden="true">
+  <span class="count"><b>01</b></span>
+  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">Capabilities</span>
+</div>
+
+<!-- Copy from the earlier Monarch site (mnrch-studio.com, Capabilities / Selected work), with the studio named
+     Monarch and both cities; the six services and their lines are the Labs hero's -->
+<template class="later"><main class="studio" data-v="capabilities" tabindex="-1">
+
+  <section class="st-intro" data-sec>
+    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Capabilities <span>/</span> Manila <span>/</span> Singapore</p>
+    <h1 class="st-title rv">Strategy that survives contact with delivery.</h1>
+    <div class="st-under">
+      <p class="cp-list rv"><span>AI solutions</span><span>Semantic SEO</span><span>Web + mobile</span></p>
+      <p class="st-lede rv">A senior, multidisciplinary team in Manila and Singapore, configured around the problem. Three disciplines, six services, one standard: measurable usefulness.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-disc">
+    <h2 class="st-label rv" id="h-disc"><small>01</small>Disciplines</h2>
+    <ol class="st-principles cp-disc">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 10h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" pathLength="1"/><path d="M16 22l5 5 10-10" pathLength="1"/><circle class="a" cx="36" cy="16" r="2.4"/></svg></span><small>01 <span>Strategy</span></small><h3>AI solutions</h3><p>Useful AI products, copilots and internal systems for teams in the Philippines, Singapore and beyond, designed around evidence, control and the real job to be done.</p><ul class="cp-tags"><li>AI strategy</li><li>Retrieval systems</li><li>Prototyping</li><li>Governance UX</li></ul><p class="cp-out"><b>Outcome</b>Faster discovery / verified answers</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="5" pathLength="1"/><circle cx="36" cy="14" r="5" pathLength="1"/><circle cx="14" cy="37" r="5" pathLength="1"/><circle cx="35" cy="35" r="5" pathLength="1"/><path d="M17 12.5l14 1M15.5 33.5l16-16M13 17v15M19 37h11" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><small>02 <span>Systems</span></small><h3>Semantic SEO</h3><p>Search ecosystems organised around intent, entities and credible expertise—for Southeast Asian and global audiences, and for people and machine readers.</p><ul class="cp-tags"><li>Research</li><li>Information architecture</li><li>Structured content</li><li>Measurement</li></ul><p class="cp-out"><b>Outcome</b>Qualified visibility / topic journeys</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="30" height="22" rx="2.5" pathLength="1"/><path d="M5 15h30" pathLength="1"/><rect x="29" y="19" width="14" height="23" rx="3" pathLength="1"/><path d="M34 38h4" pathLength="1"/><circle class="a" cx="9" cy="12" r="1.6"/></svg></span><small>03 <span>Workshop</span></small><h3>Web + mobile</h3><p>Distinctive digital services and products that make complex journeys feel legible, fast and human, from Metro Manila to Singapore and beyond.</p><ul class="cp-tags"><li>Product strategy</li><li>UX + UI</li><li>Design systems</li><li>Engineering</li></ul><p class="cp-out"><b>Outcome</b>Useful journeys / shipped systems</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-svc">
+    <h2 class="st-label rv" id="h-svc"><small>02</small>Services</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">Six ways in. One team behind them.</p>
+      <p class="st-text rv">Start with the one that fits the problem; the rest of the studio is already in the room.</p>
+    </div>
+    <ol class="cp-svc">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><circle cx="24" cy="24" r="10" pathLength="1"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.6"/></svg></span><small>01</small><h3>Strategy</h3><p>AI readiness audits, use-case discovery, roadmaps, and build-versus-buy advice.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><path d="M22 16l9 7-4 1 2.5 5-2 1-2.5-5-3 3z" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><small>02</small><h3>Experience</h3><p>Websites, immersive digital experiences, branding, interactive storytelling, and digital campaigns.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" pathLength="1"/><path d="M13 34V25M20 34V19M27 34V22M34 34V13" pathLength="1"/><circle class="a" cx="34" cy="13" r="2.4"/></svg></span><small>03</small><h3>Intelligence</h3><p>AI applications, intelligent dashboards, enterprise interfaces, and AI-enabled digital products.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 13c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V10c-7-1-13 0-17 3z" pathLength="1"/><path d="M24 13v26" pathLength="1"/><path d="M12 18h7M12 24h7M29 18h7" pathLength="1"/><circle class="a" cx="32.5" cy="24" r="2.2"/></svg></span><small>04</small><h3>Knowledge</h3><p>Assistants that answer from your own documents and data, and search across everything you know.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="18" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="6" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="31" width="11" height="11" rx="2.5" pathLength="1"/><path d="M16 23.5h7V11.5h9M23 23.5v13h9" pathLength="1"/><circle class="a" cx="23" cy="23.5" r="2.2"/></svg></span><small>05</small><h3>Automation</h3><p>AI agents, workflow automation, business process optimization, and system integrations.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" pathLength="1"/><path d="M7 14.5L24 24l17-9.5M24 24v19" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><small>06</small><h3>Creative</h3><p>AI-assisted visual production, 3D content, product visualization, and cinematic campaigns.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-proof">
+    <h2 class="st-label rv" id="h-proof"><small>03</small>Capability, demonstrated</h2>
+    <p class="st-quote rv">Proof over performance theatre.</p>
+    <dl class="st-stats cp-proof">
+      <div class="rv"><dt>12</dt><dd><b>Pages across buyers and agents</b>From first search to a confirmed viewing <span>Nowhere / Singapore property · Product design</span></dd></div>
+      <div class="rv"><dt>5</dt><dd><b>Sports, one booking flow</b>To a confirmed slot in a few taps <span>Courtly / Sports court booking · Product design</span></dd></div>
+      <div class="rv"><dt>1 tap</dt><dd><b>AI companion on every screen</b>Present without getting in the way <span>Steady / Health and wellness · Product design</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- Testimonials: client-approved quotes, named with the clients' permission, with their own signatures
+       (a photo of each project's world in place of a portrait; Unsplash: Siddharth Patel, Ella Christenson, Galen Crout) -->
+  <section class="st-sec" data-sec aria-labelledby="h-voices">
+    <h2 class="st-label rv" id="h-voices"><small>04</small>What clients say</h2>
+    <div class="tm rv" data-tm aria-roledescription="carousel" aria-label="Client testimonials">
+      <div class="tm-left">
+        <div class="tm-people">
+          <div class="tm-person is-on" data-tm-i="0">
+            <img class="tm-photo" src="/img/rr_will.jpg" alt="" width="88" height="88" loading="lazy">
+            <p class="tm-name"><b>Ryan Rey Williams</b>Co-founder &amp; CEO, Courtly</p>
+            <p class="tm-proj">Sports court booking · 2025</p>
+          </div>
+          <div class="tm-person" data-tm-i="1">
+            <img class="tm-photo" src="/img/mich_avatar.jpg" alt="" width="88" height="88" loading="lazy">
+            <p class="tm-name"><b>Melanie Nickelsen</b>Head of Product, Steady</p>
+            <p class="tm-proj">Health and wellness · 2026</p>
+          </div>
+          <div class="tm-person" data-tm-i="2">
+            <img class="tm-photo" src="/img/ryan-ang.jpg" alt="" width="88" height="88" loading="lazy">
+            <p class="tm-name"><b>Ryan Ang</b>Founder, Nowhere</p>
+            <p class="tm-proj">Singapore property · 2026</p>
+          </div>
+        </div>
+        <div class="tm-ctrl">
+          <button class="tm-arrow" type="button" data-tm-prev aria-label="Previous testimonial"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4"/></svg></button>
+          <p class="tm-count" aria-live="polite"><b data-tm-n>01</b><i aria-hidden="true"></i><span>03</span></p>
+          <button class="tm-arrow" type="button" data-tm-next aria-label="Next testimonial"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4"/></svg></button>
+        </div>
+      </div>
+      <div class="tm-stage">
+          <blockquote class="tm-slide is-on" data-tm-i="0" aria-label="Ryan Rey Williams, Co-founder &amp; CEO, Courtly"><p>We used to run bookings through calls and group chats. Monarch turned that into one calm flow, and left us a design system our team keeps building on.</p><img class="tm-sig" src="/img/sig-courtly.png" alt="Signed, Ryan Rey Williams" width="853" height="184" loading="lazy"></blockquote>
+          <blockquote class="tm-slide" data-tm-i="1" aria-label="Melanie Nickelsen, Head of Product, Steady"><p>Every health app we tested shouted numbers at people. Monarch found a quieter voice: one view of the day, and a companion that’s there when you ask.</p><img class="tm-sig" src="/img/sig-steady.png" alt="Signed, Melanie Nickelsen" width="619" height="184" loading="lazy"></blockquote>
+          <blockquote class="tm-slide" data-tm-i="2" aria-label="Ryan Ang, Founder, Nowhere"><p>Buyers don’t search by bedrooms, they search by their week. Monarch ranked every home by the commute and the cash after CPF, and agents finally speak the same language.</p><img class="tm-sig" src="/img/sig-nowhere.png" alt="Signed, Ryan Ang" width="519" height="184" loading="lazy"></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-capabilities">
+    <h2 class="st-label rv" id="h-cta-capabilities"><small>05</small>Start a conversation</h2>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
+    <div class="st-cta-row rv">
+      <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
+      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
+    </div>
+    <footer class="st-foot">
+      <span>© Monarch 2026 · Manila / Singapore</span>
+      <span>PHT / SGT · UTC +8</span>
+    </footer>
+  </section>
+
+</main></template>
+
+<!-- ============ #logistics ============ -->
+<p class="side side-l" data-v="logistics" aria-hidden="true">Logistics — Singapore</p>
+<div class="side side-r" data-v="logistics" aria-hidden="true">
+  <span class="count"><b>01</b></span>
+  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">Logistics</span>
+</div>
+
+<!-- For the Singapore logistics outreach (freight forwarders, 3PLs, movers): the four logistics concepts, what every
+     site comes with, the free-sample offer with a starting price, and the questions owners ask. Prices from the
+     studio's package sheet: Launch S$2,500 is the lowest. The note under the projects says they are concepts. -->
+<template class="later"><main class="studio" data-v="logistics" tabindex="-1">
+
+  <section class="st-intro" data-sec>
+    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Websites for logistics <span>/</span> Freight forwarders <span>/</span> 3PL <span>/</span> Movers <span>/</span> Singapore</p>
+    <h1 class="st-title rv">Websites that win the quote, for Singapore freight and logistics.</h1>
+    <div class="st-under">
+      <p class="cp-list rv"><span>Free homepage sample first</span><span>From S$2,500</span><span>Live in 3–4 weeks</span></p>
+      <p class="st-lede rv">Most shippers check you out on their phone before they ever call. We build sites that look as established as your business, take a quote request in a minute, and put it in your WhatsApp. See a sample of your own homepage before you pay anything.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-lg-work">
+    <h2 class="st-label rv" id="h-lg-work"><small>01</small>Logistics work</h2>
+    <p class="st-big rv">Four ways a freight business can look online.</p>
+    <!-- the same animated displays and loose collage as the service pages: the scenes come from cards.js (data-x), their looks from cards.css;
+         --c, --s and --y are the first column, how many columns, and how far down: each project's place on the Experience page, the second pair moved up and Sentron brought in beside Pelorus -->
+    <ol class="x-grid lg-work">
+      <li class="rv x-card x-wide" data-z="0.04" style="--c:1;--s:6;--y:1"><a href="/prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="x x-halyard" data-x="halyard" aria-hidden="true"></span><h3 class="x-name">Halyard<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</span><span class="x-tags">Freight forwarder</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.07" style="--c:9;--s:3;--y:7"><a href="/prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="x x-howely" data-x="howely" aria-hidden="true"></span><h3 class="x-name">Howely<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</span><span class="x-tags">3PL and warehousing</span></a></li>
+      <li class="rv x-card x-tall" data-z="-0.07" style="--c:1;--s:3;--y:29"><a href="/prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="x x-pelorus" data-x="pelorus" aria-hidden="true"></span><h3 class="x-name">Pelorus<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</span><span class="x-tags">Freight platform with AI</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.02" style="--c:6;--s:4;--y:26"><a href="/prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="x x-sentron" data-x="sentron" aria-hidden="true"></span><h3 class="x-name">Sentron Ops<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</span><span class="x-tags">Operations dashboard</span></a></li>
+    </ol>
+    <p class="lg-note rv">These are concept studies for fictional Singapore companies, built to the standard we build for clients. Each opens as a working prototype.</p>
+    <!-- opens the work view on Experience, which holds all twelve projects (work.js handles the service links) -->
+    <p class="lg-more rv"><a class="see" href="/services/experience/" aria-label="See all our projects: 12 working prototypes">See all our projects <i aria-hidden="true">→</i></a></p>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-in">
+    <h2 class="st-label rv" id="h-lg-in"><small>02</small>Every site comes with</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">Built to bring in the enquiry, not just look the part.</p>
+      <p class="st-text rv">The things shippers look for first, on the phone they look with.</p>
+    </div>
+    <ol class="cp-svc">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4" pathLength="1"/><path d="M21 38h6" pathLength="1"/><circle class="a" cx="24" cy="12" r="2"/></svg></span><small>01</small><h3>Phone first</h3><p>Designed for the phone and fast on Singapore mobile data, then made to look just as good on a desktop.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 10h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" pathLength="1"/><path d="M15 20h18M15 26h11" pathLength="1"/><circle class="a" cx="36" cy="16" r="2.4"/></svg></span><small>02</small><h3>WhatsApp on every page</h3><p>One tap opens a chat with your sales team, with the page they were reading already in the message.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" pathLength="1"/><path d="M15 15h18M15 23h18M15 31h10" pathLength="1"/><circle class="a" cx="33" cy="31" r="2.4"/></svg></span><small>03</small><h3>Step-by-step quote form</h3><p>Sea, air, road or warehousing; from, to, cargo, weight and ready date, one question at a time. It lands in your email and WhatsApp.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><circle cx="24" cy="19" r="5" pathLength="1"/><circle class="a" cx="24" cy="19" r="2"/></svg></span><small>04</small><h3>Tracking</h3><p>A reference lookup or a link to your carrier’s tracking, so customers stop calling to ask where their box is.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" pathLength="1"/><path d="M30 30l10 10" pathLength="1"/><circle class="a" cx="21" cy="21" r="2.4"/></svg></span><small>05</small><h3>Found on Google</h3><p>Pages written around what shippers search for, your Google Business profile set up, and redirects so your old pages keep their ranking.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" pathLength="1"/><circle cx="24" cy="24" r="6" pathLength="1"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>06 <span>Optional</span></small><h3>An AI assistant</h3><p>Answers questions about your lanes, cut-offs and services out of hours, collects the quote details and hands them to your team.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-how">
+    <h2 class="st-label rv" id="h-lg-how"><small>03</small>How it works</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">See it first. Pay when you like it.</p>
+      <p class="st-text rv">Websites from S$2,500, at a fixed price agreed before we start. No call needed: everything can happen by email or WhatsApp.</p>
+    </div>
+    <ol class="st-steps">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M17 20l5 5 9-9" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>01 <span>Today</span></small><h3>Say yes</h3><p>Tell us your company name, or just reply “yes” to our email. Nothing to fill in.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><small>02 <span>A few days</span></small><h3>Free sample</h3><p>A new homepage for your company, designed with your services. Free, and yours to keep thinking about.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>Fixed quote</h3><p>Pages, features and price in writing. 50% to start, 50% at launch, two rounds of changes.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 7v34" pathLength="1"/><path d="M12 33l8-8 6 5 12-14" pathLength="1"/><circle class="a" cx="20" cy="25" r="2.4"/></svg></span><small>04 <span>3–4 weeks</span></small><h3>Live</h3><p>Your site goes live on your domain, with HTTPS, and your old pages pointing to the new ones.</p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-faq">
+    <h2 class="st-label rv" id="h-lg-faq"><small>04</small>Questions owners ask</h2>
+    <div class="st-method-head">
+      <p class="st-big rv">What owners ask us first.</p>
+      <p class="st-text rv">Something else on your mind? Ask on WhatsApp, we reply within 24 hours.</p>
+    </div>
+    <!-- every answer is open: they are short, and nobody should have to click to read them -->
+    <div class="lg-faq">
+      <div class="lg-q rv"><p class="lg-q-t">Before you start</p><div><h3>Is the sample really free?</h3><p><strong>Yes.</strong> We design your homepage first so you can judge the work, not a pitch. If it isn’t right for you, you owe nothing.</p></div><div><h3>Do we own the website?</h3><p><strong>Yes.</strong> The site, the domain and the content are yours. If you ever move on, we hand everything over.</p></div></div>
+      <div class="lg-q rv"><p class="lg-q-t">When we replace your site</p><div><h3>Will we lose our Google ranking?</h3><p><strong>No.</strong> When we replace a site, every old page is redirected to its new address, so the ranking it earned carries over.</p></div><div><h3>What about customer data and the PDPA?</h3><p>Quote forms and the AI assistant carry a consent line under Singapore’s PDPA, and enquiries go only to your own email and WhatsApp.</p></div></div>
+      <div class="lg-q rv"><p class="lg-q-t">After it’s live</p><div><h3>What does it cost to keep running?</h3><p>The optional care plan is S$120 a month: hosting, domain, HTTPS, updates, backups and small text and photo edits. The AI assistant, if you add it, has its own monthly fee for usage and upkeep.</p></div><div><h3>Can our team change things ourselves?</h3><p>Small edits are included in the care plan, sent by WhatsApp or email. If your team would rather edit pages themselves, tell us and we’ll set the site up for it.</p></div></div>
+    </div>
+  </section>
+
+  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-logistics">
+    <h2 class="st-label rv" id="h-cta-logistics"><small>05</small>Your free sample</h2>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener">See your company’s new homepage, free.</a></p>
+    <div class="st-cta-row rv">
+      <p class="st-text">Send us your company name on WhatsApp, or start a brief. We reply within 24 hours. <span>Singapore / Taking new sites for Jan—Mar 2027</span></p>
+      <a class="see ct-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener" aria-label="Ask for a free sample on WhatsApp, +65 8927 5568 (opens WhatsApp)">Ask on WhatsApp <i aria-hidden="true">→</i></a>
+    </div>
+    <footer class="st-foot">
+      <span>© Monarch 2026 · Manila / Singapore</span>
+      <span><a href="/contact/">Start a brief instead</a></span>
+    </footer>
+  </section>
+
+</main></template>
+
+<!-- ============ #contact ============ -->
+<!-- Systems: the Monarch design system, its intro clip first (system.html, framed here; loaded only while this view is open) -->
+<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="/system.html?embed&amp;v=20"></iframe></main>
+
+<p class="side side-l" data-v="contact" aria-hidden="true">Contact — Manila / Singapore</p>
+<div class="side side-r" data-v="contact" aria-hidden="true">
+  <span class="count"><b>01</b></span>
+  <span class="ticks"><i class="on"></i><i></i><i></i><i></i></span>
+  <span class="lbl">Contact</span>
+</div>
+
+<!-- Copy from the earlier Monarch site (mnrch-studio.com, Start a conversation / footer), with both cities. The brief asks
+     one thing at a time (as the Greed reservation console) and fills a brief card as you answer; sending posts
+     the brief and any attached file to the form service in data-endpoint (contact.js) -->
+<template class="later"><main class="studio" data-v="contact" tabindex="-1">
+
+  <section class="st-intro bf" data-sec aria-labelledby="h-brief">
+    <h1 class="sr" id="h-brief">Start a conversation with Monarch</h1>
+    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Start a conversation <span>/</span> Manila <span>/</span> Singapore <span>/</span> New partnerships Jan—Mar 2027</p>
+    <!-- data-endpoint: FormSubmit emails each brief (and its file) to the studio inbox. The visitor's email is the
+         reply-to. The very first send triggers a one-time "Activate" email to the inbox; after that, briefs arrive
+         directly. FormSubmit's activation email also gives a random alias that can replace the address below. -->
+    <form class="bf-form rv" data-bf data-endpoint="https://formsubmit.co/ajax/hey@mnrch-studio.com" method="post" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" value="New brief — Monarch">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="reference" value="">
+      <input type="hidden" name="services" value="">
+      <p class="bf-hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset class="bf-q on">
+        <legend><small>01</small>What should be more useful?</legend>
+        <textarea class="bf-in" name="problem" rows="2" placeholder="Tell us the problem, not the deliverables" required aria-describedby="bf-err"></textarea>
+      </fieldset>
+      <fieldset class="bf-q">
+        <legend><small>02 <em>optional</em></small>Have a brief already?</legend>
+        <label class="bf-drop" data-bf-drop>
+          <input type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.key,.pages,.txt,.md,.rtf,.png,.jpg,.jpeg,.zip" aria-describedby="bf-err bf-drop-note">
+          <span class="bf-drop-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 6H13a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V14z"/><path d="M30 6v8h8"/><path d="M24 34V21M18.5 26.5L24 21l5.5 5.5"/><circle class="a" cx="24" cy="21" r="2"/></svg></span>
+          <span class="bf-drop-t"><b data-bf-file>Drop your file here, or browse</b><span id="bf-drop-note">PDF, Word, PowerPoint, Keynote, images or a zip · up to 10 MB</span></span>
+          <button type="button" class="bf-ghost bf-drop-x" data-bf-unfile hidden>Remove</button>
+        </label>
+      </fieldset>
+      <fieldset class="bf-q">
+        <legend><small>03 <em>optional</em></small>Where would you start?</legend>
+        <div class="bf-opts"><button class="bf-opt" type="button" data-svc="Strategy" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><circle cx="24" cy="24" r="10" pathLength="1"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.6"/></svg></span><b>Strategy</b><span>Audits, discovery, roadmaps</span></button><button class="bf-opt" type="button" data-svc="Experience" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><path d="M22 16l9 7-4 1 2.5 5-2 1-2.5-5-3 3z" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><b>Experience</b><span>Websites, brands, campaigns</span></button><button class="bf-opt" type="button" data-svc="Intelligence" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" pathLength="1"/><path d="M13 34V25M20 34V19M27 34V22M34 34V13" pathLength="1"/><circle class="a" cx="34" cy="13" r="2.4"/></svg></span><b>Intelligence</b><span>AI apps, dashboards, interfaces</span></button><button class="bf-opt" type="button" data-svc="Knowledge" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 13c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V10c-7-1-13 0-17 3z" pathLength="1"/><path d="M24 13v26" pathLength="1"/><path d="M12 18h7M12 24h7M29 18h7" pathLength="1"/><circle class="a" cx="32.5" cy="24" r="2.2"/></svg></span><b>Knowledge</b><span>Answers from your own data</span></button><button class="bf-opt" type="button" data-svc="Automation" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="5" y="18" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="6" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="31" width="11" height="11" rx="2.5" pathLength="1"/><path d="M16 23.5h7V11.5h9M23 23.5v13h9" pathLength="1"/><circle class="a" cx="23" cy="23.5" r="2.2"/></svg></span><b>Automation</b><span>Agents, workflows, integrations</span></button><button class="bf-opt" type="button" data-svc="Creative" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" pathLength="1"/><path d="M7 14.5L24 24l17-9.5M24 24v19" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><b>Creative</b><span>AI visuals, 3D, film</span></button></div>
+      </fieldset>
+      <fieldset class="bf-q">
+        <legend><small>04 <em>optional</em></small>Who is it for?</legend>
+        <input class="bf-in" name="company" autocomplete="organization" placeholder="Company or team" aria-describedby="bf-err">
+      </fieldset>
+      <fieldset class="bf-q">
+        <legend><small>05</small>What should we call you?</legend>
+        <input class="bf-in" name="name" autocomplete="name" placeholder="Your name" required aria-describedby="bf-err">
+      </fieldset>
+      <fieldset class="bf-q">
+        <legend><small>06</small>Where should we reply?</legend>
+        <input class="bf-in" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="bf-err">
+      </fieldset>
+      <fieldset class="bf-q bf-done">
+        <legend><small>OK</small>Your brief is on its way.</legend>
+        <p class="st-text">Thanks, <span data-bf-first>there</span>. It reached the studio with reference <b data-bf-ref2>ML-26-0000</b>. We reply within 24 hours from Manila and Singapore.</p>
+        <div class="bf-row">
+          <button type="button" class="bf-ghost" data-bf-again>Send another brief</button>
+        </div>
+      </fieldset>
+      <p class="bf-err" id="bf-err" role="alert" data-bf-err></p>
+      <div class="bf-nav">
+        <button type="button" class="bf-ghost" data-bf-back>Back</button>
+        <button type="submit" class="btn dark" data-bf-next><span>Next</span> <i aria-hidden="true">→</i></button>
+        <span class="bf-hint">or press Enter</span>
+      </div>
+    </form>
+    <aside class="bf-card rv" aria-label="Your brief so far" data-bf-card>
+      <div class="bf-card-top"><span class="ct-ava" aria-hidden="true"><svg viewBox="28 46 200 166"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg></span><b>Brief</b><span class="bf-state" data-bf-state>Drafting</span></div>
+      <dl>
+        <div><dt>The problem</dt><dd class="blank" data-bf-show="problem">—</dd></div>
+        <div><dt>Attachment</dt><dd class="blank" data-bf-show="file">—</dd></div>
+        <div><dt>Start with</dt><dd class="blank" data-bf-show="services">—</dd></div>
+        <div><dt>Company</dt><dd class="blank" data-bf-show="company">—</dd></div>
+        <div><dt>Name</dt><dd class="blank" data-bf-show="name">—</dd></div>
+        <div><dt>Email</dt><dd class="blank" data-bf-show="email">—</dd></div>
+      </dl>
+      <p class="bf-card-foot"><span data-bf-ref>ML-26-0000</span><span>Manila / Singapore</span></p>
+    </aside>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-write">
+    <h2 class="st-label rv" id="h-write"><small>01</small>Or write directly</h2>
+    <p class="st-big rv">Tell us the problem, not the deliverables.</p>
+    <div class="st-under ct-write">
+      <p class="ct-mail rv"><a class="see ct-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp, +65 8927 5568 (opens WhatsApp)"><svg class="ct-wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg>Chat on WhatsApp <i aria-hidden="true">→</i></a></p>
+      <p class="st-lede rv">We reply within 24 hours from Manila and Singapore.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-studios">
+    <h2 class="st-label rv" id="h-studios"><small>02</small>Two studios, one clock</h2>
+    <ol class="st-principles ct-places">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><circle cx="24" cy="19" r="5" pathLength="1"/><circle class="a" cx="24" cy="19" r="2"/></svg></span><small>PH <span>Home base</span></small><h3>Manila</h3><p>14.5995° N, 120.9842° E</p><p class="ct-time">PHT <time data-time>--:--</time></p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><path d="M17 27h14M20 22v5M28 22v5M24 13v14" pathLength="1"/><circle class="a" cx="24" cy="10" r="2"/></svg></span><small>SG <span>Studio</span></small><h3>Singapore</h3><p>1.3521° N, 103.8198° E</p><p class="ct-time">SGT <time data-time>--:--</time></p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3" pathLength="1"/><path d="M6 12l18 14 18-14" pathLength="1"/><circle class="a" cx="38" cy="15" r="2.4"/></svg></span><small>@ <span>Channels</span></small><h3>Write to us</h3><p><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a></p></li>
+    </ol>
+  </section>
+
+  <section class="st-sec" data-sec aria-labelledby="h-next">
+    <h2 class="st-label rv" id="h-next"><small>03</small>What happens next</h2>
+    <ol class="st-principles">
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><path d="M24 13v11l7 5" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>Within 24 hours</span></small><h3>We reply</h3><p>A person from the studio, not an auto-responder, with the questions that matter.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M16 18h16M16 24h10" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>02 <span>Within days</span></small><h3>We show you</h3><p>For a website, a free sample of your homepage; for a bigger problem, a short written take. A call only if you want one.</p></li>
+      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>A fixed quote</h3><p>Scope, price and timeline in writing, before any work you pay for begins.</p></li>
+    </ol>
+    <footer class="st-foot">
+      <span>© Monarch 2026 · Manila / Singapore</span>
+      <span>PHT / SGT · UTC +8</span>
+    </footer>
+  </section>
+
+</main></template>
+
+<!-- work: each service is a category of concept studies. Opening zooms into the service word: its photo grows
+     out of the letters to cover the screen, then a white sheet opens over it, leaving the photo as a border all
+     round. Projects (Pelorus, The American Club Singapore, Halyard, Helio Energy, Cipher, Capture, DOST Philippines, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly, Steady, Jollibee) and their screens from the portfolio (work.js, screens in work/) -->
+<section class="work" id="work" role="region" aria-label="Work" hidden>
+  <div class="work-bg" aria-hidden="true"><i></i><i></i></div>
+  <div class="sheet">
+    <div class="work-top">
+      <!-- empty: the room the site's own bar (above, the same on every page) takes at the top of the sheet -->
+    </div>
+    <div class="work-scroll" tabindex="-1"><div class="work-in"><div class="w-intro">
+        <p class="w-eye"><i class="dot" aria-hidden="true"></i>04 / 06 &nbsp;·&nbsp; 04 projects</p>
+        <h2 class="w-word" id="w-title">Knowledge</h2>
+        <p class="w-desc">Assistants that answer from your own documents and data, and search all you know.</p>
+      </div>
+      <section class="w-grid x-grid" aria-label="Knowledge projects"><article class="w-card x-card x-wide" id="c-capture" data-z="0.04" style="--c:1;--s:6;--y:1">
+      <a href="/work/capture/" data-open="capture" aria-label="Open the Capture project">
+        <span class="x x-capture" aria-hidden="true"><span class="ca-dim"><span class="ca-strip"><img src="/work/x/ca-4.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-5.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-0.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-1.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-2.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-3.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-4.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-5.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-0.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-1.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-2.webp" alt="" loading="lazy" decoding="async"></span></span><span class="ca-find"><span class="ca-in"><span class="ca-strip"><img src="/work/x/ca-4.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-5.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-0.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-1.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-2.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-3.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-4.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-5.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-0.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-1.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/ca-2.webp" alt="" loading="lazy" decoding="async"></span></span><i class="ca-flash"></i><i class="ca-c a"></i><i class="ca-c b"></i><i class="ca-c c"></i><i class="ca-c d"></i></span></span>
+        <span class="x-name">Capture<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">A photography studio where the pictures do the talking.</span>
+        <span class="x-tags">Photography studio</span>
+      </a></article><article class="w-card x-card x-tall" id="c-dost" data-z="-0.1" style="--c:9;--s:3;--y:7">
+      <a href="/work/dost/" data-open="dost" aria-label="Open the DOST Philippines project">
+        <span class="x x-dost" aria-hidden="true"><img src="/work/x/do-lab.webp" alt="" loading="lazy" decoding="async" class="do-base"><span class="do-lens"><span class="do-in"><img src="/work/x/do-lab.webp" alt="" loading="lazy" decoding="async"></span></span><span class="do-rim"><svg class="do-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" pathLength="120"/></svg></span></span>
+        <span class="x-name">DOST Philippines<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">Scholarships, grants and weather warnings in one place.</span>
+        <span class="x-tags">Government, Philippines</span>
+      </a></article><article class="w-card x-card x-wide" id="c-nowhere" data-z="0.08" style="--c:1;--s:4;--y:25">
+      <a href="/work/nowhere/" data-open="nowhere" aria-label="Open the Nowhere project">
+        <span class="x x-nowhere" aria-hidden="true"><span class="nw-pins"><span class="p0"><i><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></i>Work</span><span class="p1"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></svg></i>Parents</span><span class="p2"><i><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5"/></svg></i>School</span></span>
+    <span class="nw-rank"><b>1</b><b>2</b><b>3</b></span>
+    <span class="nw-home tiong"><img src="/work/x/nw-tiong.webp" alt="" loading="lazy" decoding="async"><b>Tiong Bahru</b><em>Fit <u class="f0">98</u><u class="f1">94</u><u class="f2">73</u></em></span><span class="nw-home kallang"><img src="/work/x/nw-kallang.webp" alt="" loading="lazy" decoding="async"><b>Kallang</b><em>Fit <u class="f0">96</u><u class="f1">98</u><u class="f2">82</u></em></span><span class="nw-home toa"><img src="/work/x/nw-toa.webp" alt="" loading="lazy" decoding="async"><b>Toa Payoh</b><em>Fit <u class="f0">93</u><u class="f1">96</u><u class="f2">85</u></em></span></span>
+        <span class="x-name">Nowhere<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">Homes ranked by your week, not by their price.</span>
+        <span class="x-tags">Singapore property</span>
+      </a></article><article class="w-card x-card x-wide" id="c-helion-energy" data-z="-0.04" style="--c:6;--s:6;--y:30">
+      <a href="/work/helion-energy/" data-open="helion-energy" aria-label="Open the Helio Energy project">
+        <span class="x x-helion-energy" aria-hidden="true"><span class="he-sky"></span><span class="he-sky k"></span><span class="he-sky n"></span><span class="he-orb"><i></i><u></u></span>
+    <span class="he-isl"><span><img src="/work/x/he-island.webp" alt="" loading="lazy" decoding="async"><img src="/work/x/he-island.webp" alt="" loading="lazy" decoding="async" class="dark"><img src="/work/x/he-lit.webp" alt="" loading="lazy" decoding="async" class="lit"></span></span></span>
+        <span class="x-name">Helio Energy<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">One day of sunlight, from the panel on the roof to the peso saved.</span>
+        <span class="x-tags">Solar energy, Philippines</span>
+      </a></article></section>
+      <footer class="w-foot">
+        <button class="w-next" type="button" data-k="4"><small>Next service</small><span>Automation</span><i aria-hidden="true">→</i></button>
+        <div class="w-foot-row">
+          <p class="w-note">Selected projects. Each one opens as a working prototype.</p>
+          <a class="btn dark" href="/contact/">Start a project <i aria-hidden="true">↗</i></a>
+        </div>
+      </footer></div></div>
+  </div>
+</section>
+<script>/* each page carries its own words only; the other views wait in <template>s (build.py) and join the page at the first sign of a
+   visitor, or before a page change. ml:mount hands the new views to the scripts that run them */
+window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!t.length)return;var n=[];
+  t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
+  document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
+["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
+<script src="/preload.js?v=32" defer></script>
+<script src="/hero.js?v=12" defer></script>
+<script src="/living.js?v=11" defer></script>
+<script src="/cards.js?v=9" defer></script>
+<script src="/work.js?v=32" defer></script>
+<script src="/studio.js?v=12" defer></script>
+<script src="/contact.js?v=7" defer></script>
+<script src="/sound.js?v=15" defer></script>
+<script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -18,17 +18,27 @@
 <meta property="og:image:alt" content="Monarch, a creative technology studio. Three animated project displays: a solar island, a decoder wheel and a basketball court.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6e6e6">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
-<script>/* the view from the hash (#studio, #capabilities, #logistics, #contact; anything else is #home), set before the first paint */
-(function(){var v=location.hash.slice(1);document.documentElement.classList.add("v-"+({studio:1,capabilities:1,systems:1,logistics:1,contact:1}[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="styles.css?v=57">
-<link rel="stylesheet" href="studio.css?v=33">
-<link rel="stylesheet" href="living.css?v=5">
+<script>/* addresses: every view, service and project has its own (/studio/, /services/strategy/, /work/nowhere/). MLRoute turns an
+   address into a key (studio, work-strategy, p-nowhere; anything unknown is home) and back. Older links (#studio, #work-strategy)
+   still work: they are rewritten to the new address. The view is set on <html> before the first paint */
+(function(){
+  var V={home:"/",studio:"/studio/",capabilities:"/capabilities/",systems:"/design-system/",logistics:"/logistics/",contact:"/contact/"};
+  var path=function(k){return V[k]||(/^work-/.test(k)?"/services/"+k.slice(5)+"/":"/work/"+k.slice(2)+"/")};
+  var of=function(p){p=p.replace(/index\.html$/,"").replace(/\/?$/,"/");for(var k in V)if(V[k]===p)return k;
+    var m=p.match(/^\/(services|work)\/([\w-]+)\/$/);return m?(m[1]==="work"?"p-":"work-")+m[2]:p==="/"?"home":""};
+  window.MLRoute={path:path,
+    key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
+    now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
+  var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
+<link rel="stylesheet" href="/styles.css?v=58">
+<link rel="stylesheet" href="/studio.css?v=33">
+<link rel="stylesheet" href="/living.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
-<link rel="stylesheet" href="cards.css?v=9">
+<link rel="stylesheet" href="/cards.css?v=10">
 </head>
 <body>
 <!-- preloader: the Wings fill with the service colours as the page syncs, the name decodes, the percentage counts up (preload.js) -->
@@ -45,20 +55,20 @@
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="bar">
-  <a class="mark" href="#home" aria-label="Monarch, home">
+  <a class="mark" href="/" aria-label="Monarch, home">
     <svg class="sym" viewBox="28 46 200 166" aria-hidden="true"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg>
     <!-- the logo turns into a sharp-edged house and back, in the colours of the service on show (preload.js, ink) -->
     <span class="mark-mo" aria-hidden="true"><svg class="wh-mo" viewBox="28 46 200 166" aria-hidden="true"><defs><radialGradient id="wh-m1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></radialGradient><radialGradient id="wh-m2"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:0"/></radialGradient><radialGradient id="wh-m3"><stop offset="0" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:0"/></radialGradient><radialGradient id="wh-m4"><stop offset="0" style="stop-color:var(--m4)"/><stop offset="1" style="stop-color:var(--m4);stop-opacity:0"/></radialGradient><clipPath id="wh-clip"><path d="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z"><animate attributeName="d" values="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines="0 0 1 1;.76 0 .24 1;0 0 1 1;.76 0 .24 1" dur="6s" repeatCount="indefinite"/></path></clipPath></defs><g clip-path="url(#wh-clip)"><rect x="28" y="46" width="200" height="166" style="fill:var(--m0)"/><rect width="300" height="249" fill="url(#wh-m1)"><animate attributeName="x" values="118;-2;118" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-53.6;112.4;-53.6" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m2)"><animate attributeName="x" values="88;-92;88" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="79.2;21.1;79.2" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m3)"><animate attributeName="x" values="-12;98;-12" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-95.1;-3.8;-95.1" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m4)"><animate attributeName="x" values="-162;-62;-162" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="37.7;-78.5;37.7" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect></g></svg></span>
   </a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   <nav class="nav" id="menu" aria-label="Primary">
-    <a href="#home">Innovations</a>
+    <a href="/">Innovations</a>
     <!-- phones: the six services under Innovations, in place of the bar's dropdown (work.js) -->
-    <div class="nav-sub" role="group" aria-label="Services"><a href="#work-strategy">Strategy</a><a href="#work-experience">Experience</a><a href="#work-intelligence">Intelligence</a><a href="#work-knowledge">Knowledge</a><a href="#work-automation">Automation</a><a href="#work-creative">Creative</a></div>
-    <a href="#studio">Studio Lab</a>
-    <a href="#capabilities">Capabilities</a>
-    <a href="#logistics">Logistics</a>
-    <a href="#contact">Contact</a>
+    <div class="nav-sub" role="group" aria-label="Services"><a href="/services/strategy/">Strategy</a><a href="/services/experience/">Experience</a><a href="/services/intelligence/">Intelligence</a><a href="/services/knowledge/">Knowledge</a><a href="/services/automation/">Automation</a><a href="/services/creative/">Creative</a></div>
+    <a href="/studio/">Studio Lab</a>
+    <a href="/capabilities/">Capabilities</a>
+    <a href="/logistics/">Logistics</a>
+    <a href="/contact/">Contact</a>
     <p class="nav-foot"><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a><span>Manila / Singapore</span></p>
   </nav>
   <!-- the bar is the same on every page. Left: the logo, the menu, the services dropdown (work.js). Right: Design System, Sound, Start a brief -->
@@ -71,11 +81,11 @@
     <div class="work-drop" role="menu" aria-label="Services"></div>
   </div>
   <!-- on the Design System view only: the clip's control, Skip intro, then Replay (preload.js) -->
-  <a class="sysb" href="#systems" aria-label="Design system intro"><svg class="sysb-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><svg class="sysb-k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6.5 5L4 15zM10.5 5l6 5-6 5"/></svg><svg class="sysb-r" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 8.2A6 6 0 1 1 4 11.6"/><path d="M4 3.6v4.8h4.8"/></svg><span class="sysb-t" aria-hidden="true">Skip intro</span></a>
+  <a class="sysb" href="/design-system/" aria-label="Design system intro"><svg class="sysb-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><svg class="sysb-k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6.5 5L4 15zM10.5 5l6 5-6 5"/></svg><svg class="sysb-r" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 8.2A6 6 0 1 1 4 11.6"/><path d="M4 3.6v4.8h4.8"/></svg><span class="sysb-t" aria-hidden="true">Skip intro</span></a>
   <!-- the design system and the sound switch (sound.js), as text; on phones each is an icon -->
-  <a class="bar-t" href="#systems" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
+  <a class="bar-t" href="/design-system/" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
   <button class="bar-t sound" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8z"/><path class="s-on" d="M12.4 7.6a3.4 3.4 0 0 1 0 4.8M14.7 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="s-off" d="M12.8 7.9l4.2 4.2M17 7.9l-4.2 4.2"/></svg><span class="bar-l">Sound <span aria-hidden="true"><b>On</b><i>/</i><b>Off</b></span></span></button>
-  <a class="btn dark" href="#contact">Start a brief <i aria-hidden="true">↗</i></a>
+  <a class="btn dark" href="/contact/">Start a brief <i aria-hidden="true">↗</i></a>
   <a class="btn bar-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Ask on WhatsApp, +65 8927 5568 (opens WhatsApp)"><span class="wa-l">Ask on&nbsp;</span>WhatsApp <i aria-hidden="true">↗</i></a>
 </header>
 
@@ -185,10 +195,10 @@
 
   <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-studio">
     <h2 class="st-label rv" id="h-cta-studio"><small>05</small>Start a conversation</h2>
-    <p class="st-cta-q rv"><a class="st-cta-link" href="#contact">What should be more useful?</a></p>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
     <div class="st-cta-row rv">
       <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
-      <a class="see" href="#contact">Start the brief <i aria-hidden="true">→</i></a>
+      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
     </div>
     <footer class="st-foot">
       <span>© Monarch 2026 · Manila / Singapore</span>
@@ -262,17 +272,17 @@
       <div class="tm-left">
         <div class="tm-people">
           <div class="tm-person is-on" data-tm-i="0">
-            <img class="tm-photo" src="img/rr_will.jpg" alt="" width="88" height="88" loading="lazy">
+            <img class="tm-photo" src="/img/rr_will.jpg" alt="" width="88" height="88" loading="lazy">
             <p class="tm-name"><b>Ryan Rey Williams</b>Co-founder &amp; CEO, Courtly</p>
             <p class="tm-proj">Sports court booking · 2025</p>
           </div>
           <div class="tm-person" data-tm-i="1">
-            <img class="tm-photo" src="img/mich_avatar.jpg" alt="" width="88" height="88" loading="lazy">
+            <img class="tm-photo" src="/img/mich_avatar.jpg" alt="" width="88" height="88" loading="lazy">
             <p class="tm-name"><b>Melanie Nickelsen</b>Head of Product, Steady</p>
             <p class="tm-proj">Health and wellness · 2026</p>
           </div>
           <div class="tm-person" data-tm-i="2">
-            <img class="tm-photo" src="img/ryan-ang.jpg" alt="" width="88" height="88" loading="lazy">
+            <img class="tm-photo" src="/img/ryan-ang.jpg" alt="" width="88" height="88" loading="lazy">
             <p class="tm-name"><b>Ryan Ang</b>Founder, Nowhere</p>
             <p class="tm-proj">Singapore property · 2026</p>
           </div>
@@ -284,19 +294,19 @@
         </div>
       </div>
       <div class="tm-stage">
-          <blockquote class="tm-slide is-on" data-tm-i="0" aria-label="Ryan Rey Williams, Co-founder &amp; CEO, Courtly"><p>We used to run bookings through calls and group chats. Monarch turned that into one calm flow, and left us a design system our team keeps building on.</p><img class="tm-sig" src="img/sig-courtly.png" alt="Signed, Ryan Rey Williams" width="853" height="184" loading="lazy"></blockquote>
-          <blockquote class="tm-slide" data-tm-i="1" aria-label="Melanie Nickelsen, Head of Product, Steady"><p>Every health app we tested shouted numbers at people. Monarch found a quieter voice: one view of the day, and a companion that’s there when you ask.</p><img class="tm-sig" src="img/sig-steady.png" alt="Signed, Melanie Nickelsen" width="619" height="184" loading="lazy"></blockquote>
-          <blockquote class="tm-slide" data-tm-i="2" aria-label="Ryan Ang, Founder, Nowhere"><p>Buyers don’t search by bedrooms, they search by their week. Monarch ranked every home by the commute and the cash after CPF, and agents finally speak the same language.</p><img class="tm-sig" src="img/sig-nowhere.png" alt="Signed, Ryan Ang" width="519" height="184" loading="lazy"></blockquote>
+          <blockquote class="tm-slide is-on" data-tm-i="0" aria-label="Ryan Rey Williams, Co-founder &amp; CEO, Courtly"><p>We used to run bookings through calls and group chats. Monarch turned that into one calm flow, and left us a design system our team keeps building on.</p><img class="tm-sig" src="/img/sig-courtly.png" alt="Signed, Ryan Rey Williams" width="853" height="184" loading="lazy"></blockquote>
+          <blockquote class="tm-slide" data-tm-i="1" aria-label="Melanie Nickelsen, Head of Product, Steady"><p>Every health app we tested shouted numbers at people. Monarch found a quieter voice: one view of the day, and a companion that’s there when you ask.</p><img class="tm-sig" src="/img/sig-steady.png" alt="Signed, Melanie Nickelsen" width="619" height="184" loading="lazy"></blockquote>
+          <blockquote class="tm-slide" data-tm-i="2" aria-label="Ryan Ang, Founder, Nowhere"><p>Buyers don’t search by bedrooms, they search by their week. Monarch ranked every home by the commute and the cash after CPF, and agents finally speak the same language.</p><img class="tm-sig" src="/img/sig-nowhere.png" alt="Signed, Ryan Ang" width="519" height="184" loading="lazy"></blockquote>
       </div>
     </div>
   </section>
 
   <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-capabilities">
     <h2 class="st-label rv" id="h-cta-capabilities"><small>05</small>Start a conversation</h2>
-    <p class="st-cta-q rv"><a class="st-cta-link" href="#contact">What should be more useful?</a></p>
+    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
     <div class="st-cta-row rv">
       <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
-      <a class="see" href="#contact">Start the brief <i aria-hidden="true">→</i></a>
+      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
     </div>
     <footer class="st-foot">
       <span>© Monarch 2026 · Manila / Singapore</span>
@@ -334,14 +344,14 @@
     <!-- the same animated displays and loose collage as the service pages: the scenes come from cards.js (data-x), their looks from cards.css;
          --c, --s and --y are the first column, how many columns, and how far down: each project's place on the Experience page, the second pair moved up and Sentron brought in beside Pelorus -->
     <ol class="x-grid lg-work">
-      <li class="rv x-card x-wide" data-z="0.04" style="--c:1;--s:6;--y:1"><a href="prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="x x-halyard" data-x="halyard" aria-hidden="true"></span><h3 class="x-name">Halyard<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</span><span class="x-tags">Freight forwarder</span></a></li>
-      <li class="rv x-card x-square" data-z="-0.07" style="--c:9;--s:3;--y:7"><a href="prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="x x-howely" data-x="howely" aria-hidden="true"></span><h3 class="x-name">Howely<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</span><span class="x-tags">3PL and warehousing</span></a></li>
-      <li class="rv x-card x-tall" data-z="-0.07" style="--c:1;--s:3;--y:29"><a href="prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="x x-pelorus" data-x="pelorus" aria-hidden="true"></span><h3 class="x-name">Pelorus<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</span><span class="x-tags">Freight platform with AI</span></a></li>
-      <li class="rv x-card x-square" data-z="-0.02" style="--c:6;--s:4;--y:26"><a href="prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="x x-sentron" data-x="sentron" aria-hidden="true"></span><h3 class="x-name">Sentron Ops<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</span><span class="x-tags">Operations dashboard</span></a></li>
+      <li class="rv x-card x-wide" data-z="0.04" style="--c:1;--s:6;--y:1"><a href="/prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="x x-halyard" data-x="halyard" aria-hidden="true"></span><h3 class="x-name">Halyard<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</span><span class="x-tags">Freight forwarder</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.07" style="--c:9;--s:3;--y:7"><a href="/prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="x x-howely" data-x="howely" aria-hidden="true"></span><h3 class="x-name">Howely<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</span><span class="x-tags">3PL and warehousing</span></a></li>
+      <li class="rv x-card x-tall" data-z="-0.07" style="--c:1;--s:3;--y:29"><a href="/prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="x x-pelorus" data-x="pelorus" aria-hidden="true"></span><h3 class="x-name">Pelorus<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</span><span class="x-tags">Freight platform with AI</span></a></li>
+      <li class="rv x-card x-square" data-z="-0.02" style="--c:6;--s:4;--y:26"><a href="/prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="x x-sentron" data-x="sentron" aria-hidden="true"></span><h3 class="x-name">Sentron Ops<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</span><span class="x-tags">Operations dashboard</span></a></li>
     </ol>
     <p class="lg-note rv">These are concept studies for fictional Singapore companies, built to the standard we build for clients. Each opens as a working prototype.</p>
-    <!-- opens the work view on Experience, which holds all twelve projects (work.js handles #work-… links) -->
-    <p class="lg-more rv"><a class="see" href="#work-experience" aria-label="See all our projects: 12 working prototypes">See all our projects <i aria-hidden="true">→</i></a></p>
+    <!-- opens the work view on Experience, which holds all twelve projects (work.js handles the service links) -->
+    <p class="lg-more rv"><a class="see" href="/services/experience/" aria-label="See all our projects: 12 working prototypes">See all our projects <i aria-hidden="true">→</i></a></p>
   </section>
 
   <section class="st-sec st-method" data-sec aria-labelledby="h-lg-in">
@@ -397,7 +407,7 @@
     </div>
     <footer class="st-foot">
       <span>© Monarch 2026 · Manila / Singapore</span>
-      <span><a href="#contact">Start a brief instead</a></span>
+      <span><a href="/contact/">Start a brief instead</a></span>
     </footer>
   </section>
 
@@ -405,7 +415,7 @@
 
 <!-- ============ #contact ============ -->
 <!-- Systems: the Monarch design system, its intro clip first (system.html, framed here; loaded only while this view is open) -->
-<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="system.html?embed&amp;v=20"></iframe></main>
+<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="/system.html?embed&amp;v=20"></iframe></main>
 
 <p class="side side-l" data-v="contact" aria-hidden="true">Contact — Manila / Singapore</p>
 <div class="side side-r" data-v="contact" aria-hidden="true">
@@ -534,14 +544,20 @@
     <div class="work-scroll" tabindex="-1"><div class="work-in"></div></div>
   </div>
 </section>
-<script src="preload.js?v=31" defer></script>
-<script src="hero.js?v=11" defer></script>
-<script src="living.js?v=11" defer></script>
-<script src="cards.js?v=8" defer></script>
-<script src="work.js?v=31" defer></script>
-<script src="studio.js?v=11" defer></script>
-<script src="contact.js?v=6" defer></script>
-<script src="sound.js?v=14" defer></script>
+<script>/* each page carries its own words only; the other views wait in <template>s (build.py) and join the page at the first sign of a
+   visitor, or before a page change. ml:mount hands the new views to the scripts that run them */
+window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!t.length)return;var n=[];
+  t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
+  document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
+["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
+<script src="/preload.js?v=32" defer></script>
+<script src="/hero.js?v=12" defer></script>
+<script src="/living.js?v=11" defer></script>
+<script src="/cards.js?v=9" defer></script>
+<script src="/work.js?v=32" defer></script>
+<script src="/studio.js?v=12" defer></script>
+<script src="/contact.js?v=7" defer></script>
+<script src="/sound.js?v=15" defer></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

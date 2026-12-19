@@ -4,7 +4,7 @@
    picture: with reduced motion the animations are off and each scene is simply there. */
 (() => {
   "use strict";
-  const pic = (f, c = "") => `<img src="work/x/${f}.webp" alt="" loading="lazy" decoding="async"${c ? ` class="${c}"` : ""}>`;
+  const pic = (f, c = "") => `<img src="/work/x/${f}.webp" alt="" loading="lazy" decoding="async"${c ? ` class="${c}"` : ""}>`;
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 
   /* Halyard: the Logistics page's laptop (its frame: .lg-mb in studio.css) with the real site running on it. The page is one tall
@@ -15,12 +15,12 @@
 
   /* Jollibee: its own hero (prototype/jollibee, .lh): a dish is served, the colour follows it, and "Langhap-sarap." condenses out of the steam */
   const say = i => `<b class="jb-say" style="--i:${i}">${[..."Langhap-sarap."].map((l, n) => `<span style="--n:${n}"${l === "-" ? ' class="dash"' : ""}>${l}</span>`).join("")}</b>`;
-  const jollibee = `${each(3, i => `<i class="jb-bg" style="--i:${i}"></i>`)}<span class="jb-bar"><img src="prototype/jollibee/media/logo.svg" alt=""></span>${each(3, say)}
+  const jollibee = `${each(3, i => `<i class="jb-bg" style="--i:${i}"></i>`)}<span class="jb-bar"><img src="/prototype/jollibee/media/logo.svg" alt=""></span>${each(3, say)}
     <span class="jb-steam">${each(4, i => pic("jb-steam" + i % 2))}</span>
     ${[["cj", "1-pc Chickenjoy"], ["spag", "Jolly Spaghetti"], ["palabok", "Palabok Fiesta"]].map(([f, n], i) => `<span class="jb-dish" style="--i:${i}">${pic("jb-" + f)}</span><span class="jb-name" style="--i:${i}">${n}</span>`).join("")}`;
 
   /* Pelorus: one message in, the quote comes down on the crane */
-  const pelorus = `<img class="pl-ph" src="work/lg-pelorus.webp" alt="" loading="lazy" decoding="async">
+  const pelorus = `<img class="pl-ph" src="/work/lg-pelorus.webp" alt="" loading="lazy" decoding="async">
     <span class="pl-hoist"><span class="pl-quote"><em>Best fit</em><span>Sea LCL</span><b>S$ 486</b><span>Tuas → Jakarta</span><span>Lands 16 Dec</span></span></span>
     <span class="pl-ask"><span><u>6 pallets to Jakarta by the 18th</u></span><i><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></i></span>`;
 
@@ -46,7 +46,7 @@
     <span class="ct-slot"><b>7:00 PM</b><em><u>Open</u><u>Booked</u></em></span>`;
 
   /* Sentron Ops: the console, one number lifted out, the jobs coming in */
-  const sentron = `<span class="sn-win"><i></i><img src="work/sentron-0.webp" alt="" loading="lazy" decoding="async"><span class="sn-scan"></span></span>
+  const sentron = `<span class="sn-win"><i></i><img src="/work/sentron-0.webp" alt="" loading="lazy" decoding="async"><span class="sn-scan"></span></span>
     <span class="sn-feed">${[["Alarm", "Chiller 2, high pressure", "a"], ["Crew sent", "On site in 24 min", "b"], ["Restored", "Report signed", "c"]].map(([t, s, c], i) => `<span class="${c}" style="--i:${i}"><i></i><b>${t}</b><small>${s}</small></span>`).join("")}</span>`;
 
   /* DOST: a lens over the lab */
@@ -126,11 +126,11 @@
   const card = (id, d, k) => {
     const [shape, scene, line] = SHOW[id], [c, s, y, z] = PLACE[k][id];
     return `<article class="w-card x-card x-${shape}" id="c-${id}" data-z="${z}" style="--c:${c};--s:${s};--y:${y + 1}">
-      <button type="button" data-open="${id}" aria-label="Open the ${d.name} project">
+      <a href="/work/${id}/" data-open="${id}" aria-label="Open the ${d.name} project">
         <span class="x x-${id}" aria-hidden="true">${scene}</span>
         <span class="x-name">${d.name}<span class="w-view" aria-hidden="true">View <i>→</i></span></span><span class="x-line">${line}</span>
         <span class="x-tags">${d.field.split(" · ")[1]}</span>
-      </button></article>`;
+      </a></article>`;
   };
 
   /* play a scene while it is on screen, once its card has faded in (preload.js marks that with .pc-on) */
@@ -183,6 +183,6 @@
   window.MLCards = { card, watch };
 
   /* the Logistics page: its four cards are written in index.html (their own words, links and places); only the scene goes in here */
-  const lg = document.querySelector(".lg-work");
-  if (lg) { lg.querySelectorAll("[data-x]").forEach(x => { x.innerHTML = SHOW[x.dataset.x][1]; }); watch(lg, lg.closest(".studio")); }
+  const logistics = () => { const lg = document.querySelector(".lg-work"); if (!lg || lg.dataset.on) return; lg.dataset.on = 1; lg.querySelectorAll("[data-x]").forEach(x => { x.innerHTML = SHOW[x.dataset.x][1]; }); watch(lg, lg.closest(".studio")); };
+  logistics(); document.addEventListener("ml:mount", logistics);
 })();

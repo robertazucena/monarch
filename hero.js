@@ -142,7 +142,7 @@
     document.addEventListener("ml:ready", go1, { once: true });
   } else start();
   /* for work.js: pause while the work view is open, pick up again on the service it closes on */
-  /* another view (#studio, #capabilities, #contact): the cycle rests, and picks up again on the way back */
+  /* another view (Studio Lab, Capabilities, Contact): the cycle rests, and picks up again on the way back */
   document.addEventListener("ml:view", e => { if (e.detail === "home" && !workOpen()) start(); else clearInterval(clock); });
   window.MLHero = { get i() { return i; }, stop: () => clearInterval(clock), start, jump };
 

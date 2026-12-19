@@ -4,11 +4,12 @@
    preload.js switches the views (ml:view); a view opens at its top with the focus in its scroller. */
 (() => {
   "use strict";
-  const root = document.documentElement, boxes = [...document.querySelectorAll("main.studio[data-v]")];
-  if (!boxes.length) return;
+  const root = document.documentElement, all = () => [...document.querySelectorAll("main.studio[data-v]")];
   root.classList.add("js");
 
   const views = {};
+  /* run once for every view: those in the page at the start, and those that join it later (ml:mount) */
+  const setup = boxes => {
   boxes.forEach(box => {
     const v = box.dataset.v, side = document.querySelector(`.side-r[data-v="${v}"]`);
 
@@ -33,12 +34,8 @@
     views[v] = () => { box.scrollTop = 0; cur = -1; mark(); box.focus({ preventScroll: true }); };
   });
 
-  document.addEventListener("ml:view", e => { if (views[e.detail]) views[e.detail](); });
-  const now = boxes.find(b => root.classList.contains("v-" + b.dataset.v));
-  if (now) views[now.dataset.v]();
-
   /* studio clocks (#pht and any [data-time]): Manila and Singapore share UTC+8 */
-  const clocks = [...document.querySelectorAll("#pht,[data-time]")];
+  const clocks = boxes.flatMap(b => [...b.querySelectorAll("#pht,[data-time]")]);
   if (clocks.length) {
     const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit" });
     const tick = () => { const v = fmt.format(new Date()); clocks.forEach(c => { c.textContent = v; }); };
@@ -46,7 +43,7 @@
   }
   /* testimonials: split each voice into words, then the arrows (or the arrow keys inside the rotator) turn the
      voice and the person together */
-  document.querySelectorAll("[data-tm]").forEach(tm => {
+  boxes.flatMap(b => [...b.querySelectorAll("[data-tm]")]).forEach(tm => {
     const slides = [...tm.querySelectorAll(".tm-slide")], people = [...tm.querySelectorAll(".tm-person")], num = tm.querySelector("[data-tm-n]");
     if (slides.length < 2) return;
     slides.forEach(sl => {
@@ -111,4 +108,10 @@
     };
     requestAnimationFrame(frame);
   });
+  };
+  setup(all());
+  document.addEventListener("ml:mount", e => setup(e.detail.filter(b => b.matches("main.studio"))));
+  document.addEventListener("ml:view", e => { if (views[e.detail]) views[e.detail](); });
+  const now = all().find(b => root.classList.contains("v-" + b.dataset.v));
+  if (now) views[now.dataset.v]();
 })();
