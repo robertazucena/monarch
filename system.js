@@ -385,7 +385,7 @@
   /* with sound only if the audio really runs (a replay ordered from the site's bar may not be allowed to wake it): otherwise the
      clip still plays, on the page clock, muted, rather than freezing on a stopped audio clock */
   const start = sound => {
-    playing = false; cancelAnimationFrame(raf); reset(); boxes = null;
+    playing = false; cancelAnimationFrame(raf); reset(); boxes = null; scrollTo(0, 0);   /* Replay may be pressed from far down the chapters */
     loadWall();
     gate.classList.add("gone"); skipB.hidden = false; replayB.hidden = true; tell("playing");
     let begun = false;
@@ -451,7 +451,7 @@
     else if (e.data.ml === "replay") start(on);
     else if (e.data.ml === "stop") {                     /* the visitor left Systems: silence, back to the start, ready for next time */
       playing = false; cancelAnimationFrame(raf); if (ctx) stopTake(); if (EMB) { remote({ ml: "track-stop" }); rfreq = null; }
-      reset(); gate.classList.remove("gone"); skipB.hidden = true; replayB.hidden = true; tell("intro");
+      scrollTo(0, 0); reset(); gate.classList.remove("gone"); skipB.hidden = true; replayB.hidden = true; tell("intro");
     }
     /* the site's panel has lifted: play. With sound when the browser allows it (the click on the icon usually counts);
        otherwise it plays anyway, muted, and the music joins in on the first tap inside it (join, below) */

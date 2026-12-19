@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
 <script>/* framed in the site's #systems view: the site's bar, frame and sound switch take over */
 if (/[?&]embed\b/.test(location.search) || window.top !== window.self) document.documentElement.classList.add("embed");</script>
-<link rel="stylesheet" href="system.css?v=18">
+<link rel="stylesheet" href="system.css?v=25">
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -104,7 +104,7 @@ if (/[?&]embed\b/.test(location.search) || window.top !== window.self) document.
       <div class="wings" aria-hidden="true"><i class="mesh" data-m="0"></i></div>
       <h1 class="title"><span class="w">Monarch</span> <span class="w">Design</span> <span class="w">System</span></h1>
       <div class="end-row">
-        <p class="sub">Volume 01 — six parts, defined next</p>
+        <button class="sub" type="button" data-go="parts">See the six parts <svg viewBox="0 0 12 28" aria-hidden="true"><path d="M6 .7v26.2M1.600 22.400 6 26.900l4.400-4.500"/></svg></button>
       </div>
     </div>
 
@@ -123,23 +123,91 @@ if (/[?&]embed\b/.test(location.search) || window.top !== window.self) document.
   </div>
 </section>
 
-<!-- what the intro promised: the six chapters, to be defined one by one -->
-<main class="toc">
-  <header class="toc-h">
-    <p class="kick">Contents</p>
+<!-- the six parts, written down. Each one is a working piece of the site: every value here is the one the live site uses
+     (styles.css, preload.js, sound.js). Behaviour in system-chapters.js -->
+<main class="parts" id="parts">
+  <header class="pt-h">
     <h2>Six parts. One studio voice.</h2>
-    <p class="lede">Everything Monarch ships is built from the same six pieces. Each chapter below gets written down next.</p>
+    <div><p>Everything Monarch makes is built from these six pieces. They all work, so try them.</p></div>
   </header>
-  <ol class="chs">
-    <li><span class="n">01</span><b>Colour</b><p>Six service meshes, ink, fog, and Monarch green for small marks only.</p><em>Defining next</em></li>
-    <li><span class="n">02</span><b>Type</b><p>DM Sans for display, Figtree for reading.</p><em>Defining next</em></li>
-    <li><span class="n">03</span><b>Space &amp; grid</b><p>Frame, edge, bar and radius: the measures every page sits on.</p><em>Defining next</em></li>
-    <li><span class="n">04</span><b>Surface</b><p>Frosted glass, glossy ink pills, soft light behind.</p><em>Defining next</em></li>
-    <li><span class="n">05</span><b>Motion</b><p>One curve, fast out and long settle. Nothing swaps; everything transforms.</p><em>Defining next</em></li>
-    <li><span class="n">06</span><b>Sound</b><p>A D-minor layer: thumps, glass tones and a 104 bpm pulse.</p><em>Defining next</em></li>
-  </ol>
+
+  <section class="pt pt-colour" id="colour" aria-labelledby="t-colour">
+    <div class="pt-t"><h3 id="t-colour" tabindex="-1">Colour</h3><p>The page stays quiet, so the service can be loud. Each of the six has its own five colours, always moving, never mixed with another’s.</p></div>
+    <div class="cl-set" role="group" aria-label="Pick a service to see its colours"></div>
+    <div class="cl-hex"><p class="cl-name" aria-live="polite"></p><ul></ul></div>
+    <div class="cl-base">
+      <ul aria-hidden="true"><li style="--w:56;background:#e6e6e6"></li><li style="--w:24;background:#fff"></li><li style="--w:13;background:#111"></li><li style="--w:5;background:#5e5e5e"></li><li style="--w:2;background:#c5ff5f"></li></ul>
+      <p>Fog, white and ink carry the rest. Monarch green is rationed: it marks the one button we want you to press, and a few small signs of life.</p>
+    </div>
+  </section>
+
+  <section class="pt pt-type" id="type" aria-labelledby="t-type">
+    <div class="pt-t"><h3 id="t-type" tabindex="-1">Type</h3><p>DM Sans says it. Figtree explains it. The bigger the words, the tighter they sit.</p></div>
+    <label class="ty-in"><span>Try your own words</span><input type="text" maxlength="40" value="Make it easier to say yes" autocomplete="off" spellcheck="false"></label>
+    <ul class="ty-set">
+      <li><p class="ty-1" data-ty></p><small><b>Title</b><span></span></small></li>
+      <li><p class="ty-2" data-ty></p><small><b>Section</b><span></span></small></li>
+      <li><p class="ty-3" data-ty></p><small><b>Name</b><span></span></small></li>
+      <li><p class="ty-4" data-ty></p><small><b>Reading</b><span></span></small></li>
+    </ul>
+  </section>
+
+  <section class="pt pt-space" id="space" aria-labelledby="t-space">
+    <div class="sp-side">
+      <div class="pt-t"><h3 id="t-space" tabindex="-1">Space</h3><p>Four measures hold every page. This is your own window, drawn to scale. Change its size and the drawing follows.</p></div>
+      <div class="sp-list" role="group" aria-label="Show a measure on the drawing">
+        <button type="button" data-sp="frame" aria-pressed="true"><b>Frame</b><span>The margin around the glass</span><output></output></button>
+        <button type="button" data-sp="bar" aria-pressed="false"><b>Bar</b><span>The room the menu takes</span><output></output></button>
+        <button type="button" data-sp="edge" aria-pressed="false"><b>Edge</b><span>Where every line of text starts</span><output></output></button>
+        <button type="button" data-sp="radius" aria-pressed="false"><b>Radius</b><span>The corner of the glass</span><output></output></button>
+      </div>
+    </div>
+    <div class="sp-map" data-on="frame" aria-hidden="true"><div class="sp-glass"><i class="sp-bar"></i><i class="sp-l"></i><i class="sp-r"></i><i class="sp-c"></i><div class="sp-page"><b></b><b></b><u></u><u></u></div></div></div>
+  </section>
+
+  <section class="pt pt-surface" id="surface" aria-labelledby="t-surface">
+    <div class="sf-field">
+      <b class="mesh" data-m="1"></b><b class="mesh" data-m="0"></b><b class="mesh" data-m="5"></b><b class="mesh" data-m="3"></b>
+      <div class="sf-pane" tabindex="0" role="group" aria-label="A pane of glass. Drag it, or move it with the arrow keys."><span>Drag the glass</span></div>
+    </div>
+    <div class="sf-text">
+      <div class="pt-t"><h3 id="t-surface" tabindex="-1">Surface</h3><p>Two materials. Glass holds things, and lets the light behind it through. Gloss is for what you press, and it gives a little under the finger.</p></div>
+      <div class="sf-btns"><button type="button" class="gl">Press me</button><button type="button" class="gl go">Press me first</button></div>
+      <p class="pt-note">Every button has the same 8-pixel corner. One green button at a time; the rest are ink or plain glass.</p>
+    </div>
+  </section>
+
+  <section class="pt pt-motion" id="motion" aria-labelledby="t-motion">
+    <div class="pt-t"><h3 id="t-motion" tabindex="-1">Motion</h3><p>One curve leads almost everything: off the mark at once, then a long, soft landing. It answers you first and finishes politely.</p></div>
+    <div class="mo-box">
+      <svg class="mo-curve" viewBox="-12 -12 324 224" aria-hidden="true"><path class="ax" d="M0 0V200H300"/><path class="ln" d="M0 200L300 0"/><path class="cv2" d="M0 200C60 60 60 0 300 0"/><circle class="d-ln" r="6" cx="0" cy="200"/><circle class="d-cv" r="9" cx="0" cy="200"/></svg>
+      <div class="mo-race">
+        <div class="mo-lane"><p>Ours</p><div><i class="r-cv"></i></div></div>
+        <div class="mo-lane"><p>Even speed</p><div><i class="r-ln"></i></div></div>
+        <div class="mo-ctl"><button type="button" class="gl mo-run">Run it</button>
+          <div class="seg" role="group" aria-label="How long it takes"><button type="button" data-s="0.3" aria-pressed="false">0.3 s <span>a fade</span></button><button type="button" data-s="0.5" aria-pressed="false">0.5 s <span>a move</span></button><button type="button" data-s="1" aria-pressed="true">1 s <span>a scene</span></button></div></div>
+      </div>
+    </div>
+    <p class="pt-note">Going in gets the full page change. Going back is a quick fade, because you’ve already seen it. If your device asks for less motion, things simply appear.</p>
+  </section>
+
+  <section class="pt pt-sound" id="sound" aria-labelledby="t-sound">
+    <div class="pt-t"><h3 id="t-sound" tabindex="-1">Sound</h3><p>The music, the chimes and the intro are all in D minor, so they always agree. Here are the notes. Play them.</p></div>
+    <div class="so-keys" role="group" aria-label="The eight notes"></div>
+    <div class="so-row"><div class="so-ch" role="group" aria-label="The four chords of the background music"></div><p class="pt-note so-say" aria-live="polite">These four chords run under the site, one bar each, at 104 beats a minute.</p></div>
+  </section>
+
+  <footer class="pt-end">
+    <h2>We can write one of these for you.</h2>
+    <p>Colour, type, space, surface, motion and sound, decided once, so everything you make afterwards looks like it came from the same company.</p>
+    <a class="brief" href="/contact/" target="_top">Start a brief <i aria-hidden="true"></i></a>
+  </footer>
 </main>
 
-<script src="system.js?v=20"></script>
+<!-- the six names, always in reach among the chapters, never over the intro -->
+<nav class="pt-nav" aria-label="The six parts"><i class="pt-pill" aria-hidden="true"></i><button type="button" data-go="colour">Colour</button><button type="button" data-go="type">Type</button><button type="button" data-go="space">Space</button><button type="button" data-go="surface">Surface</button><button type="button" data-go="motion">Motion</button><button type="button" data-go="sound">Sound</button></nav>
+
+<script src="system.js?v=23"></script>
+<script src="system-chapters.js?v=6"></script>
 </body>
 </html>
