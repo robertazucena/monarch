@@ -303,6 +303,7 @@
 @container (max-width:440px){.nw-home b{grid-column:1/-1}.nw-home em{grid-column:1/-1;justify-content:start}.nw-home{row-gap:1.4cqw}.nw-home img{height:24.5cqw}}
 
 /* tablets: two columns, the right one lower; phones: one after the other */
+@media (min-width:1101px){.lg-work{padding-bottom:96px}}   /* room for the drift above the note under the Logistics cards */
 @media (max-width:1100px){.x-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:dense;padding-bottom:96px;gap:64px 32px}.x-card{grid-area:auto}.x-wide{grid-column:1/-1;width:84%}}
 @media (max-width:700px){.x-grid{grid-template-columns:minmax(0,1fr)}.x-wide{width:100%}.x-name .w-view{display:none}}
 /* phones: the wide scenes are small here, so their small print needs more of the width */

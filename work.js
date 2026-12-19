@@ -1,7 +1,7 @@
 /* Monarch — the work behind each service.
    "See the work" (or the word itself) opens the service's projects the way every page change works here: the preloader's
    panel covers, the work view is drawn under it on the service's own colours, the panel lifts. Closing is the same way back,
-   on whichever service was open. The tabs, or "Next service" at the end, switch category with a crossfade.
+   on whichever service was open. The services menu, or "Next service" at the end, switch category with a crossfade.
    Each service is a category of projects, written as Monarch studies (overview, challenge / insight / solution, the four-phase
    approach, what we built). A project opens in two columns: its live HTML prototype (prototype/<id>/) on the left with four
    more screens (work/<id>-n.webp) below it, and the study on the right in its own scroll; picking a screen loads that page in
@@ -264,7 +264,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pad = n => String(n).padStart(2, "0");
   const words = $$(".reel>span"), descs = $$(".desc span"), see = $(".see"), word = $(".word");
-  const scroll = $(".work-scroll", work), inner = $(".work-in", work), tabs = $(".work-tabs", work);
+  const scroll = $(".work-scroll", work), inner = $(".work-in", work);
   const layers = $$(".work-bg i", work);
   /* everything about a service comes from the hero itself: name, side bearing, photos, line */
   const cut = b => getComputedStyle(b).getPropertyValue("--img").trim();   /* the photo cut this device uses (see .t>b in styles.css) */
@@ -278,21 +278,6 @@
   const urlOf = img => (img.match(/url\(['"]?([^'")]+)/) || [])[1];
 
   /* ---------- render ---------- */
-  tabs.innerHTML = SV.map((s, k) => `<button type="button" role="tab" data-k="${k}">${s.name}</button>`).join("") + `<i class="work-pill" aria-hidden="true"></i>`;
-  /* the black pill: under the open service, sliding to the tab the pointer is on and back (or on to the one clicked) */
-  const pill = $(".work-pill", tabs);
-  let hov = -1;
-  const pillTo = (k, jump) => {
-    const b = $(`[data-k="${k}"]`, tabs);
-    if (!b || !b.offsetWidth) return;
-    if (jump || !pill.offsetWidth) { pill.classList.add("jump"); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove("jump"))); }
-    pill.style.translate = b.offsetLeft + "px 0"; pill.style.width = b.offsetWidth + "px";
-    $$("[data-k]", tabs).forEach(t => t.classList.toggle("lit", t === b));
-  };
-  const pillHome = jump => pillTo(hov >= 0 ? hov : cur, jump);
-  tabs.addEventListener("pointerover", e => { const b = e.target.closest("[data-k]"); if (b && e.pointerType === "mouse") { hov = +b.dataset.k; pillTo(hov); } });
-  tabs.addEventListener("pointerleave", () => { hov = -1; pillTo(cur); });
-  addEventListener("resize", () => pillHome(true));
   /* the bench: the live prototype in a browser window (or a phone), drawn at its real width (1440 or 390) and
      scaled to fit the space it has, so it reads as the product, not a squeezed copy */
   const benchHTML = (id, d) => `<div class="b-bench" data-bench="${id}">
@@ -361,18 +346,16 @@
     if (dry) return markup;
     proj = id || null;
     inner.innerHTML = markup;
-    /* "Open live prototype" and Back (to the service's page) show on project pages only; the hint on service pages */
+    /* "Open live prototype" and Back (to the service's page) show on project pages only; Start a brief on service pages */
     $(".work-live", work).hidden = !id;
     if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
-    $(".work-hint", work).hidden = !!id;
+    $(".work-brief", work).hidden = !!id;
     const wb = $(".work-back", work);
     wb.hidden = !id;
     wb.setAttribute("aria-label", `All ${s.name} projects`);
     wb.title = `All ${s.name} projects`;
-    $$("[role=tab]", tabs).forEach(b => { const on = +b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    requestAnimationFrame(() => pillTo(hov >= 0 ? hov : k));
     work.classList.toggle("w-proj", !!id);   /* a project page: on a phone the services menu shows its icon only (styles.css) */
-    menuMark(k);
+    menuMark(k); if (isOpen()) tell();
     work.setAttribute("aria-label", s.name + " work");
     /* the service's own colours from the home page: its three lights behind the sheet, its word's mesh in the title */
     (window.MLTint && MLTint[k] || []).forEach((c, n) => root.style.setProperty("--c" + (n + 1), c));
@@ -386,7 +369,7 @@
     watch();
     MLCards.watch(inner, scroll);   /* the project displays: cards.js */
   };
-  /* what is on the page fades in one by one, left to right, as everywhere else (preload.js): held here, played as the panel
+  /* what is on the page rises in one by one, from the top down, as everywhere else (preload.js): held here, played as the panel
      lifts, or straight away after a switch of service */
   const watch = () => { if (window.MLReveal) MLReveal.hold(scroll, $$(".w-intro>*,.w-card,.w-next,.w-foot-row>*,.s-head>*,.s-sec,.s-lead,.s-scroll>*", inner)); };
 
@@ -420,8 +403,10 @@
   };
 
   /* ---------- open / switch / close ---------- */
-  let cur = -1, busy = false, pushed = false;
+  let cur = -1, busy = false;
   const isOpen = () => root.classList.contains("work-open");
+  /* the site's bar stays on top: its logo takes the open service's colours (preload.js) */
+  const tell = () => document.dispatchEvent(new CustomEvent("ml:work", { detail: { on: isOpen(), k: cur } }));
   const tOf = k => $(".t", words[k]);
   const shownImg = k => { if (window.MLLiving) return MLLiving.picture(k); const b = $(".t>b.on", words[k]); return b ? cut(b) : SV[k].imgs[0]; };
   const full = () => "inset(0px 0px 0px 0px round 0px)";
@@ -437,7 +422,7 @@
     const L = setBg(shownImg(k), false);
     L.style.transform = "none"; work.style.clipPath = still ? "" : full();
     root.classList.add("work-open", "zoom"); work.classList.add("full", "ready");
-    scroll.focus({ preventScroll: true }); settleSoon();
+    scroll.focus({ preventScroll: true }); settleSoon(); tell();
   };
 
   const switchTo = k => {
@@ -453,14 +438,14 @@
       if (window.MLReveal && !still) MLReveal.play(scroll, 80);
       scroll.focus({ preventScroll: true });
     }, still ? 0 : 380);
-    if (pushed) history.replaceState({ work: k }, "", "#work-" + slug(k));
+    history.replaceState({ work: k }, "", "#work-" + slug(k));
   };
 
   /* ---------- wiring ---------- */
   const openHere = () => { if (!loading()) fromPage(window.MLHero ? MLHero.i : 0, null, see); };
   /* close directly, never with history.back(): the live prototype's own navigation shares the tab's history, so
      "back" would only step the iframe to its previous screen (Courtly does this). goHome() strips the #work- hash. */
-  const leave = () => { pushed = false; goHome(); };
+  const leave = () => goHome();
   /* from the home page (home.js): the panel covers, the work view is simply open under it; leaving is the same page
      change back, to the place on the home page it was opened from */
   let fromHome = null;
@@ -469,21 +454,23 @@
     const p = page(() => { fromHome = null; MLWork.shut(); if (/^#work-/.test(location.hash)) history.replaceState(null, "", "#home"); if (back.focus) back.focus({ preventScroll: true }); });
     if (p) p.then(() => setTimeout(() => { if (window.MLHero && !isOpen()) MLHero.start(); }, 1800));   /* the services turn again once the page has arrived */
   };
-  const fromPage = (k, id, opener) => {
+  const fromPage = (k, id, opener, back) => {   /* back: arrived with the browser's own back or forward, so the address is already right */
     if (isOpen()) return;
     const p = page(() => {
       fromHome = opener || {};
       if (window.MLView) MLView("home");   /* opened from another view (a #work-… link on Logistics): Home lands on the home page */
-      history.pushState({ work: k }, "", "#work-" + slug(k)); pushed = true;
+      if (!back) history.pushState({ work: k }, "", "#work-" + slug(k));
       open(k);
       if (id) { render(k, id); focusName(); }
     }, id ? frameLoad : null, true);   /* going in: always under the preloader's panel */
     if (p && id) p.then(() => unfold(id));
   };
-  addEventListener("popstate", () => { if (isOpen() && !/^#work-/.test(location.hash)) leave(); });
+  addEventListener("popstate", () => { if (isOpen() && /^(#home)?$/.test(location.hash)) leave(); });   /* any other page: preload.js turns to it */
   /* for preload.js: going to another view (#studio, #capabilities, #contact) shuts the work view at once, under the
      loader panel, leaving the hero on the service it was showing */
-  window.MLWork = { open: fromPage,
+  const kOf = h => SV.findIndex((s, n) => "#work-" + slug(n) === h);
+  window.MLWork = { open: fromPage, leave,
+    at: h => { const k = kOf(h); if (k < 0 || loading()) return; if (isOpen()) { switchTo(k); return; } if (window.MLHero) MLHero.jump(k); fromPage(k, null, null, true); },
     screens: id => [0, ...FOUR[id]].map(n => ({ src: `work/${id}-${n}.webp`, name: S[id].pages[n][0] })),
     shut: () => {
     if (!isOpen()) return;
@@ -495,7 +482,7 @@
     work.style.clipPath = ""; layers[front].style.transform = "";
     root.classList.remove("work-open", "zoom", "work-still", "hot");
     word.style.transformOrigin = "";
-    busy = false; pushed = false;
+    busy = false; tell();
   } };
 
   /* a link to #work-<service> anywhere on the page (the Logistics page's See all our projects) opens the work view on
@@ -503,7 +490,7 @@
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#work-"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    const k = SV.findIndex((s, n) => "#work-" + slug(n) === a.getAttribute("href"));
+    const k = kOf(a.getAttribute("href"));
     if (k < 0) return;
     e.preventDefault();
     if (loading()) return;
@@ -523,9 +510,7 @@
   document.addEventListener("ml:service", e => count(e.detail));
 
   $(".work-back", work).addEventListener("click", () => { if (proj) toGrid(); });
-  $(".work-x", work).addEventListener("click", leave);
-  tabs.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) switchTo(+b.dataset.k); });
-  /* the services menu beside Home (phones): lists the six with their colours and counts; picking one switches to it,
+  /* the services menu: shows the open service and lists the six with their colours and counts; picking one switches to it,
      picking the open one from a project goes back to its page */
   const menu = $(".work-menu", work), mBtn = $(".work-menu-btn", work), drop = $(".work-drop", work);
   drop.innerHTML = `<small>Services</small>` + SV.map((s, k) => {
@@ -544,11 +529,6 @@
   menu.addEventListener("keydown", e => {
     if (e.key === "Escape" && menu.classList.contains("open")) { e.stopPropagation(); menuSet(false); mBtn.focus(); }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { const all = $$("[data-m]", drop), i = all.indexOf(document.activeElement); if (i < 0 && !menu.classList.contains("open")) return; e.preventDefault(); all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length].focus(); }
-  });
-  tabs.addEventListener("keydown", e => {                    /* arrow keys move along the tabs */
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const k = (cur + (e.key === "ArrowRight" ? 1 : -1) + SV.length) % SV.length;
-    switchTo(k); setTimeout(() => $(`[data-k="${k}"]`, tabs).focus(), 20);
   });
   inner.addEventListener("click", e => {
     const op = e.target.closest("[data-open]"), bk = e.target.closest("[data-back]");
@@ -748,12 +728,6 @@
   else addEventListener("resize", relayout);
   work.addEventListener("keydown", e => {
     if (e.key === "Escape") { e.preventDefault(); if (proj) toGrid(); else leave(); return; }
-    if (e.key !== "Tab") return;                             /* keep focus inside while open */
-    const f = $$("button,[href],[tabindex='0']", work).filter(el => el.offsetParent !== null);
-    if (!f.length) return;
-    const a = f[0], z = f[f.length - 1];
-    if (e.shiftKey && (document.activeElement === a || document.activeElement === scroll)) { e.preventDefault(); z.focus(); }
-    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
   /* the top bar turns to a darker glass once the studies scroll under it */
   scroll.addEventListener("scroll", () => work.classList.toggle("under", scroll.scrollTop > 4), { passive: true });
@@ -762,8 +736,4 @@
      the loader panel just wipes off it (html.direct, set by preload.js, holds the opening transitions back) */
   const m = location.hash.match(/^#work-(\w+)/), dk = m ? SV.findIndex(s => s.name.toLowerCase() === m[1]) : -1;
   if (dk >= 0) { if (window.MLHero) MLHero.jump(dk); open(dk); }
-
-  /* the Home button's M-to-doorway morph on phones runs on SVG animate, which CSS cannot hold still: stop it here for reduced motion */
-  const mo = document.querySelector(".work-home .wh-mo");
-  if (mo && matchMedia("(prefers-reduced-motion: reduce)").matches) { mo.pauseAnimations(); mo.setCurrentTime(0); }
 })();

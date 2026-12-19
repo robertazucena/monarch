@@ -54,26 +54,7 @@ ol{padding:0;list-style:none}
 .mark{display:flex;align-items:center;gap:14px}
 .mark .sym{width:26.5px;height:22px;fill:currentColor;flex:none}  /* Wings: the M split into two halves */
 
-/* nav: the four links sit after the logo on the left; the current page (Labs) carries the glass pill and the
-   green dot. Start a project is the bar's right end, smaller than a hero pill so it fits the bar. */
-.nav{display:flex;align-items:center;gap:4px;margin-left:-8px;margin-right:auto}  /* bar gap 32 - 8 + pill padding 16 = 40px from the logo to the Labs pill text */
-.nav a{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;transition:color .3s ease,background-color .3s ease}
-.nav a:hover{color:var(--fg)}
-.nav a[aria-current="page"]{color:var(--fg);border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35)}
-.nav a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-.nav a:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
-/* desktop: the glass behind the current link is one pill (preload.js) that slides to the link under the pointer and back */
-.nav-pill{display:none}
-@media (min-width:901px){
-  .nav{position:relative}
-  .nav>a{position:relative;z-index:1}
-  .nav.has-pill>a[aria-current="page"]{border-color:transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-  .nav.has-pill>a.is-lit{color:var(--fg)}
-  .nav-pill{display:block;position:absolute;left:0;top:50%;z-index:0;height:40px;width:var(--pw,0);margin-top:-20px;border:1px solid rgba(255,255,255,.85);border-radius:8px;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);pointer-events:none;
-    transform:translateX(var(--px,0));transition:transform .45s cubic-bezier(.32,.72,0,1),width .45s cubic-bezier(.32,.72,0,1),opacity .3s ease}
-  .nav-pill.is-still{transition:none}
-}
-@media (prefers-reduced-motion:reduce){.nav-pill{transition:opacity .2s ease}}
+/* nav: one menu on every screen, a full sheet inside the frame opened by the two-line button (see .menu below) */
 .bar .btn{height:48px;padding:0 34px 0 24px;font-size:15px;gap:12px}
 /* the bar's Start a project is a link to the contact page */
 .bar a.btn{color:#fff;text-decoration:none;cursor:pointer}
@@ -180,7 +161,7 @@ ol{padding:0;list-style:none}
 /* the Wings on their way to the bar (preload.js fly): sized as the bar's mark, drawn from the panel's centre by a transform */
 .pre-fly{position:fixed;z-index:60;pointer-events:none;overflow:hidden;transform-origin:0 0;background:currentColor;
   -webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
+html.mark-wait .bar .mark :is(.sym,.mark-ink,.mark-mo){opacity:0}
 /* the bar's mark: the preloader's Wings, small. Same mesh, same fill from left to right (preload.js, ink) */
 .bar .mark{position:relative}.bar .mark.inked .sym{fill:transparent}
 .mark-ink{position:absolute;left:0;top:50%;width:26.5px;height:22px;margin-top:-11px;overflow:hidden;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -192,9 +173,9 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .pre-name b{font-weight:500;color:#9a9a9a}
 .pre-num{margin:-12px 0 0;font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}  /* under the name */
 
-/* after every page change the panel lifts first, then the page's elements fade in one by one, left to right (preload.js arrive).
+/* after every page change the panel lifts first, then the page's elements rise in one by one, from the top down (preload.js arrive).
    On the first load they are kept hidden under the panel until that starts */
-.pre-intro :is(.nav a,.nav-pill,.menu,.sysb,.sound,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
+.pre-intro :is(.menu,.bar-t,.sysb,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
 
 
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
@@ -232,10 +213,10 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink){opacity:0}
 .work-bg i{display:none}
 .work .sheet{background:none;box-shadow:none;clip-path:none}
 /* the home page's own content steps aside while the work view is open */
-html.work-open :is(.bar,.hero,.side,.cols){opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+html.work-open :is(.hero,.side,.cols){opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 /* a soft change of page (home to a service, a service to a project and back): the content fades out, is swapped,
    and fades back in over the same background */
-html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;transition:opacity .28s ease!important;transition-delay:0s!important}
+html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition:opacity .28s ease!important;transition-delay:0s!important}
 /* the study column's fades were painted in the old white: on the coloured sheet they become a soft mask instead */
 .work .s-fade{display:none}
 @media (min-width:1000px){.work .s-scroll{-webkit-mask:linear-gradient(#000 calc(100% - 72px),transparent);mask:linear-gradient(#000 calc(100% - 72px),transparent)}}
@@ -267,16 +248,6 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
 .work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-/* no tray behind the tabs: one black pill sits under the open service, slides to whichever tab the pointer is on, and back
-   (or on to the one clicked). work.js moves it (.work-pill) and marks the tab under it .lit */
-.work-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:8px}
-.work-pill{position:absolute;top:4px;left:0;height:36px;width:0;border-radius:8px;background:linear-gradient(180deg,#363636,#0b0b0b);pointer-events:none;
-  transition:translate .45s cubic-bezier(.3,.75,.15,1),width .45s cubic-bezier(.3,.75,.15,1)}
-.work-pill.jump{transition:none}
-.work-tabs button{position:relative;z-index:1;height:36px;padding:0 16px;border:0;border-radius:8px;background:none;color:#5c5c5c;transition:color .3s ease}
-.work-tabs button:hover{color:var(--fg)}
-.work-tabs button.lit{color:#fff}
-@media (prefers-reduced-motion:reduce){.work-pill{transition:none}}
 .work-end{justify-self:end;display:flex;align-items:center;gap:10px;position:relative;z-index:20}   /* above the page, for the services menu's card */
 /* the live prototype link: Monarch green, right before the close button */
 .work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:8px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
@@ -288,13 +259,12 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work-live:active{translate:0 0}
 .work-live:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 @media (max-width:480px){.work-live span{display:none}.work-live{padding:0 7px}}
-/* Home (arched doorway, top left) and Back to the service (stacked project frames, before Open live prototype):
+/* Home (a sharp-edged house, top left) and Back to the service (stacked project frames, before Open live prototype):
    icon-only white rounded squares */
-.work-back[hidden],.work-hint[hidden]{display:none}
-.work-home{justify-self:start}
+.work-back[hidden]{display:none}
 /* the services menu (phones only, where the tabs do not fit): a white rounded button like Home, with a four-square icon,
    the open service's name and a chevron; it drops a card listing all six, each with its own colours and its count */
-.work-menu{display:none}   /* the card lines up with the bar's right edge (.work-end), so it has the full width of a phone */
+.work-menu{display:block}   /* the card lines up with the bar's right edge (.work-end), so it has the full width of a phone */
 .work-menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 12px 0 11px;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
 .work-menu-btn:hover,.work-menu.open .work-menu-btn{background:#f1f1f0}
 .work-menu-btn svg{flex:none;width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -317,27 +287,11 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .work-menu.open .work-drop button{animation:wd-in .38s var(--ease) both;animation-delay:calc(var(--n) * 28ms + 40ms)}
 @keyframes wd-in{from{opacity:0;translate:0 6px}}
 @media (prefers-reduced-motion:reduce){.work-drop,.work-menu.open .work-drop{transition:none}.work-menu.open .work-drop button{animation:none}}
-.work-home,.work-back{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
-.work-home:hover,.work-back:hover{background:#f1f1f0}
-.work-home svg,.work-back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
-.work-home svg circle{fill:currentColor;stroke:none}
-.work-home:hover svg{transform:translateY(-2px)}
+.work-back{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
+.work-back:hover{background:#f1f1f0}
+.work-back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
 .work-back:hover svg{transform:translate(-2px,2px)}
-@media (prefers-reduced-motion:reduce){.work-home svg,.work-back svg{transition:none}}
-/* Home, on every screen (phones 2026-12-18, desktop too since): no white square, the Monarch M instead, which morphs into
-   an arched doorway and back every few seconds (the SVG's own animate: both shapes are drawn from the same points). It is
-   filled with the home page mark's moving mesh, in the open service's colours (--t1..5, work.js) */
-.work-home{border:0;background:none;-webkit-tap-highlight-color:transparent;--m0:var(--t1);--m1:var(--t2);--m2:var(--t3);--m3:var(--t4);--m4:var(--t5)}
-.work-home:hover{background:none}
-.work-home .wh-h{display:none}
-.work-home .wh-mo{display:block;width:26.5px;height:22px;stroke:none}
-@media (min-width:901px){.work-home .wh-mo{width:32px;height:26.5px}}
-/* the service page's right side: a two-line hint about the case studies below */
-.work-hint{display:flex;align-items:center;gap:12px;margin:0;max-width:300px;font:400 13px/1.45 var(--sans);color:#5c5c5c;text-align:right}
-.work-hint b{display:block;font-weight:inherit}   /* two lines: Discover selected projects / through working experiences */
-.work-hint{max-width:none;white-space:nowrap}
-@media (max-width:640px){.work-hint{font-size:12px}}
-@media (max-width:900px){.work-hint{display:none}}   /* phones: the services menu takes the hint's place on the right */
+@media (prefers-reduced-motion:reduce){.work-back svg{transition:none}}
 
 .work-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 .work-scroll::-webkit-scrollbar{display:none}
@@ -392,7 +346,6 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
   .desc{padding-left:0;text-align:left}
   .info{align-items:flex-start;gap:18px}
   .work-top{grid-template-columns:1fr auto;padding:0 18px;height:68px}
-  .work-tabs{display:none}
   .work-menu{display:block}
   .work-in{--pad:20px}
   .w-next i{width:52px;height:52px}
@@ -552,7 +505,7 @@ html.w-fade :is(.work-in,.work-top>*,.bar,.hero,.side){opacity:0!important;trans
 .s-fly span{overflow:hidden;font:500 12.5px/1.25 var(--sans);text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 /* settled: the work view is open and still. What is under it is not drawn, the clip masks are gone, and the
    border photo stops breathing (see settleSoon in work.js) */
-html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hidden}   /* the panel and its lights stay: they are the work view's background */
+html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame):not(.bar){visibility:hidden}   /* the panel and its lights stay: they are the work view's background */
 .work.settled .sheet{clip-path:none}
 .work.settled .work-bg i{animation-play-state:paused}
 
@@ -565,11 +518,7 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
   .hero{padding-bottom:calc(var(--frame) + var(--bar) + var(--hero-pb,calc(40px + 10vh)))}
 }
 
-/* sound switch: four bars that breathe while sound is on, lie flat when off (sound.js) */
-/* the same white rounded square as the work view's Home button */
-.sound{display:grid;place-items:center;width:44px;height:44px;margin-right:-20px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer;transition:transform .16s ease-out,background-color .3s}
-.sound:hover{background:#f1f1f0}
-/* Systems: an icon in the same white square as the sound switch. On the Systems view it widens to carry the clip's control:
+/* Systems: the clip's control, only on the Design System view (the way in is the text link in the bar):
    Skip intro while it plays, Replay once it has ended (preload.js, told by system.html) */
 .sysb{display:inline-flex;align-items:center;height:44px;min-width:44px;margin-right:-20px;padding:0 11px;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--fg);text-decoration:none;
   font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:transform .16s ease-out,background-color .3s}
@@ -581,14 +530,7 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
 .sysb-t{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s cubic-bezier(.32,.72,0,1),opacity .3s ease,margin .5s cubic-bezier(.32,.72,0,1)}
 .sysb.is-x .sysb-t{max-width:9em;opacity:1;margin:0 4px 0 9px}
 @media (prefers-reduced-motion:reduce){.sysb-t{transition:none}}
-.sound:active{transform:scale(.95)}
-.sound:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
-.sound span{display:flex;align-items:center;gap:2px;height:14px}
-.sound i{width:2px;height:100%;border-radius:1px;background:var(--fg);transform-origin:50% 50%;animation:ml-eq 1.6s ease-in-out infinite}
-.sound i:nth-child(2){animation-delay:-.4s}.sound i:nth-child(3){animation-delay:-.9s}.sound i:nth-child(4){animation-delay:-1.3s}
-.sound.off i{animation:none;transform:scaleY(.18)}
-@keyframes ml-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.sound i{animation:none;transform:scaleY(.6)}}
+html:not(.v-systems) .sysb{display:none}
 
 /* preloader boot readout under the name (preload.js): a status line types itself out with a block cursor, two lines of
    small diagnostics flicker in under it with a running counter, then the next module replaces it; ends on "Ready" */
@@ -616,30 +558,44 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
   .reel{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 27%,#000 73%,rgba(0,0,0,.35) 91%,transparent 100%);
         mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 27%,#000 73%,rgba(0,0,0,.35) 91%,transparent 100%)}
   .row{margin-top:64px}
-  .sound{margin-left:auto;margin-right:-20px}
-  .sysb{margin-left:auto;margin-right:0}
 }
 
-/* phones and small tablets: the links move into a full sheet inside the frame, opened by the two-line button (preload.js, menu) */
-.menu,.nav-foot{display:none}
+/* the menu, on every screen: the links on a full sheet inside the frame, opened by the two-line button right after the
+   logo (preload.js). Design System and the sound switch (sound.js) stand beside the button as plain text */
+.menu{display:grid;place-content:center;gap:7px;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .3s ease}
+.menu:hover{background:#f1f1f0}
+.menu i{display:block;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .45s var(--ease)}
+.menu[aria-expanded="true"] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+.menu[aria-expanded="true"] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.menu:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
+.bar{gap:26px}
+.bar .menu{margin-right:2px}
+.bar .sysb{margin:0}
+.bar .sound{margin-right:auto}
+.bar-t{display:inline-flex;align-items:center;gap:.4em;height:44px;padding:0;border:0;background:none;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .3s ease;-webkit-tap-highlight-color:transparent}
+.bar-t:hover,.bar-t[aria-current="page"]{color:var(--fg)}
+.bar-t[aria-current="page"]::before{content:"";width:6px;height:6px;margin-right:3px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.bar-t:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:4px}
+.sound span{display:inline-flex;gap:.3em}
+.sound :is(b,i){font-weight:inherit;font-style:normal;color:#6b6b6b;transition:color .3s ease}
+.sound:not(.off) b:first-child,.sound.off b:last-child{color:var(--fg)}
+.nav{position:fixed;z-index:-1;inset:var(--frame);display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:calc(var(--bar) + 1vh) calc(var(--edge) + 1px) clamp(24px,4vh,44px);overflow-y:auto;
+  border-radius:var(--radius);background:linear-gradient(160deg,#fafafa,#ececec);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
+.menu-open .nav{visibility:visible;opacity:1;transition:opacity .35s ease}
+.nav>a{flex:none;display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:.26em 0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;text-align:left;text-decoration:none;cursor:pointer;
+  font:600 clamp(26px,min(11vw,6.8vh),68px)/1.12 var(--display);letter-spacing:-.045em;color:var(--fg);transition:color .3s ease;-webkit-tap-highlight-color:transparent}
+.nav>a[aria-current="page"]::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+@media (hover:hover){.nav:hover>a:not(:hover){color:#8a8a8a}}
+.nav a:focus-visible{outline:1.5px solid var(--fg);outline-offset:-2px;border-radius:6px}
+.nav-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin:auto 0 0;padding-top:20px;font:500 14px/1.5 var(--sans);color:var(--muted)}
+.nav-foot a{color:var(--fg);text-decoration:none}
 @media (max-width:900px){
-  .menu{order:4;display:grid;place-content:center;gap:7px;flex:none;width:48px;height:48px;margin:0 -4px 0 0;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .menu i{display:block;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .45s var(--ease)}
-  .menu[aria-expanded="true"] i:first-child{transform:translateY(4.25px) rotate(45deg)}
-  .menu[aria-expanded="true"] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
-  .menu:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
   .bar{gap:8px}
-  .bar .sysb{order:2;margin:0 0 0 auto}.bar .sound{order:2;margin:0}.bar .btn{order:3}
-  /* phones: no room for the words, so the icon itself turns into skip, then replay */
+  .nav{padding:calc(var(--bar) + 2vh) var(--gut) 26px}
+  .nav>a{padding:.28em 0}
+  /* phones: no room for the words, so the icon itself is skip, then replay */
   .sysb .sysb-t{display:none}
   .sysb.is-x .sysb-i{display:none}.sysb.is-x:not(.is-end) .sysb-k,.sysb.is-x.is-end .sysb-r{display:block}
-  .nav{position:fixed;z-index:-1;inset:var(--frame);margin:0;padding:calc(var(--bar) + 4vh) var(--gut) 26px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow-y:auto;
-    border-radius:var(--radius);background:linear-gradient(160deg,#fafafa,#ececec);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
-  .menu-open .nav{visibility:visible;opacity:1;transition:opacity .35s ease}
-  .nav>a,.nav>a[aria-current="page"]{flex:none;height:auto;padding:.3em 0;gap:14px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:600 clamp(34px,min(11vw,7.4vh),60px)/1.12 var(--display);letter-spacing:-.045em;color:var(--fg)}
-  .nav>a[aria-current="page"]::before{order:2;width:10px;height:10px}
-  .nav-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin:auto 0 0;padding-top:28px;font:500 14px/1.5 var(--sans);color:var(--muted)}
-  .nav .nav-foot a{height:auto;padding:0;border:0;font:inherit;color:var(--fg)}
 }
 @media (max-width:374px){.bar .btn{padding:0 16px}.bar .btn i{display:none}}
 
@@ -658,8 +614,6 @@ html.work-still body>:not(.work):not(.pre):not(.aura):not(.frame){visibility:hid
 .btn:hover > i,.see:hover > i,.hot .see > i,.work-live:hover > i{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.btn > i,.see > i,.work-live > i{transition:none}}
 .see{white-space:nowrap}
-/* phones: room for the arrow between Start a project and the menu button (the arrow is hidden below 375px) */
-@media (min-width:375px) and (max-width:900px){.bar .btn:has(> i){margin-right:12px}}
 /* Start a project and the brief form's Next / Skip / Send: Monarch green with black text and a black arrow (the switched-off state on the contact page stays grey) */
 a.btn.dark[href="#contact"]:not([aria-current="page"]),.btn.dark[data-bf-next]{color:#111;background:linear-gradient(180deg,#d6ff85 0%,#c5ff5f 52%,#b4f04a 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(60,100,0,.18),0 16px 30px -14px rgba(70,110,0,.45)}
@@ -702,3 +656,43 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .s-built li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;padding-left:0;border-left:0}
 .s-built li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:1px;border-radius:50%;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 11.4l2.7 2.7L15.2 8.4' fill='none' stroke='%23c5ff5f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(180deg,#363636,#0b0b0b)}
+
+/* phones: no room side by side, so Design System and Sound stand as two short lines beside the menu button, and only the sound's
+   own state shows. On the Design System page its link gives way to the clip's control */
+@media (max-width:700px){
+  .bar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-rows:1fr 1fr;gap:0 8px;align-items:center}
+  .bar>:is(.mark,.menu,.sysb,.btn){grid-row:1/3}
+  .bar .mark{grid-column:1}.bar .menu{grid-column:2;margin:0 2px 0 0}.bar .sysb{grid-column:4}.bar .btn{grid-column:5}
+  .bar-t{grid-column:3;justify-self:start;height:24px;font-size:12.5px}
+  a.bar-t{grid-row:1;align-self:end}.bar .sound{grid-row:2;align-self:start;margin:0}
+  .sound i,.sound:not(.off) b:last-child,.sound.off b:first-child{display:none}
+  .v-systems a.bar-t{display:none}.v-systems .bar .sound{grid-row:1/3;align-self:center;flex-direction:column;align-items:flex-start;gap:5px;height:44px;justify-content:center}
+}
+@media (max-width:374px){.bar-t{font-size:11.5px}}
+.bar-wa .wa-l{margin-right:-12px}   /* the button spaces its parts by 12px */
+@media (max-width:420px){.bar-wa .wa-l{display:none}}   /* phones: the button says WhatsApp, so it clears the text beside the menu */
+/* the mark: the morphing logo over the still one, which keeps its place for the loader's landing */
+.mark-mo{position:absolute;left:0;top:50%;width:26.5px;height:22px;margin-top:-11px}
+.mark-mo svg{display:block;width:100%;height:100%}
+.mark-mo :is(stop,rect){transition:stop-color .9s ease,fill .9s ease}
+.bar .mark :is(.sym,.mark-ink){visibility:hidden}
+
+/* the site's bar on the service and project pages: the logo, the menu, Design System and Sound stay at the left, the same ones as
+   everywhere; the work view's own row shares its line and its edges: the services menu, showing the open one, then
+   Start a brief, or a project's Back and Open live prototype */
+.work-open .bar{z-index:45;pointer-events:none}.work-open .bar>*{pointer-events:auto}
+.work-open:not(.menu-open) .bar .btn{display:none!important}
+.work-top{height:var(--bar);padding:0 calc(var(--edge) + 1px);display:flex;justify-content:flex-end;gap:24px}
+.work-drop button[aria-current="true"] em{color:var(--lime)}
+@media (min-width:901px){.work-in{--pad:calc(var(--edge) + 1px)}}
+@media (max-width:700px){
+  .work-top{height:var(--bar);padding:0 20px}
+  .work-end{gap:6px}
+  .work-menu-btn>svg:first-child{display:none}.work-menu-btn{padding:0 12px 0 14px}
+  .w-proj .work-menu-btn{width:44px;padding:0;justify-content:center}.w-proj .work-menu-btn>svg:first-child{display:block}.w-proj .work-menu-btn .chev{display:none}
+}
+@media (min-width:901px){.work.w-proj .work-menu-btn b{display:inline}}
+@media (max-width:374px){.w-proj .work-menu{display:none}}   /* Back leads to the service, where the picker is */
+@media (min-width:701px){.work-menu{position:relative}}   /* its card hangs from the button; on phones from the bar's right edge */
+@media (max-width:700px){.work-menu-btn{gap:6px;padding:0 9px 0 11px}.work-top .work-menu-btn{font-size:13px}}
+@media (max-width:389px){.work-brief{display:none}}   /* no room: Start a project waits in the menu and at the foot of the page */

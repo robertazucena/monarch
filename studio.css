@@ -113,13 +113,13 @@
 /* the swap (.w is added by studio.js, --i its place in the voice) */
 .tm-live .tm-person,.tm-live .tm-slide{visibility:hidden;pointer-events:none;transition:visibility 0s .7s}
 .tm-live .is-on{visibility:visible;pointer-events:auto;transition:none}
-/* the same reveal as the rest of the site (preload.js): each piece fades in and slides 16px from the left, one by one;
+/* the same reveal as the rest of the site (preload.js): each piece fades in and rises 24px, one by one;
    the leaving voice simply fades */
-.tm-live .tm-person>*{opacity:0;translate:-16px 0;transition:opacity .3s ease,translate 0s .3s}
+.tm-live .tm-person>*{opacity:0;translate:0 24px;transition:opacity .3s ease,translate 0s .3s}
 .tm-live .tm-person.is-on>*{opacity:1;translate:0 0;transition:opacity .6s cubic-bezier(.22,.7,.25,1) .15s,translate .6s cubic-bezier(.22,.7,.25,1) .15s}
 .tm-live .tm-person.is-on>:nth-child(2){transition-delay:.2s}
 .tm-live .tm-person.is-on>:nth-child(3){transition-delay:.25s}
-.tm-live .w{display:inline-block;opacity:0;translate:-16px 0;transition:opacity .3s ease,translate 0s .3s}
+.tm-live .w{display:inline-block;opacity:0;translate:0 24px;transition:opacity .3s ease,translate 0s .3s}
 .tm-live .tm-slide.is-on .w{opacity:1;translate:0 0;
   transition:opacity .6s cubic-bezier(.22,.7,.25,1) calc(.25s + var(--i) * 30ms),translate .6s cubic-bezier(.22,.7,.25,1) calc(.25s + var(--i) * 30ms)}
 .tm-live .tm-sig{opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s ease,clip-path 0s .3s}

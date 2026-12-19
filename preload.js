@@ -2,7 +2,7 @@
    Real progress where it can be had (fonts, then the window load), smoothed so the number never jumps: it eases toward 90% while waiting and only runs to 100%
    once everything is in. Shown for at least MIN ms so the sync reads, never longer than MAX.
    As it fills: the Wings fill from left to right with the moving mesh of the service coming online, the name decodes left to right, the percentage counts up under it.
-   Then the panel lifts off upwards with a curved edge, the page's elements fade in one by one from left to right, and
+   Then the panel lifts off upwards with a curved edge, the page's elements rise in one by one from the top down, and
    "ml:ready" tells hero.js to start the cycle.
    Reduced motion: no decoding, no wipe; a short fade.
    Straight onto the work view (a #work-… link or a refresh there): no flicker, decode, count or hero intro; the panel
@@ -34,8 +34,16 @@
   const mark = document.querySelector(".bar .mark"), inks = document.createElement("span"); let inkOf = -1;
   inks.className = "mark-ink"; inks.setAttribute("aria-hidden", "true"); if (mark) { mark.appendChild(inks); mark.classList.add("inked"); }
   const flowOf = el => el.getAnimations ? el.getAnimations().find(x => x.animationName === "pre-mesh") : null;
+  /* what shows is the morphing logo over them (the M into a sharp-edged house and back, index.html), in the same colours. It starts
+     again as the M whenever a page opens */
+  const house = document.querySelector(".mark-mo svg");
+  if (house && still) house.pauseAnimations();
+  const asM = () => { if (house) house.setCurrentTime(0); };
+  document.addEventListener("ml:view", asM);
+  document.addEventListener("ml:work", e => { if (e.detail.on) ink(e.detail.k, false); });
   const ink = (k, sweep = true, from) => {
     if (k === inkOf && !from && sweep) return; inkOf = k;
+    if (house) MESH[k].forEach((c, n) => house.style.setProperty("--m" + n, c));
     const old = [...inks.children], el = shots[k].cloneNode(); el.className = ""; inks.appendChild(el);
     const x = from && flowOf(from), y = x && flowOf(el); if (y) y.currentTime = x.currentTime;
     if (still || !sweep) { old.forEach(o => o.remove()); return; }
@@ -63,18 +71,18 @@
     root.classList.add("pre-intro", "mark-wait");
     setTimeout(() => { root.classList.remove("mark-wait", "pre-intro"); }, 7000);   /* never leave the hero hidden */
   }
-  /* the reveal, the same on every page: things fade in one by one from left to right (and, in the same column, top to
-     bottom), each sliding 16px into place. On arrival everything on screen takes part as the panel lifts; whatever is
+  /* the reveal, the same on every page: things fade in one by one from the top down (and, in the same row, left
+     to right), each rising 24px into place, the way the panel lifts and the page scrolls. On arrival everything on screen takes part as the panel lifts; whatever is
      further down is held (.pc) and does the same as it scrolls into view. Each visit to a page starts it afresh. */
   const LIFT = 600, STEP = 50, SPAN = 750;                  /* the sheets are clear of the page at about .6s */
   const run = (els, delay) => {
-    const W = innerWidth, H = innerHeight, list = els.map(el => { const r = el.getBoundingClientRect(); return { el, at: Math.max(0, r.left) / W + Math.max(0, r.top) / H * .12, slide: getComputedStyle(el).translate === "none" }; }).sort((a, b) => a.at - b.at);
+    const W = innerWidth, H = innerHeight, list = els.map(el => { const r = el.getBoundingClientRect(); return { el, at: Math.max(0, r.top) / H + Math.max(0, r.left) / W * .12, slide: getComputedStyle(el).translate === "none" }; }).sort((a, b) => a.at - b.at);
     const step = Math.min(STEP, SPAN / Math.max(1, list.length));
     list.forEach(({ el, slide }, n) => {
       const d = delay + n * step, block = el.closest(".rv,.st-foot");
       el.classList.add("pc-on");
       if (block && !block.classList.contains("in")) { block.style.setProperty("--d", (d / 1000).toFixed(2) + "s"); block.classList.add("in"); }   /* its icon draws itself, its line shows */
-      el.animate([slide ? { opacity: 0, translate: "-16px 0" } : { opacity: 0 }, {}], { duration: 600, delay: d, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" });
+      el.animate([slide ? { opacity: 0, translate: "0 24px" } : { opacity: 0 }, {}], { duration: 600, delay: d, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" });
     });
   };
   const shows = (el, box) => {
@@ -112,13 +120,13 @@
       : el.matches(".bf-form") ? [...el.querySelectorAll(".bf-q.on,.bf-nav>*")]
       : el.matches("li,.st-stats>div,.cp-list,.st-home,.st-tags,.st-cta-row,.st-foot,.tm") ? [...el.children] : [el]);
 
-  const PARTS = ".nav a,.menu,.sysb,.sound,.bar .btn,.side,.word,.desc,.hero .see," +
-    ".work-back,.work-tabs button,.work-live,.work-x,.b-bench,.s-four button,.s-tab,.s-min";
+  const PARTS = ".menu,.bar-t,.sysb,.bar .btn,.side,.word,.desc,.hero .see," +
+    ".work-menu,.work-back,.work-live,.b-bench,.s-four button,.s-tab,.s-min";
   const arrive = () => {
     if (still) return;
     const workOpen = root.classList.contains("work-open"), box = workOpen ? document.querySelector(".work-scroll") : [...document.querySelectorAll("main.studio[data-v]")].find(b => b.clientHeight), seen = [];
     document.querySelectorAll(PARTS).forEach(el => {
-      if (pre.contains(el) || el.classList.contains("pc") || !!el.closest(".work") !== workOpen || seen.some(s => s.contains(el)) || !shows(el)) return;
+      if (pre.contains(el) || el.classList.contains("pc") || (!el.closest(".bar") && !!el.closest(".work") !== workOpen) || seen.some(s => s.contains(el)) || !shows(el)) return;
       seen.push(el);
     });
     play(box || root, LIFT, seen);
@@ -150,7 +158,7 @@
     f.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px) scale(${a.width / z.width})` }, { transform: "none" }],
       { duration: dur, easing: ease, fill: "both" });
     const k0 = Math.max(0, shots.indexOf(on));
-    setTimeout(() => { ink(k0, false, f.firstChild); root.classList.remove("mark-wait"); f.remove(); wings.style.visibility = ""; if (window.MLHero) setTimeout(() => ink(MLHero.i), 350); }, dur + 40);
+    setTimeout(() => { ink(k0, false, f.firstChild); asM(); root.classList.remove("mark-wait"); f.remove(); wings.style.visibility = ""; if (window.MLHero) setTimeout(() => ink(MLHero.i), 350); }, dur + 40);
   };
 
   let loaded = false;
@@ -237,7 +245,7 @@
   });
   window.MLPre = { cover, tone };
 
-  /* Systems: the icon beside the sound switch opens the view; there it widens into the clip's own control, Skip intro while
+  /* Systems: the bar's Design System link opens the view; there the bar carries the clip's own control, Skip intro while
      the clip plays and Replay once it has ended. system.html (framed in the view) says which, and takes the order back */
   (() => {
     const b = document.querySelector(".sysb"), f = document.querySelector(".sysv-f"); if (!b || !f) return;
@@ -261,7 +269,7 @@
        finger or the focus on the icon gives it a head start, and the page change waits for the rest (MLSysReady). It stays
        loaded after that; leaving only stops the clip */
     const load = () => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
-    ["pointerenter", "pointerdown", "focus"].forEach(t => b.addEventListener(t, load, { passive: true }));
+    document.querySelectorAll('a[href="#systems"]').forEach(a => ["pointerenter", "pointerdown", "focus"].forEach(t => a.addEventListener(t, load, { passive: true })));
     addEventListener("message", e => {
       if (e.source !== f.contentWindow || !e.data) return;
       if (e.data.ml === "sys-state") { state = e.data.s; paint(); }
@@ -306,31 +314,10 @@
   addEventListener("pageshow", toTop);
   addEventListener("load", () => requestAnimationFrame(toTop));
   document.addEventListener("ml:view", () => window.scrollTo(0, 0));
-  /* the nav pill: one glass pill behind the links (desktop). It sits on the current page's link and slides to whichever
-     link the pointer is over, then back when the pointer leaves the bar's links. */
-  (() => {
-    const nav = document.querySelector(".nav"); if (!nav) return;
-    const pill = document.createElement("span"); pill.className = "nav-pill is-still"; pill.setAttribute("aria-hidden", "true");
-    nav.prepend(pill); nav.classList.add("has-pill");
-    const links = [...nav.querySelectorAll(":scope > a")];
-    let lit = null;
-    const to = a => {
-      if (!a) { pill.style.opacity = "0"; return; }
-      pill.style.opacity = "1";
-      pill.style.setProperty("--px", a.offsetLeft + "px"); pill.style.setProperty("--pw", a.offsetWidth + "px");
-      if (lit && lit !== a) lit.classList.remove("is-lit"); lit = a; a.classList.add("is-lit");
-    };
-    const home = () => to(nav.querySelector(':scope > a[aria-current="page"]'));
-    links.forEach(a => { a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") to(a); }); a.addEventListener("focus", () => to(a)); a.addEventListener("blur", home); });
-    nav.addEventListener("pointerleave", home);
-    document.addEventListener("ml:view", () => requestAnimationFrame(home));
-    const settle = () => { pill.classList.add("is-still"); home(); requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove("is-still"))); };
-    settle(); addEventListener("resize", settle); if (document.fonts) document.fonts.ready.then(settle);
-  })();
   setView(viewOf(location.hash));
   window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 
-  /* the menu on phones: the same links on a sheet inside the frame, coming in one by one like everything else. It stays up
+  /* the menu: the links on a sheet inside the frame, coming in one by one like everything else. It stays up
      until the panel of the page change covers it */
   const menuB = document.querySelector(".menu"), menu = document.getElementById("menu");
   if (menuB && menu) {
@@ -338,17 +325,21 @@
     const set = up => {
       if (up === isUp()) return;
       root.classList.toggle("menu-open", up); menuB.setAttribute("aria-expanded", up); menuB.setAttribute("aria-label", up ? "Close the menu" : "Open the menu");
-      document.querySelectorAll("main").forEach(m => { m.inert = up; });
-      if (window.MLHero && view === "home") up ? MLHero.stop() : MLHero.start();
-      if (up && !still) [...menu.children].forEach((el, n) => el.animate([{ opacity: 0, translate: "-16px 0" }, {}], { duration: 600, delay: 120 + n * 70, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" }));
+      document.querySelectorAll("main,.work").forEach(m => { m.inert = up; });
+      if (window.MLHero && view === "home" && !root.classList.contains("work-open")) up ? MLHero.stop() : MLHero.start();
+      if (up && !still) [...menu.children].forEach((el, n) => el.animate([{ opacity: 0, translate: "0 24px" }, {}], { duration: 600, delay: 120 + n * 70, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" }));
     };
     menuB.addEventListener("click", () => set(!isUp()));
     menu.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === "#" + view) set(false); });
     document.addEventListener("ml:view", () => set(false));
+    document.addEventListener("ml:work", e => {              /* a service or a project is none of the menu's pages: no link is the current one */
+      set(false); const a = menu.querySelector('a[href="#home"]');
+      if (e.detail.on) a.removeAttribute("aria-current"); else if (view === "home") a.setAttribute("aria-current", "page");
+    });
     addEventListener("keydown", e => { if (e.key === "Escape" && isUp()) { set(false); menuB.focus(); } });
-    matchMedia("(min-width:901px)").addEventListener("change", e => { if (e.matches) set(false); });
     document.querySelector(".bar .mark").addEventListener("click", () => { if (view === "home") set(false); });
     document.querySelector(".bar .btn").addEventListener("click", () => { if (view === "contact") set(false); });
+    document.querySelector("a.bar-t").addEventListener("click", () => { if (view === "systems") set(false); });
   }
   if (!location.hash) history.replaceState(null, "", "#home");   /* the address always names the view */
   const goTo = v => { if (v !== view) cover(() => setView(v), v === "systems" && window.MLSysReady ? window.MLSysReady : null, v === "systems" ? 9000 : undefined); };
@@ -358,11 +349,12 @@
     const k = a.getAttribute("href").slice(1);
     if (!TITLES[k]) return;
     e.preventDefault();
+    if (k === "home" && root.classList.contains("work-open")) { if (window.MLWork) MLWork.leave(); return; }   /* the logo, from a service or a project */
     if (k === view || !pre.classList.contains("done") || pre.classList.contains("leave")) return;
     history.pushState(null, "", "#" + k);
     goTo(k);
   });
-  addEventListener("popstate", () => goTo(viewOf(location.hash)));
+  addEventListener("popstate", () => { if (/^#work-\w/.test(location.hash) && window.MLWork) MLWork.at(location.hash); else goTo(viewOf(location.hash)); });
 
   /* back/forward from the page cache: lift the panel again instead of staying covered */
   addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-below"); pre.classList.add("done"); } });

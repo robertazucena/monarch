@@ -137,6 +137,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const live = new Map();   /* scroller: what stops the scenes watched in it (the work view is watched anew for every service) */
   /* the drift: each card runs a little ahead of the scroll or behind it, easing into place; it stops when nothing moves */
+  const DRIFT = 2;   /* strength of the scroll parallax on every card; much above 2 and stacked cards start to touch */
   const drifting = (inner, scroll) => {
     const cards = [...inner.querySelectorAll(".x-card")].map(el => ({ el, b: el.firstElementChild, z: +el.dataset.z, at: null }));
     const wide = matchMedia("(min-width:1101px)");
@@ -146,7 +147,7 @@
       raf = 0;
       if (!cards[0].el.isConnected || !scroll.clientHeight) return;
       const mid = scroll.clientHeight / 2; let more = false;
-      const to = cards.map(c => { const r = c.el.getBoundingClientRect(); return wide.matches ? Math.max(-70, Math.min(70, (r.top + r.height / 2 - mid) * c.z)) : 0; });
+      const to = cards.map(c => { const r = c.el.getBoundingClientRect(); return wide.matches ? Math.max(-140, Math.min(140, (r.top + r.height / 2 - mid) * c.z * DRIFT)) : 0; });
       cards.forEach((c, i) => {
         if (c.at === null) c.at = to[i];
         const d = to[i] - c.at; c.at += Math.abs(d) < .1 ? d : d * .12; if (Math.abs(d) >= .1) more = true;
