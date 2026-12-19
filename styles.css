@@ -175,7 +175,7 @@ html.mark-wait .bar .mark :is(.sym,.mark-ink,.mark-mo){opacity:0}
 
 /* after every page change the panel lifts first, then the page's elements rise in one by one, from the top down (preload.js arrive).
    On the first load they are kept hidden under the panel until that starts */
-.pre-intro :is(.menu,.bar-t,.sysb,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
+.pre-intro :is(.menu,.work-menu,.bar-t,.sysb,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0}
 
 
 /* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
@@ -246,35 +246,31 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
 .work.under .work-top{border-color:var(--rule)}
 .work-top>*{opacity:0;translate:0 -8px;transition:opacity .5s ease,translate .7s var(--ease)}
 .work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
-.work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
-.work-end{justify-self:end;display:flex;align-items:center;gap:10px;position:relative;z-index:20}   /* above the page, for the services menu's card */
+.work-menu-btn{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.work-menu-btn:focus-visible,.work-drop button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
 /* the live prototype link: Monarch green, right before the close button */
-.work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:8px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
-  box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:background-color .35s var(--ease),box-shadow .35s var(--ease),translate .35s var(--ease)}
-.work-live[hidden]{display:none}
-.work-live i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111;color:var(--lime);font-style:normal;font-size:13px;transition:transform .45s var(--ease)}
-.work-live:hover{background:#b4f23f;box-shadow:inset 0 0 0 1px rgba(17,17,17,.12),0 10px 22px -12px rgba(80,120,0,.55);translate:0 -1px}
-.work-live:hover i{transform:translate(2px,-2px) rotate(0deg)}
+/* Open live prototype, on a project page: black with Monarch green text and arrow. A stream of green light runs inside it
+   from the first letter to the arrow (drawn by work.js, stream), like the particles the home page's words break into;
+   pointing at it makes the stream run faster and brighter */
+.work-live{position:relative;display:inline-flex;align-items:center;height:40px;padding:0 30px 0 16px;border-radius:8px;color:var(--lime);font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(180deg,#363636 0%,#161616 52%,#0b0b0b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 8px rgba(0,0,0,.45),0 14px 26px -14px rgba(0,0,0,.5);transition:translate .3s var(--ease),box-shadow .3s ease}
+.work-live canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.work-live span{position:relative}
+.work-live:hover{translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 8px rgba(0,0,0,.45),0 14px 28px -12px rgba(90,140,0,.7)}
 .work-live:active{translate:0 0}
 .work-live:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-@media (max-width:480px){.work-live span{display:none}.work-live{padding:0 7px}}
-/* Home (a sharp-edged house, top left) and Back to the service (stacked project frames, before Open live prototype):
-   icon-only white rounded squares */
-.work-back[hidden]{display:none}
-/* the services menu (phones only, where the tabs do not fit): a white rounded button like Home, with a four-square icon,
-   the open service's name and a chevron; it drops a card listing all six, each with its own colours and its count */
-.work-menu{display:block}   /* the card lines up with the bar's right edge (.work-end), so it has the full width of a phone */
+/* the services menu, in the bar on every page: a white rounded button with a four-square icon, the open service's name (or
+   Services) and a chevron; it drops a card listing all six, each with its own colours and its count */
+.work-menu{position:relative;margin:0 auto 0 -18px}
 .work-menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 12px 0 11px;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
 .work-menu-btn:hover,.work-menu.open .work-menu-btn{background:#f1f1f0}
 .work-menu-btn svg{flex:none;width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .work-menu-btn .chev{width:14px;height:14px;transition:transform .35s var(--ease)}
 .work-menu.open .chev{transform:rotate(180deg)}
-.work.w-proj .work-menu-btn b{display:none}   /* on a project page the bar is busy: icon and chevron only */
 .work-menu-btn b{font-weight:500}
-.work-drop{position:absolute;z-index:30;top:calc(100% + 8px);right:0;width:min(272px,calc(100vw - 2 * var(--frame) - 36px));padding:6px;border-radius:14px;background:rgba(255,255,255,.94);
+.work-drop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(272px,calc(100vw - 2 * var(--frame) - 36px));padding:6px;border-radius:14px;background:rgba(255,255,255,.94);
   -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 1px rgba(17,17,17,.07),0 22px 48px -18px rgba(17,17,17,.35);
-  transform-origin:calc(100% - 24px) 0;opacity:0;scale:.96;translate:0 -6px;visibility:hidden;transition:opacity .2s ease,scale .3s var(--ease),translate .3s var(--ease),visibility 0s .3s}
+  transform-origin:24px 0;opacity:0;scale:.96;translate:0 -6px;visibility:hidden;transition:opacity .2s ease,scale .3s var(--ease),translate .3s var(--ease),visibility 0s .3s}
 .work-menu.open .work-drop{opacity:1;scale:1;translate:0 0;visibility:visible;transition:opacity .2s ease,scale .3s var(--ease),translate .3s var(--ease)}
 .work-drop small{display:block;padding:10px 12px 8px;font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .work-drop button{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--fg);text-align:left;font:500 15px/1 var(--sans)}
@@ -287,11 +283,6 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
 .work-menu.open .work-drop button{animation:wd-in .38s var(--ease) both;animation-delay:calc(var(--n) * 28ms + 40ms)}
 @keyframes wd-in{from{opacity:0;translate:0 6px}}
 @media (prefers-reduced-motion:reduce){.work-drop,.work-menu.open .work-drop{transition:none}.work-menu.open .work-drop button{animation:none}}
-.work-back{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:background-color .3s}
-.work-back:hover{background:#f1f1f0}
-.work-back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
-.work-back:hover svg{transform:translate(-2px,2px)}
-@media (prefers-reduced-motion:reduce){.work-back svg{transition:none}}
 
 .work-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 .work-scroll::-webkit-scrollbar{display:none}
@@ -346,7 +337,6 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
   .desc{padding-left:0;text-align:left}
   .info{align-items:flex-start;gap:18px}
   .work-top{grid-template-columns:1fr auto;padding:0 18px;height:68px}
-  .work-menu{display:block}
   .work-in{--pad:20px}
   .w-next i{width:52px;height:52px}
   .w-next span{font-size:calc((100vw - 2 * var(--rim) - 40px) / 7.4)}   /* the longest name still clears the arrow */
@@ -561,7 +551,7 @@ html:not(.v-systems) .sysb{display:none}
 }
 
 /* the menu, on every screen: the links on a full sheet inside the frame, opened by the two-line button right after the
-   logo (preload.js). Design System and the sound switch (sound.js) stand beside the button as plain text */
+   logo (preload.js). The services dropdown follows it; Design System and the sound switch (sound.js) are plain text on the right */
 .menu{display:grid;place-content:center;gap:7px;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .3s ease}
 .menu:hover{background:#f1f1f0}
 .menu i{display:block;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .45s var(--ease)}
@@ -571,13 +561,13 @@ html:not(.v-systems) .sysb{display:none}
 .bar{gap:26px}
 .bar .menu{margin-right:2px}
 .bar .sysb{margin:0}
-.bar .sound{margin-right:auto}
 .bar-t{display:inline-flex;align-items:center;gap:.4em;height:44px;padding:0;border:0;background:none;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .3s ease;-webkit-tap-highlight-color:transparent}
 .bar-t:hover,.bar-t[aria-current="page"]{color:var(--fg)}
 .bar-t[aria-current="page"]::before{content:"";width:6px;height:6px;margin-right:3px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .bar-t:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:4px}
-.sound span{display:inline-flex;gap:.3em}
-.sound :is(b,i){font-weight:inherit;font-style:normal;color:#6b6b6b;transition:color .3s ease}
+.bar-l{display:inline-flex;gap:.4em}
+.sound .bar-l span{display:inline-flex;gap:.3em}
+.sound :is(b,i){font-weight:inherit;font-style:normal;color:#5c5c5c;transition:color .3s ease}
 .sound:not(.off) b:first-child,.sound.off b:last-child{color:var(--fg)}
 .nav{position:fixed;z-index:-1;inset:var(--frame);display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:calc(var(--bar) + 1vh) calc(var(--edge) + 1px) clamp(24px,4vh,44px);overflow-y:auto;
   border-radius:var(--radius);background:linear-gradient(160deg,#fafafa,#ececec);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
@@ -593,24 +583,23 @@ html:not(.v-systems) .sysb{display:none}
   .bar{gap:8px}
   .nav{padding:calc(var(--bar) + 2vh) var(--gut) 26px}
   .nav>a{padding:.28em 0}
+  .work-menu{margin-left:0}
   /* phones: no room for the words, so the icon itself is skip, then replay */
   .sysb .sysb-t{display:none}
   .sysb.is-x .sysb-i{display:none}.sysb.is-x:not(.is-end) .sysb-k,.sysb.is-x.is-end .sysb-r{display:block}
 }
-@media (max-width:374px){.bar .btn{padding:0 16px}.bar .btn i{display:none}}
 
 /* ---------- arrows: a short 1.4px line arrow that crosses the button's right edge, half in and half out ---------- */
-.btn:has(> i),.see:has(> i),.work-live:has(> i){position:relative;overflow:visible}
+.btn:has(> i),.see:has(> i){position:relative;overflow:visible}
 .btn:has(> i){padding-right:40px}
 .see:has(> i){padding-right:34px}
-.work-live:has(> i){padding-right:34px}
 .btn > i,.see > i,.work-live > i{position:absolute;right:-12px;top:50%;width:28px;height:12px;margin-top:-6px;padding:0;border-radius:0;box-shadow:none;font-size:0;color:transparent;
   background:#111;pointer-events:none;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   transform:none;transition:transform .5s var(--ease,cubic-bezier(.2,.7,.2,1))}
 /* black buttons get a Monarch green arrow; white and lime buttons keep the black one */
-.btn.dark > i{background:var(--lime)}
+.btn.dark > i,.work-live > i{background:var(--lime)}
 .btn:hover > i,.see:hover > i,.hot .see > i,.work-live:hover > i{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.btn > i,.see > i,.work-live > i{transition:none}}
 .see{white-space:nowrap}
@@ -629,12 +618,6 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .w-next i::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:12px;margin:-6px 0 0 -14px;background:var(--lime);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-/* phones: Open live prototype drops its label, so the lone arrow sits centred in a square button instead of crossing the edge */
-@media (max-width:480px){
-  .work-live:has(> i){width:44px;padding:0;justify-content:center}
-  .work-live > i{right:auto;left:50%;margin-left:-11px;width:22px;height:10px;margin-top:-5px}
-  .work-live:hover > i{transform:translateX(2px)}
-}
 /* Next project / Next service: the circle sits in its own column, centred on the name beside it;
    on hover only the arrow slides inside the circle, so nothing is pushed past the edge and cut off */
 .w-next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;row-gap:14px}
@@ -657,18 +640,36 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .s-built li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:1px;border-radius:50%;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 11.4l2.7 2.7L15.2 8.4' fill='none' stroke='%23c5ff5f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(180deg,#363636,#0b0b0b)}
 
-/* phones: no room side by side, so Design System and Sound stand as two short lines beside the menu button, and only the sound's
-   own state shows. On the Design System page its link gives way to the clip's control */
-@media (max-width:700px){
-  .bar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-rows:1fr 1fr;gap:0 8px;align-items:center}
-  .bar>:is(.mark,.menu,.sysb,.btn){grid-row:1/3}
-  .bar .mark{grid-column:1}.bar .menu{grid-column:2;margin:0 2px 0 0}.bar .sysb{grid-column:4}.bar .btn{grid-column:5}
-  .bar-t{grid-column:3;justify-self:start;height:24px;font-size:12.5px}
-  a.bar-t{grid-row:1;align-self:end}.bar .sound{grid-row:2;align-self:start;margin:0}
-  .sound i,.sound:not(.off) b:last-child,.sound.off b:first-child{display:none}
-  .v-systems a.bar-t{display:none}.v-systems .bar .sound{grid-row:1/3;align-self:center;flex-direction:column;align-items:flex-start;gap:5px;height:44px;justify-content:center}
+/* phones and small tablets: Design System and Sound become plain icons, no border or background; the speaker shows waves
+   when the sound is on and a cross when it is off. On the Design System page its icon gives way to the clip's control */
+.bar-i{display:none}
+@media (max-width:820px){
+  .bar{gap:0}
+  .bar .menu{margin:0 6px 0 10px}
+  .bar .bar-t{flex:none;justify-content:center;width:40px;color:var(--fg)}
+  .bar-t .bar-l,.bar-t[aria-current="page"]::before,.v-systems a.bar-t{display:none}
+  .bar-i{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .bar-i .f{fill:var(--lime)}
+  .sound:not(.off) .s-off,.sound.off .s-on{display:none}
+  .sound.off .bar-i{color:#5c5c5c}
+  .bar .sysb{flex:none;justify-content:center;min-width:40px;width:40px;padding:0;border:0;background:none}
+  .bar .btn{margin-left:10px;font-size:14px}
 }
-@media (max-width:374px){.bar-t{font-size:11.5px}}
+.nav-sub{display:none}
+@media (max-width:560px){   /* phones: no dropdown in the bar, the services stand under Innovations in the menu */
+  .bar .work-menu{display:none}
+  .bar .menu{margin:0 auto 0 10px}
+  .bar .btn{padding:0 30px 0 18px}
+  .nav-sub{flex:none;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding:8px 0 10px;border-bottom:1px solid var(--rule)}
+  .nav>a:has(+ .nav-sub){border-bottom:0;padding-bottom:0}
+  .nav-sub a{display:flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1 var(--sans);color:#5c5c5c;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .nav-sub a[aria-current="page"]{color:var(--fg)}
+  .nav-sub a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+}
+@media (max-width:350px){   /* the button drops its arrow */
+  .bar .btn{margin-left:6px;padding:0 12px}.bar .btn i{display:none}
+  .bar .bar-t,.bar .sysb{width:36px;min-width:36px}
+}
 .bar-wa .wa-l{margin-right:-12px}   /* the button spaces its parts by 12px */
 @media (max-width:420px){.bar-wa .wa-l{display:none}}   /* phones: the button says WhatsApp, so it clears the text beside the menu */
 /* the mark: the morphing logo over the still one, which keeps its place for the loader's landing */
@@ -677,22 +678,10 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .mark-mo :is(stop,rect){transition:stop-color .9s ease,fill .9s ease}
 .bar .mark :is(.sym,.mark-ink){visibility:hidden}
 
-/* the site's bar on the service and project pages: the logo, the menu, Design System and Sound stay at the left, the same ones as
-   everywhere; the work view's own row shares its line and its edges: the services menu, showing the open one, then
-   Start a brief, or a project's Back and Open live prototype */
+/* the service and project pages keep the site's bar as it is everywhere; the sheet leaves it its room at the top.
+   Open live prototype follows a project's number and status, or drops under them where the column is too narrow;
+   the services dropdown leads back to the service */
 .work-open .bar{z-index:45;pointer-events:none}.work-open .bar>*{pointer-events:auto}
-.work-open:not(.menu-open) .bar .btn{display:none!important}
-.work-top{height:var(--bar);padding:0 calc(var(--edge) + 1px);display:flex;justify-content:flex-end;gap:24px}
-.work-drop button[aria-current="true"] em{color:var(--lime)}
+.work-top{height:var(--bar)}
 @media (min-width:901px){.work-in{--pad:calc(var(--edge) + 1px)}}
-@media (max-width:700px){
-  .work-top{height:var(--bar);padding:0 20px}
-  .work-end{gap:6px}
-  .work-menu-btn>svg:first-child{display:none}.work-menu-btn{padding:0 12px 0 14px}
-  .w-proj .work-menu-btn{width:44px;padding:0;justify-content:center}.w-proj .work-menu-btn>svg:first-child{display:block}.w-proj .work-menu-btn .chev{display:none}
-}
-@media (min-width:901px){.work.w-proj .work-menu-btn b{display:inline}}
-@media (max-width:374px){.w-proj .work-menu{display:none}}   /* Back leads to the service, where the picker is */
-@media (min-width:701px){.work-menu{position:relative}}   /* its card hangs from the button; on phones from the bar's right edge */
-@media (max-width:700px){.work-menu-btn{gap:6px;padding:0 9px 0 11px}.work-top .work-menu-btn{font-size:13px}}
-@media (max-width:389px){.work-brief{display:none}}   /* no room: Start a project waits in the menu and at the foot of the page */
+@media (max-width:900px){.work-top{height:var(--bar)}}

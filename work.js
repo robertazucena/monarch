@@ -9,7 +9,7 @@
 (() => {
   "use strict";
   const S = {
-    pelorus: { name: "Pelorus", field: "Product design · Freight forwarding, Singapore", status: "Concept · 2026",
+    pelorus: { name: "Pelorus", field: "Product design · Freight forwarding, Singapore", status: "2026",
       title: "A freight forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.",
       caps: ["Brand", "Conversational product design", "Web design", "Prototype"],
       pages: [["Home", "index.html"], ["Ask Pelorus", "index.html#/ask"], ["Sectors", "index.html#/sectors"], ["Track", "index.html#/track?ref=PLR-4471"], ["Pricing", "index.html#/pricing"], ["The desk", "index.html#/desk"]],
@@ -25,7 +25,7 @@
         ["Bearing plot", "Every shipment on a dial by its real bearing and distance from Singapore, beside a summary of the cargo, the route, the documents and the coordinator."],
         ["Tracking without login", "Any reference opens its route on a bearing map, its stages with times, and the documents still open."],
         ["Pricing and the desk", "A calculator that prices a lane as you change it, and a page for the nine coordinators who read every thread the assistant hands over."]] },
-    "american-club": { name: "The American Club Singapore", field: "Web design · Private members’ club, Singapore", status: "Concept · 2026",
+    "american-club": { name: "The American Club Singapore", field: "Web design · Private members’ club, Singapore", status: "2026",
       title: "A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.",
       caps: ["Art direction", "Web design", "13 pages, desktop and phone", "Prototype"],
       pages: [["Home", "index.html"], ["This week", "index.html#whats-on"], ["The Club index", "index.html#club"], ["Membership", "pages/membership.html"], ["Reciprocal clubs", "pages/membership.html#reciprocal"], ["Membership finder", "pages/membership.html#fit"]],
@@ -41,7 +41,7 @@
         ["This week", "A poster reel of nine events across seven days, each ready to add to a calendar."],
         ["Membership finder", "The Club’s real categories and fees, filtered by who you are, with a tour booked in one form."],
         ["Reciprocal clubs and sign-in", "150+ reciprocal clubs abroad, each with its local time, and a member sign-in with inline errors, a Caps Lock warning and a reset step."]] },
-    halyard: { name: "Halyard", field: "Web design · Freight forwarding, Singapore", status: "Concept · 2026",
+    halyard: { name: "Halyard", field: "Web design · Freight forwarding, Singapore", status: "2026",
       title: "A freight forwarder’s website where every shipment flies a flag, from the quote to the door.",
       caps: ["Brand", "Web design", "Shipper portal", "3D data visualisation", "Prototype"],
       pages: [["Home", "index.html"], ["Sea freight", "index.html#service/sea"], ["Tracking", "index.html#track/HLY-24117"], ["Sign in", "index.html#portal"], ["Dashboard", "index.html#portal/overview"], ["Booking", "index.html#portal/book"]],
@@ -57,7 +57,7 @@
         ["Lanes disc", "A tilted 3D disc with Singapore at its hub and every port as far out as the trip takes; drag it to turn, hover to lean it."],
         ["Public tracking", "Any reference opens its route, its stages and the flag it is flying, with no account needed."],
         ["Shipper portal", "An overview of what needs you, booking, a 3D tracking disc with distance and stages, documents, PayNow invoices and messages, behind one sign-in."]] },
-    "helion-energy": { name: "Helio Energy", field: "Web design · Solar energy, Philippines", status: "Concept · 2026",
+    "helion-energy": { name: "Helio Energy", field: "Web design · Solar energy, Philippines", status: "2026",
       title: "A solar website that follows one day of sunlight, from the panel on the roof to the peso saved.",
       caps: ["Brand refresh", "Web design", "3D illustration", "Interactive tools", "Prototype"],
       pages: [["Home", "index.html"], ["Solutions", "index.html#solutions"], ["About", "index.html#about"], ["Projects", "index.html#projects"], ["Calculator", "index.html#calculator"], ["Contact", "index.html#contact"]],
@@ -73,7 +73,7 @@
         ["Sunrise to sunset", "The five steps of a project told as one day, with the photo, the light and the clock moving as you scroll."],
         ["Savings calculator", "Enter a monthly bill and building type to see the system size, cost range, payback year and 25-year savings."],
         ["One preloader", "Panel cells over a green mesh open every page and the menu, then release so the content can rise in one piece at a time."]] },
-    cipher: { name: "Cipher", field: "Product design · AI operations", status: "Concept · 2026",
+    cipher: { name: "Cipher", field: "Product design · AI operations", status: "2026",
       title: "An AI control room where six specialist divisions work as one intelligence, and every decision still waits for you.",
       caps: ["Product strategy", "AI experience design", "Dashboard design", "Prototype"],
       pages: [["Control room", "index.html#control"], ["Dashboard", "index.html#dashboard"], ["Ledger", "index.html#ledger"], ["Divisions", "index.html#divisions"], ["Protocol", "index.html#protocol"]],
@@ -89,7 +89,7 @@
         ["Dashboard", "Talk to Cipher, focus on one division, and watch the objectives, the wire and the decisions move together."],
         ["Your judgement", "Decisions as a deck: approve and the card flies off, defer and it tucks under, and the day’s choices are logged."],
         ["Instruments", "C gauges for objectives, a capsule signal, a horizon of deadlines and a watch list that marks what is verified and what is assumed."]] },
-    howely: { name: "Howely", field: "Web design · Logistics, Singapore", status: "Concept · 2026",
+    howely: { name: "Howely", field: "Web design · Logistics, Singapore", status: "2026",
       title: "A logistics website where one parcel carries you from port to porch.",
       caps: ["Brand refresh", "Web design", "3D motion", "Prototype"],
       pages: [["Home", "index.html"], ["About", "index.html#about"], ["Services", "index.html#services"], ["Resources", "index.html#resources"], ["Contact", "index.html#contact"], ["A guide", "index.html#customs-clearance"]],
@@ -105,7 +105,7 @@
         ["Tick-box setup", "Pick from ten services, watch the chain build in a sticky bar, and find it waiting on the booking form."],
         ["Services catalogue", "A master-detail index with a route strip per service, a conveyor of seven bays and a clickable warehouse floor plan."],
         ["Guides and booking", "Seven guides on a manifest list with route-line contents, and a booking docket beside a map of the warehouse."]] },
-    dfa: { name: "DFA Philippines", field: "Web design · Government, Philippines", status: "Concept · 2026",
+    dfa: { name: "DFA Philippines", field: "Web design · Government, Philippines", status: "2026",
       title: "A foreign affairs website that answers the citizen’s errand first, and doubles as a template for every department.",
       caps: ["Information architecture", "Web design", "Design system", "Prototype"],
       pages: [["Home", "index.html"], ["Consular services", "services.html"], ["Passport", "passport.html"], ["Newsroom", "news.html"], ["Embassies & consulates", "posts.html"], ["Consular offices", "offices.html"], ["Assistance to Nationals", "atn.html"], ["Transparency", "transparency.html"], ["An advisory", "article.html?id=10"]],
@@ -121,7 +121,7 @@
         ["Advisories and stories", "A crossfading carousel of featured stories with photos, plus advisories you can filter and search, each with its own article page."],
         ["Directory of posts", "Every Philippine embassy and consulate by region with search, and the consular offices across the Philippines."],
         ["A template for departments", "One config block for the name, seal, menus, hotlines and footer, so the next department starts from a working site."]] },
-    sentron: { name: "Sentron Ops", field: "Product design · Building services, Singapore", status: "Concept · 2026",
+    sentron: { name: "Sentron Ops", field: "Product design · Building services, Singapore", status: "2026",
       title: "An operations console where every alarm runs one loop, from the first reading to a signed report.",
       caps: ["Product strategy", "Dashboard design", "Data visualisation", "Prototype"],
       pages: [["Overview", "index.html?theme=light#overview"], ["Plant", "index.html?theme=light#plant"], ["Faults", "index.html?theme=light#faults"], ["Dispatch", "index.html?theme=light#dispatch"], ["Buildings", "index.html?theme=light#buildings"], ["Reports", "index.html?theme=light#reports"]],
@@ -137,7 +137,7 @@
         ["Plant", "Chiller-plant readings and every air handler per building, with a 24-hour efficiency trend."],
         ["Dispatch", "Drag a call onto a crew, or take one of three suggested slots; skills, clashes and travel between regions are checked."],
         ["Reports", "Every report traced back to the reading or call that started it, and filed straight from the crew’s checklist."]] },
-    capture: { name: "Capture", field: "Web design · Photography studio", status: "Concept · 2026",
+    capture: { name: "Capture", field: "Web design · Photography studio", status: "2026",
       title: "A photography studio website that behaves like a camera: a shutter between pages, shoots that run sideways, clients shown as prints.",
       caps: ["Brand", "Web design", "Motion design", "Prototype"],
       pages: [["Home", "index.html"], ["Work", "index.html#work"], ["Services", "index.html#services"], ["Field notes", "index.html#journal"], ["Book a date", "index.html#book"], ["A shoot", "index.html#p-quiet-hours"]],
@@ -153,7 +153,7 @@
         ["Shoots that run sideways", "A frame opens full screen, scrolls sideways through its photos and notes, then grows into the next shoot."],
         ["Clients as prints", "Each client develops as a print in a darkroom tray, and the ones with a shoot open it."],
         ["Words that focus", "The studio statement comes into focus word by word, with its subjects printed on a navy bar."]] },
-    dost: { name: "DOST Philippines", field: "Web design · Government, Philippines", status: "Concept · 2026",
+    dost: { name: "DOST Philippines", field: "Web design · Government, Philippines", status: "2026",
       title: "A science department website that answers what DOST can do for you, built on the DFA template.",
       caps: ["Information architecture", "Web design", "Content design", "Prototype"],
       pages: [["Home", "index.html"], ["Programs & services", "programs.html"], ["Agencies & councils", "agencies.html"], ["Announcements", "announcements.html"], ["Regional offices", "offices.html"], ["About", "about.html"], ["News", "news.html"], ["Contact", "contact.html"], ["Transparency", "transparency.html"], ["A story", "article.html?id=8"]],
@@ -169,7 +169,7 @@
         ["One search for everything", "Programs, agencies, regional offices, calls and stories in one search box with suggestions as you type."],
         ["Agencies, explained", "All 19 councils, institutes and advisory bodies in four groups, each with what it does and its own website."],
         ["Template, proven again", "The third department on the DFA shell: same structure, its own colours, content and seal."]] },
-    deped: { name: "DepEd Philippines", field: "Web design · Government, Philippines", status: "Concept · 2026",
+    deped: { name: "DepEd Philippines", field: "Web design · Government, Philippines", status: "2026",
       title: "An education website that puts learners, parents and teachers ahead of the press releases, built on the DFA template.",
       caps: ["Information architecture", "Web design", "Design system", "Prototype"],
       pages: [["Home", "index.html"], ["K to 12", "k12.html"], ["Alternative Learning System", "als.html"], ["Teachers", "teachers.html"], ["Issuances", "issuances.html"], ["Regional offices", "offices.html"], ["Programs", "programs.html"], ["Newsroom", "news.html"], ["About", "about.html"], ["A story", "article.html?id=1"]],
@@ -185,7 +185,7 @@
         ["Issuances finder", "DepEd Orders, Memoranda and Official Statements with tabs and search by number or keyword."],
         ["Regional offices", "All 16 regions by island group, with the provinces they cover and whether they are open right now."],
         ["Template, proven", "The second department built from the DFA shell, so a third starts from a working site."]] },
-    nowhere: { name: "Nowhere", field: "Product design · Singapore property", status: "Concept · 2026",
+    nowhere: { name: "Nowhere", field: "Product design · Singapore property", status: "2026",
       title: "Homes in Singapore, ranked by your week: door-to-door minutes and the cash you pay after CPF.",
       caps: ["Brand", "Product design", "Map UX", "Prototype"],
       pages: [["Landing", "index.html"], ["Find a home", "find.html"], ["Home details", "home.html?id=1"], ["Shortlist", "shortlist.html"], ["Viewings", "viewings.html"], ["Make an offer", "offer.html?id=1"], ["Agent workspace", "agent.html"], ["List a home", "list.html"]],
@@ -217,7 +217,7 @@
         ["Slot booking", "Facilities, today’s open slots and a clear checkout."],
         ["Community games", "Join open games like a basketball run tonight or a futsal league."],
         ["Profile", "Stats, achievements, activity, payment methods and notifications."]] },
-    jollibee: { name: "Jollibee", field: "Web design · Quick-service restaurant, Philippines", status: "Concept · 2026",
+    jollibee: { name: "Jollibee", field: "Web design · Quick-service restaurant, Philippines", status: "2026",
       title: "From “gutom na ako” to food on the table: a menu with prices, an order for the whole barkada, and a store around the corner.",
       caps: ["Art direction", "Web design", "13 pages, desktop and phone", "Prototype"],
       pages: [["Home", "index.html"], ["Full menu", "menu.html"], ["Big Orders", "bigorder.html"], ["Find a store", "stores.html"], ["Kids party", "party.html"], ["About", "about.html"], ["Careers", "careers.html"]],
@@ -300,7 +300,7 @@
         <button class="s-tab" type="button" tabindex="-1" aria-hidden="true" data-unmin><span>The study · ${d.name}</span></button>
         <div class="s-rail" aria-hidden="true"><i></i></div>
         <div class="s-scroll" id="sc-${id}" tabindex="0" aria-label="About ${d.name}">
-          <div class="s-head"><span class="s-idx">${pad(j + 1)} / ${pad(ids.length)}<i class="dot" aria-hidden="true"></i>${d.status}</span></div>
+          <div class="s-head"><span class="s-idx">${pad(j + 1)} / ${pad(ids.length)}<i class="dot" aria-hidden="true"></i>${d.status}</span><a class="work-live" href="#" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span>Open live prototype</span><i aria-hidden="true">↗</i></a></div>
           <h3 class="s-name" id="h-${id}" tabindex="-1">${d.name}</h3>
           <p class="s-field">${d.field}</p>
           <p class="s-title">${d.title}</p>
@@ -331,7 +331,7 @@
         </div>
       </footer>`;
   };
-  const live = (url, name) => { const a = $(".work-live", work); a.href = url; a.setAttribute("aria-label", `Open the ${name} live prototype in a new tab`); };
+  const live = (url, name) => { const a = $(".work-live", work); if (!a) return; a.href = url; a.setAttribute("aria-label", `Open the ${name} live prototype in a new tab`); };
   let proj = null, reveal = 0;   /* reveal: the timer that unfolds a project's study */
   const render = (k, id, dry) => {
     const ids = BY[k], s = SV[k];
@@ -346,15 +346,8 @@
     if (dry) return markup;
     proj = id || null;
     inner.innerHTML = markup;
-    /* "Open live prototype" and Back (to the service's page) show on project pages only; Start a brief on service pages */
-    $(".work-live", work).hidden = !id;
     if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
-    $(".work-brief", work).hidden = !!id;
-    const wb = $(".work-back", work);
-    wb.hidden = !id;
-    wb.setAttribute("aria-label", `All ${s.name} projects`);
-    wb.title = `All ${s.name} projects`;
-    work.classList.toggle("w-proj", !!id);   /* a project page: on a phone the services menu shows its icon only (styles.css) */
+    work.classList.toggle("w-proj", !!id);
     menuMark(k); if (isOpen()) tell();
     work.setAttribute("aria-label", s.name + " work");
     /* the service's own colours from the home page: its three lights behind the sheet, its word's mesh in the title */
@@ -366,11 +359,36 @@
     $$(".s-info", inner).forEach(infoScroll);
     clearTimeout(reveal);
     if (id && (mini || split.matches)) minimise(true, true);   /* a project opens on its screens only; the study unfolds 3 s later (toProject) */
-    watch();
+    watch(); stream($(".work-live", inner));
     MLCards.watch(inner, scroll);   /* the project displays: cards.js */
   };
   /* what is on the page rises in one by one, from the top down, as everywhere else (preload.js): held here, played as the panel
      lifts, or straight away after a switch of service */
+  /* Open live prototype: grains of green light ride two crossing waves from the label to the arrow, few and faint under the
+     letters, thicker and brighter where they reach the arrow. One still frame with reduced motion; stops with its page */
+  const stream = a => {
+    if (!a) return;
+    const c = $("canvas", a), x = c.getContext("2d"), N = 90;
+    const P = Array.from({ length: N }, (_, n) => ({ u: Math.random(), v: .05 + Math.random() * .07, w: n % 2 ? 1 : -1, o: (Math.random() - .5) * 2, r: .5 + Math.random() * .7 }));
+    let W = 0, H = 0, t = 0, last = 0, run = 1, hot = false;
+    a.addEventListener("pointerenter", () => { hot = true; }); a.addEventListener("pointerleave", () => { hot = false; });
+    const draw = now => {
+      if (!a.isConnected) return;
+      const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+      if (c.clientWidth !== W || c.clientHeight !== H) { W = c.clientWidth; H = c.clientHeight; const d = Math.min(2, devicePixelRatio || 1); c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+      run += ((hot ? 3.4 : 1) - run) * Math.min(1, dt * 5); t += dt * run;
+      x.clearRect(0, 0, W, H); x.fillStyle = "#c5ff5f";
+      P.forEach(p => {
+        p.u += p.v * dt * run; if (p.u > 1) p.u -= 1;
+        const e = Math.pow(p.u, .62), close = 1 - e * .8;      /* they gather, and close in on the arrow's line */
+        const y = H / 2 + p.w * Math.sin(e * 7 - t * 1.3) * H * .34 * close + p.o * H * .16 * close;
+        x.globalAlpha = Math.min(1, p.u * 8) * (.12 + .75 * e * e * e) * (hot ? 1 : .8);
+        x.beginPath(); x.arc(e * W, y, p.r, 0, 6.3); x.fill();
+      });
+      if (!still) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  };
   const watch = () => { if (window.MLReveal) MLReveal.hold(scroll, $$(".w-intro>*,.w-card,.w-next,.w-foot-row>*,.s-head>*,.s-sec,.s-lead,.s-scroll>*", inner)); };
 
   /* ---------- backdrop: two layers so a category switch crossfades ---------- */
@@ -493,9 +511,7 @@
     const k = kOf(a.getAttribute("href"));
     if (k < 0) return;
     e.preventDefault();
-    if (loading()) return;
-    if (window.MLHero) MLHero.jump(k);
-    fromPage(k, null, null);
+    pick(k, null);
   });
 
   /* the word itself: only the letters of the current service count as the target */
@@ -509,21 +525,27 @@
   count(0);
   document.addEventListener("ml:service", e => count(e.detail));
 
-  $(".work-back", work).addEventListener("click", () => { if (proj) toGrid(); });
-  /* the services menu: shows the open service and lists the six with their colours and counts; picking one switches to it,
-     picking the open one from a project goes back to its page */
-  const menu = $(".work-menu", work), mBtn = $(".work-menu-btn", work), drop = $(".work-drop", work);
+  /* the services menu, in the bar on every page: says Services, or shows the open service, and lists the six with their colours and counts; picking one switches to it,
+     picking the open one from a project goes back to its page; from any other page it opens the service through the page change */
+  const menu = $(".bar .work-menu"), mBtn = $(".work-menu-btn", menu), drop = $(".work-drop", menu);
   drop.innerHTML = `<small>Services</small>` + SV.map((s, k) => {
     const m = (window.MLMesh && MLMesh[k]) || [];
     return `<button type="button" role="menuitem" data-m="${k}" style="--n:${k};--sw:linear-gradient(135deg,${m[1] || "#222"},${m[3] || m[2] || "#555"})"><i aria-hidden="true"></i><span>${s.name}</span><em>${pad(BY[k].length)}</em></button>`;
   }).join("");
-  const menuMark = k => { $("b", mBtn).textContent = SV[k].name; $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); };
-  const menuSet = on => { menu.classList.toggle("open", on); mBtn.setAttribute("aria-expanded", on); if (on) setTimeout(() => $('[aria-current="true"]', drop)?.focus({ preventScroll: true }), 60); };
+  const menuMark = k => { $("b", mBtn).textContent = k < 0 ? "Services" : SV[k].name; mBtn.setAttribute("aria-label", k < 0 ? "Services" : `Services, now ${SV[k].name}`); $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); $$(".nav-sub a").forEach(a => { if (kOf(a.getAttribute("href")) === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); };
+  document.addEventListener("ml:work", e => menuMark(e.detail.on ? e.detail.k : -1));
+  const menuSet = on => { menu.classList.toggle("open", on); mBtn.setAttribute("aria-expanded", on); if (on) setTimeout(() => ($('[aria-current="true"]', drop) || $("[data-m]", drop)).focus({ preventScroll: true }), 60); };
   mBtn.addEventListener("click", () => menuSet(!menu.classList.contains("open")));
+  const pick = (k, opener) => {
+    if (!isOpen()) { if (loading()) return; if (window.MLHero) MLHero.jump(k); fromPage(k, null, opener); return; }
+    if (k !== cur) { switchTo(k); return; }
+    if (root.classList.contains("menu-open")) $(".bar .menu").click();
+    if (proj) toGrid();
+  };
   drop.addEventListener("click", e => {
     const b = e.target.closest("[data-m]"); if (!b) return;
     const k = +b.dataset.m; menuSet(false);
-    if (k === cur) { if (proj) toGrid(); } else switchTo(k);
+    pick(k, mBtn);
   });
   document.addEventListener("pointerdown", e => { if (menu.classList.contains("open") && !menu.contains(e.target)) menuSet(false); });
   menu.addEventListener("keydown", e => {

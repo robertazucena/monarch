@@ -296,7 +296,7 @@
     const el = e.target.closest("a,button,[role=tab],summary,label");
     if (!el || el === btn || el.matches(".menu")) return;
     /* what opens another page has no knock of its own: the swell of the page change is its sound */
-    if (el.matches('a[href^="#"]:not([aria-current]),[data-open],[data-go]') || (el.matches(".work-back") && document.querySelector(".w-study"))) return;
+    if (el.matches('a[href^="#"]:not([aria-current]),[data-open],[data-go]')) return;
     if (el.classList.contains("btn") || el.type === "submit") S.primary(); else S.click();
   }, true);
 

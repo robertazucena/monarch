@@ -121,7 +121,7 @@
       : el.matches("li,.st-stats>div,.cp-list,.st-home,.st-tags,.st-cta-row,.st-foot,.tm") ? [...el.children] : [el]);
 
   const PARTS = ".menu,.bar-t,.sysb,.bar .btn,.side,.word,.desc,.hero .see," +
-    ".work-menu,.work-back,.work-live,.b-bench,.s-four button,.s-tab,.s-min";
+    ".bar .work-menu,.b-bench,.s-four button,.s-tab,.s-min";
   const arrive = () => {
     if (still) return;
     const workOpen = root.classList.contains("work-open"), box = workOpen ? document.querySelector(".work-scroll") : [...document.querySelectorAll("main.studio[data-v]")].find(b => b.clientHeight), seen = [];
