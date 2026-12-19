@@ -315,6 +315,7 @@
   addEventListener("load", () => requestAnimationFrame(toTop));
   document.addEventListener("ml:view", () => window.scrollTo(0, 0));
   setView(viewOf(location.hash));
+  document.addEventListener("ml:work", e => { if (!e.detail.on) document.title = TITLES[view]; });   /* the work view has closed: back to the view's own name */
   window.MLView = v => { if (TITLES[v] && v !== view) setView(v); };   /* for work.js: opening the work view from another view */
 
   /* the menu: the links on a sheet inside the frame, coming in one by one like everything else. It stays up

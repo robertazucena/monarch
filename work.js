@@ -189,7 +189,7 @@
       title: "Homes in Singapore, ranked by your week: door-to-door minutes and the cash you pay after CPF.",
       caps: ["Brand", "Product design", "Map UX", "Prototype"],
       pages: [["Landing", "index.html"], ["Find a home", "find.html"], ["Home details", "home.html?id=1"], ["Shortlist", "shortlist.html"], ["Viewings", "viewings.html"], ["Make an offer", "offer.html?id=1"], ["Agent workspace", "agent.html"], ["List a home", "list.html"]],
-      overview: "Nowhere is a concept property platform for Singapore that ranks homes by the week you actually live. Buyers pin the places that fill their week, like work, their parents and their children’s school, add what they earn and what sits in CPF, and every home is ordered by door-to-door minutes and the cash they would pay each month after CPF and grants. On the other side, agents and owners get a workspace to list homes, handle viewing requests and see how well a buyer fits without ever seeing their income.",
+      overview: "Nowhere is a property platform for Singapore that ranks homes by the week you actually live. Buyers pin the places that fill their week, like work, their parents and their children’s school, add what they earn and what sits in CPF, and every home is ordered by door-to-door minutes and the cash they would pay each month after CPF and grants. On the other side, agents and owners get a workspace to list homes, handle viewing requests and see how well a buyer fits without ever seeing their income.",
       story: ["Property portals filter by price and bedrooms, so the real cost of a home, the hours spent getting to work, school and family, never shows up.",
         "People don’t buy a flat. They buy <em>the week that comes with it</em>.",
         "Tell it where your week happens, and every home is ranked for you."],
@@ -345,6 +345,7 @@
       ${footHTML(k)}`;
     if (dry) return markup;
     proj = id || null;
+    document.title = `${id ? S[id].name : s.name} — Monarch`;   /* the tab names the open service or project; preload.js puts the view's own name back */
     inner.innerHTML = markup;
     if (id) live(`prototype/${id}/${S[id].pages[0][1]}`, S[id].name);
     work.classList.toggle("w-proj", !!id);

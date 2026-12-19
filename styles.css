@@ -690,3 +690,6 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
 .work-top{height:var(--bar)}
 @media (min-width:901px){.work-in{--pad:calc(var(--edge) + 1px)}}
 @media (max-width:900px){.work-top{height:var(--bar)}}
+
+/* phones: the logo keeps its size but takes a 44px finger: the extra reach is unseen, and stops before the menu button */
+@media (max-width:820px){.bar .mark::after{content:"";position:absolute;inset:-11px -7px -11px -12px}}
