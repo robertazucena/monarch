@@ -660,22 +660,18 @@ html.v-contact .bar a.btn.bar-wa{display:inline-flex}
   .bar .work-menu{display:none}
   .bar .menu{margin:0 auto 0 10px}
   .bar .btn{padding:0 30px 0 18px}
-  /* six tiles, each a light mesh of its service's three lights (--a --b --c, work.js) with its name and its count; the open one is ink */
-  .nav-sub{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0 18px;border-bottom:1px solid var(--rule)}
+  /* plain words, each after a short line in its service's own gradient (--sw, work.js); the open service's line is longer and the word is ink */
+  .nav-sub{flex:none;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding:8px 0 12px;border-bottom:1px solid var(--rule)}
   .nav>a:has(+ .nav-sub){border-bottom:0;padding-bottom:0}
-  .nav-sub a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:54px;padding:0 14px;border-radius:8px;color:var(--fg);text-decoration:none;font:600 16px/1 var(--display);letter-spacing:-.02em;-webkit-tap-highlight-color:transparent;
-    background:radial-gradient(90% 150% at 100% 0%,var(--a,#ddd),transparent 72%),radial-gradient(80% 150% at 62% 120%,var(--b,#e6e6e6),transparent 74%),radial-gradient(70% 130% at 0% 0%,var(--c,#eee),transparent 80%),#fff;
-    box-shadow:inset 0 0 0 1px rgba(17,17,17,.07),inset 0 1px 0 rgba(255,255,255,.8);transition:scale .2s var(--ease)}
-  .nav-sub a:active{scale:.97}
-  .nav-sub a:focus-visible{outline-offset:2px;border-radius:8px}
-  .nav-sub em{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.06em;color:rgba(17,17,17,.68)}
-  .nav-sub a[aria-current="page"]{color:#fff;background:linear-gradient(180deg,#363636,#0b0b0b);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-  .nav-sub a[aria-current="page"] em{color:var(--lime)}
-  .menu-open .nav-sub a{animation:wd-in .5s var(--ease) both;animation-delay:calc(var(--n,0) * 45ms + 220ms)}
+  .nav-sub a{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;font:500 16px/1 var(--sans);color:#5c5c5c;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .nav-sub a::before{content:"";flex:none;width:20px;height:4px;border-radius:2px;background:var(--sw,currentColor);transform-origin:0 50%}
+  .nav-sub a:active,.nav-sub a[aria-current="page"]{color:var(--fg)}
+  .nav-sub a[aria-current="page"]::before{width:30px}
+  .menu-open .nav-sub a::before{animation:sub-line .5s var(--ease) .45s backwards}
 }
-@media (max-width:560px) and (prefers-reduced-motion:reduce){.menu-open .nav-sub a{animation:none}.nav-sub a{transition:none}}
+@media (max-width:560px) and (prefers-reduced-motion:reduce){.menu-open .nav-sub a::before{animation:none}}
+@keyframes sub-line{from{transform:scaleX(0)}}
 @media (max-width:350px){   /* the button drops its arrow */
-  .nav-sub a{padding:0 11px;font-size:15px}
   .bar .btn{margin-left:6px;padding:0 12px}.bar .btn i{display:none}
   .bar .bar-t,.bar .sysb{width:36px;min-width:36px}
 }
