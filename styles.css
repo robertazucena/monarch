@@ -437,7 +437,7 @@ html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition
   .s-info{display:flex;flex-direction:column;flex:0 0 max(340px,36%);overflow:hidden;transition:flex-basis .7s cubic-bezier(.7,0,.2,1)}
   .s-live{flex:1}
   /* hide / show the study */
-  .s-min{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;color:var(--fg);cursor:pointer;transition:background-color .25s,transform .7s cubic-bezier(.7,0,.2,1)}
+  .s-min{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--fg);cursor:pointer;transition:background-color .25s,transform .7s cubic-bezier(.7,0,.2,1)}
   .s-min svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s cubic-bezier(.7,0,.2,1)}
   .s-min:hover{background:#f1f1ef}
   .s-min:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
