@@ -123,7 +123,8 @@
   /* #ledger, #divisions and #protocol are sections of the control room: they open it scrolled to the section */
   const SECTS = ["ledger", "divisions", "protocol"];
   const sectOf = () => { const h = location.hash.slice(1); return SECTS.includes(h) ? h : ""; };
-  const toSect = (k, smooth) => { const t = document.getElementById(k); if (t) t.scrollIntoView({ behavior: smooth && !still ? "smooth" : "auto" }); };
+  /* scrolls this page only: scrollIntoView would also move the portfolio page this prototype is framed in */
+  const toSect = (k, smooth) => { const t = document.getElementById(k); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0), behavior: smooth && !still ? "smooth" : "auto" }); };
   const routeOf = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : "control"; };
   if (!ROUTES[location.hash.slice(1)] && !sectOf()) history.replaceState(null, "", "#control");
   show(routeOf());
@@ -287,7 +288,7 @@
     else if (a === "defer") { defer(); card("decide"); }
     else if (a === "next" || a === "back") card("decide");
     else if (a === "brief") card("brief");
-    else if (a === "ledger") $("#ledger").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    else if (a === "ledger") toSect("ledger", true);
     else if (a === "clear") { clearEng(); card("decide"); }
   });
   /* "Brief me": the hero answers in its card, the dashboard in the conversation */
@@ -449,7 +450,7 @@
   });
 
   /* section tabs scroll; the brand and "Control room" return to the top */
-  $$("[data-go]").forEach(b => b.addEventListener("click", () => $("#" + b.dataset.go).scrollIntoView({ behavior: still ? "auto" : "smooth" })));
+  $$("[data-go]").forEach(b => b.addEventListener("click", () => toSect(b.dataset.go, true)));
 
   /* ================= the dashboard (#dashboard) ================= */
   /* the conversation: Sir's objectives and Cipher's answers, newest at the bottom */
