@@ -35,7 +35,7 @@
     key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
     now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
   var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="/styles.css?v=58">
+<link rel="stylesheet" href="/styles.css?v=63">
 <link rel="stylesheet" href="/studio.css?v=33">
 <link rel="stylesheet" href="/living.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
@@ -87,6 +87,8 @@
   <a class="bar-t" href="/design-system/" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
   <button class="bar-t sound" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8z"/><path class="s-on" d="M12.4 7.6a3.4 3.4 0 0 1 0 4.8M14.7 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="s-off" d="M12.8 7.9l4.2 4.2M17 7.9l-4.2 4.2"/></svg><span class="bar-l">Sound <span aria-hidden="true"><b>On</b><i>/</i><b>Off</b></span></span></button>
   <a class="btn dark" href="/contact/">Start a brief <i aria-hidden="true">↗</i></a>
+  <!-- Design System page, past its intro: the six parts take the place of Design System and Sound (preload.js, system-chapters.js) -->
+  <div class="bar-6" role="group" aria-label="The six parts"><button type="button" data-part="colour">Colour</button><button type="button" data-part="type">Type</button><button type="button" data-part="space">Space</button><button type="button" data-part="surface">Surface</button><button type="button" data-part="motion">Motion</button><button type="button" data-part="sound">Sound</button></div>
   <a class="btn bar-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Ask on WhatsApp, +65 8927 5568 (opens WhatsApp)"><span class="wa-l">Ask on&nbsp;</span>WhatsApp <i aria-hidden="true">↗</i></a>
 </header>
 
@@ -416,7 +418,7 @@
 
 <!-- ============ #contact ============ -->
 <!-- Systems: the Monarch design system, its intro clip first (system.html, framed here; loaded only while this view is open) -->
-<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="/system.html?embed&amp;v=27"></iframe></main>
+<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="/system.html?embed&amp;v=32"></iframe></main>
 
 <p class="side side-l" data-v="contact" aria-hidden="true">Contact — Manila / Singapore</p>
 <div class="side side-r" data-v="contact" aria-hidden="true">
@@ -592,7 +594,7 @@ window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!
   t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
   document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
 ["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
-<script src="/preload.js?v=32" defer></script>
+<script src="/preload.js?v=34" defer></script>
 <script src="/hero.js?v=12" defer></script>
 <script src="/living.js?v=11" defer></script>
 <script src="/cards.js?v=9" defer></script>

@@ -262,9 +262,14 @@
       const on = here(), end = state === "ended";
       b.classList.toggle("is-x", on); b.classList.toggle("is-end", on && end);
       t.textContent = end ? "Replay" : "Skip intro";
+      b.title = !on ? "" : end ? "Replay the intro" : "Skip the intro";
       b.setAttribute("aria-label", !on ? "Design system" : end ? "Replay the design system intro" : "Skip the design system intro");
     };
-    document.addEventListener("ml:view", () => { if (!here()) { state = "intro"; played = false; } paint(); play(); });
+    /* past the intro the six parts take the place of Design System and Sound; back at the intro those return. Phones keep the page's own floating menu */
+    const six = [...document.querySelectorAll(".bar-6 button")];
+    const parts = (up, k, past) => { root.classList.toggle("parts-on", !!up); root.classList.toggle("parts-past", !!past); six.forEach((s, i) => i === k ? s.setAttribute("aria-current", "true") : s.removeAttribute("aria-current")); };
+    six.forEach(s => s.addEventListener("click", () => f.contentWindow.postMessage({ ml: "go", part: s.dataset.part }, "*")));
+    document.addEventListener("ml:view", () => { if (!here()) { state = "intro"; played = false; parts(false); } paint(); play(); });
     /* the Systems page is heavy (it renders its music and fetches fifteen screens), so it loads only when wanted: a pointer, a
        finger or the focus on the icon gives it a head start, and the page change waits for the rest (MLSysReady). It stays
        loaded after that; leaving only stops the clip */
@@ -273,6 +278,7 @@
     addEventListener("message", e => {
       if (e.source !== f.contentWindow || !e.data) return;
       if (e.data.ml === "sys-state") { state = e.data.s; paint(); }
+      if (e.data.ml === "parts") parts(e.data.on && here(), e.data.k, e.data.past && here());
       if (e.data.ml === "ready") { ready = true; waiters.splice(0).forEach(r => r()); play(); }
     });
     b.addEventListener("click", e => {
