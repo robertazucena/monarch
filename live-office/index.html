@@ -202,9 +202,10 @@ const spot = (room, kind, x, y, yaw, lane) => SPOTS.push({ room, kind, x, y, yaw
 [150, 210, 270].forEach(x => { spot('meetB', 'meetB', x, 1155, F, 1105); spot('meetB', 'meetB', x, 1265, B, 1318); });
 [760, 850].forEach(y => { spot('coffee', 'coffee', 1135, y, R, 712); spot('coffee', 'coffee', 1205, y, L, 712); });
 [560, 615, 670].forEach(x => spot('snack', 'vend', x, 1122, B, 1122));
-[540, 740].forEach(x => { spot('snack', 'snack', x - 30, 1250, R, 1190); spot('snack', 'snack', x + 30, 1250, L, 1190); });
-[1050, 1100, 1150].forEach(x => spot('lounge', 'sofa', x, 1296, B, 1342));
-spot('lounge', 'pong', 935, 1170, R, 1110); spot('lounge', 'pong', 1105, 1170, L, 1110);
+[[560, 1195, 1150], [720, 1195, 1150], [560, 1305, 1250], [720, 1305, 1250]].forEach(([x, z, l]) => { spot('snack', 'snack', x - 30, z, R, l); spot('snack', 'snack', x + 30, z, L, l); });
+[1180, 1240, 1300].forEach(z => spot('snack', 'snack', 450, z, L, 1150));
+[1130, 1175, 1220].forEach(x => spot('lounge', 'sofa', x, 1300, B, 1344));
+spot('lounge', 'pong', 915, 1150, R, 1092); spot('lounge', 'pong', 1085, 1150, L, 1092);
 spot('lounge', 'arcade', 1240, 1124, B, 1124);
 
 const LINES = {
@@ -428,21 +429,23 @@ const VEND = ['#D9534F', '#3D7BD9', '#3BAF7A'];
 box(735, 1080, 44, 34, 0, 1.45, '#C3C9D4'); box(752, 1097.5, 3, 1, 0.7, 0.4, '#8A93A6');
 box(810, 1078, 90, 30, 0, 0.45, '#9B6B4B'); studs(830, 1084, 30, 16, 0.45, '#AD7C5A', 14, 4); box(800, 1076, 34, 22, 0.45, 0.2, '#E8EAEE'); box(796, 1087.5, 20, 1, 0.48, 0.13, '#1C1C22');
 ball(832, 1078, 20, 20, 0.45, 0.08, '#8A5A3B'); ball(828, 1076, 8, 8, 0.5, 0.08, '#EE8F7A'); ball(836, 1080, 8, 8, 0.5, 0.08, '#F5B94F');
-[540, 740].forEach(x => { cyl(x, 1250, 20, 0.38, 0.04, '#C08A57'); cyl(x, 1250, 3, 0, 0.38, '#4A3F36'); });
+[[560, 1195], [720, 1195], [560, 1305], [720, 1305]].forEach(([x, z]) => { cyl(x, z, 20, 0.38, 0.04, '#C08A57'); cyl(x, z, 3, 0, 0.38, '#4A3F36'); });
+box(420, 1240, 22, 200, 0, 0.5, '#7D5D45'); box(424, 1240, 32, 206, 0.5, 0.05, '#C08A57'); studs(424, 1240, 32, 206, 0.55, '#CB9866', 14, 4.2, 0.02);
+[1180, 1260, 1340].forEach(z => { cyl(820, z, 15, 0.64, 0.04, '#C08A57'); cyl(820, z, 2.5, 0, 0.64, '#4A3F36'); cyl(820, z, 10, 0, 0.02, '#4A3F36'); cyl(816, z - 4, 3, 0.68, 0.1, '#E8EAEE'); });
 SPOTS.filter(s => s.kind === 'snack').forEach(s => cyl(s.x, s.y, 10, 0, 0.24, '#EE8F7A'));
-plant(840, 1340, 1.1); plant(420, 1340);
+plant(420, 1345);
 /* game lounge */
-box(1020, 1170, 140, 76, 0.38, 0.04, '#2E7D5B'); box(1020, 1170, 140, 1.5, 0.42, 0.002, '#E8EAEE');
-box(1020, 1170, 2, 82, 0.42, 0.08, '#E8EAEE');
-[[960, 1140], [1080, 1140], [960, 1200], [1080, 1200]].forEach(([x, z]) => box(x, z, 4, 4, 0, 0.38, '#1A1E27'));
-box(1100, 1300, 220, 110, 0, 0.012, '#3A2C4A');
-box(1100, 1298, 170, 30, 0, 0.24, '#4C6C83'); box(1100, 1317, 170, 10, 0.12, 0.4, '#3E5A6E');
-box(1012, 1302, 10, 36, 0, 0.34, '#3E5A6E'); box(1188, 1302, 10, 36, 0, 0.34, '#3E5A6E');
-box(1100, 1226, 140, 14, 0, 0.3, '#1A1E27');
+box(1000, 1150, 140, 76, 0.38, 0.04, '#2E7D5B'); box(1000, 1150, 140, 1.5, 0.42, 0.002, '#E8EAEE');
+box(1000, 1150, 2, 82, 0.42, 0.08, '#E8EAEE');
+[[940, 1120], [1060, 1120], [940, 1180], [1060, 1180]].forEach(([x, z]) => box(x, z, 4, 4, 0, 0.38, '#1A1E27'));
+box(1172, 1272, 196, 140, 0, 0.012, '#3A2C4A');
+box(1175, 1302, 150, 30, 0, 0.24, '#4C6C83'); box(1175, 1321, 150, 10, 0.12, 0.4, '#3E5A6E');
+box(1095, 1306, 10, 36, 0, 0.34, '#3E5A6E'); box(1255, 1306, 10, 36, 0, 0.34, '#3E5A6E');
+box(1175, 1222, 140, 14, 0, 0.3, '#1A1E27');
 box(1240, 1080, 40, 34, 0, 1.3, '#3B2C5A'); box(1240, 1100, 40, 10, 0.62, 0.08, '#2A2040');
 const arcScr = glow(1240, 1097.5, 28, 0.6, 0.78, 0.32, '#F39BC6');
 box(1240, 1097.4, 40, 1, 1.18, 0.1, '#F5B94F');
-ball(940, 1310, 40, 36, 0, 0.26, '#C9A3F7'); ball(985, 1330, 34, 32, 0, 0.22, '#F5B94F'); plant(1262, 1340);
+ball(935, 1290, 40, 36, 0, 0.26, '#C9A3F7'); ball(995, 1318, 34, 32, 0, 0.22, '#F5B94F'); box(1035, 1262, 26, 26, 0, 0.22, '#2A2040'); plant(905, 1340); plant(1262, 1345);
 
 /* bake static geometry */
 let glowMesh = null;
@@ -748,10 +751,10 @@ if (ok) {
     sticky(g, W - 140, 96, '#FFB3C7', 'Launch|Tue 9am', .07); sticky(g, W - 150, 196, '#A8D8FF', 'Ask|Ops team', -.04); }), '#C3C9D4');
   legs(64, 1318, Math.PI / 4, 96, '#8A93A6');
   /* game lounge: TV in front of the sofa, facing the room */
-  panel(1100, 1222, 124, 0.36, 1.3, 0, 576, 324, game);
+  panel(1175, 1218, 124, 0.36, 1.3, 0, 576, 324, game);
   /* office whiteboards on the team-room walls */
-  panel(1203, 548, 120, 0.34, 0.9, 0, 512, 300, board('Deploys', g => { node(g, 28, 100, 110, 'main', '#1d3a8a'); arrow(g, 142, 125, 186, 125, '#1d3a8a'); node(g, 190, 100, 120, 'staging', '#D9534F'); arrow(g, 314, 125, 352, 125, '#1d3a8a'); node(g, 356, 100, 120, 'live', '#2E9E6A'); sticky(g, 40, 176, '#FFE66D', 'No Friday|deploys', -.05); }), '#C3C9D4');
-  panel(230, 948, 120, 0.34, 0.9, 0, 512, 300, board('This week', g => { sticky(g, 30, 92, '#FFE66D', 'Q1 report', -.04); sticky(g, 150, 98, '#9FE6C3', 'Invoices', .05); sticky(g, 270, 90, '#A8D8FF', 'Deck for|Monday', -.03); sticky(g, 390, 100, '#FFB3C7', 'Docs|review', .06); }), '#C3C9D4');
+  panel(1203, 544, 120, 0.34, 0.9, Math.PI, 512, 300, board('Deploys', g => { node(g, 28, 100, 110, 'main', '#1d3a8a'); arrow(g, 142, 125, 186, 125, '#1d3a8a'); node(g, 190, 100, 120, 'staging', '#D9534F'); arrow(g, 314, 125, 352, 125, '#1d3a8a'); node(g, 356, 100, 120, 'live', '#2E9E6A'); sticky(g, 40, 176, '#FFE66D', 'No Friday|deploys', -.05); }), '#C3C9D4');
+  panel(230, 944, 120, 0.34, 0.9, Math.PI, 512, 300, board('This week', g => { sticky(g, 30, 92, '#FFE66D', 'Q1 report', -.04); sticky(g, 150, 98, '#9FE6C3', 'Invoices', .05); sticky(g, 270, 90, '#A8D8FF', 'Deck for|Monday', -.03); sticky(g, 390, 100, '#FFB3C7', 'Docs|review', .06); }), '#C3C9D4');
 }
 let panelT = 0;
 function drawPanels(s) { if (!ok || s - panelT < 0.12) return; panelT = s; PANELS.forEach(P => { if (P.draw.length < 4 && P.drawn) return; P.draw(P.g, P.cv.width, P.cv.height, s); P.drawn = true; P.tex.needsUpdate = true; }); }
@@ -966,7 +969,7 @@ function screens() {
   const pl = SPOTS.filter(q => q.kind === 'pong').map(q => q.who && byId[q.who]);
   const on = pl[0] && pl[1] && pl[0].mode === 'away' && pl[1].mode === 'away';
   pongBall.visible = !!on;
-  if (on) { const ph = ((T / 1000) / 1.8) % 1, f = ph < 0.5 ? ph * 2 : 2 - ph * 2; pongBall.position.set(wx(lerp(948, 1092, f)), 0.44 + Math.abs(Math.sin(f * Math.PI * 2)) * 0.25, wz(1170 + 14 * Math.sin(ph * 6.28))); }
+  if (on) { const ph = ((T / 1000) / 1.8) % 1, f = ph < 0.5 ? ph * 2 : 2 - ph * 2; pongBall.position.set(wx(lerp(928, 1072, f)), 0.44 + Math.abs(Math.sin(f * Math.PI * 2)) * 0.25, wz(1150 + 14 * Math.sin(ph * 6.28))); }
 }
 
 /* bubbles and tooltip */
