@@ -48,7 +48,9 @@ header h1{font-size:24px;line-height:1.15}
 .seg button:hover{color:var(--fg)}
 .seg button[aria-pressed=true]{color:#fff;background:var(--ink);box-shadow:var(--inks)}
 .seg button[aria-pressed=true]::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime)}
-.goto{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--fg)}
+.goto{-webkit-appearance:none;appearance:none;min-height:44px;min-width:170px;padding:0 44px 0 18px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--fg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center,var(--glass);transition:scale .3s var(--ease)}
+.goto:hover{scale:1.03}
+.goto option{color:#111;background:#fff}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .stage{position:relative;flex:1;min-height:0;border-radius:clamp(22px,2.4vw,36px);overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 55%,rgba(255,255,255,.44));-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),0 40px 90px -40px rgba(0,0,0,.28)}
 .stage canvas{display:block;width:100%;height:100%;cursor:grab}
@@ -187,11 +189,11 @@ const ROOMS = {
   dev: { x: 1056, y: 20, w: 294, h: 540, cols: 4, row: 1 },
   office: { x: 20, y: 660, w: 420, h: 300, cols: 7, row: 2 },
   helpers: { x: 460, y: 660, w: 212, h: 300, cols: 3, row: 2 },
-  meetA: { x: 692, y: 660, w: 340, h: 300, row: 2, name: 'Meeting room A', color: '#E8EAEE', floor: '#DDE3EE', glass: true },
-  coffee: { x: 1052, y: 660, w: 216, h: 300, row: 2, name: 'Coffee corner', color: '#D9A066', floor: '#EDE2D6' },
-  meetB: { x: 20, y: 1060, w: 360, h: 300, row: 3, name: 'Meeting room B', color: '#7FB8F5', floor: '#D8E2F0', glass: true },
-  snack: { x: 400, y: 1060, w: 460, h: 300, row: 3, name: 'Snack room', color: '#EE8F7A', floor: '#F1DDDA' },
-  lounge: { x: 880, y: 1060, w: 400, h: 300, row: 3, name: 'Game lounge', color: '#F39BC6', floor: '#E6DFF0' }
+  meetA: { x: 692, y: 660, w: 340, h: 300, row: 2, name: 'Meeting room A', color: '#E8EAEE', floor: '#8FA3BF', glass: true },
+  coffee: { x: 1052, y: 660, w: 216, h: 300, row: 2, name: 'Coffee corner', color: '#D9A066', floor: '#A9825C' },
+  meetB: { x: 20, y: 1060, w: 360, h: 300, row: 3, name: 'Meeting room B', color: '#7FB8F5', floor: '#869FC2', glass: true },
+  snack: { x: 400, y: 1060, w: 460, h: 300, row: 3, name: 'Snack room', color: '#EE8F7A', floor: '#C99083' },
+  lounge: { x: 880, y: 1060, w: 400, h: 300, row: 3, name: 'Game lounge', color: '#F39BC6', floor: '#9C88BA' }
 };
 const F = 0, B = Math.PI, R = Math.PI / 2, L = -Math.PI / 2;
 const SPOTS = [];
@@ -201,7 +203,7 @@ const spot = (room, kind, x, y, yaw, lane) => SPOTS.push({ room, kind, x, y, yaw
 [760, 850].forEach(y => { spot('coffee', 'coffee', 1135, y, R, 712); spot('coffee', 'coffee', 1205, y, L, 712); });
 [560, 615, 670].forEach(x => spot('snack', 'vend', x, 1122, B, 1122));
 [540, 740].forEach(x => { spot('snack', 'snack', x - 30, 1250, R, 1190); spot('snack', 'snack', x + 30, 1250, L, 1190); });
-[1050, 1100, 1150].forEach(x => spot('lounge', 'sofa', x, 1292, F, 1240));
+[1050, 1100, 1150].forEach(x => spot('lounge', 'sofa', x, 1296, B, 1342));
 spot('lounge', 'pong', 935, 1170, R, 1110); spot('lounge', 'pong', 1105, 1170, L, 1110);
 spot('lounge', 'arcade', 1240, 1124, B, 1124);
 
@@ -345,10 +347,10 @@ if (ok) {
 }
 
 /* floors, corridors, walls */
-box(685, 690, 1420, 1430, -0.08, 0.075, '#C9CDD3');
-for (let x = 0; x < 1420; x += 24) { studs(x - 25, -10, 24, 24, -0.005, '#D4D8DD', 24, 7, 0.025); studs(x - 25, 1390, 24, 24, -0.005, '#D4D8DD', 24, 7, 0.025); }
-for (let z = 14; z < 1380; z += 24) { studs(-10, z, 24, 24, -0.005, '#D4D8DD', 24, 7, 0.025); studs(1380, z, 24, 24, -0.005, '#D4D8DD', 24, 7, 0.025); }
-const CORR = '#DADDE1';
+box(685, 690, 1420, 1430, -0.08, 0.075, '#6E747C');
+for (let x = 0; x < 1420; x += 24) { studs(x - 25, -10, 24, 24, -0.005, '#7A8088', 24, 7, 0.025); studs(x - 25, 1390, 24, 24, -0.005, '#7A8088', 24, 7, 0.025); }
+for (let z = 14; z < 1380; z += 24) { studs(-10, z, 24, 24, -0.005, '#7A8088', 24, 7, 0.025); studs(1380, z, 24, 24, -0.005, '#7A8088', 24, 7, 0.025); }
+const CORR = '#80868E';
 box(685, C1, 1330, 60, 0, 0.008, CORR); studs(685, C1, 1330, 60, 0.008, lighter(CORR), 24, 6, 0.02);
 box(685, C2, 1330, 60, 0, 0.008, CORR); studs(685, C2, 1330, 60, 0.008, lighter(CORR), 24, 6, 0.02);
 box(HX, 810, 60, 460, 0, 0.008, CORR); studs(HX, 810, 60, 300, 0.008, lighter(CORR), 24, 6, 0.02);
@@ -356,7 +358,7 @@ const WALL = '#F7F7F8', WH = 0.3, WT = 12;
 Object.keys(ROOMS).forEach(id => {
   const r = ROOMS[id], team = TEAMS.find(t => t.id === id);
   const color = team ? team.color : r.color;
-  const floor = r.floor || (ok ? '#' + new THREE.Color('#E8EAED').lerp(new THREE.Color(color), 0.2).getHexString() : '#E8EAED');
+  const floor = r.floor || (ok ? '#' + new THREE.Color('#9AA0A8').lerp(new THREE.Color(color), 0.2).getHexString() : '#9AA0A8');
   box(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, 0, 0.01, floor);
   studs(r.x + r.w / 2, r.y + r.h / 2, r.w - 16, r.h - 16, 0.01, lighter(floor), 24, 6, 0.018);
   const segX = (x1, x2, z) => { box((x1 + x2) / 2, z, x2 - x1, WT, 0, WH, WALL); box((x1 + x2) / 2, z, x2 - x1, WT, WH, 0.06, color); studs((x1 + x2) / 2, z, x2 - x1, WT, WH + 0.06, lighter(color), 13, 3.6); if (r.glass) GLASS.push({ x: (x1 + x2) / 2, z, w: x2 - x1, d: 3, y0: WH + 0.06, h: 0.7 }); };
@@ -401,15 +403,11 @@ plant(1342, 1030); plant(30, 1030); plant(1342, 590, 0.8);
 box(870, 815, 220, 90, 0.36, 0.06, '#1E1F23'); studs(870, 815, 220, 90, 0.42, '#2C2D32', 18, 5, 0.025);
 [790, 950].forEach(x => box(x, 815, 8, 60, 0, 0.38, '#2F2A26'));
 SPOTS.filter(s => s.kind === 'meetA').forEach(s => chair(s.x, s.y, s.yaw, '#343C4D'));
-box(1022, 810, 3, 150, 0.36, 0.55, '#E8EAEE');
-['#7FB8F5', '#EE8F7A', '#6FD3A8'].forEach((c, i) => box(1020, 770 + i * 30, 1, 70 + i * 10, 0.6 + (i % 2) * 0.1, 0.03, c));
 plant(1005, 935);
 /* meeting room B */
 box(210, 1210, 180, 80, 0.36, 0.06, '#D9534F'); studs(210, 1210, 180, 80, 0.42, '#E26A66', 18, 5, 0.025);
 [140, 280].forEach(x => box(x, 1210, 8, 50, 0, 0.38, '#2A2533'));
 SPOTS.filter(s => s.kind === 'meetB').forEach(s => chair(s.x, s.y, s.yaw, '#343C4D'));
-box(373, 1210, 3, 140, 0.4, 0.55, '#1A1E27');
-const tvB = glow(370.5, 1210, 1, 126, 0.44, 0.47, '#7FB8F5');
 plant(355, 1335);
 /* coffee corner */
 [760, 850].forEach(y => { cyl(1170, y, 18, 0.28, 0.04, '#4A3F36'); cyl(1170, y, 3, 0, 0.28, '#2F2A26'); });
@@ -428,9 +426,9 @@ const VEND = ['#D9534F', '#3D7BD9', '#3BAF7A'];
   box(x, 1097.6, 40, 1, 0.12, 0.18, '#0F1218');
 });
 box(735, 1080, 44, 34, 0, 1.45, '#C3C9D4'); box(752, 1097.5, 3, 1, 0.7, 0.4, '#8A93A6');
-box(810, 1078, 90, 30, 0, 0.45, '#F4F5F7'); studs(830, 1084, 30, 16, 0.45, '#FFFFFF', 14, 4); box(800, 1076, 34, 22, 0.45, 0.2, '#E8EAEE'); box(796, 1087.5, 20, 1, 0.48, 0.13, '#1C1C22');
+box(810, 1078, 90, 30, 0, 0.45, '#9B6B4B'); studs(830, 1084, 30, 16, 0.45, '#AD7C5A', 14, 4); box(800, 1076, 34, 22, 0.45, 0.2, '#E8EAEE'); box(796, 1087.5, 20, 1, 0.48, 0.13, '#1C1C22');
 ball(832, 1078, 20, 20, 0.45, 0.08, '#8A5A3B'); ball(828, 1076, 8, 8, 0.5, 0.08, '#EE8F7A'); ball(836, 1080, 8, 8, 0.5, 0.08, '#F5B94F');
-[540, 740].forEach(x => { cyl(x, 1250, 20, 0.38, 0.04, '#E8EAEE'); cyl(x, 1250, 3, 0, 0.38, '#8A93A6'); });
+[540, 740].forEach(x => { cyl(x, 1250, 20, 0.38, 0.04, '#C08A57'); cyl(x, 1250, 3, 0, 0.38, '#4A3F36'); });
 SPOTS.filter(s => s.kind === 'snack').forEach(s => cyl(s.x, s.y, 10, 0, 0.24, '#EE8F7A'));
 plant(840, 1340, 1.1); plant(420, 1340);
 /* game lounge */
@@ -438,10 +436,9 @@ box(1020, 1170, 140, 76, 0.38, 0.04, '#2E7D5B'); box(1020, 1170, 140, 1.5, 0.42,
 box(1020, 1170, 2, 82, 0.42, 0.08, '#E8EAEE');
 [[960, 1140], [1080, 1140], [960, 1200], [1080, 1200]].forEach(([x, z]) => box(x, z, 4, 4, 0, 0.38, '#1A1E27'));
 box(1100, 1300, 220, 110, 0, 0.012, '#3A2C4A');
-box(1100, 1294, 170, 30, 0, 0.24, '#4C6C83'); box(1100, 1275, 170, 10, 0.12, 0.4, '#3E5A6E');
-box(1012, 1290, 10, 36, 0, 0.34, '#3E5A6E'); box(1188, 1290, 10, 36, 0, 0.34, '#3E5A6E');
-box(1100, 1350, 140, 14, 0, 0.3, '#1A1E27'); box(1100, 1354, 136, 3, 0.36, 0.52, '#0B0E14');
-const tvL = glow(1100, 1352.2, 126, 0.6, 0.4, 0.44, '#3A4356');
+box(1100, 1298, 170, 30, 0, 0.24, '#4C6C83'); box(1100, 1317, 170, 10, 0.12, 0.4, '#3E5A6E');
+box(1012, 1302, 10, 36, 0, 0.34, '#3E5A6E'); box(1188, 1302, 10, 36, 0, 0.34, '#3E5A6E');
+box(1100, 1226, 140, 14, 0, 0.3, '#1A1E27');
 box(1240, 1080, 40, 34, 0, 1.3, '#3B2C5A'); box(1240, 1100, 40, 10, 0.62, 0.08, '#2A2040');
 const arcScr = glow(1240, 1097.5, 28, 0.6, 0.78, 0.32, '#F39BC6');
 box(1240, 1097.4, 40, 1, 1.18, 0.1, '#F5B94F');
@@ -666,6 +663,99 @@ function makePerson(p) {
   p.parts = { root, body, legs, arms, head, props, ring };
   scene.add(root);
 }
+/* TV screens and whiteboards: canvas textures on real panels */
+const PANELS = [];
+function panel(px, pz, wpx, y0, h, yaw, cw, ch, draw, bezel) {
+  if (!ok) return null;
+  const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  const w = wpx * S, g = new THREE.Group();
+  g.position.set(wx(px), y0, wz(pz)); g.rotation.y = yaw; scene.add(g);
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.08), mat(bezel || '#141518'));
+  fr.position.set(0, h / 2, -0.03); g.add(fr);
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  sc.position.set(0, h / 2, 0.012); g.add(sc);
+  const P = { cv, g: cv.getContext('2d'), tex, draw, grp: g }; PANELS.push(P); draw(P.g, cw, ch, 0); tex.needsUpdate = true; return P;
+}
+function legs(px, pz, yaw, wpx, c) { if (!ok) return; const g = new THREE.Group(); g.position.set(wx(px), 0, wz(pz)); g.rotation.y = yaw; scene.add(g);
+  [-1, 1].forEach(k => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.62, 0.07), mat(c)); l.position.set(k * wpx * S * 0.42, 0.31, -0.06); g.add(l);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.5), mat(c)); f.position.set(k * wpx * S * 0.42, 0.03, -0.06); g.add(f); }); }
+const FONT = (w, sz, f) => `${w} ${sz}px ${f === 'd' ? '"DM Sans"' : 'Figtree'}, system-ui, sans-serif`;
+const MW = new Path2D('M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z');
+function mark(g, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s, s); g.translate(-28, -46); g.fillStyle = c; g.fill(MW); g.restore(); }
+const inRoom = room => people.some(p => p.mode === 'away' && p.spot && p.spot.room === room && p.spot.kind === room);
+function tvIdle(g, W, H, t, name) {
+  g.fillStyle = '#F2F2F2'; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W * .8, H * .1, 10, W * .8, H * .1, W * .7); gr.addColorStop(0, 'rgba(20,20,20,.22)'); gr.addColorStop(1, 'rgba(20,20,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  mark(g, 40, 38, 0.22, '#111'); g.fillStyle = '#111'; g.font = FONT(600, 44, 'd'); g.fillText(name, 40, H - 92);
+  g.font = FONT(500, 24); g.fillStyle = '#5e5e5e'; g.fillText('Available · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 40, H - 52);
+  g.fillStyle = '#c5ff5f'; g.beginPath(); g.arc(W - 48, H - 60, 9, 0, 7); g.fill();
+}
+const SLIDES = [
+  (g, W, H, t) => { g.fillStyle = '#111'; g.font = FONT(600, 30, 'd'); g.fillText('Shipped this week', 36, 56); g.font = FONT(500, 18); g.fillStyle = '#5e5e5e'; g.fillText('Tasks finished by team', 36, 84);
+    const v = [0.62, 0.48, 0.9, 0.36, 0.7], c = ['#F5B94F', '#C9A3F7', '#6FD3A8', '#7FB8F5', '#A3ACBC'], n = ['Mkt', 'Design', 'Dev', 'Ops', 'Help'];
+    v.forEach((k, i) => { const grow = Math.min(1, t * 1.4 - i * 0.12), bh = Math.max(0, grow) * k * (H - 170), x = 50 + i * ((W - 90) / 5);
+      g.fillStyle = c[i]; g.fillRect(x, H - 50 - bh, (W - 90) / 5 - 26, bh); g.fillStyle = '#5e5e5e'; g.font = FONT(500, 16); g.fillText(n[i], x, H - 24); }); },
+  (g, W, H, t) => { g.fillStyle = '#111'; g.fillRect(0, 0, W, H); mark(g, 36, 40, 0.2, '#fff'); g.fillStyle = '#fff'; g.font = FONT(600, 46, 'd'); g.fillText('Q1 roadmap', 36, H / 2 + 20);
+    g.font = FONT(500, 20); g.fillStyle = '#bdbdbd'; g.fillText('Launch · Design system · AI search', 36, H / 2 + 58); g.fillStyle = '#c5ff5f'; g.fillRect(36, H / 2 + 80, Math.min(1, t) * (W - 72), 5); },
+  (g, W, H, t) => { g.fillStyle = '#111'; g.font = FONT(600, 30, 'd'); g.fillText('Signups', 36, 56); g.font = FONT(600, 22, 'd'); g.fillStyle = '#2E9E6A'; g.fillText('+24%', W - 110, 56);
+    g.strokeStyle = 'rgba(17,17,17,.1)'; g.lineWidth = 1; for (let i = 0; i < 4; i++) { const y = 100 + i * (H - 150) / 3; g.beginPath(); g.moveTo(36, y); g.lineTo(W - 36, y); g.stroke(); }
+    const pts = [0.2, 0.35, 0.3, 0.5, 0.45, 0.62, 0.58, 0.8, 0.92], m = Math.max(1, Math.floor(Math.min(1, t * 1.2) * pts.length));
+    g.strokeStyle = '#111'; g.lineWidth = 4; g.beginPath(); pts.slice(0, m).forEach((k, i) => { const x = 36 + i * (W - 72) / (pts.length - 1), y = H - 50 - k * (H - 160); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); },
+  (g, W, H, t) => { g.fillStyle = '#1b1c20'; g.fillRect(0, 0, W, H); const c = ['#F5B94F', '#C9A3F7', '#6FD3A8', '#7FB8F5', '#EE8F7A', '#F39BC6'], cw = (W - 40) / 3, chh = (H - 70) / 2;
+    c.forEach((k, i) => { const x = 14 + (i % 3) * (cw + 6), y = 14 + Math.floor(i / 3) * (chh + 6); g.fillStyle = '#2a2c33'; g.fillRect(x, y, cw, chh);
+      g.fillStyle = k; g.beginPath(); g.arc(x + cw / 2, y + chh / 2 - 6, chh * 0.26, 0, 7); g.fill(); g.fillRect(x + cw / 2 - chh * 0.34, y + chh / 2 + chh * 0.22, chh * 0.68, chh * 0.3);
+      if (i === Math.floor(t * 6) % 6) { g.strokeStyle = '#c5ff5f'; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, cw - 4, chh - 4); } });
+    g.fillStyle = '#EE5A55'; g.beginPath(); g.arc(W / 2, H - 26, 14, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = FONT(500, 15); g.fillText('Weekly sync · 6 people', 18, H - 20); }
+];
+function slides(name, room) { return (g, W, H, s) => { if (!inRoom(room)) return tvIdle(g, W, H, s, name); const k = Math.floor(s / 5) % SLIDES.length, t = (s % 5) / 1.6;
+  g.fillStyle = '#F7F7F7'; g.fillRect(0, 0, W, H); SLIDES[(k + (room === 'meetB' ? 2 : 0)) % SLIDES.length](g, W, H, t);
+  g.fillStyle = 'rgba(17,17,17,.35)'; for (let i = 0; i < SLIDES.length; i++) { g.beginPath(); g.arc(W - 30 - i * 16, 22, 4, 0, 7); g.fill(); } }; }
+function game(g, W, H, s) {
+  if (!people.some(p => p.mode === 'away' && p.spot.kind === 'sofa')) { g.fillStyle = '#0d0e12'; g.fillRect(0, 0, W, H);
+    const x = (Math.abs(((s * 60) % ((W - 90) * 2)) - (W - 90))) + 10, y = (Math.abs(((s * 45) % ((H - 80) * 2)) - (H - 80))) + 10; mark(g, x, y, 0.36, `hsl(${(s * 40) % 360},70%,65%)`); return; }
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#7FC4F5'); sky.addColorStop(1, '#D8F0FF'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const off = (s * 140) % 120; g.fillStyle = '#fff'; [[60, 50], [260, 80], [440, 40]].forEach(([x, y]) => { const cx = ((x - s * 20) % (W + 120) + W + 120) % (W + 120) - 60; g.beginPath(); g.arc(cx, y, 18, 0, 7); g.arc(cx + 22, y - 6, 22, 0, 7); g.arc(cx + 44, y, 16, 0, 7); g.fill(); });
+  for (let i = -1; i < W / 120 + 2; i++) { const x = i * 120 - off; g.fillStyle = '#3BAF7A'; g.fillRect(x, H - 52, 120, 52); g.fillStyle = '#2E8C61'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(x + 15 + k * 30, H - 52, 9, Math.PI, 0); g.fill(); }
+    if (i % 2 === 0) { g.fillStyle = '#D9534F'; g.fillRect(x + 50, H - 92, 40, 40); g.fillStyle = '#E26A66'; g.beginPath(); g.arc(x + 60, H - 92, 6, Math.PI, 0); g.arc(x + 80, H - 92, 6, Math.PI, 0); g.fill(); } }
+  const jump = Math.max(0, Math.sin(s * 4.2)) * 70; g.fillStyle = '#F5B94F'; g.fillRect(120, H - 104 - jump, 34, 52); g.fillStyle = '#111'; g.fillRect(140, H - 94 - jump, 6, 8);
+  g.fillStyle = '#F2C230'; for (let i = 0; i < 4; i++) { const cx = ((300 + i * 90 - s * 140) % (W + 60) + W + 60) % (W + 60) - 30; g.beginPath(); g.arc(cx, H - 150 + Math.sin(s * 3 + i) * 6, 10, 0, 7); g.fill(); }
+  g.fillStyle = '#111'; g.font = FONT(700, 22, 'd'); g.fillText('★ ' + String(Math.floor(s * 37) % 10000).padStart(4, '0'), 18, 32);
+}
+function board(title, items) { return (g, W, H) => {
+  g.fillStyle = '#FBFBF8'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, i * 70 + 20); g.lineTo(W, i * 70 + 40); g.stroke(); }
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.fillStyle = '#1d3a8a'; g.font = 'italic 600 40px "Comic Sans MS", "Marker Felt", cursive'; g.fillText(title, 28, 54);
+  g.strokeStyle = '#1d3a8a'; g.lineWidth = 3; g.beginPath(); g.moveTo(28, 66); g.quadraticCurveTo(150, 74, 300, 64); g.stroke(); items(g, W, H);
+  g.fillStyle = '#9aa0a8'; g.fillRect(0, H - 14, W, 14); ['#1d3a8a', '#D9534F', '#2E9E6A'].forEach((c, i) => { g.fillStyle = c; g.fillRect(W - 170 + i * 50, H - 24, 38, 10); });
+}; }
+const sticky = (g, x, y, c, t, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(4, 5, 96, 82); g.fillStyle = c; g.fillRect(0, 0, 96, 82); g.fillStyle = '#222'; g.font = '600 17px "Marker Felt", "Comic Sans MS", cursive'; t.split('|').forEach((l, i) => g.fillText(l, 9, 28 + i * 22)); g.restore(); };
+const node = (g, x, y, w, t, c) => { g.strokeStyle = c; g.lineWidth = 3.5; g.strokeRect(x, y, w, 50); g.fillStyle = c; g.font = '600 20px "Marker Felt", "Comic Sans MS", cursive'; g.fillText(t, x + 12, y + 33); };
+const arrow = (g, x1, y1, x2, y2, c) => { g.strokeStyle = c; g.fillStyle = c; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); const a = Math.atan2(y2 - y1, x2 - x1); g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - 14 * Math.cos(a - .45), y2 - 14 * Math.sin(a - .45)); g.lineTo(x2 - 14 * Math.cos(a + .45), y2 - 14 * Math.sin(a + .45)); g.fill(); };
+if (ok) {
+  /* meeting room A: TV on the north wall, whiteboard easel by the east wall */
+  panel(950, 676, 130, 0.42, 1.46, 0, 640, 360, slides('Meeting room A', 'meetA'));
+  panel(992, 915, 96, 0.62, 1.15, -Math.PI / 4, 512, 320, board('Sprint 12', g => {
+    node(g, 28, 100, 120, 'Brief', '#1d3a8a'); arrow(g, 152, 125, 196, 125, '#1d3a8a'); node(g, 200, 100, 120, 'Design', '#D9534F'); arrow(g, 260, 154, 260, 190, '#1d3a8a'); node(g, 200, 194, 120, 'Build', '#2E9E6A');
+    sticky(g, 370, 96, '#FFE66D', 'Hero|copy v2', .05); sticky(g, 380, 196, '#9FE6C3', 'QA on|Friday', -.06);
+    g.strokeStyle = '#2E9E6A'; g.lineWidth = 4; g.beginPath(); g.moveTo(36, 230); g.lineTo(48, 244); g.lineTo(70, 214); g.stroke(); g.fillStyle = '#222'; g.font = '600 20px "Marker Felt", cursive'; g.fillText('Kickoff', 80, 238); }), '#C3C9D4');
+  legs(992, 915, -Math.PI / 4, 96, '#8A93A6');
+  /* meeting room B: TV on the north wall, whiteboard easel in the corner */
+  panel(292, 1076, 130, 0.42, 1.46, 0, 640, 360, slides('Meeting room B', 'meetB'));
+  panel(64, 1318, 96, 0.62, 1.15, Math.PI / 4, 512, 320, board('Launch plan', (g, W) => {
+    [['Landing page', 1], ['Pricing tiers', 1], ['Press kit', 0], ['Product Hunt', 0]].forEach(([t, d], i) => { const y = 112 + i * 44;
+      g.strokeStyle = '#1d3a8a'; g.lineWidth = 3; g.strokeRect(30, y - 22, 24, 24); if (d) { g.strokeStyle = '#2E9E6A'; g.lineWidth = 4; g.beginPath(); g.moveTo(33, y - 10); g.lineTo(41, y - 1); g.lineTo(58, y - 26); g.stroke(); }
+      g.fillStyle = '#222'; g.font = '600 22px "Marker Felt", "Comic Sans MS", cursive'; g.fillText(t, 68, y); });
+    sticky(g, W - 140, 96, '#FFB3C7', 'Launch|Tue 9am', .07); sticky(g, W - 150, 196, '#A8D8FF', 'Ask|Ops team', -.04); }), '#C3C9D4');
+  legs(64, 1318, Math.PI / 4, 96, '#8A93A6');
+  /* game lounge: TV in front of the sofa, facing the room */
+  panel(1100, 1222, 124, 0.36, 1.3, 0, 576, 324, game);
+  /* office whiteboards on the team-room walls */
+  panel(1203, 548, 120, 0.34, 0.9, 0, 512, 300, board('Deploys', g => { node(g, 28, 100, 110, 'main', '#1d3a8a'); arrow(g, 142, 125, 186, 125, '#1d3a8a'); node(g, 190, 100, 120, 'staging', '#D9534F'); arrow(g, 314, 125, 352, 125, '#1d3a8a'); node(g, 356, 100, 120, 'live', '#2E9E6A'); sticky(g, 40, 176, '#FFE66D', 'No Friday|deploys', -.05); }), '#C3C9D4');
+  panel(230, 948, 120, 0.34, 0.9, 0, 512, 300, board('This week', g => { sticky(g, 30, 92, '#FFE66D', 'Q1 report', -.04); sticky(g, 150, 98, '#9FE6C3', 'Invoices', .05); sticky(g, 270, 90, '#A8D8FF', 'Deck for|Monday', -.03); sticky(g, 390, 100, '#FFB3C7', 'Docs|review', .06); }), '#C3C9D4');
+}
+let panelT = 0;
+function drawPanels(s) { if (!ok || s - panelT < 0.12) return; panelT = s; PANELS.forEach(P => { if (P.draw.length < 4 && P.drawn) return; P.draw(P.g, P.cv.width, P.cv.height, s); P.drawn = true; P.tex.needsUpdate = true; }); }
+
 let pongBall = null;
 if (ok) {
   people.forEach(makePerson);
@@ -872,10 +962,7 @@ function screens() {
       else setGlow(i, '#2E3442');
     });
   });
-  const sofa = people.some(p => p.mode === 'away' && p.spot.kind === 'sofa');
-  if (sofa) setGlowHSL(tvL, (s * 0.12) % 1, 0.7, 0.55); else setGlow(tvL, '#2E3442');
   setGlowHSL(arcScr, (s * 0.4) % 1, 0.8, 0.62);
-  setGlow(tvB, people.some(p => p.mode === 'away' && p.spot.room === 'meetB') ? '#7FB8F5' : '#2E3442');
   const pl = SPOTS.filter(q => q.kind === 'pong').map(q => q.who && byId[q.who]);
   const on = pl[0] && pl[1] && pl[0].mode === 'away' && pl[1].mode === 'away';
   pongBall.visible = !!on;
@@ -1068,7 +1155,7 @@ function frame(tn) {
   const pd = running ? dt : 0;
   people.forEach((p, i) => { pose(p, pd || 16); o3.position.set(wx(p.x), 0.015, wz(p.y)); o3.rotation.set(-Math.PI / 2, 0, 0); o3.updateMatrix(); shadows.setMatrixAt(i, o3.matrix); });
   shadows.instanceMatrix.needsUpdate = true;
-  screens();
+  screens(); drawPanels(T / 1000);
   if (ptr && !down) { hover = hitAt(ptr.x, ptr.y); showTip(); }
   bubbles();
   renderer.render(scene, camera);
