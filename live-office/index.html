@@ -186,9 +186,9 @@ header h1{font-size:21px;line-height:1.1}
 /* the two side cards share one shape: header row, Show/Hide, body */
 .feedbox.left{left:14px;right:auto}
 .feedbox .ttl .cnt{margin-left:4px;padding:2px 8px;border-radius:999px;background:rgba(17,17,17,.07);font:600 12px var(--display);color:var(--fg)}
-#stats .sumPanel{all:unset;display:block}
+#stats .sumPanel{all:unset;display:block;background:none!important}
 #stats .sumPanel[hidden]{display:none}
-#stats .sumGrid{display:flex;flex-direction:column;gap:12px;padding:2px 2px 4px}
+#stats .sumGrid{display:flex;flex-direction:column;gap:12px;padding:4px 10px 6px 8px}
 #stats .grp h3{font-size:12.5px;margin-bottom:4px}
 </style>
 </head>
@@ -314,6 +314,7 @@ const spot = (room, kind, x, y, yaw, lane) => SPOTS.push({ room, kind, x, y, yaw
 [150, 210, 270].forEach(x => { spot('meetB', 'meetB', x, 1155, F, 1105); spot('meetB', 'meetB', x, 1265, B, 1318); });
 [760, 850].forEach(y => { spot('coffee', 'coffee', 1135, y, R, 712); spot('coffee', 'coffee', 1205, y, L, 712); });
 [560, 615, 670].forEach(x => spot('snack', 'vend', x, 1122, B, 1122));
+spot('snack', 'fridge', 735, 1122, B, 1122); spot('snack', 'brew', 777, 1112, B, 1122); spot('snack', 'micro', 808, 1112, B, 1122);
 [[560, 1195, 1150], [720, 1195, 1150], [560, 1305, 1250], [720, 1305, 1250]].forEach(([x, z, l]) => { spot('snack', 'snack', x - 30, z, R, l); spot('snack', 'snack', x + 30, z, L, l); });
 [1180, 1240, 1300].forEach(z => spot('snack', 'snack', 450, z, L, 1150));
 [1145, 1185, 1225].forEach(x => spot('lounge', 'sofa', x, 1203, B, 1252));
@@ -405,14 +406,14 @@ people.forEach(p => { p.nbrs = people.filter(q => q.team === p.team && q.row ===
 
 const isMember = id => members.includes(id);
 let T = 0;
-const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', relax: 'taking a break outside', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
+const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', fridge: 'getting a drink from the fridge', brew: 'making a coffee', micro: 'heating lunch in the microwave', sofa: 'playing on the console', relax: 'taking a break outside', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
 function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
   if (p.mode === 'home') return 'gone home for the day';
   if (p.mode === 'walk' && p.spot.kind === 'gate') return 'heading home';
   if (p.mode === 'walk') return p.spot.kind === 'desk' ? 'walking back to their desk' : 'walking to the ' + ROOMS[p.spot.room].name.toLowerCase();
   if (p.mode === 'away') return KIND_TXT[p.spot.kind];
-  return { type: 'working on: ' + p.task, text: 'texting on their phone', eat: 'eating at their desk', call: 'on a phone call', game: 'playing a game at their desk', talk: 'chatting with ' + (p.partner ? p.partner.name : 'a neighbour'), idle: 'at their desk' }[p.act];
+  return { type: 'working on: ' + p.task, text: 'texting on their phone', eat: 'eating at their desk', sip: 'drinking a coffee at their desk', call: 'on a phone call', game: 'playing a game at their desk', talk: 'chatting with ' + (p.partner ? p.partner.name : 'a neighbour'), idle: 'at their desk' }[p.act];
 }
 
 /* ---------- 3D ---------- */
@@ -563,9 +564,20 @@ const VEND = ['#D9534F', '#3D7BD9', '#3BAF7A'];
   box(x + 17, 1097.6, 8, 1, 0.75, 0.3, '#8A93A6');
   box(x, 1097.6, 40, 1, 0.12, 0.18, '#0F1218');
 });
-box(735, 1080, 44, 34, 0, 1.45, '#C3C9D4'); box(752, 1097.5, 3, 1, 0.7, 0.4, '#8A93A6');
-box(810, 1078, 90, 30, 0, 0.45, '#9B6B4B'); studs(830, 1084, 30, 16, 0.45, '#AD7C5A', 14, 4); box(800, 1076, 34, 22, 0.45, 0.2, '#E8EAEE'); box(796, 1087.5, 20, 1, 0.48, 0.13, '#1C1C22');
-ball(832, 1078, 20, 20, 0.45, 0.08, '#8A5A3B'); ball(828, 1076, 8, 8, 0.5, 0.08, '#EE8F7A'); ball(836, 1080, 8, 8, 0.5, 0.08, '#F5B94F');
+/* fridge: two doors, handles, magnets and a note */
+box(735, 1080, 44, 34, 0, 1.45, '#E4E7EB'); box(735, 1097.3, 42, 0.8, 0.98, 0.025, '#8A93A6'); box(735, 1097.3, 0.8, 0.8, 0.02, 1.4, '#C3C9D4');
+box(752, 1098, 2.5, 2, 0.45, 0.42, '#6B6F76'); box(752, 1098, 2.5, 2, 1.06, 0.3, '#6B6F76');
+box(724, 1097.6, 9, 0.6, 1.15, 0.16, '#FFE66D'); box(729, 1097.7, 3, 0.6, 1.27, 0.04, '#EE5A55'); box(720, 1097.7, 3, 0.6, 0.62, 0.04, '#7FB8F5'); box(727, 1097.7, 3, 0.6, 0.52, 0.04, '#6FD3A8');
+box(735, 1080, 46, 36, 1.45, 0.03, '#C3C9D4');
+box(810, 1078, 90, 30, 0, 0.45, '#9B6B4B');
+/* microwave: steel box, glass door that glows while it runs, keypad */
+box(808, 1076, 34, 22, 0.45, 0.2, '#3A3D44'); box(804, 1087.4, 22, 0.8, 0.47, 0.16, '#16181C'); box(820, 1087.4, 6, 0.8, 0.47, 0.16, '#2A2C33');
+[0, 1, 2].forEach(k => box(820, 1087.9, 3, 0.4, 0.5 + k * 0.045, 0.025, '#C3C9D4'));
+const microGlow = glow(804, 1087.9, 18, 0.4, 0.49, 0.12, '#2A2C33');
+/* coffee machine: body, drip spout, a cup underneath */
+box(777, 1076, 16, 18, 0.45, 0.34, '#1E1F23'); box(777, 1083, 10, 6, 0.69, 0.08, '#2A2C33'); box(777, 1085, 2, 2, 0.64, 0.05, '#8A93A6');
+cyl(777, 1085, 3, 0.45, 0.07, '#F7F7F2'); const brewGlow = glow(777, 1085.2, 6, 0.4, 0.72, 0.03, '#2A2C33');
+ball(842, 1078, 18, 18, 0.45, 0.08, '#8A5A3B'); ball(838, 1076, 7, 7, 0.5, 0.08, '#EE8F7A'); ball(846, 1080, 7, 7, 0.5, 0.08, '#F5B94F');
 [[560, 1195], [720, 1195], [560, 1305], [720, 1305]].forEach(([x, z]) => { cyl(x, z, 20, 0.38, 0.04, '#C08A57'); cyl(x, z, 3, 0, 0.38, '#4A3F36'); });
 box(420, 1240, 22, 200, 0, 0.5, '#7D5D45'); box(424, 1240, 32, 206, 0.5, 0.05, '#C08A57'); studs(424, 1240, 32, 206, 0.55, '#CB9866', 14, 4.2, 0.02);
 [1180, 1260, 1340].forEach(z => { cyl(820, z, 15, 0.64, 0.04, '#C08A57'); cyl(820, z, 2.5, 0, 0.64, '#4A3F36'); cyl(820, z, 10, 0, 0.02, '#4A3F36'); cyl(816, z - 4, 3, 0.68, 0.1, '#E8EAEE'); });
@@ -1113,14 +1125,15 @@ function walk(p, to) {
   p.path = route(from, to); p.idx = 0; p.spot = to; p.mode = 'walk'; p.line = '';
 }
 const goHome = p => walk(p, p.home);
-const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3], relax: [25e3, 45e3], smoke: [14e3, 24e3] };
+const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], fridge: [2.5e3, 4e3], brew: [5e3, 7e3], micro: [6e3, 9e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3], relax: [25e3, 45e3], smoke: [14e3, 24e3] };
 function arrive(p) {
   const s = p.spot;
   p.x = s.x; p.y = s.y; p.yawT = s.yaw;
   if (s.kind === 'gate') { p.mode = 'home'; p.leaving = false; return; }
   if (s.kind === 'desk') {
     p.mode = 'desk';
-    if (p.carry) { p.carry = null; p.act = 'eat'; p.actUntil = T + rnd(10e3, 16e3); log(p.name + ' is eating a vending machine snack at their desk', p.color); }
+    if (p.carry === 'coffee' || p.carry === 'drink') { log(p.name + (p.carry === 'coffee' ? ' is back at their desk with a coffee' : ' grabbed a cold drink from the fridge'), p.color); p.carry = null; p.act = 'sip'; p.actUntil = T + rnd(12e3, 20e3); }
+    else if (p.carry) { p.carry = null; p.act = 'eat'; p.actUntil = T + rnd(10e3, 16e3); log(p.name + ' is eating a vending machine snack at their desk', p.color); }
     return;
   }
   p.mode = 'away';
@@ -1135,10 +1148,10 @@ function teleport(p, s) {
 function startAct(p, t) {
   const r = Math.random();
   const nb = p.nbrs.filter(q => q.mode === 'desk' && q.act === 'idle' && !busyChat(q));
-  const act = schedule().lunch && Math.random() < 0.6 ? 'eat' : r < 0.38 ? 'type' : r < 0.5 ? 'text' : r < 0.6 ? 'eat' : r < 0.68 ? 'call' : r < 0.78 ? 'game' : nb.length ? 'talk' : 'type';
-  p.act = act; p.actUntil = t + rnd(...({ type: [8e3, 16e3], text: [5e3, 9e3], eat: [10e3, 18e3], call: [7e3, 12e3], game: [7e3, 12e3], talk: [7e3, 12e3] }[act]));
+  const act = schedule().lunch && Math.random() < 0.6 ? 'eat' : Math.random() < 0.08 ? 'sip' : r < 0.38 ? 'type' : r < 0.5 ? 'text' : r < 0.6 ? 'eat' : r < 0.68 ? 'call' : r < 0.78 ? 'game' : nb.length ? 'talk' : 'type';
+  p.act = act; p.actUntil = t + rnd(...({ sip: [9e3, 15e3], type: [8e3, 16e3], text: [5e3, 9e3], eat: [10e3, 18e3], call: [7e3, 12e3], game: [7e3, 12e3], talk: [7e3, 12e3] }[act]));
   if (act === 'talk') { const q = pick(nb); p.partner = q; q.partner = p; q.act = 'talk'; q.actUntil = p.actUntil; if (Math.random() < 0.5) log(p.name + ' and ' + q.name + ' are chatting at their desks', p.color); }
-  else if (Math.random() < 0.3) log(p.name + ({ type: ' started: ' + p.task, text: ' is texting', eat: ' is having lunch at their desk', call: ' took a phone call', game: ' sneaked in a quick game' }[act]), p.color);
+  else if (Math.random() < 0.3) log(p.name + ({ type: ' started: ' + p.task, text: ' is texting', eat: ' is having lunch at their desk', call: ' took a phone call', game: ' sneaked in a quick game', sip: ' is having a coffee at their desk' }[act]), p.color);
 }
 /* the working day, from the visitor's clock: who is in, lunch and the afternoon break */
 const GATE = { room: 'smoke', kind: 'gate', x: 1414, y: 652, yaw: F, lane: 652, who: null };
@@ -1180,11 +1193,12 @@ function events(t) {
   });
   people.filter(p => p.mode === 'away' && p.until && t >= p.until).forEach(p => {
     p.until = 0;
-    if (p.spot.kind === 'vend') {
-      const seat = free('snack')[0];
-      if (seat && Math.random() < 0.65) { walk(p, seat); log(p.name + ' got a snack and sat down in the snack room', '#EE8F7A'); }
+    if (p.spot.kind === 'vend' || p.spot.kind === 'micro') {
+      const seat = free('snack')[0], what = p.spot.kind === 'micro' ? 'heated their lunch' : 'got a snack';
+      if (seat && Math.random() < 0.65) { walk(p, seat); log(p.name + ' ' + what + ' and sat down in the snack room', '#EE8F7A'); }
       else { p.carry = 'snack'; goHome(p); }
-    } else goHome(p);
+    } else if (p.spot.kind === 'brew' || p.spot.kind === 'fridge') { p.carry = p.spot.kind === 'brew' ? 'coffee' : 'drink'; goHome(p); }
+    else goHome(p);
   });
   people.filter(p => p.mode === 'desk' && p.act !== 'idle' && t >= p.actUntil).forEach(p => {
     if (p.act === 'type' && Math.random() < 0.35) log(p.name + ' finished: ' + p.task, p.color);
@@ -1196,6 +1210,7 @@ function events(t) {
   if (walkers() < 10) {
     const r = Math.random(), one = (kind, msg, c) => { const s = pick(free(kind)), p = pick(idle()); if (s && p) { walk(p, s); log(p.name + msg, c); } };
     if (sc.lunch && Math.random() < 0.6) one('snack', ' is having lunch in the snack room', '#EE8F7A');
+    if (sc.lunch && Math.random() < 0.4) one('micro', ' is heating up their lunch', '#EE8F7A');
     if (sc.brk && Math.random() < 0.6) { const k = pick(['coffee', 'coffee', 'vend', 'smoke', 'sofa', 'snack', 'relax', 'relax']); one(k, { coffee: ' is on the afternoon coffee run', vend: ' is grabbing an afternoon snack', smoke: ' stepped outside for a smoke', sofa: ' is taking a console break', snack: ' is having an afternoon snack', relax: ' is taking a break outside' }[k], '#D9A066'); }
     if (r < 0.1) one('coffee', ' is heading for coffee', '#D9A066');
     else if (r < 0.2) one('vend', ' is off to the vending machine', '#EE8F7A');
@@ -1203,6 +1218,9 @@ function events(t) {
     else if (r < 0.3) one('arcade', ' went to play the arcade machine', '#F39BC6');
     else if (r > 0.78 && r <= 0.9) { const sp = pick(free('relax')), q = pick(idle()); if (sp && q) { walk(q, sp); log(q.name + (sp.x > 1500 ? ' went out to relax by the pond' : sp.x < 0 ? ' is taking a break by the lake' : ' is sitting out in the garden'), '#6FB35E'); } }
     else if (r > 0.9) one('smoke', ' stepped outside for a smoke', '#8A93A6');
+    else if (r > 0.4 && r < 0.46) one('brew', ' is making a coffee', '#D9A066');
+    else if (r >= 0.46 && r < 0.49) one('fridge', ' went to the fridge for a drink', '#7FB8F5');
+    else if (r >= 0.49 && r < 0.52) one('micro', ' is heating something in the microwave', '#EE8F7A');
     else if (r < 0.35 && free('pong').length === 2) {
       const [a, b] = shuffle(idle());
       if (a && b) { const sp = free('pong'); walk(a, sp[0]); walk(b, sp[1]); log(a.name + ' challenged ' + b.name + ' to ping-pong', '#F39BC6'); }
@@ -1270,6 +1288,9 @@ function pose(p, dt) {
     case 'coffee': aR = [-1.3 - 0.9 * Math.pow(Math.max(0, Math.sin(s * 0.9)), 3), 0.45]; aL = [-0.4, 0.1]; show.cup = 1; lean = -0.1; break;
     case 'smoke': { const k = Math.pow(Math.max(0, Math.sin(s * 1.1 + p.phase)), 4); aR = [-0.55 - 2.05 * k, 0.32 + 0.1 * k]; aL = [-0.25, 0.12]; hx = -0.08 * k; hy = 0.15 * Math.sin(s * 0.4); show.cig = 1; break; }
     case 'relax': aL = [-0.5, 0.35]; aR = [-0.5, 0.35]; lean = -0.22; hy = 0.3 * Math.sin(s * 0.25); hx = -0.12; break;
+    case 'fridge': aR = [-1.5, 0.2]; aL = [-0.3, 0.1]; hx = 0.1; break;
+    case 'brew': case 'micro': aR = [-1.25 + 0.1 * Math.sin(s * 3), 0.2]; hx = 0.18; hy = 0.1 * Math.sin(s * 0.6); break;
+    case 'sip': aR = [-1.3 - 0.9 * Math.pow(Math.max(0, Math.sin(s * 0.9)), 3), 0.45]; aL = [-1.1, 0.22]; hx = 0.1; show.cup = 1; break;
     case 'vend': aR = [-1.45 + 0.15 * Math.sin(s * 9), 0.15]; hx = 0.15; break;
     case 'arcade': aL = [-1.25 + 0.1 * Math.sin(s * 30), 0.25]; aR = [-1.25 + 0.12 * Math.cos(s * 26), 0.25]; hx = 0.1; bob = 0.01 * Math.abs(Math.sin(s * 6)); break;
     case 'pong': { const side = p.spot.yaw === F ? 0 : Math.PI, ph = (T / 1000) * Math.PI / 0.9 + side; aR = [-0.9 - 0.6 * Math.cos(ph), 0.2 + 0.35 * Math.sin(ph)]; knee = 0.25; bob = 0.02 * Math.abs(Math.sin(ph)); show.paddle = 1; break; }
@@ -1306,6 +1327,8 @@ function screens() {
       else setGlow(i, '#2E3442');
     });
   });
+  const at = k => people.some(p => p.mode === 'away' && p.spot.kind === k);
+  setGlow(microGlow, at('micro') ? '#FFC870' : '#2A2C33'); setGlow(brewGlow, at('brew') ? '#C5FF5F' : '#2A2C33');
   setGlowHSL(arcScr, (s * 0.4) % 1, 0.8, 0.62);
   const pl = SPOTS.filter(q => q.kind === 'pong').map(q => q.who && byId[q.who]);
   const on = pl[0] && pl[1] && pl[0].mode === 'away' && pl[1].mode === 'away';
@@ -1353,14 +1376,14 @@ function stats() {
   const away = (...k) => people.filter(p => p.mode === 'away' && k.includes(p.spot.kind)).length;
   const rows = [
     ['Typing', desk('type') + people.filter(p => p.chat === 'thinking').length, '#6FD3A8'],
-    ['Eating', desk('eat') + away('snack', 'vend'), '#EE8F7A'],
+    ['Eating', desk('eat') + away('snack', 'vend', 'micro'), '#EE8F7A'],
     ['Talking or on a call', desk('talk') + desk('call'), '#CFE9DC'],
     ['Texting', desk('text'), '#9CC8F5'],
     ['Gaming', desk('game') + away('sofa', 'arcade', 'pong'), '#F39BC6'],
     ['Walking', walkers(), '#F5B94F'],
     ['Gone home', people.filter(p => p.mode === 'home').length, '#5E5E5E'],
     ['In a meeting', away('meetA', 'meetB'), '#E8EAEE'],
-    ['Coffee break', away('coffee'), '#D9A066'],
+    ['Coffee break', away('coffee', 'brew', 'fridge') + desk('sip'), '#D9A066'],
     ['Outside', away('smoke', 'relax'), '#6FB35E']
   ];
   const v = l => rows.find(x => x[0] === l)[1], home = v('Gone home'), inside = people.length - home;
