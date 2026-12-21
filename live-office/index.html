@@ -369,8 +369,8 @@ Object.keys(ROOMS).forEach(id => {
 /* desks */
 people.forEach(p => {
   const x = p.x, z = p.y, dz = z + 26, h = hash(p.id, 3);
-  box(x, dz, 48, 24, 0.37, 0.05, '#FFFFFF'); studs(x, dz, 48, 24, 0.42, '#FFFFFF', 12, 3.4, 0.022);
-  box(x - 20, dz, 6, 22, 0, 0.37, '#9EA3AA'); box(x + 20, dz, 6, 22, 0, 0.37, '#9EA3AA');
+  box(x, dz, 48, 24, 0.37, 0.05, '#D9BC86'); studs(x, dz, 48, 24, 0.42, '#E4CD9E', 12, 3.4, 0.022);
+  box(x - 20, dz, 6, 22, 0, 0.37, '#6B6F76'); box(x + 20, dz, 6, 22, 0, 0.37, '#6B6F76');
   box(x, dz + 8, 28, 2, 0.46, 0.25, '#2B2F3A');
   box(x, dz + 9, 6, 4, 0.42, 0.06, '#2B2F3A');
   p.scr = glow(x, dz + 6.6, 24, 0.6, 0.48, 0.21, '#3A4356');
