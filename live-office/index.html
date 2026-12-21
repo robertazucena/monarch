@@ -809,7 +809,10 @@ function setTod(k) {
   todAnim = requestAnimationFrame(step);
 }
 document.querySelectorAll('#tod button').forEach(b => b.addEventListener('click', () => { setTod(b.dataset.t); log('Switched to ' + b.textContent.toLowerCase() + ' light', '#c5ff5f'); }));
-{ const h = new Date().getHours(); setTod(h >= 6 && h < 12 ? 'day' : h >= 12 && h < 17 ? 'afternoon' : 'evening'); }
+/* follows the visitor's clock: day 6–12, afternoon 12–17, evening otherwise; a click holds until the clock reaches the next part of the day */
+const todNow = () => { const h = new Date().getHours(); return h >= 6 && h < 12 ? 'day' : h >= 12 && h < 17 ? 'afternoon' : 'evening'; };
+let todClock = todNow(); setTod(todClock);
+setInterval(() => { const k = todNow(); if (k !== todClock) { todClock = k; setTod(k); log('It is ' + (k === 'day' ? 'morning' : k) + ' now', '#c5ff5f'); } }, 60000);
 let pongBall = null;
 if (ok) {
   people.forEach(makePerson);
