@@ -339,7 +339,7 @@ function chair(x, z, yaw, c = '#2C3342') {
 function shelf(x, z, w, d) {
   box(x, z, w, d, 0, 0.75, '#6B4A32'); studs(x, z, w, d, 0.75, '#7B5A42', 14, 4.2);
   const cols = ['#C9A3F7', '#F5B94F', '#7FB8F5', '#EE8F7A', '#6FD3A8', '#E8EAEE', '#F39BC6'];
-  [0.08, 0.32, 0.56].forEach((y, j) => { for (let i = 0, cx = x - w / 2 + 4; cx < x + w / 2 - 6; i++) { const bw = 4 + ((i + j) % 3) * 2; box(cx + bw / 2, z + d / 2 - 1, bw, 2, y, 0.12 + ((i * 7 + j) % 3) * 0.03, cols[(i + j * 2) % 7]); cx += bw + 1; } });
+  [0.08, 0.32, 0.56].forEach((y, j) => { for (let i = 0, cx = x - w / 2 + 4; cx < x + w / 2 - 6; i++) { const bw = 4 + ((i + j) % 3) * 2; box(cx + bw / 2, z + d / 2 + 0.6, bw, 2, y, 0.12 + ((i * 7 + j) % 3) * 0.03, cols[(i + j * 2) % 7]); cx += bw + 1; } });
 }
 
 if (ok) {
@@ -737,19 +737,19 @@ const arrow = (g, x1, y1, x2, y2, c) => { g.strokeStyle = c; g.fillStyle = c; g.
 if (ok) {
   /* meeting room A: TV on the north wall, whiteboard easel by the east wall */
   panel(950, 676, 130, 0.42, 1.46, 0, 640, 360, slides('Meeting room A', 'meetA'));
-  panel(992, 915, 96, 0.62, 1.15, -Math.PI / 4, 512, 320, board('Sprint 12', g => {
+  panel(1012, 815, 96, 0.62, 1.15, -Math.PI / 2, 512, 320, board('Sprint 12', g => {
     node(g, 28, 100, 120, 'Brief', '#1d3a8a'); arrow(g, 152, 125, 196, 125, '#1d3a8a'); node(g, 200, 100, 120, 'Design', '#D9534F'); arrow(g, 260, 154, 260, 190, '#1d3a8a'); node(g, 200, 194, 120, 'Build', '#2E9E6A');
     sticky(g, 370, 96, '#FFE66D', 'Hero|copy v2', .05); sticky(g, 380, 196, '#9FE6C3', 'QA on|Friday', -.06);
     g.strokeStyle = '#2E9E6A'; g.lineWidth = 4; g.beginPath(); g.moveTo(36, 230); g.lineTo(48, 244); g.lineTo(70, 214); g.stroke(); g.fillStyle = '#222'; g.font = '600 20px "Marker Felt", cursive'; g.fillText('Kickoff', 80, 238); }), '#C3C9D4');
-  legs(992, 915, -Math.PI / 4, 96, '#8A93A6');
+  legs(1012, 815, -Math.PI / 2, 96, '#8A93A6');
   /* meeting room B: TV on the north wall, whiteboard easel in the corner */
   panel(292, 1076, 130, 0.42, 1.46, 0, 640, 360, slides('Meeting room B', 'meetB'));
-  panel(64, 1318, 96, 0.62, 1.15, Math.PI / 4, 512, 320, board('Launch plan', (g, W) => {
+  panel(46, 1210, 96, 0.62, 1.15, Math.PI / 2, 512, 320, board('Launch plan', (g, W) => {
     [['Landing page', 1], ['Pricing tiers', 1], ['Press kit', 0], ['Product Hunt', 0]].forEach(([t, d], i) => { const y = 112 + i * 44;
       g.strokeStyle = '#1d3a8a'; g.lineWidth = 3; g.strokeRect(30, y - 22, 24, 24); if (d) { g.strokeStyle = '#2E9E6A'; g.lineWidth = 4; g.beginPath(); g.moveTo(33, y - 10); g.lineTo(41, y - 1); g.lineTo(58, y - 26); g.stroke(); }
       g.fillStyle = '#222'; g.font = '600 22px "Marker Felt", "Comic Sans MS", cursive'; g.fillText(t, 68, y); });
     sticky(g, W - 140, 96, '#FFB3C7', 'Launch|Tue 9am', .07); sticky(g, W - 150, 196, '#A8D8FF', 'Ask|Ops team', -.04); }), '#C3C9D4');
-  legs(64, 1318, Math.PI / 4, 96, '#8A93A6');
+  legs(46, 1210, Math.PI / 2, 96, '#8A93A6');
   /* game lounge: TV in front of the sofa, facing the room */
   panel(1175, 1218, 124, 0.36, 1.3, 0, 576, 324, game);
   /* office whiteboards on the team-room walls */
