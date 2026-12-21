@@ -382,7 +382,8 @@ Object.keys(ROOMS).forEach(id => {
 
 /* desks; their lamps and the evening pendants switch on with the light (setTod) */
 const LAMPS = [], POOLS = [];
-function pendant(x, z, r) { box(x, z, 1, 1, 1.72, 0.6, '#1E1F23'); cyl(x, z, 9, 1.58, 0.14, '#1E1F23'); LAMPS.push(glow(x, z, 11, 11, 1.72, 0.012, '#4A4A4A')); POOLS.push([x, z, r]); }
+const downlight = (x, z, r) => POOLS.push([x, z, r]);  /* ceiling light: only its pool on the floor, the ceiling is cut away */
+function floorLamp(x, z) { cyl(x, z, 6, 0, 0.03, '#1E1F23'); box(x, z, 1.4, 1.4, 0.03, 1.12, '#1E1F23'); cyl(x, z, 8, 1.1, 0.2, '#EFE6D6'); LAMPS.push(glow(x, z, 10, 10, 1.3, 0.01, '#4A4A4A')); POOLS.push([x, z, 70]); }
 people.forEach(p => {
   const x = p.x, z = p.y, dz = z + 26, h = hash(p.id, 3);
   box(x, dz, 48, 24, 0.37, 0.05, '#D9BC86'); studs(x, dz, 48, 24, 0.42, '#E4CD9E', 12, 3.4, 0.022);
@@ -462,7 +463,10 @@ const arcScr = glow(917.5, 1318, 0.6, 28, 0.78, 0.32, '#F39BC6');
 box(917.4, 1318, 1, 40, 1.18, 0.1, '#F5B94F');
 ball(1120, 1300, 40, 36, 0, 0.26, '#C9A3F7'); ball(1175, 1322, 34, 32, 0, 0.22, '#F5B94F'); box(1228, 1300, 26, 26, 0, 0.22, '#2A2040'); plant(905, 1080); plant(1262, 1345);
 
-[[830, 815], [910, 815], [160, 1210], [260, 1210], [560, 1195], [720, 1195], [560, 1305], [720, 1305], [1170, 760], [1170, 850], [1185, 1170], [1010, 1215], [905, 1300], [1240, 300], [1240, 470], [380, 800], [560, 800]].forEach(([x, z]) => pendant(x, z, 90));
+Object.values(ROOMS).forEach(rm => { const nx = Math.max(1, Math.round(rm.w / 130)), nz = Math.max(1, Math.round(rm.h / 130));
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
+[[C1, 160], [C1, 480], [C1, 800], [C1, 1120], [C2, 160], [C2, 480], [C2, 800], [C2, 1120]].forEach(([z, x]) => downlight(x, z, 46));
+floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
 /* bake static geometry */
 let glowMesh = null;
 const tmpC = ok ? new THREE.Color() : null;
