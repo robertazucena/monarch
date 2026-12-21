@@ -98,41 +98,89 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 .tod-afternoon .stage{background:linear-gradient(160deg,rgba(255,236,214,.75),rgba(255,214,176,.45) 55%,rgba(250,200,170,.5))}
 .tod-evening .stage{background:linear-gradient(160deg,#2b3050,#1c2036 55%,#141726);border-color:rgba(255,255,255,.18)}
 .tod-evening .stat,.tod-evening .feedbox,.tod-evening .hint{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.7))}
+/* header: lockup and one toolbar */
+header{padding:4px 6px}
+.brand{gap:12px}
+.brand .mk{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--ink);box-shadow:var(--inks)}
+.brand .mk svg{width:21px;height:17.5px;fill:#fff}
+header h1{font-size:21px;line-height:1.1}
+.eyebrow{font-size:12.5px;margin-top:2px}
+.bar{gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);flex-wrap:nowrap}
+.bar .seg,.bar .goto{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+.bar .seg button{min-height:38px;padding:0 14px;font-size:13.5px}
+.bar .goto{min-height:38px;min-width:0;width:156px;padding:0 34px 0 14px;font-size:13.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;border-radius:999px}
+.bar .goto:hover{background-color:rgba(255,255,255,.7);scale:1}
+.sep{width:1px;height:22px;background:var(--rule);flex:none}
+.live{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px 0 14px;border:0;border-radius:999px;background:var(--ink);box-shadow:var(--inks);color:#fff;font-size:13.5px;font-weight:500;cursor:pointer}
+.live .ico{width:14px;height:14px;fill:#fff;opacity:.55;transition:opacity .2s}
+.live:hover .ico{opacity:1}
+.live.off{background:rgba(255,255,255,.7);color:var(--fg);box-shadow:inset 0 0 0 1px var(--rule)}
+.live.off .ico{fill:var(--fg)}
+.seg.icons button{width:38px;padding:0;justify-content:center}
+.seg.icons button::before{display:none}
+.seg.icons svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seg.icons [data-t=evening] svg{fill:currentColor;stroke:none}
+.seg.icons [data-t=day] svg circle{fill:currentColor}
+@media(max-width:1180px){.bar .goto{width:120px}.bar .seg button{padding:0 10px}}
+/* activity */
+.feedbox{width:320px;padding:14px 14px 10px;gap:8px}
+.fh .ttl{display:flex;align-items:center;gap:8px}
+.fh .ttl .dot{width:7px;height:7px;background:var(--lime);box-shadow:0 0 0 3px rgba(197,255,95,.25)}
+#feed{gap:2px}
+#feed li{display:block}
+.ev{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:12px;background:none;text-align:left;font:inherit;color:inherit;cursor:default;transition:background .2s}
+.ev[data-who]{cursor:pointer}
+.ev[data-who]:hover{background:rgba(255,255,255,.75)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--display);color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ev .tx{font-size:12.5px;line-height:1.35;color:#3d3d3d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .tx b{color:var(--fg);font-weight:600}
+.ev .tm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px}
+.ev .go{width:14px;height:14px;opacity:0;transform:translateX(-3px);transition:.2s var(--ease);fill:none;stroke:var(--fg);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ev[data-who]:hover .go{opacity:1;transform:none}
+.ev[data-who]:hover .tm span{display:none}
+#feed li:first-child .ev{animation:evin .45s var(--ease)}
+@keyframes evin{from{opacity:0;transform:translateY(-6px)}}
+.fnote{font-size:11px;color:var(--muted);padding:2px 8px 0;margin:0}
+.feedbox.min .fnote{display:none}
+@media(prefers-reduced-motion:reduce){#feed li:first-child .ev{animation:none}}
 </style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
 <header>
-<a class="brand" href="/" aria-label="Monarch, home"><svg viewBox="28 46 200 166" aria-hidden="true"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg><span class="t">
-<h1>Monarch's live office</h1>
-<span class="eyebrow">Our AI skills and agents at work, built from bricks</span></span></a>
-<div class="bar">
-<span class="pill ink"><span id="liveDot" class="dot lo-glow" aria-hidden="true" style="background:#c5ff5f"></span><span id="liveLabel">Live</span></span>
-<button class="btn" id="toggle" type="button">Pause</button>
+<a class="brand" href="/" aria-label="Monarch, home">
+<span class="mk"><svg viewBox="28 46 200 166" aria-hidden="true"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg></span>
+<span class="t"><h1>Live office</h1><span class="eyebrow">Our AI skills and agents at work</span></span>
+</a>
+<div class="bar" role="toolbar" aria-label="Office controls">
+<button class="live" id="toggle" type="button" aria-label="Pause" title="Pause"><span id="liveDot" class="dot lo-glow" aria-hidden="true"></span><span id="liveLabel">Live</span><svg class="ico" id="liveIco" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
 <div class="seg" id="views" role="group" aria-label="Camera view">
-<button type="button" data-v="all" aria-pressed="true">Whole office</button>
-<button type="button" data-v="desks" aria-pressed="false">Team desks</button>
-<button type="button" data-v="breaks" aria-pressed="false">Breaks and games</button>
-<button type="button" data-v="meet" aria-pressed="false">Meeting rooms</button>
+<button type="button" data-v="all" aria-pressed="true">Overview</button>
+<button type="button" data-v="desks" aria-pressed="false">Desks</button>
+<button type="button" data-v="breaks" aria-pressed="false">Breaks</button>
+<button type="button" data-v="meet" aria-pressed="false">Meetings</button>
 </div>
+<span class="sep" aria-hidden="true"></span>
 <label class="sr" for="goto">Go to a room</label>
 <select id="goto" class="goto"></select>
-<div class="seg" id="tod" role="group" aria-label="Time of day">
-<button type="button" data-t="day" aria-pressed="false">Day</button>
-<button type="button" data-t="afternoon" aria-pressed="false">Afternoon</button>
-<button type="button" data-t="evening" aria-pressed="false">Evening</button>
+<span class="sep" aria-hidden="true"></span>
+<div class="seg icons" id="tod" role="group" aria-label="Time of day">
+<button type="button" data-t="day" aria-pressed="false" aria-label="Day" title="Day"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+<button type="button" data-t="afternoon" aria-pressed="false" aria-label="Afternoon" title="Afternoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 13.5a4.5 4.5 0 0 1 9 0"/><path d="M2 13.5h16M2 16.8h16M10 4.2v2.4M3.9 7.4l1.6 1.6M16.1 7.4l-1.6 1.6"/></svg></button>
+<button type="button" data-t="evening" aria-pressed="false" aria-label="Evening" title="Evening"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z"/></svg></button>
 </div>
 </div>
-
 </header>
 
 <div class="stage" id="stage">
 <div id="bubs" aria-hidden="true"></div>
 <div class="stats" id="stats" aria-live="off"></div>
 <section class="feedbox" id="feedbox" aria-label="Activity">
-<div class="fh"><h2>Activity</h2><button type="button" id="feedT" aria-expanded="true">Hide</button></div>
+<div class="fh"><h2 class="ttl"><span class="dot" aria-hidden="true"></span>Activity</h2><button type="button" id="feedT" aria-expanded="true">Hide</button></div>
 <ol id="feed"></ol>
+<p class="fnote">Click someone to find them in the office.</p>
 </section>
 <div class="tip" id="tip" hidden></div>
 <section class="hint" id="hint" aria-label="Mouse and camera controls">
@@ -218,6 +266,8 @@ const spot = (room, kind, x, y, yaw, lane) => SPOTS.push({ room, kind, x, y, yaw
 [1145, 1185, 1225].forEach(x => spot('lounge', 'sofa', x, 1203, B, 1252));
 spot('lounge', 'pong', 1010, 1128, F, 1092); spot('lounge', 'pong', 1010, 1302, B, 1342);
 spot('lounge', 'arcade', 944, 1318, L, 1318);
+[[1606, 318], [1650, 318], [1792, 318]].forEach(([x, y]) => spot('smoke', 'relax', x, y, B, y));
+spot('smoke', 'relax', 1530, 130, R, 130);
 [[1450, 712, R], [1486, 700, B], [1452, 792, R], [1520, 806, L], [1488, 830, F]].forEach(([x, y, yaw]) => spot('smoke', 'smoke', x, y, yaw, y));
 
 const LINES = {
@@ -228,6 +278,7 @@ const LINES = {
   helpers: ['I\u2019ll look that up.', 'Found the page you need.', 'Settings are updated.', 'Reading the docs now.']
 };
 const SAY = {
+  relax: ['So peaceful out here.', 'Look, ducks!', 'Needed this.', 'Fresh air helps.', 'Five more minutes.'],
   smoke: ['Just five minutes.', 'Nice breeze out here.', 'Got a light?', 'Long day, huh?', 'Back in a sec.'],
   coffee: ['Morning!', 'Busy day?', 'The coffee is fresh.', 'How\u2019s the launch going?', 'Back to it in five.'],
   snack: ['Who took my yogurt?', 'These crisps are a lifesaver.', 'Anyone want half?', 'Leftover pizza, help yourself.'],
@@ -297,7 +348,7 @@ people.forEach(p => { p.nbrs = people.filter(q => q.team === p.team && q.row ===
 
 const isMember = id => members.includes(id);
 let T = 0;
-const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
+const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', relax: 'relaxing by the pond', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
 function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
   if (p.mode === 'home') return 'gone home for the day';
@@ -509,7 +560,20 @@ function hedge(x, z, w, d) { box(x, z, w, d, GY, 0.32, '#3F7F45'); studs(x, z, w
 [[300, 1500, 150, 50], [880, 1500, 150, 50], [1260, 1500, 120, 50], [300, 1640, 150, 50], [880, 1640, 150, 50], [-160, 700, 70, 150], [-160, 300, 70, 150], [1640, 1050, 70, 160], [1640, 1350, 70, 160], [300, -180, 170, 50], [1000, -180, 170, 50]].forEach(a => bed(...a));
 [[600, -110, 1100, 22], [-95, 500, 22, 700], [1610, 1200, 22, 480], [760, 1710, 900, 22]].forEach(a => hedge(...a));
 /* benches facing the water and the gardens */
-[[-120, 1330, 0], [-140, 1520, 0], [1600, 200, 1], [450, 1560, 0], [750, 1560, 0]].forEach(([x, z, v]) => { if (v) { box(x, z, 14, 60, GY + 0.22, 0.05, '#8A5A3B'); box(x - 7, z, 4, 60, GY + 0.27, 0.2, '#8A5A3B'); } else { box(x, z, 60, 14, GY + 0.22, 0.05, '#8A5A3B'); box(x, z - 7, 60, 4, GY + 0.27, 0.2, '#8A5A3B'); } [-24, 24].forEach(o => box(v ? x : x + o, v ? z + o : z, 6, 6, GY, 0.22, '#3E3A36')); });
+/* seats face what they look at: f is the way the sitter faces (n, s, e, w); the back is on the other side */
+const FD = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+function bench(x, z, f, w = 60) { const [dx, dz] = FD[f], along = dz ? [w, 14] : [14, w], back = dz ? [w, 4] : [4, w];
+  box(x, z, along[0], along[1], GY + 0.22, 0.05, '#9B6B4B'); box(x - dx * 7, z - dz * 7, back[0], back[1], GY + 0.27, 0.22, '#8A5A3B');
+  [-w / 2 + 6, w / 2 - 6].forEach(o => box(dz ? x + o : x, dz ? z : z + o, 6, 12, GY, 0.22, '#3E3A36')); }
+function lounger(x, z, f, c) { const [dx, dz] = FD[f];
+  box(x, z, 22, 22, GY + 0.16, 0.06, c); box(x - dx * 11, z - dz * 11, dz ? 22 : 4, dz ? 4 : 22, GY + 0.2, 0.3, c);
+  [-11, 11].forEach(o => box(dz ? x + o : x, dz ? z : z + o, dz ? 3 : 22, dz ? 22 : 3, GY + 0.16, 0.14, lighter(c))); box(x, z, 18, 18, GY, 0.16, '#6B4A32'); }
+bench(-82, 1400, 'w'); bench(-82, 1500, 'w'); bench(-330, 1150, 's');
+bench(450, 1605, 's'); bench(750, 1605, 's');
+lounger(1606, 318, 'n', '#F2EEE6'); lounger(1650, 318, 'n', '#7FB8F5'); lounger(1792, 318, 'n', '#F2EEE6'); bench(1530, 130, 'e');
+cyl(1628, 322, 7, GY, 0.2, '#8A5A3B');
+/* picnic table with a parasol in the south garden */
+box(1150, 1640, 70, 30, GY + 0.36, 0.05, '#9B6B4B'); [1626, 1654].forEach(z => box(1150, z === 1626 ? 1615 : 1665, 70, 10, GY + 0.2, 0.04, '#8A5A3B')); box(1150, 1640, 3, 3, GY, 1.25, '#3E3A36'); cyl(1150, 1640, 34, GY + 1.2, 0.08, '#EE5A55'); cyl(1150, 1640, 22, GY + 1.27, 0.06, '#F2EEE6');
 /* trees across the grounds, kept off the office, paths, beds and water */
 for (let n = 0, tries = 0; n < 95 && tries < 4000; tries++) { const x = -520 + grng() * 2440, z = -340 + grng() * 2120;
   if (inOffice(x, z, 60) || inLake(x, z, 40) || onPath(x, z, 30) || Math.hypot(x - 300, z - 1570) < 120 || Math.hypot(x - 880, z - 1570) < 120) continue;
@@ -887,7 +951,7 @@ if (ok) {
   waterTex = new THREE.CanvasTexture(wc); waterTex.wrapS = waterTex.wrapT = THREE.RepeatWrapping; waterTex.repeat.set(3, 3);
   LAKES.forEach(l => {
     const bedM = new THREE.Mesh(new THREE.CircleGeometry(1, 48), mat('#C9B98F')); bedM.rotation.x = -Math.PI / 2; bedM.scale.set((l.rx + 10) * S, (l.rz + 10) * S, 1); bedM.position.set(wx(l.x), GY + 0.002, wz(l.z)); scene.add(bedM);
-    const wm = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshPhongMaterial({ map: waterTex, color: '#BFE4F7', shininess: 110, specular: '#FFFFFF', transparent: true, opacity: 0.92 }));
+    const wm = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshPhongMaterial({ map: waterTex, color: '#BFE4F7', shininess: 40, specular: '#3A5A70', transparent: true, opacity: 0.92 }));
     wm.rotation.x = -Math.PI / 2; wm.scale.set(l.rx * S, l.rz * S, 1); wm.position.set(wx(l.x), GY + 0.006, wz(l.z)); scene.add(wm); });
   [[LAKES[0], 0.55, 0], [LAKES[0], 0.4, 2.6], [LAKES[1], 0.5, 1]].forEach(([l, rr, ph], i) => { const g = new THREE.Group(), c = i === 1 ? '#F2C230' : '#F7F7F2';
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), mat(c)); b.scale.set(1, 0.7, 1.4); b.position.y = 0.05; g.add(b);
@@ -923,10 +987,22 @@ function route(from, to) {
   return out(from).concat(c1 === c2 ? [] : [{ x: HX, y: c1 }, { x: HX, y: c2 }], out(to).reverse(), [end]);
 }
 const feed = [];
+let byName = null;
 function log(text, color) {
-  feed.unshift({ time: clock(), text, color });
-  feed.length = Math.min(feed.length, 7);
-  $('feed').innerHTML = feed.map(f => `<li><time>${esc(f.time)}</time><i style="background:${esc(f.color)}"></i><span>${esc(f.text)}</span></li>`).join('');
+  byName = byName || people.slice().sort((a, b) => b.name.length - a.name.length);
+  const who = byName.find(q => text.startsWith(q.name + ' '));
+  feed.unshift({ at: Date.now(), text, color, who: who ? who.id : '' });
+  feed.length = Math.min(feed.length, 6);
+  renderFeed();
+}
+const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 10 ? 'now' : s < 60 ? s + 's' : Math.floor(s / 60) + 'm'; };
+const nameInitials = n => n.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function renderFeed() {
+  $('feed').innerHTML = feed.map(f => { const p = f.who && byId[f.who], name = p ? p.name : '', rest = name ? f.text.slice(name.length) : f.text;
+    return `<li><button type="button" class="ev"${p ? ` data-who="${esc(p.id)}" aria-label="Find ${esc(name)} in the office"` : ' tabindex="-1"'}>`
+      + `<span class="av" style="background:${esc(f.color)}">${p ? esc(nameInitials(name)) : '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>'}</span>`
+      + `<span class="tx">${name ? '<b>' + esc(name) + '</b>' : ''}${esc(rest)}</span>`
+      + `<span class="tm"><span>${ago(f.at)}</span>${p ? '<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>' : ''}</span></button></li>`; }).join('');
 }
 const busyChat = p => p.chat === 'thinking' || (p.chat === 'reply' && now() < p.chatUntil);
 const free = kind => SPOTS.filter(s => s.kind === kind && !s.who);
@@ -941,7 +1017,7 @@ function walk(p, to) {
   p.path = route(from, to); p.idx = 0; p.spot = to; p.mode = 'walk'; p.line = '';
 }
 const goHome = p => walk(p, p.home);
-const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3], smoke: [14e3, 24e3] };
+const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3], relax: [25e3, 45e3], smoke: [14e3, 24e3] };
 function arrive(p) {
   const s = p.spot;
   p.x = s.x; p.y = s.y; p.yawT = s.yaw;
@@ -1028,6 +1104,7 @@ function events(t) {
     else if (r < 0.2) one('vend', ' is off to the vending machine', '#EE8F7A');
     else if (r < 0.26) one('sofa', ' is taking a console break', '#F39BC6');
     else if (r < 0.3) one('arcade', ' went to play the arcade machine', '#F39BC6');
+    else if (r > 0.86 && r <= 0.9) one('relax', ' went out to relax by the pond', '#6FB35E');
     else if (r > 0.9) one('smoke', ' stepped outside for a smoke', '#8A93A6');
     else if (r < 0.35 && free('pong').length === 2) {
       const [a, b] = shuffle(idle());
@@ -1039,7 +1116,7 @@ function talk() {
   people.forEach(p => { p.line = ''; });
   const say = (p, k) => { p.line = pick(SAY[k] || LINES[p.team]); p.lineBg = BG[k]; };
   ['meetA', 'meetB'].forEach(room => { const g = people.filter(p => p.mode === 'away' && p.spot.room === room && !busyChat(p)); if (g.length >= 2) { const s = pick(g); s.line = pick(LINES[s.team]); s.lineBg = BG[room]; } });
-  ['coffee', 'snack', 'pong', 'sofa', 'arcade', 'vend', 'smoke'].forEach(k => { const g = people.filter(p => p.mode === 'away' && p.spot.kind === k && !busyChat(p)); if (g.length && (g.length >= 2 || Math.random() < 0.35)) say(pick(g), k); });
+  ['coffee', 'snack', 'pong', 'sofa', 'arcade', 'vend', 'smoke', 'relax'].forEach(k => { const g = people.filter(p => p.mode === 'away' && p.spot.kind === k && !busyChat(p)); if (g.length && (g.length >= 2 || Math.random() < 0.35)) say(pick(g), k); });
   const pairs = people.filter(p => p.mode === 'desk' && p.act === 'talk' && !busyChat(p));
   shuffle(pairs).slice(0, 2).forEach(p => { if (!p.partner || !p.partner.line) say(p, 'talk'); });
   shuffle(people.filter(p => p.mode === 'desk' && ['text', 'eat', 'call', 'game'].includes(p.act) && !busyChat(p))).slice(0, 2).forEach(p => say(p, p.act));
@@ -1062,7 +1139,7 @@ function talk() {
 /* ---------- animation ---------- */
 const lerp = (a, b, k) => a + (b - a) * k;
 const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * k; };
-const SEATED = { desk: 1, meetA: 1, meetB: 1, coffee: 1, snack: 1, sofa: 1 };
+const SEATED = { relax: 1, desk: 1, meetA: 1, meetB: 1, coffee: 1, snack: 1, sofa: 1 };
 function move(p, dt) {
   let left = SPD * dt;
   while (left > 0 && p.idx < p.path.length) {
@@ -1095,6 +1172,7 @@ function pose(p, dt) {
     case 'meetA': case 'meetB': if (p.line) { aR = [-0.6 + 0.45 * Math.sin(s * 3), 0.25]; hx = 0.07 * Math.sin(s * 4); } else { hx = 0.04 * Math.sin(s * 0.8); hy = 0.2 * Math.sin(s * 0.3); } break;
     case 'coffee': aR = [-1.3 - 0.9 * Math.pow(Math.max(0, Math.sin(s * 0.9)), 3), 0.45]; aL = [-0.4, 0.1]; show.cup = 1; lean = -0.1; break;
     case 'smoke': { const k = Math.pow(Math.max(0, Math.sin(s * 1.1 + p.phase)), 4); aR = [-0.55 - 2.05 * k, 0.32 + 0.1 * k]; aL = [-0.25, 0.12]; hx = -0.08 * k; hy = 0.15 * Math.sin(s * 0.4); show.cig = 1; break; }
+    case 'relax': aL = [-0.5, 0.35]; aR = [-0.5, 0.35]; lean = -0.22; hy = 0.3 * Math.sin(s * 0.25); hx = -0.12; break;
     case 'vend': aR = [-1.45 + 0.15 * Math.sin(s * 9), 0.15]; hx = 0.15; break;
     case 'arcade': aL = [-1.25 + 0.1 * Math.sin(s * 30), 0.25]; aR = [-1.25 + 0.12 * Math.cos(s * 26), 0.25]; hx = 0.1; bob = 0.01 * Math.abs(Math.sin(s * 6)); break;
     case 'pong': { const side = p.spot.yaw === F ? 0 : Math.PI, ph = (T / 1000) * Math.PI / 0.9 + side; aR = [-0.9 - 0.6 * Math.cos(ph), 0.2 + 0.35 * Math.sin(ph)]; knee = 0.25; bob = 0.02 * Math.abs(Math.sin(ph)); show.paddle = 1; break; }
@@ -1186,7 +1264,7 @@ function stats() {
     ['Gone home', people.filter(p => p.mode === 'home').length, '#5E5E5E'],
     ['In a meeting', away('meetA', 'meetB'), '#E8EAEE'],
     ['Coffee break', away('coffee'), '#D9A066'],
-    ['Smoke break', away('smoke'), '#8A93A6']
+    ['Outside', away('smoke', 'relax'), '#6FB35E']
   ];
   $('stats').innerHTML = rows.map(([l, v, c]) => `<div class="stat"><span class="dot" style="background:${c}"></span>${l}<b>${v}</b></div>`).join('');
 }
@@ -1258,6 +1336,7 @@ if (ok) renderer.domElement.addEventListener('dblclick', e => {
 setTimeout(() => {
   [['hint', 'hintT'], ['feedbox', 'feedT']].forEach(([p, b]) => { if ($(p).matches(':hover, :focus-within')) return; $(p).classList.add('min'); $(b).textContent = 'Show'; $(b).setAttribute('aria-expanded', 'false'); });
 }, 8000);
+$('feed').addEventListener('click', e => { const b = e.target.closest('[data-who]'), p = b && byId[b.dataset.who]; if (!p || p.mode === 'home') return; fly(p.x, p.y, 6); });
 $('feedT').addEventListener('click', e => { const m = $('feedbox').classList.toggle('min'); e.target.textContent = m ? 'Show' : 'Hide'; e.target.setAttribute('aria-expanded', !m); });
 $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ok) view(b.dataset.v); });
 
@@ -1314,7 +1393,7 @@ function frame(tn) {
     evAcc += dt; talkAcc += dt; statAcc += dt;
     if (evAcc > 1200) { evAcc = 0; events(T); }
     if (talkAcc > 2600) { talkAcc = 0; talk(); }
-    if (statAcc > 600) { statAcc = 0; stats(); }
+    if (statAcc > 600) { statAcc = 0; stats(); document.querySelectorAll('#feed .tm > span').forEach((el, i) => { if (feed[i]) el.textContent = ago(feed[i].at); }); }
   }
   if (!ok) return;
   if (camAnim) {
@@ -1336,7 +1415,8 @@ function sync() {
   $('liveLabel').textContent = mq.matches ? 'Paused: Reduce Motion is on' : paused ? 'Paused' : 'Live';
   $('liveDot').style.background = running ? '#c5ff5f' : '#9a9a9a';
   $('liveDot').className = 'dot' + (running ? ' lo-glow' : '');
-  $('toggle').textContent = paused ? 'Resume' : 'Pause';
+  $('toggle').classList.toggle('off', !running); $('toggle').setAttribute('aria-label', paused ? 'Resume' : 'Pause'); $('toggle').title = paused ? 'Resume' : 'Pause';
+  $('liveIco').innerHTML = paused ? '<path d="M5 3.2v9.6L13 8z"/>' : '<rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/>';
 }
 $('toggle').addEventListener('click', () => { paused = !paused; sync(); });
 mq.addEventListener('change', sync);
