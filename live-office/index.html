@@ -183,6 +183,13 @@ header h1{font-size:21px;line-height:1.1}
 .dock.min .helpPop{opacity:0;transform:translate(-50%,6px);pointer-events:none}
 .tod-evening .dock,.tod-evening .sum{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.7))}
 @media(max-width:900px){.sumPanel{width:calc(100vw - 60px)}.sumGrid{grid-template-columns:1fr}.sum i,.sum i~b,.sum #sumTxt>b:nth-of-type(n+2){display:none}}
+/* the two side cards share one shape: header row, Show/Hide, body */
+.feedbox.left{left:14px;right:auto}
+.feedbox .ttl .cnt{margin-left:4px;padding:2px 8px;border-radius:999px;background:rgba(17,17,17,.07);font:600 12px var(--display);color:var(--fg)}
+#stats .sumPanel{all:unset;display:block}
+#stats .sumPanel[hidden]{display:none}
+#stats .sumGrid{display:flex;flex-direction:column;gap:12px;padding:2px 2px 4px}
+#stats .grp h3{font-size:12.5px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -216,7 +223,10 @@ header h1{font-size:21px;line-height:1.1}
 
 <div class="stage" id="stage">
 <div id="bubs" aria-hidden="true"></div>
-<div class="stats" id="stats"><button type="button" class="sum" id="sumBtn" aria-expanded="false" aria-controls="sumPanel"><span id="sumTxt"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="sumPanel" id="sumPanel" hidden><button type="button" class="x" id="sumX" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="sumGrid" id="sumGrid"></div></div></div>
+<section class="feedbox left" id="stats" aria-label="Who is in">
+<div class="fh"><h2 class="ttl"><span class="dot" aria-hidden="true"></span><span id="sumTxt">In the office</span></h2><button type="button" id="sumBtn" aria-expanded="false" aria-controls="sumPanel">Show</button></div>
+<div class="sumPanel" id="sumPanel" hidden><div class="sumGrid" id="sumGrid"></div></div>
+</section>
 <section class="feedbox" id="feedbox" aria-label="Activity">
 <div class="fh"><h2 class="ttl"><span class="dot" aria-hidden="true"></span>Activity</h2><button type="button" id="feedT" aria-expanded="true">Hide</button></div>
 <ol id="feed"></ol>
@@ -506,7 +516,7 @@ people.forEach(p => {
   p.scr = glow(x, dz + 6.6, 24, 0.6, 0.48, 0.21, '#3A4356');
   p.scr2 = glow(x, dz + 9.4, 9, 0.6, 0.54, 0.07, '#3A4356');
   cyl(x + 19, dz + 7, 3, 0.42, 0.02, '#2B2F3A'); box(x + 19, dz + 7, 1.4, 1.4, 0.42, 0.27, '#2B2F3A'); cyl(x + 19, dz + 4, 4.5, 0.64, 0.06, '#1E1F23');
-  p.lamp = glow(x + 19, dz + 4, 6, 6, 0.7, 0.012, '#4A4A4A'); LAMPS.push(p.lamp); POOLS.push([x + 8, dz - 8, 44]);
+  p.lamp = glow(x + 19, dz + 4, 6, 6, 0.7, 0.012, '#4A4A4A'); p.pool = POOLS.length; POOLS.push([x + 8, dz - 8, 44]);
   box(x, dz - 5, 18, 6, 0.44, 0.015, '#C3C9D4');
   chair(x, z, F);
   if (h % 4 === 0) cyl(x + 17, dz - 4, 2.5, 0.42, 0.07, '#E8EAEE');
@@ -574,8 +584,9 @@ const arcScr = glow(917.5, 1318, 0.6, 28, 0.78, 0.32, '#F39BC6');
 box(917.4, 1318, 1, 40, 1.18, 0.1, '#F5B94F');
 ball(1120, 1300, 40, 36, 0, 0.26, '#C9A3F7'); ball(1175, 1322, 34, 32, 0, 0.22, '#F5B94F'); box(1228, 1300, 26, 26, 0, 0.22, '#2A2040'); plant(905, 1080); plant(1262, 1345);
 
-Object.values(ROOMS).forEach(rm => { const nx = Math.max(1, Math.round(rm.w / 130)), nz = Math.max(1, Math.round(rm.h / 130));
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
+const ROOMLIGHT = {};
+Object.keys(ROOMS).forEach(id => { const rm = ROOMS[id], nx = Math.max(1, Math.round(rm.w / 130)), nz = Math.max(1, Math.round(rm.h / 130)); ROOMLIGHT[id] = [];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) ROOMLIGHT[id].push(POOLS.length), downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
 [[C1, 160], [C1, 480], [C1, 800], [C1, 1120], [C2, 160], [C2, 480], [C2, 800], [C2, 1120]].forEach(([z, x]) => downlight(x, z, 46));
 floorLamp(1548, 652); floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
 /* grounds: the office sits on a grass island with a lake, a pond, gardens and paths (the island itself is drawn after the bake) */
@@ -964,15 +975,26 @@ if (ok) {
 let panelT = 0;
 function drawPanels(s) { if (!ok || s - panelT < 0.12) return; panelT = s; PANELS.forEach(P => { if (P.draw.length < 4 && P.drawn) return; P.draw(P.g, P.cv.width, P.cv.height, s); P.drawn = true; P.tex.needsUpdate = true; }); }
 
-let poolMat = null;
+let poolMat = null, poolMesh = null, curTod = 'day';
+const POOLM = [];
 if (ok) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(255,214,150,.9)'); gr.addColorStop(.45, 'rgba(255,190,120,.35)'); gr.addColorStop(1, 'rgba(255,180,110,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   poolMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
   const pm = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), poolMat, POOLS.length), o = new THREE.Object3D();
-  POOLS.forEach(([x, z, rr], i) => { o.position.set(wx(x), 0.04, wz(z)); o.rotation.set(-Math.PI / 2, 0, 0); o.scale.set(rr * S * 2, rr * S * 2, 1); o.updateMatrix(); pm.setMatrixAt(i, o.matrix); });
-  pm.renderOrder = 2; scene.add(pm);
+  POOLS.forEach(([x, z, rr], i) => { o.position.set(wx(x), 0.04, wz(z)); o.rotation.set(-Math.PI / 2, 0, 0); o.scale.set(rr * S * 2, rr * S * 2, 1); o.updateMatrix(); pm.setMatrixAt(i, o.matrix); POOLM[i] = o.matrix.clone(); });
+  pm.renderOrder = 2; scene.add(pm); poolMesh = pm;
 }
+/* desk lamps: on in the evening only while someone is at that desk (off once they head home) */
+const LIT = {};
+const ZERO = ok ? new THREE.Matrix4().makeScale(0, 0, 0) : null;
+function deskLights() { if (!poolMesh) return; let ch = false;
+  people.forEach(p => { const on = curTod === 'evening' && p.mode !== 'home' && !(p.mode === 'walk' && p.spot.kind === 'gate');
+    if (p.lampOn === on) return; p.lampOn = on; ch = true; setGlow(p.lamp, on ? '#FFE3A6' : '#4A4A4A'); poolMesh.setMatrixAt(p.pool, on ? POOLM[p.pool] : ZERO); });
+  const here = people.filter(p => p.mode !== 'home');
+  Object.keys(ROOMLIGHT).forEach(id => { const rm = ROOMS[id]; ROOMLIGHT[id].forEach(i => { const [lx, lz] = POOLS[i], hw = rm.w / Math.max(1, Math.round(rm.w / 130)) * 0.6, hd = rm.h / Math.max(1, Math.round(rm.h / 130)) * 0.6;
+    const on = rm.outdoor || here.some(p => Math.abs(p.x - lx) < hw && Math.abs(p.y - lz) < hd); if (LIT[i] === on) return; LIT[i] = on; ch = true; poolMesh.setMatrixAt(i, on ? POOLM[i] : ZERO); }); });
+  if (ch) poolMesh.instanceMatrix.needsUpdate = true; }
 const TOD = {
   day: { sky: '#FFFFFF', gnd: '#AEB3BB', hi: 0.72, sc: '#FFF4E6', si: 0.62, sp: [6, 14, 9], lamp: 0, pool: 0 },
   afternoon: { sky: '#FFE6C8', gnd: '#A8907C', hi: 0.6, sc: '#FFB872', si: 0.85, sp: [-14, 7, 6], lamp: 0.05, pool: 0 },
@@ -983,7 +1005,7 @@ function setTod(k) {
   document.body.classList.remove('tod-day', 'tod-afternoon', 'tod-evening'); document.body.classList.add('tod-' + k);
   document.querySelectorAll('#tod button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k));
   if (!ok || !hemi) return;
-  LAMPS.forEach(i => setGlow(i, k === 'evening' ? '#FFE3A6' : '#4A4A4A'));
+  curTod = k; LAMPS.forEach(i => setGlow(i, k === 'evening' ? '#FFE3A6' : '#4A4A4A')); deskLights();
   const P = TOD[k], o0 = poolMat.opacity, c0 = [hemi.color.clone(), hemi.groundColor.clone(), sun.color.clone()], i0 = [hemi.intensity, sun.intensity, lampL.intensity], p0 = sun.position.clone();
   const c1 = [new THREE.Color(P.sky), new THREE.Color(P.gnd), new THREE.Color(P.sc)], p1 = new THREE.Vector3(...P.sp), t0 = performance.now();
   cancelAnimationFrame(todAnim);
@@ -1344,7 +1366,7 @@ function stats() {
   const v = l => rows.find(x => x[0] === l)[1], home = v('Gone home'), inside = people.length - home;
   const groups = [['Working', ['Typing', 'Texting', 'Talking or on a call', 'In a meeting']], ['On a break', ['Eating', 'Gaming', 'Coffee break', 'Outside']], ['Coming and going', ['Walking', 'Gone home']]];
   const tot = g => g[1].reduce((a, l) => a + v(l), 0);
-  $('sumTxt').innerHTML = `<span class="dot" style="background:var(--lime)"></span><b>${inside}</b> in the office<i></i><b>${tot(groups[0])}</b> working<i></i><b>${tot(groups[1])}</b> on a break`;
+  $('sumTxt').innerHTML = `In the office <b class="cnt">${inside}</b>`;
   if (!$('sumPanel').hidden || !$('sumGrid').innerHTML) $('sumGrid').innerHTML = groups.map(g => `<div class="grp"><h3>${g[0]}<b>${tot(g)}</b></h3>` + g[1].map(l => { const [, n, c] = rows.find(x => x[0] === l);
     return `<div class="row"><span class="dot" style="background:${c}"></span><span class="lb">${l}</span><span class="meter"><i style="width:${Math.round(100 * n / Math.max(1, ...rows.map(x => x[1])))}%;background:${c}"></i></span><b>${n}</b></div>`; }).join('') + '</div>').join('');
 }
@@ -1376,9 +1398,8 @@ $('mouseList').innerHTML = [['l', 'Drag', 'move around the office'], ['r', 'Shif
   .map(([k, a, b]) => `<li>${mouseSvg(k)}<span><b>${a}</b> ${b}</span></li>`).join('') + '<li><span><b>Or</b> use Go to in the top bar to jump to any room</span></li>';
 $('hintT').addEventListener('click', () => { const m = $('hint').classList.toggle('min'); $('hintT').setAttribute('aria-expanded', !m); });
 let sumT = 0;
-function sumOpen(o) { $('sumPanel').hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); clearTimeout(sumT); if (o) { stats(); sumT = setTimeout(function close() { if ($('stats').matches(':hover')) sumT = setTimeout(close, 2000); else sumOpen(false); }, 8000); } }
+function sumOpen(o) { $('sumPanel').hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); $('sumBtn').textContent = o ? 'Hide' : 'Show'; clearTimeout(sumT); if (o) { stats(); sumT = setTimeout(function close() { if ($('stats').matches(':hover')) sumT = setTimeout(close, 2000); else sumOpen(false); }, 8000); } }
 $('sumBtn').addEventListener('click', () => sumOpen($('sumPanel').hidden));
-$('sumX').addEventListener('click', () => { sumOpen(false); $('sumBtn').focus(); });
 document.querySelector('#hint .cam').addEventListener('click', e => {
   const b = e.target.closest('[data-cam]');
   if (!b || !ok) return;
@@ -1477,7 +1498,7 @@ function frame(tn) {
     evAcc += dt; talkAcc += dt; statAcc += dt;
     if (evAcc > 1200) { evAcc = 0; events(T); }
     if (talkAcc > 2600) { talkAcc = 0; talk(); }
-    if (statAcc > 600) { statAcc = 0; stats(); document.querySelectorAll('#feed .tm > span').forEach((el, i) => { if (feed[i]) el.textContent = ago(feed[i].at); }); }
+    if (statAcc > 600) { statAcc = 0; stats(); deskLights(); document.querySelectorAll('#feed .tm > span').forEach((el, i) => { if (feed[i]) el.textContent = ago(feed[i].at); }); }
   }
   if (!ok) return;
   if (camAnim) {
