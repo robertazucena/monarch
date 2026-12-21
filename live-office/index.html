@@ -203,7 +203,8 @@ const ROOMS = {
   coffee: { x: 1052, y: 660, w: 216, h: 300, row: 2, name: 'Coffee corner', color: '#D9A066', floor: '#A9825C' },
   meetB: { x: 20, y: 1060, w: 360, h: 300, row: 3, name: 'Meeting room B', color: '#7FB8F5', floor: '#869FC2', glass: true },
   snack: { x: 400, y: 1060, w: 460, h: 300, row: 3, name: 'Snack room', color: '#EE8F7A', floor: '#C99083' },
-  lounge: { x: 880, y: 1060, w: 400, h: 300, row: 3, name: 'Game lounge', color: '#F39BC6', floor: '#9C88BA' }
+  lounge: { x: 880, y: 1060, w: 400, h: 300, row: 3, name: 'Game lounge', color: '#F39BC6', floor: '#9C88BA' },
+  smoke: { x: 1392, y: 640, w: 170, h: 210, row: 2, name: 'Smoking area', color: '#8A93A6', floor: '#A39B90', outdoor: true }
 };
 const F = 0, B = Math.PI, R = Math.PI / 2, L = -Math.PI / 2;
 const SPOTS = [];
@@ -217,6 +218,7 @@ const spot = (room, kind, x, y, yaw, lane) => SPOTS.push({ room, kind, x, y, yaw
 [1145, 1185, 1225].forEach(x => spot('lounge', 'sofa', x, 1203, B, 1252));
 spot('lounge', 'pong', 1010, 1128, F, 1092); spot('lounge', 'pong', 1010, 1302, B, 1342);
 spot('lounge', 'arcade', 944, 1318, L, 1318);
+[[1450, 712, R], [1486, 700, B], [1452, 792, R], [1520, 806, L], [1488, 830, F]].forEach(([x, y, yaw]) => spot('smoke', 'smoke', x, y, yaw, y));
 
 const LINES = {
   marketing: ['Who is this page really for?', 'Let\u2019s test two headlines.', 'The offer needs more urgency.', 'Can we get a customer quote?', 'Pricing page first, then launch.'],
@@ -226,6 +228,7 @@ const LINES = {
   helpers: ['I\u2019ll look that up.', 'Found the page you need.', 'Settings are updated.', 'Reading the docs now.']
 };
 const SAY = {
+  smoke: ['Just five minutes.', 'Nice breeze out here.', 'Got a light?', 'Long day, huh?', 'Back in a sec.'],
   coffee: ['Morning!', 'Busy day?', 'The coffee is fresh.', 'How\u2019s the launch going?', 'Back to it in five.'],
   snack: ['Who took my yogurt?', 'These crisps are a lifesaver.', 'Anyone want half?', 'Leftover pizza, help yourself.'],
   vend: ['Crisps or chocolate?', 'Come on, drop\u2026', 'It ate my coin again.'],
@@ -294,7 +297,7 @@ people.forEach(p => { p.nbrs = people.filter(q => q.team === p.team && q.row ===
 
 const isMember = id => members.includes(id);
 let T = 0;
-const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
+const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
 function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
   if (p.mode === 'walk') return p.spot.kind === 'desk' ? 'walking back to their desk' : 'walking to the ' + ROOMS[p.spot.room].name.toLowerCase();
@@ -370,6 +373,16 @@ const WALL = '#F7F7F8', WH = 0.3, WT = 12;
 Object.keys(ROOMS).forEach(id => {
   const r = ROOMS[id], team = TEAMS.find(t => t.id === id);
   const color = team ? team.color : r.color;
+  if (r.outdoor) {
+    box(1372, C1, 60, 60, 0, 0.008, CORR); studs(1372, C1, 60, 60, 0.008, lighter(CORR), 24, 6, 0.02);
+    box(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, -0.08, 0.088, r.floor);
+    const nx = Math.round(r.w / 34), nz = Math.round(r.h / 34), tw = r.w / nx, td = r.h / nz;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) box(r.x + (i + 0.5) * tw, r.y + (j + 0.5) * td, tw - 2, td - 2, 0.008, 0.006, (i + j) % 2 ? '#ADA59A' : '#9A9286');
+    [[r.x + r.w - 6, r.y + r.h / 2, 12, r.h], [r.x + r.w / 2 + 20, r.y + r.h - 6, r.w - 40, 12]].forEach(([x, z, w, d]) => { box(x, z, w, d, 0, 0.22, '#6B4F3A'); box(x, z, w - 4, d - 4, 0.22, 0.03, '#3E7A3E'); });
+    [[1450, 750], [1495, 768]].forEach(([x, z]) => { cyl(x, z, 8, 0, 0.62, '#4A4F58'); cyl(x, z, 9, 0.62, 0.04, '#C3C9D4'); cyl(x, z, 6, 0.655, 0.01, '#2A2A2A'); });
+    box(1532, 740, 14, 70, 0.22, 0.05, '#8A5A3B'); box(1540, 740, 4, 70, 0.27, 0.22, '#8A5A3B'); box(1532, 712, 14, 4, 0, 0.22, '#3E3A36'); box(1532, 768, 14, 4, 0, 0.22, '#3E3A36');
+    return;
+  }
   const floor = r.floor || (ok ? '#' + new THREE.Color('#9AA0A8').lerp(new THREE.Color(color), 0.2).getHexString() : '#9AA0A8');
   box(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, 0, 0.01, floor);
   studs(r.x + r.w / 2, r.y + r.h / 2, r.w - 16, r.h - 16, 0.01, lighter(floor), 24, 6, 0.018);
@@ -466,7 +479,7 @@ ball(1120, 1300, 40, 36, 0, 0.26, '#C9A3F7'); ball(1175, 1322, 34, 32, 0, 0.22, 
 Object.values(ROOMS).forEach(rm => { const nx = Math.max(1, Math.round(rm.w / 130)), nz = Math.max(1, Math.round(rm.h / 130));
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
 [[C1, 160], [C1, 480], [C1, 800], [C1, 1120], [C2, 160], [C2, 480], [C2, 800], [C2, 1120]].forEach(([z, x]) => downlight(x, z, 46));
-floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
+floorLamp(1548, 652); floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
 /* bake static geometry */
 let glowMesh = null;
 const tmpC = ok ? new THREE.Color() : null;
@@ -642,6 +655,7 @@ const G = ok ? {
   food: new THREE.BoxGeometry(0.1, 0.05, 0.07),
   cup: new THREE.CylinderGeometry(0.035, 0.03, 0.08, 10),
   paddle: new THREE.CylinderGeometry(0.065, 0.065, 0.015, 14),
+  cig: new THREE.BoxGeometry(0.016, 0.016, 0.075), ember: new THREE.BoxGeometry(0.018, 0.018, 0.014),
   ctrl: new THREE.BoxGeometry(0.15, 0.035, 0.07),
   bubble: new THREE.SphereGeometry(0.2, 22, 16),
   hit: new THREE.BoxGeometry(0.5, 1.15, 0.5).translate(0, 0.57, 0),
@@ -678,8 +692,9 @@ function makePerson(p) {
   const prop = (geo, c, parent, basic) => { const o = mk(geo, mat(c, basic), parent); o.visible = false; return o; };
   const props = {
     phone: prop(G.phone, '#9CC8F5', front, true), ctrl: prop(G.ctrl, '#2B2F3A', front),
-    call: prop(G.phone, '#1C1C22', hand), food: prop(G.food, '#E7B562', hand), cup: prop(G.cup, '#E8EAEE', hand), paddle: prop(G.paddle, '#D9534F', hand)
+    call: prop(G.phone, '#1C1C22', hand), food: prop(G.food, '#E7B562', hand), cup: prop(G.cup, '#E8EAEE', hand), paddle: prop(G.paddle, '#D9534F', hand), cig: prop(G.cig, '#F4F1EA', hand)
   };
+  mk(G.ember, mat('#FF6A2A', true), props.cig, 0, 0, 0.042);
   props.phone.rotation.x = -0.5; props.call.rotation.set(1.2, 0, 0); props.paddle.rotation.x = Math.PI / 2;
   const hit = mk(G.hit, hitMat, root); hit.userData.p = p; hitboxes.push(hit);
   const ring = mk(G.ring, ringMat, root, 0, 0.03, 0); ring.rotation.x = -Math.PI / 2; ring.visible = false;
@@ -813,6 +828,11 @@ document.querySelectorAll('#tod button').forEach(b => b.addEventListener('click'
 const todNow = () => { const h = new Date().getHours(); return h >= 6 && h < 12 ? 'day' : h >= 12 && h < 17 ? 'afternoon' : 'evening'; };
 let todClock = todNow(); setTod(todClock);
 setInterval(() => { const k = todNow(); if (k !== todClock) { todClock = k; setTod(k); log('It is ' + (k === 'day' ? 'morning' : k) + ' now', '#c5ff5f'); } }, 60000);
+const PUFFS = [];
+if (ok) SPOTS.filter(q => q.kind === 'smoke').forEach(q => { for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#E6E8EC', transparent: true, opacity: 0, depthWrite: false })); m.visible = false; scene.add(m); PUFFS.push({ m, q, k: i / 4 }); } });
+function puffs(s) { PUFFS.forEach(f => { const p = f.q.who && byId[f.q.who], on = p && p.mode === 'away' && p.spot === f.q; f.m.visible = !!on; if (!on) return;
+  const t = (s * 0.35 + f.k + p.phase) % 1, fx = Math.sin(p.yaw) * 0.16, fz = Math.cos(p.yaw) * 0.16;
+  f.m.position.set(wx(p.x) + fx + Math.sin(t * 9 + f.k * 6) * 0.06 + t * 0.15, 1.02 + t * 0.9, wz(p.y) + fz); f.m.scale.setScalar(0.6 + t * 2.2); f.m.material.opacity = 0.55 * (1 - t) * Math.min(1, t * 6); }); }
 let pongBall = null;
 if (ok) {
   people.forEach(makePerson);
@@ -855,7 +875,7 @@ function walk(p, to) {
   p.path = route(from, to); p.idx = 0; p.spot = to; p.mode = 'walk'; p.line = '';
 }
 const goHome = p => walk(p, p.home);
-const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3] };
+const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], sofa: [30e3, 50e3], pong: [30e3, 45e3], arcade: [18e3, 32e3], smoke: [14e3, 24e3] };
 function arrive(p) {
   const s = p.spot;
   p.x = s.x; p.y = s.y; p.yawT = s.yaw;
@@ -920,6 +940,7 @@ function events(t) {
     else if (r < 0.2) one('vend', ' is off to the vending machine', '#EE8F7A');
     else if (r < 0.26) one('sofa', ' is taking a console break', '#F39BC6');
     else if (r < 0.3) one('arcade', ' went to play the arcade machine', '#F39BC6');
+    else if (r > 0.9) one('smoke', ' stepped outside for a smoke', '#8A93A6');
     else if (r < 0.35 && free('pong').length === 2) {
       const [a, b] = shuffle(idle());
       if (a && b) { const sp = free('pong'); walk(a, sp[0]); walk(b, sp[1]); log(a.name + ' challenged ' + b.name + ' to ping-pong', '#F39BC6'); }
@@ -930,7 +951,7 @@ function talk() {
   people.forEach(p => { p.line = ''; });
   const say = (p, k) => { p.line = pick(SAY[k] || LINES[p.team]); p.lineBg = BG[k]; };
   ['meetA', 'meetB'].forEach(room => { const g = people.filter(p => p.mode === 'away' && p.spot.room === room && !busyChat(p)); if (g.length >= 2) { const s = pick(g); s.line = pick(LINES[s.team]); s.lineBg = BG[room]; } });
-  ['coffee', 'snack', 'pong', 'sofa', 'arcade', 'vend'].forEach(k => { const g = people.filter(p => p.mode === 'away' && p.spot.kind === k && !busyChat(p)); if (g.length && (g.length >= 2 || Math.random() < 0.35)) say(pick(g), k); });
+  ['coffee', 'snack', 'pong', 'sofa', 'arcade', 'vend', 'smoke'].forEach(k => { const g = people.filter(p => p.mode === 'away' && p.spot.kind === k && !busyChat(p)); if (g.length && (g.length >= 2 || Math.random() < 0.35)) say(pick(g), k); });
   const pairs = people.filter(p => p.mode === 'desk' && p.act === 'talk' && !busyChat(p));
   shuffle(pairs).slice(0, 2).forEach(p => { if (!p.partner || !p.partner.line) say(p, 'talk'); });
   shuffle(people.filter(p => p.mode === 'desk' && ['text', 'eat', 'call', 'game'].includes(p.act) && !busyChat(p))).slice(0, 2).forEach(p => say(p, p.act));
@@ -984,6 +1005,7 @@ function pose(p, dt) {
     case 'talk': aR = [-0.6 + 0.45 * Math.sin(s * 3), 0.25]; hx = 0.07 * Math.sin(s * 4); yawOff = p.partner ? (p.partner.x > p.x ? 0.95 : -0.95) : 0; break;
     case 'meetA': case 'meetB': if (p.line) { aR = [-0.6 + 0.45 * Math.sin(s * 3), 0.25]; hx = 0.07 * Math.sin(s * 4); } else { hx = 0.04 * Math.sin(s * 0.8); hy = 0.2 * Math.sin(s * 0.3); } break;
     case 'coffee': aR = [-1.3 - 0.9 * Math.pow(Math.max(0, Math.sin(s * 0.9)), 3), 0.45]; aL = [-0.4, 0.1]; show.cup = 1; lean = -0.1; break;
+    case 'smoke': { const k = Math.pow(Math.max(0, Math.sin(s * 1.1 + p.phase)), 4); aR = [-0.55 - 2.05 * k, 0.32 + 0.1 * k]; aL = [-0.25, 0.12]; hx = -0.08 * k; hy = 0.15 * Math.sin(s * 0.4); show.cig = 1; break; }
     case 'vend': aR = [-1.45 + 0.15 * Math.sin(s * 9), 0.15]; hx = 0.15; break;
     case 'arcade': aL = [-1.25 + 0.1 * Math.sin(s * 30), 0.25]; aR = [-1.25 + 0.12 * Math.cos(s * 26), 0.25]; hx = 0.1; bob = 0.01 * Math.abs(Math.sin(s * 6)); break;
     case 'pong': { const side = p.spot.yaw === F ? 0 : Math.PI, ph = (T / 1000) * Math.PI / 0.9 + side; aR = [-0.9 - 0.6 * Math.cos(ph), 0.2 + 0.35 * Math.sin(ph)]; knee = 0.25; bob = 0.02 * Math.abs(Math.sin(ph)); show.paddle = 1; break; }
@@ -1072,7 +1094,8 @@ function stats() {
     ['Gaming', desk('game') + away('sofa', 'arcade', 'pong'), '#F39BC6'],
     ['Walking', walkers(), '#F5B94F'],
     ['In a meeting', away('meetA', 'meetB'), '#E8EAEE'],
-    ['Coffee break', away('coffee'), '#D9A066']
+    ['Coffee break', away('coffee'), '#D9A066'],
+    ['Smoke break', away('smoke'), '#8A93A6']
   ];
   $('stats').innerHTML = rows.map(([l, v, c]) => `<div class="stat"><span class="dot" style="background:${c}"></span>${l}<b>${v}</b></div>`).join('');
 }
@@ -1086,7 +1109,7 @@ function view(name, instant) {
   let pos = new THREE.Vector3(wx(tx), hgt * f, wz(tz) + back * f);
   if (name === 'all') {
     const dir = new THREE.Vector3(0, hgt, back).normalize(), c = camera.clone(), pts = [];
-    [[-25, -25], [1395, -25], [-25, 1405], [1395, 1405]].forEach(([x, z]) => [0, 1.3].forEach(y => pts.push(new THREE.Vector3(wx(x), y, wz(z)))));
+    [[-25, -25], [1562, -25], [-25, 1405], [1562, 1405]].forEach(([x, z]) => [0, 1.3].forEach(y => pts.push(new THREE.Vector3(wx(x), y, wz(z)))));
     const fits = d => { c.position.copy(to).addScaledVector(dir, d); c.lookAt(to); c.updateMatrixWorld(); return pts.every(q => { const v = q.clone().project(c); return Math.abs(v.x) < 0.97 && v.y > -0.96 && v.y < 0.86; }); };
     let lo = 5, hi = 120;
     for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
@@ -1212,7 +1235,7 @@ function frame(tn) {
   const pd = running ? dt : 0;
   people.forEach((p, i) => { pose(p, pd || 16); o3.position.set(wx(p.x), 0.015, wz(p.y)); o3.rotation.set(-Math.PI / 2, 0, 0); o3.updateMatrix(); shadows.setMatrixAt(i, o3.matrix); });
   shadows.instanceMatrix.needsUpdate = true;
-  screens(); drawPanels(T / 1000);
+  screens(); drawPanels(T / 1000); puffs(T / 1000);
   if (ptr && !down) { hover = hitAt(ptr.x, ptr.y); showTip(); }
   bubbles();
   renderer.render(scene, camera);
