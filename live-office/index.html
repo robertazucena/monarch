@@ -143,6 +143,42 @@ header h1{font-size:21px;line-height:1.1}
 .fnote{font-size:11px;color:var(--muted);padding:2px 8px 0;margin:0}
 .feedbox.min .fnote{display:none}
 @media(prefers-reduced-motion:reduce){#feed li:first-child .ev{animation:none}}
+/* counts: one summary with a dropdown */
+.stats{pointer-events:none;max-width:none;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.sum,.sumPanel{pointer-events:auto}
+.sum{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border-radius:999px;border:var(--gb);background:var(--glass);box-shadow:var(--gs);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13px;color:var(--muted);cursor:pointer}
+.sum #sumTxt{display:inline-flex;align-items:center;gap:6px}
+.sum b{color:var(--fg);font:600 14px var(--display)}
+.sum i{width:1px;height:14px;background:var(--rule);margin:0 6px}
+.sum svg{width:11px;height:8px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.sum[aria-expanded=true] svg{transform:rotate(180deg)}
+.sumPanel{margin-top:8px;display:grid;background:rgba(255,255,255,.96)!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:16px 18px;width:min(640px,calc(100vw - 420px));border-radius:20px;border:var(--gb);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.72));box-shadow:var(--gs);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.sumPanel[hidden]{display:none}
+.grp h3{margin:0 0 8px;display:flex;justify-content:space-between;font:600 13px var(--display);color:var(--fg)}
+.grp h3 b{font-weight:600;color:var(--muted)}
+.row{display:grid;grid-template-columns:8px 1fr 46px 22px;align-items:center;gap:8px;font-size:12px;color:#3d3d3d;padding:3px 0}
+.row .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meter{height:4px;border-radius:2px;background:rgba(17,17,17,.07);overflow:hidden}
+.row .meter i{display:block;height:100%;border-radius:2px}
+.row b{text-align:right;font:600 12.5px var(--display);color:var(--fg)}
+/* camera dock */
+.dock{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;border:var(--gb);background:var(--glass);box-shadow:var(--gs);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dock .cam{display:flex;align-items:center;gap:2px}
+.dock button{width:38px;height:38px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.dock button:hover{background:rgba(255,255,255,.85)}
+.dock button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock .help{font:600 15px var(--display);background:var(--ink);color:#fff;box-shadow:var(--inks)}
+.dock .help:hover{background:var(--ink)}
+.dock .help[aria-expanded=false]{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--rule)}
+.helpPop{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:340px;padding:14px 16px;border-radius:20px;border:var(--gb);background:rgba(255,255,255,.96);box-shadow:var(--gs);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.helpPop h2{font-size:14px;margin:0 0 10px}
+.helpPop ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.helpPop li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.helpPop li b{color:var(--fg);font-weight:600}
+.helpPop .note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+.dock.min .helpPop{opacity:0;transform:translate(-50%,6px);pointer-events:none}
+.tod-evening .dock,.tod-evening .sum{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.7))}
+@media(max-width:900px){.sumPanel{width:calc(100vw - 60px);grid-template-columns:1fr}.sum i,.sum i~b,.sum #sumTxt>b:nth-of-type(n+2){display:none}}
 </style>
 </head>
 <body>
@@ -176,26 +212,29 @@ header h1{font-size:21px;line-height:1.1}
 
 <div class="stage" id="stage">
 <div id="bubs" aria-hidden="true"></div>
-<div class="stats" id="stats" aria-live="off"></div>
+<div class="stats" id="stats"><button type="button" class="sum" id="sumBtn" aria-expanded="false" aria-controls="sumPanel"><span id="sumTxt"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="sumPanel" id="sumPanel" hidden></div></div>
 <section class="feedbox" id="feedbox" aria-label="Activity">
 <div class="fh"><h2 class="ttl"><span class="dot" aria-hidden="true"></span>Activity</h2><button type="button" id="feedT" aria-expanded="true">Hide</button></div>
 <ol id="feed"></ol>
 <p class="fnote">Click someone to find them in the office.</p>
 </section>
 <div class="tip" id="tip" hidden></div>
-<section class="hint" id="hint" aria-label="Mouse and camera controls">
-<div class="fh"><h2>Controls</h2><button type="button" class="tg" id="hintT" aria-expanded="true">Hide</button></div>
-<ul id="mouseList"></ul>
+<section class="dock" id="hint" aria-label="Camera controls">
 <div class="cam" role="group" aria-label="Camera">
-<button type="button" data-cam="in" aria-label="Zoom in">+</button>
-<button type="button" data-cam="out" aria-label="Zoom out">&minus;</button>
-<button type="button" data-cam="left" aria-label="Rotate left">&#8634; Left</button>
-<button type="button" data-cam="right" aria-label="Rotate right">Right &#8635;</button>
-<button type="button" data-cam="up" aria-label="Tilt up">Tilt up</button>
-<button type="button" data-cam="down" aria-label="Tilt down">Tilt down</button>
-<button type="button" data-cam="reset">Reset view</button>
+<button type="button" data-cam="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+<button type="button" data-cam="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" data-cam="left" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8.5a6 6 0 1 1 .9 5"/><path d="M4 4.5v4h4"/></svg></button>
+<button type="button" data-cam="right" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8.5a6 6 0 1 0-.9 5"/><path d="M16 4.5v4h-4"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" data-cam="up" aria-label="Tilt up" title="Tilt up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button>
+<button type="button" data-cam="down" aria-label="Tilt down" title="Tilt down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" data-cam="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg></button>
 </div>
-<p class="note" style="margin:0">A live simulation of the Monarch team.</p>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" class="help" id="hintT" aria-expanded="true" aria-controls="helpPop" aria-label="How to move around" title="How to move around">?</button>
+<div class="helpPop" id="helpPop"><h2>How to move around</h2><ul id="mouseList"></ul><p class="note">A live simulation of the Monarch team.</p></div>
 </section>
 </div>
 </div>
@@ -268,6 +307,10 @@ spot('lounge', 'pong', 1010, 1128, F, 1092); spot('lounge', 'pong', 1010, 1302, 
 spot('lounge', 'arcade', 944, 1318, L, 1318);
 [[1606, 318], [1650, 318], [1792, 318]].forEach(([x, y]) => spot('smoke', 'relax', x, y, B, y));
 spot('smoke', 'relax', 1530, 130, R, 130);
+/* outdoor seats people walk out to: lake benches, garden benches and the picnic table (lanes keep them on the grass, clear of the building) */
+[[-82, 1386], [-82, 1414], [-82, 1486], [-82, 1514]].forEach(([x, y]) => spot('smoke', 'relax', x, y, L, 1590));
+[[436, 1605], [464, 1605], [736, 1605], [764, 1605], [1135, 1615], [1165, 1615]].forEach(([x, y]) => spot('smoke', 'relax', x, y, F, 1590));
+[[1135, 1665], [1165, 1665]].forEach(([x, y]) => spot('smoke', 'relax', x, y, B, 1690));
 [[1450, 712, R], [1486, 700, B], [1452, 792, R], [1520, 806, L], [1488, 830, F]].forEach(([x, y, yaw]) => spot('smoke', 'smoke', x, y, yaw, y));
 
 const LINES = {
@@ -348,7 +391,7 @@ people.forEach(p => { p.nbrs = people.filter(q => q.team === p.team && q.row ===
 
 const isMember = id => members.includes(id);
 let T = 0;
-const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', relax: 'relaxing by the pond', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
+const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', relax: 'taking a break outside', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
 function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
   if (p.mode === 'home') return 'gone home for the day';
@@ -503,8 +546,6 @@ plant(1240, 690);
 const VEND = ['#D9534F', '#3D7BD9', '#3BAF7A'];
 [560, 615, 670].forEach((x, i) => {
   box(x, 1080, 48, 34, 0, 1.3, '#2B3040');
-  glow(x - 5, 1097.4, 30, 0.6, 0.45, 0.72, VEND[i]);
-  for (let k = 0; k < 4; k++) box(x - 5, 1097.8, 28, 0.6, 0.55 + k * 0.17, 0.015, '#12151C');
   box(x + 17, 1097.6, 8, 1, 0.75, 0.3, '#8A93A6');
   box(x, 1097.6, 40, 1, 0.12, 0.18, '#0F1218');
 });
@@ -540,8 +581,13 @@ const inLake = (x, z, pad = 0) => LAKES.some(l => ((x - l.x) / (l.rx + pad)) ** 
 const inOffice = (x, z, pad = 0) => (x > -25 - pad && x < 1395 + pad && z > -25 - pad && z < 1405 + pad) || (x > 1380 - pad && x < 1562 + pad && z > 640 - pad && z < 850 + pad);
 const PATHS = [[-25, 1010, -210, 1010], [-210, 1010, -210, 1170], [1562, 745, 1720, 745], [1720, 745, 1720, 290], [600, 1405, 600, 1560], [600, 1560, 1100, 1560]];
 const onPath = (x, z, pad = 0) => PATHS.some(([x1, z1, x2, z2]) => x > Math.min(x1, x2) - 22 - pad && x < Math.max(x1, x2) + 22 + pad && z > Math.min(z1, z2) - 22 - pad && z < Math.max(z1, z2) + 22 + pad);
-function tree(x, z, k = 1) { const g = ['#4E9A4F', '#5DAA55', '#3F8A47', '#6BB35E'][Math.floor(grng() * 4)];
-  cyl(x, z, 4 * k, GY, 0.55 * k, '#7A5A3A'); ball(x, z, 46 * k, 46 * k, GY + 0.45 * k, 0.75 * k, g); ball(x + 6 * k, z - 4 * k, 30 * k, 30 * k, GY + 0.9 * k, 0.55 * k, lighter(g)); }
+/* brick trees: a stepped pine, or the classic round tree built from stacked plates; every tier carries its studs */
+function tree(x, z, k = 1) {
+  const g = ['#4E9A4F', '#3F8A47', '#5DAA55', '#2F7A3B'][Math.floor(grng() * 4)], u = 12 * k;
+  box(x, z, u, u, GY, 0.42 * k, '#7A5A3A');
+  if (grng() < 0.5) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); studs(x, z, w, w, y + h, i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
+  else { let y = GY + 0.42 * k; const L = lighter(g); [[2, 0.18, g], [4, 0.24, g], [5, 0.3, L], [4, 0.24, L], [3, 0.2, g], [2, 0.16, L]].forEach(([n, h, c], i, a) => { const w = n * u; box(x, z, w, w, y, h * k, c); y += h * k; const nx = a[i + 1]; if (!nx || nx[0] < n) studs(x, z, w, w, y, c, u, 3.4 * k, 0.03 * k); }); }
+}
 PATHS.forEach(([x1, z1, x2, z2]) => { const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 30));
   for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, z = z1 + (z2 - z1) * i / n; box(x, z, 40, 40, GY, 0.1, i % 2 ? '#D8CDB8' : '#CFC3AC'); } });
 /* jetty on the lake */
@@ -549,13 +595,13 @@ for (let i = 0; i < 7; i++) box(-210, 1185 + i * 14, 46, 12, GY + 0.06, 0.06, i 
 [[-232, 1270], [-188, 1270]].forEach(([x, z]) => cyl(x, z, 3.5, GY - 0.1, 0.3, '#6B4A32'));
 /* stones round the lakes, lily pads and reeds */
 LAKES.forEach(l => { for (let a = 0; a < Math.PI * 2; a += 0.16) { const x = l.x + Math.cos(a) * (l.rx + 8), z = l.z + Math.sin(a) * (l.rz + 8);
-    if (!onPath(x, z)) ball(x, z, 18 + grng() * 10, 14 + grng() * 8, GY - 0.02, 0.12, grng() < 0.5 ? '#B8B2A7' : '#A39B90'); }
-  for (let i = 0; i < 7; i++) { const a = grng() * 6.28, rr = 0.35 + grng() * 0.5; cyl(l.x + Math.cos(a) * l.rx * rr, l.z + Math.sin(a) * l.rz * rr, 7 + grng() * 5, GY + 0.005, 0.012, '#4F9A4A'); }
+    if (!onPath(x, z)) { const c = grng() < 0.5 ? '#B8B2A7' : '#A39B90'; cyl(x, z, 8, GY - 0.02, 0.12, c); cyl(x, z, 3.4, GY + 0.1, 0.03, lighter(c)); } }
+  for (let i = 0; i < 7; i++) { const a = grng() * 6.28, rr = 0.35 + grng() * 0.5; const lx = l.x + Math.cos(a) * l.rx * rr, lz = l.z + Math.sin(a) * l.rz * rr; cyl(lx, lz, 8, GY + 0.005, 0.014, '#4F9A4A'); cyl(lx, lz, 3, GY + 0.019, 0.02, i % 3 ? '#5DAA55' : '#F39BC6'); }
   for (let i = 0; i < 10; i++) { const a = grng() * 6.28; box(l.x + Math.cos(a) * (l.rx - 6), l.z + Math.sin(a) * (l.rz - 6), 2, 2, GY, 0.35 + grng() * 0.25, '#5E8C3A'); } });
 /* flower beds and hedges */
 const FLOW = ['#EE5A55', '#F5B94F', '#F39BC6', '#C9A3F7', '#FFFFFF', '#7FB8F5'];
 function bed(x, z, w, d) { box(x, z, w, d, GY, 0.16, '#6B4A32'); box(x, z, w - 6, d - 6, GY + 0.16, 0.01, '#5A3D28');
-  for (let i = 8; i < w - 6; i += 12) for (let j = 8; j < d - 6; j += 12) { const c = FLOW[Math.floor(grng() * FLOW.length)]; box(x - w / 2 + i, z - d / 2 + j, 1.5, 1.5, GY + 0.17, 0.1, '#4F8A3A'); ball(x - w / 2 + i, z - d / 2 + j, 8, 8, GY + 0.25, 0.07, c); } }
+  for (let i = 8; i < w - 6; i += 12) for (let j = 8; j < d - 6; j += 12) { const c = FLOW[Math.floor(grng() * FLOW.length)]; const fx = x - w / 2 + i, fz = z - d / 2 + j; box(fx, fz, 1.6, 1.6, GY + 0.17, 0.1, '#4F8A3A'); cyl(fx, fz, 4.2, GY + 0.27, 0.03, c); cyl(fx, fz, 1.8, GY + 0.3, 0.02, '#F5D547'); } }
 function hedge(x, z, w, d) { box(x, z, w, d, GY, 0.32, '#3F7F45'); studs(x, z, w - 4, d - 4, GY + 0.32, '#4A8C4F', 14, 4, 0.02); }
 [[300, 1500, 150, 50], [880, 1500, 150, 50], [1260, 1500, 120, 50], [300, 1640, 150, 50], [880, 1640, 150, 50], [-160, 700, 70, 150], [-160, 300, 70, 150], [1640, 1050, 70, 160], [1640, 1350, 70, 160], [300, -180, 170, 50], [1000, -180, 170, 50]].forEach(a => bed(...a));
 [[600, -110, 1100, 22], [-95, 500, 22, 700], [1610, 1200, 22, 480], [760, 1710, 900, 22]].forEach(a => hedge(...a));
@@ -885,6 +931,26 @@ if (ok) {
       g.fillStyle = '#222'; g.font = '600 22px "Marker Felt", "Comic Sans MS", cursive'; g.fillText(t, 68, y); });
     sticky(g, W - 140, 96, '#FFB3C7', 'Launch|Tue 9am', .07); sticky(g, W - 150, 196, '#A8D8FF', 'Ask|Ops team', -.04); }), '#C3C9D4');
   legs(46, 1210, Math.PI / 2, 96, '#8A93A6');
+  /* vending machines: what is inside, behind the glass */
+  const VFRONT = [
+    (g, W, H) => { const C = ['#EE5A55', '#F5B94F', '#7FB8F5', '#6FD3A8', '#C9A3F7', '#F39BC6'];
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const x = 10 + c * 44, y = 12 + r * 54, col = C[(r * 4 + c * 3) % 6];
+        g.fillStyle = col; g.beginPath(); g.moveTo(x + 4, y + 4); g.lineTo(x + 34, y + 4); g.lineTo(x + 36, y + 38); g.lineTo(x + 2, y + 38); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(x + 8, y + 16, 22, 8); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x + 4, y + 4, 30, 4); } },
+    (g, W, H) => { const C = ['#3D7BD9', '#EE5A55', '#F5B94F', '#2E9E6A', '#F7F7F2'];
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const x = 12 + c * 35, y = 10 + r * 54, col = C[(r + c * 2) % 5];
+        if (r % 2) { g.fillStyle = col; g.fillRect(x + 4, y + 10, 22, 32); g.fillStyle = '#C3C9D4'; g.fillRect(x + 4, y + 8, 22, 4); g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(x + 8, y + 22, 14, 6); }
+        else { g.fillStyle = 'rgba(190,230,255,.85)'; g.fillRect(x + 7, y + 12, 16, 30); g.fillRect(x + 11, y + 4, 8, 9); g.fillStyle = col; g.fillRect(x + 7, y + 22, 16, 9); g.fillStyle = '#111'; g.fillRect(x + 11, y + 2, 8, 4); } } },
+    (g, W, H) => { const F = ['#EE5A55', '#F5B94F', '#6FD3A8', '#F28C28'];
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const x = 10 + c * 44, y = 12 + r * 54;
+        if (r % 2 === 0) { g.fillStyle = F[(r + c) % 4]; g.beginPath(); g.arc(x + 20, y + 24, 14, 0, 7); g.fill(); g.fillStyle = '#3F7F45'; g.fillRect(x + 19, y + 6, 3, 7); }
+        else { g.fillStyle = F[(c + 1) % 4]; g.fillRect(x + 8, y + 8, 26, 34); g.fillStyle = '#fff'; g.fillRect(x + 12, y + 18, 18, 10); g.fillStyle = '#111'; g.fillRect(x + 18, y + 2, 6, 7); } } }
+  ];
+  [560, 615, 670].forEach((x, i) => panel(x - 5, 1097.6, 30, 0.42, 0.78, 0, 192, 288, (g, W, H) => {
+    g.fillStyle = '#1B1E26'; g.fillRect(0, 0, W, H); VFRONT[i](g, W, H);
+    g.strokeStyle = 'rgba(180,190,205,.55)'; g.lineWidth = 3; for (let r = 1; r < 6; r++) { g.beginPath(); g.moveTo(0, r * 54 + 4); g.lineTo(W, r * 54 + 4); g.stroke(); }
+    const gl = g.createLinearGradient(0, 0, W, H); gl.addColorStop(0, 'rgba(255,255,255,.28)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); gl.addColorStop(.6, 'rgba(255,255,255,.08)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  }, ['#D9534F', '#3D7BD9', '#3BAF7A'][i]));
   /* game lounge: TV in front of the sofa, facing the room */
   panel(1190, 1080, 124, 0.36, 1.3, 0, 576, 324, game);
   /* office whiteboards on the team-room walls */
@@ -954,10 +1020,14 @@ if (ok) {
     const wm = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshPhongMaterial({ map: waterTex, color: '#BFE4F7', shininess: 40, specular: '#3A5A70', transparent: true, opacity: 0.92 }));
     wm.rotation.x = -Math.PI / 2; wm.scale.set(l.rx * S, l.rz * S, 1); wm.position.set(wx(l.x), GY + 0.006, wz(l.z)); scene.add(wm); });
   [[LAKES[0], 0.55, 0], [LAKES[0], 0.4, 2.6], [LAKES[1], 0.5, 1]].forEach(([l, rr, ph], i) => { const g = new THREE.Group(), c = i === 1 ? '#F2C230' : '#F7F7F2';
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), mat(c)); b.scale.set(1, 0.7, 1.4); b.position.y = 0.05; g.add(b);
-    const h = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), mat(c)); h.position.set(0, 0.2, 0.17); g.add(h);
-    const k = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.08), mat('#F28C28')); k.position.set(0, 0.19, 0.28); g.add(k);
-    if (i !== 1) { const t = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), mat('#2E6B4A')); t.position.set(0, 0.24, 0.16); g.add(t); }
+    const bx = (w, h, d, x, y, z, cc) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(cc)); m.position.set(x, y, z); g.add(m); return m; };
+    bx(0.26, 0.14, 0.38, 0, 0.07, 0, c); bx(0.18, 0.08, 0.1, 0, 0.17, -0.2, c);            /* body and raised tail */
+    bx(0.04, 0.1, 0.24, -0.15, 0.12, -0.02, lighter(c)); bx(0.04, 0.1, 0.24, 0.15, 0.12, -0.02, lighter(c));  /* wing plates */
+    bx(0.16, 0.16, 0.16, 0, 0.24, 0.15, i !== 1 ? '#2E6B4A' : c);                          /* head (green on the drakes) */
+    bx(0.14, 0.04, 0.1, 0, 0.2, 0.27, '#F28C28');                                           /* beak */
+    [-0.082, 0.082].forEach(ex => bx(0.01, 0.035, 0.035, ex, 0.27, 0.19, '#111111'));       /* eyes */
+    if (i !== 1) bx(0.165, 0.03, 0.165, 0, 0.17, 0.15, '#F7F7F2');                          /* white collar */
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), mat(lighter(c))); st.position.set(0, 0.335, 0.15); g.add(st);
     scene.add(g); DUCKS.push({ g, l, rr, ph }); });
 }
 function grounds(s) { if (!waterTex) return; waterTex.offset.set((s * 0.02) % 1, (s * 0.012) % 1);
@@ -1100,12 +1170,12 @@ function events(t) {
   if (walkers() < 10) {
     const r = Math.random(), one = (kind, msg, c) => { const s = pick(free(kind)), p = pick(idle()); if (s && p) { walk(p, s); log(p.name + msg, c); } };
     if (sc.lunch && Math.random() < 0.6) one('snack', ' is having lunch in the snack room', '#EE8F7A');
-    if (sc.brk && Math.random() < 0.6) { const k = pick(['coffee', 'coffee', 'vend', 'smoke', 'sofa', 'snack']); one(k, { coffee: ' is on the afternoon coffee run', vend: ' is grabbing an afternoon snack', smoke: ' stepped outside for a smoke', sofa: ' is taking a console break', snack: ' is having an afternoon snack' }[k], '#D9A066'); }
+    if (sc.brk && Math.random() < 0.6) { const k = pick(['coffee', 'coffee', 'vend', 'smoke', 'sofa', 'snack', 'relax', 'relax']); one(k, { coffee: ' is on the afternoon coffee run', vend: ' is grabbing an afternoon snack', smoke: ' stepped outside for a smoke', sofa: ' is taking a console break', snack: ' is having an afternoon snack', relax: ' is taking a break outside' }[k], '#D9A066'); }
     if (r < 0.1) one('coffee', ' is heading for coffee', '#D9A066');
     else if (r < 0.2) one('vend', ' is off to the vending machine', '#EE8F7A');
     else if (r < 0.26) one('sofa', ' is taking a console break', '#F39BC6');
     else if (r < 0.3) one('arcade', ' went to play the arcade machine', '#F39BC6');
-    else if (r > 0.86 && r <= 0.9) one('relax', ' went out to relax by the pond', '#6FB35E');
+    else if (r > 0.78 && r <= 0.9) { const sp = pick(free('relax')), q = pick(idle()); if (sp && q) { walk(q, sp); log(q.name + (sp.x > 1500 ? ' went out to relax by the pond' : sp.x < 0 ? ' is taking a break by the lake' : ' is sitting out in the garden'), '#6FB35E'); } }
     else if (r > 0.9) one('smoke', ' stepped outside for a smoke', '#8A93A6');
     else if (r < 0.35 && free('pong').length === 2) {
       const [a, b] = shuffle(idle());
@@ -1267,7 +1337,12 @@ function stats() {
     ['Coffee break', away('coffee'), '#D9A066'],
     ['Outside', away('smoke', 'relax'), '#6FB35E']
   ];
-  $('stats').innerHTML = rows.map(([l, v, c]) => `<div class="stat"><span class="dot" style="background:${c}"></span>${l}<b>${v}</b></div>`).join('');
+  const v = l => rows.find(x => x[0] === l)[1], home = v('Gone home'), inside = people.length - home;
+  const groups = [['Working', ['Typing', 'Texting', 'Talking or on a call', 'In a meeting']], ['On a break', ['Eating', 'Gaming', 'Coffee break', 'Outside']], ['Coming and going', ['Walking', 'Gone home']]];
+  const tot = g => g[1].reduce((a, l) => a + v(l), 0);
+  $('sumTxt').innerHTML = `<span class="dot" style="background:var(--lime)"></span><b>${inside}</b> in the office<i></i><b>${tot(groups[0])}</b> working<i></i><b>${tot(groups[1])}</b> on a break`;
+  if (!$('sumPanel').hidden || !$('sumPanel').innerHTML) $('sumPanel').innerHTML = groups.map(g => `<div class="grp"><h3>${g[0]}<b>${tot(g)}</b></h3>` + g[1].map(l => { const [, n, c] = rows.find(x => x[0] === l);
+    return `<div class="row"><span class="dot" style="background:${c}"></span><span class="lb">${l}</span><span class="meter"><i style="width:${Math.round(100 * n / Math.max(1, ...rows.map(x => x[1])))}%;background:${c}"></i></span><b>${n}</b></div>`; }).join('') + '</div>').join('');
 }
 
 /* camera views */
@@ -1295,8 +1370,9 @@ const mouseSvg = k => {
 };
 $('mouseList').innerHTML = [['l', 'Drag', 'move around the office'], ['r', 'Shift + drag', 'rotate and tilt (or right-drag)'], ['w', 'Two-finger scroll or pinch', 'zoom'], ['l', 'Double-click a spot', 'fly there'], ['l', 'Hover or tap a person', 'see who they are']]
   .map(([k, a, b]) => `<li>${mouseSvg(k)}<span><b>${a}</b> ${b}</span></li>`).join('') + '<li><span><b>Or</b> use Go to in the top bar to jump to any room</span></li>';
-$('hintT').addEventListener('click', e => { const m = $('hint').classList.toggle('min'); e.target.textContent = m ? 'Show' : 'Hide'; e.target.setAttribute('aria-expanded', !m); });
-document.querySelector('.cam').addEventListener('click', e => {
+$('hintT').addEventListener('click', () => { const m = $('hint').classList.toggle('min'); $('hintT').setAttribute('aria-expanded', !m); });
+$('sumBtn').addEventListener('click', () => { const o = $('sumPanel').hidden; $('sumPanel').hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); });
+document.querySelector('#hint .cam').addEventListener('click', e => {
   const b = e.target.closest('[data-cam]');
   if (!b || !ok) return;
   const k = b.dataset.cam;
@@ -1335,7 +1411,7 @@ if (ok) renderer.domElement.addEventListener('dblclick', e => {
   fly(hit.x / S + CX, hit.z / S + CZ, d);
 });
 setTimeout(() => {
-  [['hint', 'hintT'], ['feedbox', 'feedT']].forEach(([p, b]) => { if ($(p).matches(':hover, :focus-within')) return; $(p).classList.add('min'); $(b).textContent = 'Show'; $(b).setAttribute('aria-expanded', 'false'); });
+  [['hint', 'hintT'], ['feedbox', 'feedT']].forEach(([p, b]) => { if ($(p).matches(':hover, :focus-within')) return; $(p).classList.add('min'); if (b === 'feedT') $(b).textContent = 'Show'; $(b).setAttribute('aria-expanded', 'false'); });
 }, 8000);
 $('feed').addEventListener('click', e => { const b = e.target.closest('[data-who]'), p = b && byId[b.dataset.who]; if (!p || p.mode === 'home') return; fly(p.x, p.y, 6); });
 $('feedT').addEventListener('click', e => { const m = $('feedbox').classList.toggle('min'); e.target.textContent = m ? 'Show' : 'Hide'; e.target.setAttribute('aria-expanded', !m); });
