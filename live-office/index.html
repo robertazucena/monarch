@@ -923,11 +923,11 @@ function setTod(k) {
     sun.position.copy(p0).lerp(p1, e); if (t < 1) todAnim = requestAnimationFrame(step); };
   todAnim = requestAnimationFrame(step);
 }
-document.querySelectorAll('#tod button').forEach(b => b.addEventListener('click', () => { setTod(b.dataset.t); log('Switched to ' + b.textContent.toLowerCase() + ' light', '#c5ff5f'); }));
+document.querySelectorAll('#tod button').forEach(b => b.addEventListener('click', () => { todHour = { day: 10, afternoon: 14, evening: 19.6 }[b.dataset.t]; setTod(b.dataset.t); log('Switched to ' + b.textContent.toLowerCase() + ' light', '#c5ff5f'); }));
 /* follows the visitor's clock: day 6–12, afternoon 12–17, evening otherwise; a click holds until the clock reaches the next part of the day */
 const todNow = () => { const h = new Date().getHours(); return h >= 6 && h < 12 ? 'day' : h >= 12 && h < 17 ? 'afternoon' : 'evening'; };
 let todClock = todNow(); setTod(todClock);
-setInterval(() => { const k = todNow(); if (k !== todClock) { todClock = k; setTod(k); log('It is ' + (k === 'day' ? 'morning' : k) + ' now', '#c5ff5f'); } }, 60000);
+setInterval(() => { const k = todNow(); if (k !== todClock) { todClock = k; todHour = null; setTod(k); log('It is ' + (k === 'day' ? 'morning' : k) + ' now', '#c5ff5f'); } }, 60000);
 const PUFFS = [];
 if (ok) SPOTS.filter(q => q.kind === 'smoke').forEach(q => { for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#E6E8EC', transparent: true, opacity: 0, depthWrite: false })); m.visible = false; scene.add(m); PUFFS.push({ m, q, k: i / 4 }); } });
 function puffs(s) { PUFFS.forEach(f => { const p = f.q.who && byId[f.q.who], on = p && p.mode === 'away' && p.spot === f.q; f.m.visible = !!on; if (!on) return;
@@ -1046,8 +1046,9 @@ function startAct(p, t) {
 }
 /* the working day, from the visitor's clock: who is in, lunch and the afternoon break */
 const GATE = { room: 'smoke', kind: 'gate', x: 1414, y: 652, yaw: F, lane: 652, who: null };
+let todHour = null;  /* set by the Day / Afternoon / Evening buttons, cleared when the clock moves on */
 function schedule() {
-  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const d = new Date(), h = todHour !== null ? todHour : d.getHours() + d.getMinutes() / 60;
   const present = h < 7 ? 0.1 : h < 8 ? 0.1 + (h - 7) * 0.5 : h < 9 ? 0.6 + (h - 8) * 0.4 : h < 18 ? 1 : h < 19 ? 1 - (h - 18) * 0.45 : h < 20 ? 0.55 - (h - 19) * 0.4 : 0.15;
   const lunch = h >= 12 && h < 13, brk = h >= 15 && h < 15.75;
   return { present, lunch, brk, name: lunch ? 'lunch' : brk ? 'break' : h >= 18 && h < 20 ? 'home' : h >= 7 && h < 9 ? 'morning' : 'work' };
@@ -1058,8 +1059,8 @@ function commute(t) {
   const sc = schedule();
   if (sc.name !== lastPeriod) { if (lastPeriod) log({ lunch: 'Lunch time: people are eating at their desks and in the snack room', break: 'Afternoon break: coffee, snacks and games', home: 'Home time: people are starting to leave', morning: 'Good morning: people are arriving', work: 'Back to work' }[sc.name], '#c5ff5f'); lastPeriod = sc.name; }
   const want = Math.round(people.length * sc.present), inside = people.filter(p => p.mode !== 'home' && !p.leaving);
-  if (inside.length > want) shuffle(inside.filter(p => p.mode === 'desk' && !busyChat(p))).sort((a, b) => rank(b) - rank(a)).slice(0, Math.min(2, inside.length - want)).forEach(p => { p.leaving = true; endAct(p); walk(p, GATE); log(p.name + ' is heading home', '#8A93A6'); });
-  else if (inside.length < want) people.filter(p => p.mode === 'home').sort((a, b) => rank(a) - rank(b)).slice(0, Math.min(2, want - inside.length)).forEach(p => { p.leaving = false; p.x = GATE.x; p.y = GATE.y; p.spot = GATE; walk(p, p.home); log(p.name + ' just got in', p.color); });
+  if (inside.length > want) shuffle(inside.filter(p => p.mode === 'desk' && !busyChat(p))).sort((a, b) => rank(b) - rank(a)).slice(0, Math.min(todHour !== null ? 6 : 2, inside.length - want)).forEach(p => { p.leaving = true; endAct(p); walk(p, GATE); log(p.name + ' is heading home', '#8A93A6'); });
+  else if (inside.length < want) people.filter(p => p.mode === 'home').sort((a, b) => rank(a) - rank(b)).slice(0, Math.min(todHour !== null ? 6 : 2, want - inside.length)).forEach(p => { p.leaving = false; p.x = GATE.x; p.y = GATE.y; p.spot = GATE; walk(p, p.home); log(p.name + ' just got in', p.color); });
   return sc;
 }
 const MEETS = { meetA: { until: 0, next: 30e3, size: [3, 5] }, meetB: { until: 0, next: 12e3, size: [2, 4] } };
