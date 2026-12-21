@@ -300,6 +300,8 @@ let T = 0;
 const KIND_TXT = { meetA: 'in Meeting room A', meetB: 'in Meeting room B', coffee: 'on a coffee break', snack: 'eating in the snack room', vend: 'at the vending machine', sofa: 'playing on the console', smoke: 'on a smoke break outside', pong: 'playing ping-pong', arcade: 'on the arcade machine' };
 function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
+  if (p.mode === 'home') return 'gone home for the day';
+  if (p.mode === 'walk' && p.spot.kind === 'gate') return 'heading home';
   if (p.mode === 'walk') return p.spot.kind === 'desk' ? 'walking back to their desk' : 'walking to the ' + ROOMS[p.spot.room].name.toLowerCase();
   if (p.mode === 'away') return KIND_TXT[p.spot.kind];
   return { type: 'working on: ' + p.task, text: 'texting on their phone', eat: 'eating at their desk', call: 'on a phone call', game: 'playing a game at their desk', talk: 'chatting with ' + (p.partner ? p.partner.name : 'a neighbour'), idle: 'at their desk' }[p.act];
@@ -319,7 +321,7 @@ try {
   camera = new THREE.PerspectiveCamera(38, 2, 0.1, 200);
   controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.maxPolarAngle = 1.32; controls.minDistance = 4; controls.maxDistance = 60;
+  controls.maxPolarAngle = 1.32; controls.minDistance = 4; controls.maxDistance = 75;
   controls.screenSpacePanning = false;
   controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
   controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
@@ -480,6 +482,40 @@ Object.values(ROOMS).forEach(rm => { const nx = Math.max(1, Math.round(rm.w / 13
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
 [[C1, 160], [C1, 480], [C1, 800], [C1, 1120], [C2, 160], [C2, 480], [C2, 800], [C2, 1120]].forEach(([z, x]) => downlight(x, z, 46));
 floorLamp(1548, 652); floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
+/* grounds: the office sits on a grass island with a lake, a pond, gardens and paths (the island itself is drawn after the bake) */
+const GY = -0.09, LAKES = [{ x: -300, z: 1440, rx: 190, rz: 240 }, { x: 1720, z: 130, rx: 165, rz: 130 }];
+const grng = (() => { let a = 90210; return () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+const inLake = (x, z, pad = 0) => LAKES.some(l => ((x - l.x) / (l.rx + pad)) ** 2 + ((z - l.z) / (l.rz + pad)) ** 2 < 1);
+const inOffice = (x, z, pad = 0) => (x > -25 - pad && x < 1395 + pad && z > -25 - pad && z < 1405 + pad) || (x > 1380 - pad && x < 1562 + pad && z > 640 - pad && z < 850 + pad);
+const PATHS = [[-25, 1010, -210, 1010], [-210, 1010, -210, 1170], [1562, 745, 1720, 745], [1720, 745, 1720, 290], [600, 1405, 600, 1560], [600, 1560, 1100, 1560]];
+const onPath = (x, z, pad = 0) => PATHS.some(([x1, z1, x2, z2]) => x > Math.min(x1, x2) - 22 - pad && x < Math.max(x1, x2) + 22 + pad && z > Math.min(z1, z2) - 22 - pad && z < Math.max(z1, z2) + 22 + pad);
+function tree(x, z, k = 1) { const g = ['#4E9A4F', '#5DAA55', '#3F8A47', '#6BB35E'][Math.floor(grng() * 4)];
+  cyl(x, z, 4 * k, GY, 0.55 * k, '#7A5A3A'); ball(x, z, 46 * k, 46 * k, GY + 0.45 * k, 0.75 * k, g); ball(x + 6 * k, z - 4 * k, 30 * k, 30 * k, GY + 0.9 * k, 0.55 * k, lighter(g)); }
+PATHS.forEach(([x1, z1, x2, z2]) => { const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 30));
+  for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, z = z1 + (z2 - z1) * i / n; box(x, z, 40, 40, GY, 0.1, i % 2 ? '#D8CDB8' : '#CFC3AC'); } });
+/* jetty on the lake */
+for (let i = 0; i < 7; i++) box(-210, 1185 + i * 14, 46, 12, GY + 0.06, 0.06, i % 2 ? '#9B6B4B' : '#8A5A3B');
+[[-232, 1270], [-188, 1270]].forEach(([x, z]) => cyl(x, z, 3.5, GY - 0.1, 0.3, '#6B4A32'));
+/* stones round the lakes, lily pads and reeds */
+LAKES.forEach(l => { for (let a = 0; a < Math.PI * 2; a += 0.16) { const x = l.x + Math.cos(a) * (l.rx + 8), z = l.z + Math.sin(a) * (l.rz + 8);
+    if (!onPath(x, z)) ball(x, z, 18 + grng() * 10, 14 + grng() * 8, GY - 0.02, 0.12, grng() < 0.5 ? '#B8B2A7' : '#A39B90'); }
+  for (let i = 0; i < 7; i++) { const a = grng() * 6.28, rr = 0.35 + grng() * 0.5; cyl(l.x + Math.cos(a) * l.rx * rr, l.z + Math.sin(a) * l.rz * rr, 7 + grng() * 5, GY + 0.005, 0.012, '#4F9A4A'); }
+  for (let i = 0; i < 10; i++) { const a = grng() * 6.28; box(l.x + Math.cos(a) * (l.rx - 6), l.z + Math.sin(a) * (l.rz - 6), 2, 2, GY, 0.35 + grng() * 0.25, '#5E8C3A'); } });
+/* flower beds and hedges */
+const FLOW = ['#EE5A55', '#F5B94F', '#F39BC6', '#C9A3F7', '#FFFFFF', '#7FB8F5'];
+function bed(x, z, w, d) { box(x, z, w, d, GY, 0.16, '#6B4A32'); box(x, z, w - 6, d - 6, GY + 0.16, 0.01, '#5A3D28');
+  for (let i = 8; i < w - 6; i += 12) for (let j = 8; j < d - 6; j += 12) { const c = FLOW[Math.floor(grng() * FLOW.length)]; box(x - w / 2 + i, z - d / 2 + j, 1.5, 1.5, GY + 0.17, 0.1, '#4F8A3A'); ball(x - w / 2 + i, z - d / 2 + j, 8, 8, GY + 0.25, 0.07, c); } }
+function hedge(x, z, w, d) { box(x, z, w, d, GY, 0.32, '#3F7F45'); studs(x, z, w - 4, d - 4, GY + 0.32, '#4A8C4F', 14, 4, 0.02); }
+[[300, 1500, 150, 50], [880, 1500, 150, 50], [1260, 1500, 120, 50], [300, 1640, 150, 50], [880, 1640, 150, 50], [-160, 700, 70, 150], [-160, 300, 70, 150], [1640, 1050, 70, 160], [1640, 1350, 70, 160], [300, -180, 170, 50], [1000, -180, 170, 50]].forEach(a => bed(...a));
+[[600, -110, 1100, 22], [-95, 500, 22, 700], [1610, 1200, 22, 480], [760, 1710, 900, 22]].forEach(a => hedge(...a));
+/* benches facing the water and the gardens */
+[[-120, 1330, 0], [-140, 1520, 0], [1600, 200, 1], [450, 1560, 0], [750, 1560, 0]].forEach(([x, z, v]) => { if (v) { box(x, z, 14, 60, GY + 0.22, 0.05, '#8A5A3B'); box(x - 7, z, 4, 60, GY + 0.27, 0.2, '#8A5A3B'); } else { box(x, z, 60, 14, GY + 0.22, 0.05, '#8A5A3B'); box(x, z - 7, 60, 4, GY + 0.27, 0.2, '#8A5A3B'); } [-24, 24].forEach(o => box(v ? x : x + o, v ? z + o : z, 6, 6, GY, 0.22, '#3E3A36')); });
+/* trees across the grounds, kept off the office, paths, beds and water */
+for (let n = 0, tries = 0; n < 95 && tries < 4000; tries++) { const x = -520 + grng() * 2440, z = -340 + grng() * 2120;
+  if (inOffice(x, z, 60) || inLake(x, z, 40) || onPath(x, z, 30) || Math.hypot(x - 300, z - 1570) < 120 || Math.hypot(x - 880, z - 1570) < 120) continue;
+  if ((x < -460 || x > 1890) && (z < -280 || z > 1740)) continue; tree(x, z, 0.8 + grng() * 0.6); n++; }
+/* path lamps for the evening */
+[[-120, 1010], [-210, 1100], [1640, 745], [1720, 600], [1720, 400], [700, 1560], [1000, 1560]].forEach(([x, z]) => floorLamp(x + 30, z + 30));
 /* bake static geometry */
 let glowMesh = null;
 const tmpC = ok ? new THREE.Color() : null;
@@ -833,6 +869,36 @@ if (ok) SPOTS.filter(q => q.kind === 'smoke').forEach(q => { for (let i = 0; i <
 function puffs(s) { PUFFS.forEach(f => { const p = f.q.who && byId[f.q.who], on = p && p.mode === 'away' && p.spot === f.q; f.m.visible = !!on; if (!on) return;
   const t = (s * 0.35 + f.k + p.phase) % 1, fx = Math.sin(p.yaw) * 0.16, fz = Math.cos(p.yaw) * 0.16;
   f.m.position.set(wx(p.x) + fx + Math.sin(t * 9 + f.k * 6) * 0.06 + t * 0.15, 1.02 + t * 0.9, wz(p.y) + fz); f.m.scale.setScalar(0.6 + t * 2.2); f.m.material.opacity = 0.55 * (1 - t) * Math.min(1, t * 6); }); }
+/* the island under the office, the water and two ducks */
+let waterTex = null; const DUCKS = [];
+if (ok) {
+  const X0 = -560, X1 = 1960, Z0 = -380, Z1 = 1820, R = 260, sh = new THREE.Shape(), P = (x, z) => [wx(x), -wz(z)];
+  sh.moveTo(...P(X0 + R, Z0)); sh.lineTo(...P(X1 - R, Z0)); sh.quadraticCurveTo(...P(X1, Z0), ...P(X1, Z0 + R)); sh.lineTo(...P(X1, Z1 - R)); sh.quadraticCurveTo(...P(X1, Z1), ...P(X1 - R, Z1));
+  sh.lineTo(...P(X0 + R, Z1)); sh.quadraticCurveTo(...P(X0, Z1), ...P(X0, Z1 - R)); sh.lineTo(...P(X0, Z0 + R)); sh.quadraticCurveTo(...P(X0, Z0), ...P(X0 + R, Z0));
+  const gc = document.createElement('canvas'); gc.width = gc.height = 64; const gx = gc.getContext('2d');
+  gx.fillStyle = '#7DB066'; gx.fillRect(0, 0, 64, 64); gx.fillStyle = '#6FA35A'; gx.beginPath(); gx.arc(34, 35, 19, 0, 7); gx.fill(); gx.fillStyle = '#88BC70'; gx.beginPath(); gx.arc(32, 32, 18, 0, 7); gx.fill();
+  const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(1 / (24 * S), 1 / (24 * S)); gt.anisotropy = 4;
+  const isl = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.7, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2, curveSegments: 18 }),
+    [new THREE.MeshPhongMaterial({ map: gt, shininess: 8 }), new THREE.MeshPhongMaterial({ color: '#8B6B4A', shininess: 6 })]);
+  isl.rotation.x = -Math.PI / 2; isl.position.y = GY - 0.76; scene.add(isl);
+  const wc = document.createElement('canvas'); wc.width = wc.height = 128; const w = wc.getContext('2d');
+  w.fillStyle = '#4FA3D8'; w.fillRect(0, 0, 128, 128); w.strokeStyle = 'rgba(255,255,255,.45)'; w.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { const y = i * 14 + 6, x = (i * 37) % 128; w.beginPath(); w.moveTo(x, y); w.quadraticCurveTo(x + 10, y - 4, x + 22, y); w.stroke(); }
+  waterTex = new THREE.CanvasTexture(wc); waterTex.wrapS = waterTex.wrapT = THREE.RepeatWrapping; waterTex.repeat.set(3, 3);
+  LAKES.forEach(l => {
+    const bedM = new THREE.Mesh(new THREE.CircleGeometry(1, 48), mat('#C9B98F')); bedM.rotation.x = -Math.PI / 2; bedM.scale.set((l.rx + 10) * S, (l.rz + 10) * S, 1); bedM.position.set(wx(l.x), GY + 0.002, wz(l.z)); scene.add(bedM);
+    const wm = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshPhongMaterial({ map: waterTex, color: '#BFE4F7', shininess: 110, specular: '#FFFFFF', transparent: true, opacity: 0.92 }));
+    wm.rotation.x = -Math.PI / 2; wm.scale.set(l.rx * S, l.rz * S, 1); wm.position.set(wx(l.x), GY + 0.006, wz(l.z)); scene.add(wm); });
+  [[LAKES[0], 0.55, 0], [LAKES[0], 0.4, 2.6], [LAKES[1], 0.5, 1]].forEach(([l, rr, ph], i) => { const g = new THREE.Group(), c = i === 1 ? '#F2C230' : '#F7F7F2';
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), mat(c)); b.scale.set(1, 0.7, 1.4); b.position.y = 0.05; g.add(b);
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), mat(c)); h.position.set(0, 0.2, 0.17); g.add(h);
+    const k = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.08), mat('#F28C28')); k.position.set(0, 0.19, 0.28); g.add(k);
+    if (i !== 1) { const t = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), mat('#2E6B4A')); t.position.set(0, 0.24, 0.16); g.add(t); }
+    scene.add(g); DUCKS.push({ g, l, rr, ph }); });
+}
+function grounds(s) { if (!waterTex) return; waterTex.offset.set((s * 0.02) % 1, (s * 0.012) % 1);
+  DUCKS.forEach(d => { const a = s * 0.12 + d.ph, x = d.l.x + Math.cos(a) * d.l.rx * d.rr, z = d.l.z + Math.sin(a) * d.l.rz * d.rr;
+    d.g.position.set(wx(x), GY + 0.02 + Math.sin(s * 2 + d.ph) * 0.01, wz(z)); d.g.rotation.y = Math.atan2(-Math.sin(a) * d.l.rx, Math.cos(a) * d.l.rz); }); }
 let pongBall = null;
 if (ok) {
   people.forEach(makePerson);
@@ -879,13 +945,14 @@ const STAY = { coffee: [25e3, 45e3], snack: [22e3, 38e3], vend: [3e3, 4.5e3], so
 function arrive(p) {
   const s = p.spot;
   p.x = s.x; p.y = s.y; p.yawT = s.yaw;
+  if (s.kind === 'gate') { p.mode = 'home'; p.leaving = false; return; }
   if (s.kind === 'desk') {
     p.mode = 'desk';
     if (p.carry) { p.carry = null; p.act = 'eat'; p.actUntil = T + rnd(10e3, 16e3); log(p.name + ' is eating a vending machine snack at their desk', p.color); }
     return;
   }
   p.mode = 'away';
-  if (STAY[s.kind] && !p.until) p.until = T + rnd(...STAY[s.kind]);
+  if (STAY[s.kind] && !p.until) p.until = T + rnd(...STAY[s.kind]) * (s.kind === 'snack' && schedule().lunch ? 2 : 1);
   if (s.kind === 'pong') { const o = SPOTS.find(q => q.kind === 'pong' && q !== s && q.who); if (o) { const q = byId[o.who]; if (q.mode === 'away') p.until = q.until; } }
 }
 function teleport(p, s) {
@@ -896,13 +963,32 @@ function teleport(p, s) {
 function startAct(p, t) {
   const r = Math.random();
   const nb = p.nbrs.filter(q => q.mode === 'desk' && q.act === 'idle' && !busyChat(q));
-  const act = r < 0.38 ? 'type' : r < 0.5 ? 'text' : r < 0.6 ? 'eat' : r < 0.68 ? 'call' : r < 0.78 ? 'game' : nb.length ? 'talk' : 'type';
+  const act = schedule().lunch && Math.random() < 0.6 ? 'eat' : r < 0.38 ? 'type' : r < 0.5 ? 'text' : r < 0.6 ? 'eat' : r < 0.68 ? 'call' : r < 0.78 ? 'game' : nb.length ? 'talk' : 'type';
   p.act = act; p.actUntil = t + rnd(...({ type: [8e3, 16e3], text: [5e3, 9e3], eat: [10e3, 18e3], call: [7e3, 12e3], game: [7e3, 12e3], talk: [7e3, 12e3] }[act]));
   if (act === 'talk') { const q = pick(nb); p.partner = q; q.partner = p; q.act = 'talk'; q.actUntil = p.actUntil; if (Math.random() < 0.5) log(p.name + ' and ' + q.name + ' are chatting at their desks', p.color); }
   else if (Math.random() < 0.3) log(p.name + ({ type: ' started: ' + p.task, text: ' is texting', eat: ' is having lunch at their desk', call: ' took a phone call', game: ' sneaked in a quick game' }[act]), p.color);
 }
+/* the working day, from the visitor's clock: who is in, lunch and the afternoon break */
+const GATE = { room: 'smoke', kind: 'gate', x: 1414, y: 652, yaw: F, lane: 652, who: null };
+function schedule() {
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const present = h < 7 ? 0.1 : h < 8 ? 0.1 + (h - 7) * 0.5 : h < 9 ? 0.6 + (h - 8) * 0.4 : h < 18 ? 1 : h < 19 ? 1 - (h - 18) * 0.45 : h < 20 ? 0.55 - (h - 19) * 0.4 : 0.15;
+  const lunch = h >= 12 && h < 13, brk = h >= 15 && h < 15.75;
+  return { present, lunch, brk, name: lunch ? 'lunch' : brk ? 'break' : h >= 18 && h < 20 ? 'home' : h >= 7 && h < 9 ? 'morning' : 'work' };
+}
+const rank = p => (hash(p.id, 11) % 1000) / 1000;
+let lastPeriod = '';
+function commute(t) {
+  const sc = schedule();
+  if (sc.name !== lastPeriod) { if (lastPeriod) log({ lunch: 'Lunch time: people are eating at their desks and in the snack room', break: 'Afternoon break: coffee, snacks and games', home: 'Home time: people are starting to leave', morning: 'Good morning: people are arriving', work: 'Back to work' }[sc.name], '#c5ff5f'); lastPeriod = sc.name; }
+  const want = Math.round(people.length * sc.present), inside = people.filter(p => p.mode !== 'home' && !p.leaving);
+  if (inside.length > want) shuffle(inside.filter(p => p.mode === 'desk' && !busyChat(p))).sort((a, b) => rank(b) - rank(a)).slice(0, Math.min(2, inside.length - want)).forEach(p => { p.leaving = true; endAct(p); walk(p, GATE); log(p.name + ' is heading home', '#8A93A6'); });
+  else if (inside.length < want) people.filter(p => p.mode === 'home').sort((a, b) => rank(a) - rank(b)).slice(0, Math.min(2, want - inside.length)).forEach(p => { p.leaving = false; p.x = GATE.x; p.y = GATE.y; p.spot = GATE; walk(p, p.home); log(p.name + ' just got in', p.color); });
+  return sc;
+}
 const MEETS = { meetA: { until: 0, next: 30e3, size: [3, 5] }, meetB: { until: 0, next: 12e3, size: [2, 4] } };
 function events(t) {
+  const sc = commute(t);
   Object.keys(MEETS).forEach(room => {
     const m = MEETS[room], att = people.filter(p => p.spot.room === room);
     if (att.length && t >= m.until) {
@@ -936,6 +1022,8 @@ function events(t) {
   for (let i = 0; i < 4 && need > 0; i++, need--) { const p = pick(idle()); if (p) startAct(p, t); }
   if (walkers() < 10) {
     const r = Math.random(), one = (kind, msg, c) => { const s = pick(free(kind)), p = pick(idle()); if (s && p) { walk(p, s); log(p.name + msg, c); } };
+    if (sc.lunch && Math.random() < 0.6) one('snack', ' is having lunch in the snack room', '#EE8F7A');
+    if (sc.brk && Math.random() < 0.6) { const k = pick(['coffee', 'coffee', 'vend', 'smoke', 'sofa', 'snack']); one(k, { coffee: ' is on the afternoon coffee run', vend: ' is grabbing an afternoon snack', smoke: ' stepped outside for a smoke', sofa: ' is taking a console break', snack: ' is having an afternoon snack' }[k], '#D9A066'); }
     if (r < 0.1) one('coffee', ' is heading for coffee', '#D9A066');
     else if (r < 0.2) one('vend', ' is off to the vending machine', '#EE8F7A');
     else if (r < 0.26) one('sofa', ' is taking a console break', '#F39BC6');
@@ -967,6 +1055,7 @@ function talk() {
   seats.forEach(s => { let p = pool.pop(), g = 0; while (p && seen[p.team] && g++ < 200) { pool.unshift(p); p = pool.pop(); } if (p) { seen[p.team] = 1; teleport(p, s); } });
   MEETS.meetA.until = 50e3;
   people.filter(p => p.mode === 'desk').forEach(p => { if (Math.random() < 0.6 && p.act === 'idle') { startAct(p, -rnd(0, 8e3)); } });
+  { const sc = schedule(); lastPeriod = sc.name; people.filter(p => p.mode === 'desk' && rank(p) >= sc.present).forEach(p => { endAct(p); p.mode = 'home'; p.spot = GATE; p.x = GATE.x; p.y = GATE.y; }); }
   feed.length = 0;
 }
 
@@ -1013,6 +1102,7 @@ function pose(p, dt) {
   if (act === 'meetA' || act === 'meetB' || act === 'coffee') { if (p.chat === 'thinking') { aL = [-1.05, 0.55]; aR = [-1.05, 0.55]; hx = 0.45; show.phone = 1; } }
   p.sit = lerp(p.sit, sit, Math.min(1, dt / 160));
   p.yaw = angLerp(p.yaw, p.yawT + yawOff, Math.min(1, dt / (walking ? 70 : 140)));
+  P.root.visible = p.mode !== 'home';
   P.root.position.set(wx(p.x), 0.01, wz(p.y));
   P.root.rotation.y = p.yaw;
   P.body.position.y = -0.14 * p.sit + bob - knee * 0.06;
@@ -1093,6 +1183,7 @@ function stats() {
     ['Texting', desk('text'), '#9CC8F5'],
     ['Gaming', desk('game') + away('sofa', 'arcade', 'pong'), '#F39BC6'],
     ['Walking', walkers(), '#F5B94F'],
+    ['Gone home', people.filter(p => p.mode === 'home').length, '#5E5E5E'],
     ['In a meeting', away('meetA', 'meetB'), '#E8EAEE'],
     ['Coffee break', away('coffee'), '#D9A066'],
     ['Smoke break', away('smoke'), '#8A93A6']
@@ -1178,7 +1269,7 @@ function hitAt(cx, cy) {
   mv.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mv, camera);
   const h = ray.intersectObjects(hitboxes, false)[0];
-  return h ? h.object.userData.p : null;
+  return h && h.object.userData.p.mode !== 'home' ? h.object.userData.p : null;
 }
 function showTip() {
   const tip = $('tip');
@@ -1233,9 +1324,9 @@ function frame(tn) {
   }
   controls.update();
   const pd = running ? dt : 0;
-  people.forEach((p, i) => { pose(p, pd || 16); o3.position.set(wx(p.x), 0.015, wz(p.y)); o3.rotation.set(-Math.PI / 2, 0, 0); o3.updateMatrix(); shadows.setMatrixAt(i, o3.matrix); });
+  people.forEach((p, i) => { pose(p, pd || 16); o3.position.set(wx(p.x), p.mode === 'home' ? -5 : 0.015, wz(p.y)); o3.rotation.set(-Math.PI / 2, 0, 0); o3.updateMatrix(); shadows.setMatrixAt(i, o3.matrix); });
   shadows.instanceMatrix.needsUpdate = true;
-  screens(); drawPanels(T / 1000); puffs(T / 1000);
+  screens(); drawPanels(T / 1000); puffs(T / 1000); grounds(T / 1000);
   if (ptr && !down) { hover = hitAt(ptr.x, ptr.y); showTip(); }
   bubbles();
   renderer.render(scene, camera);
