@@ -94,6 +94,10 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 @media(max-width:900px){.feedbox{display:none}.stats{max-width:calc(100% - 28px)}header h1{font-size:20px}}
 @media(max-width:600px){.hint ul{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lo-glow{animation:none!important}.btn{transition:none}}
+.stage{transition:background 1.2s var(--ease)}
+.tod-afternoon .stage{background:linear-gradient(160deg,rgba(255,236,214,.75),rgba(255,214,176,.45) 55%,rgba(250,200,170,.5))}
+.tod-evening .stage{background:linear-gradient(160deg,#2b3050,#1c2036 55%,#141726);border-color:rgba(255,255,255,.18)}
+.tod-evening .stat,.tod-evening .feedbox,.tod-evening .hint{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.7))}
 </style>
 </head>
 <body>
@@ -114,6 +118,11 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 </div>
 <label class="sr" for="goto">Go to a room</label>
 <select id="goto" class="goto"></select>
+<div class="seg" id="tod" role="group" aria-label="Time of day">
+<button type="button" data-t="day" aria-pressed="false">Day</button>
+<button type="button" data-t="afternoon" aria-pressed="false">Afternoon</button>
+<button type="button" data-t="evening" aria-pressed="false">Evening</button>
+</div>
 </div>
 
 </header>
@@ -181,6 +190,7 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 const TEAMS = [{"id":"marketing","name":"Marketing","color":"#F5B94F","people":[["product-marketing","Product Marketer","Positioning"],["marketing-plan","GTM Planner","Full go-to-market plans"],["marketing-ideas","Growth Idea Scout","139 growth tactics"],["marketing-council","Expert Panel","Simulated board of marketing thinkers"],["marketing-psychology","Behaviour Psychologist","Biases"],["marketing-loops","Automation Runner","Recurring agent jobs"],["launch","Launch Manager","Product Hunt"],["pricing","Pricing Strategist","Tiers"],["offers","Offer Designer","Value stacking"],["customer-research","Customer Researcher","Interviews"],["competitor-profiling","Competitor Analyst","Positioning"],["reverse-engineer-marketing","Growth Detective","How a company grew"],["copywriting","Copywriter","Homepage"],["copy-editing","Copy Editor","Tightening existing copy"],["content-strategy","Content Strategist","Topic clusters"],["social","Social Media Manager","Posts"],["emails","Lifecycle Email Writer","Welcome"],["sms","SMS Marketer","Abandoned cart"],["image","Visual Designer","Blog heroes"],["video","Video Producer","Product demos"],["lead-magnets","Lead Magnet Maker","Checklists"],["free-tools","Free Tool Builder","Calculators"],["seo-audit","SEO Auditor","Technical SEO"],["ai-seo","AI Search Specialist","AEO"],["programmatic-seo","Programmatic SEO Lead","Location"],["site-architecture","Site Architect","Hierarchy"],["schema","Schema Specialist","Structured data"],["link-building","Link Builder","Link gaps"],["directory-submissions","Directory Lister","Product Hunt"],["competitors","Comparison Page Writer","Vs and alternative pages"],["aso","App Store Optimizer","App store titles"],["cro","CRO Specialist","Landing and pricing pages"],["signup","Signup Flow Fixer","Signup and registration flows"],["onboarding","Onboarding Designer","First-run experience"],["paywalls","Paywall Designer","Upgrade screens"],["popups","Popup Specialist","Exit intent"],["churn-prevention","Retention Specialist","Cancellation flows"],["ab-testing","Experiment Analyst","Sample size"],["ads","Paid Ads Strategist","Whether ads are worth it"],["ad-creative","Ad Creative Writer","Headlines"],["analytics","Analytics Engineer","Tracking plans"],["conversion-tracking","Tracking Specialist","GTM"],["attribution","Attribution Analyst","Attribution models"],["cold-email","Outbound Writer","Cold emails"],["prospecting","Prospector","Buying signals"],["sales-enablement","Sales Enablement Lead","Decks"],["revops","RevOps Manager","Lifecycle stages"],["referrals","Referral Program Lead","Refer-a-friend incentives"],["influencer-marketing","Influencer Manager","Vetting"],["co-marketing","Partnerships Lead","Integration partners"],["community-marketing","Community Manager","Discord"],["events","Events Manager","Webinars"],["public-relations","PR Lead","Pitches"]]},{"id":"design","name":"Design","color":"#C9A3F7","people":[["awwwards","Award Site Builder","Award-level websites from a one-line prompt"],["design-taste-frontend","Taste Director","Anti-generic landing pages"],["gpt-taste","GSAP Motion Engineer","Editorial layouts"],["hallmark","Hallmark Designer","New websites and pages that look designed"],["high-end-visual-design","Agency Stylist","Premium fonts"],["motionsites-web-builder","Cinematic Site Builder","Cinematic hero sections and landing pages"],["redesign-existing-projects","Redesign Lead","Upgrading existing sites and apps to premium without breaking them"],["frontend-design:frontend-design","Frontend Designer","Distinctive aesthetic direction"],["impeccable","Impeccable Lead","Design"],["ui-ux-pro-max","UI/UX Encyclopedia","Styles"],["emil-design-eng","Polish Engineer","UI polish"],["minimalist-ui","Minimalist","Warm monochrome"],["industrial-brutalist-ui","Brutalist","Swiss print grids"],["stitch-design-taste","Design System Writer","DESIGN.md files for Google Stitch"],["transitions-dev","Transitions Builder","Dropdowns"],["transitions-polish","Motion Tuner","Duration"],["transitions-ui-generation","Generation Effects Artist","UI"],["brandkit","Brand Kit Artist","Brand guideline boards"],["logo-design","Logo Designer","Logo briefs"],["imagegen-frontend-web","Web Mockup Artist","One generated design reference per website section"],["imagegen-frontend-mobile","App Mockup Artist","Premium iOS and Android screen concepts and flows"],["jury","Awwwards Juror","Scores sites from evidence"],["mobbin:search","Mobbin Researcher","Finding real app screens"],["impeccable-asset-producer","Asset Producer","Clean reusable raster assets from approved mocks"],["impeccable-documenter","Documenter","Writes DESIGN.md from the finished build"],["impeccable-finish-reviewer","Finish Reviewer","Checks a finished build against its direction and the approved comp"],["impeccable-manual-edit-applier","Edit Applier","Applies live copy edits to source"],["impeccable-motion-reviewer","Motion Reviewer","Reviews captured motion for timing"]]},{"id":"dev","name":"Dev","color":"#6FD3A8","people":[["accessibility","Accessibility Auditor","WCAG 2.2 audits"],["performance","Performance Engineer","Faster loading"],["webapp-testing","QA Tester","Playwright tests"],["modern-web-guidance","Web Standards Guide","Current best practice for dialogs"],["image-to-code","Image-to-Code Builder","Generates a design image first"],["graphify","Codebase Cartographer","Answers questions about a codebase"],["full-output-enforcement","No-Shortcuts Enforcer","Complete code output"],["find-skills","Skill Scout","Finding and installing new agent skills"],["skill-creator","Skill Maker","Creating"],["code-review","Code Reviewer","Finds correctness bugs in a diff or pull request"],["simplify","Simplifier","Cleans up changed code for reuse and efficiency"],["security-review","Security Reviewer","Security review of pending changes"],["run","App Runner","Launches your app to see a change working"],["claude-api","Claude API Expert","Claude API"]]},{"id":"office","name":"Office and ops","color":"#7FB8F5","people":[["docs","Docs Writer","Shareable docs"],["docx","Word Specialist","Word files"],["pdf","PDF Specialist","Merging"],["pptx","Slides Specialist","PowerPoint decks and templates"],["xlsx","Spreadsheet Specialist","Excel and CSV files"],["google-workspace","Google Workspace Assistant","Creating and editing Google Docs"],["deep-research","Researcher","Multi-source research written up as a report"],["dataviz","Chart Designer","Charts"],["morning","Morning Briefer","Your morning brief"],["chrome-browser","Chrome Operator","Works in your real Chrome"],["built-in-browser","Browser Pane Operator","Uses the browser pane in the Claude desktop app"],["computer-use","Desktop Operator","Uses Mac apps with screenshots"],["iphone-widget-builder","iPhone Widget Builder","Home and Lock Screen widgets for the Claude iPhone app"],["android-widget-builder","Android Widget Builder","Home Screen widgets for the Claude Android app"]]},{"id":"helpers","name":"Helpers","color":"#A3ACBC","people":[["web-fetch","Web Reader","Reads web pages and sums them up"],["general-purpose","General Helper","Multi-step research and searches"],["update-config","Settings Helper","Claude Code settings"]]}];
 
 /* ---------- floor plan (px; 1px = 0.02 world units) ---------- */
+let hemi = null, sun = null, lampL = null;
 const S = 0.02, CX = 685, CZ = 690, C1 = 610, C2 = 1010, HX = 1320, DOOR = 48, SPD = 0.12;
 const wx = x => (x - CX) * S, wz = y => (y - CZ) * S;
 const ROOMS = {
@@ -343,8 +353,9 @@ function shelf(x, z, w, d) {
 }
 
 if (ok) {
-  scene.add(new THREE.HemisphereLight('#FFFFFF', '#AEB3BB', 0.72));
-  const sun = new THREE.DirectionalLight('#FFF4E6', 0.62); sun.position.set(6, 14, 9); scene.add(sun);
+  hemi = new THREE.HemisphereLight('#FFFFFF', '#AEB3BB', 0.72); scene.add(hemi);
+  sun = new THREE.DirectionalLight('#FFF4E6', 0.62); sun.position.set(6, 14, 9); scene.add(sun);
+  lampL = new THREE.AmbientLight('#FFD08A', 0); scene.add(lampL);
 }
 
 /* floors, corridors, walls */
@@ -759,6 +770,27 @@ if (ok) {
 let panelT = 0;
 function drawPanels(s) { if (!ok || s - panelT < 0.12) return; panelT = s; PANELS.forEach(P => { if (P.draw.length < 4 && P.drawn) return; P.draw(P.g, P.cv.width, P.cv.height, s); P.drawn = true; P.tex.needsUpdate = true; }); }
 
+const TOD = {
+  day: { sky: '#FFFFFF', gnd: '#AEB3BB', hi: 0.72, sc: '#FFF4E6', si: 0.62, sp: [6, 14, 9], lamp: 0 },
+  afternoon: { sky: '#FFE6C8', gnd: '#A8907C', hi: 0.6, sc: '#FFB872', si: 0.85, sp: [-14, 7, 6], lamp: 0.05 },
+  evening: { sky: '#7C88C4', gnd: '#2E2A44', hi: 0.46, sc: '#9DB0FF', si: 0.26, sp: [5, 12, -8], lamp: 0.4 }
+};
+let todAnim = null;
+function setTod(k) {
+  document.body.classList.remove('tod-day', 'tod-afternoon', 'tod-evening'); document.body.classList.add('tod-' + k);
+  document.querySelectorAll('#tod button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k));
+  if (!ok || !hemi) return;
+  const P = TOD[k], c0 = [hemi.color.clone(), hemi.groundColor.clone(), sun.color.clone()], i0 = [hemi.intensity, sun.intensity, lampL.intensity], p0 = sun.position.clone();
+  const c1 = [new THREE.Color(P.sky), new THREE.Color(P.gnd), new THREE.Color(P.sc)], p1 = new THREE.Vector3(...P.sp), t0 = performance.now();
+  cancelAnimationFrame(todAnim);
+  const step = now => { const t = Math.min(1, (now - t0) / 1200), e = t * t * (3 - 2 * t);
+    hemi.color.copy(c0[0]).lerp(c1[0], e); hemi.groundColor.copy(c0[1]).lerp(c1[1], e); sun.color.copy(c0[2]).lerp(c1[2], e);
+    hemi.intensity = i0[0] + (P.hi - i0[0]) * e; sun.intensity = i0[1] + (P.si - i0[1]) * e; lampL.intensity = i0[2] + (P.lamp - i0[2]) * e;
+    sun.position.copy(p0).lerp(p1, e); if (t < 1) todAnim = requestAnimationFrame(step); };
+  todAnim = requestAnimationFrame(step);
+}
+document.querySelectorAll('#tod button').forEach(b => b.addEventListener('click', () => { setTod(b.dataset.t); log('Switched to ' + b.textContent.toLowerCase() + ' light', '#c5ff5f'); }));
+{ const h = new Date().getHours(); setTod(h >= 6 && h < 12 ? 'day' : h >= 12 && h < 17 ? 'afternoon' : 'evening'); }
 let pongBall = null;
 if (ok) {
   people.forEach(makePerson);
