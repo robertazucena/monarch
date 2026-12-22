@@ -359,7 +359,7 @@ const ROOMS = {
   meetB: { x: 20, y: 1060, w: 360, h: 300, row: 3, name: 'Meeting room B', color: '#7FB8F5', floor: '#869FC2', glass: true },
   snack: { x: 400, y: 1060, w: 460, h: 300, row: 3, name: 'Snack room', color: '#EE8F7A', floor: '#C99083' },
   lounge: { x: 880, y: 1060, w: 400, h: 300, row: 3, name: 'Game lounge', color: '#F39BC6', floor: '#9C88BA' },
-  smoke: { x: 1392, y: 640, w: 170, h: 210, row: 2, name: 'Smoking area', color: '#8A93A6', floor: '#A39B90', outdoor: true }
+  smoke: { x: 1392, y: 1040, w: 170, h: 210, row: 3, name: 'Smoking area', color: '#8A93A6', floor: '#A39B90', outdoor: true }
 };
 const F = 0, B = Math.PI, R = Math.PI / 2, L = -Math.PI / 2;
 const SPOTS = [];
@@ -375,13 +375,13 @@ spot('snack', 'fridge', 735, 1122, B, 1122); spot('snack', 'brew', 777, 1112, B,
 [1145, 1185, 1225].forEach(x => spot('lounge', 'sofa', x, 1203, B, 1252));
 spot('lounge', 'pong', 1010, 1128, F, 1092); spot('lounge', 'pong', 1010, 1302, B, 1342);
 spot('lounge', 'arcade', 944, 1318, L, 1318);
-[[1606, 318], [1650, 318], [1792, 318]].forEach(([x, y]) => spot('smoke', 'relax', x, y, B, y));
-spot('smoke', 'relax', 1530, 130, R, 130);
+[[1606, 318], [1650, 318], [1792, 318]].forEach(([x, y]) => spot('yard', 'relax', x, y, B, y));
+spot('yard', 'relax', 1530, 130, R, 130);
 /* outdoor seats people walk out to: lake benches, garden benches and the picnic table (lanes keep them on the grass, clear of the building) */
-[[-82, 1386], [-82, 1414], [-82, 1486], [-82, 1514]].forEach(([x, y]) => spot('smoke', 'relax', x, y, L, 1590));
-[[436, 1605], [464, 1605], [736, 1605], [764, 1605], [1135, 1615], [1165, 1615]].forEach(([x, y]) => spot('smoke', 'relax', x, y, F, 1590));
-[[1135, 1665], [1165, 1665]].forEach(([x, y]) => spot('smoke', 'relax', x, y, B, 1690));
-[[1450, 712, R], [1486, 700, B], [1452, 792, R], [1520, 806, L], [1488, 830, F]].forEach(([x, y, yaw]) => spot('smoke', 'smoke', x, y, yaw, y));
+[[-82, 1386], [-82, 1414], [-82, 1486], [-82, 1514]].forEach(([x, y]) => spot('garden', 'relax', x, y, L, 1590));
+[[436, 1605], [464, 1605], [736, 1605], [764, 1605], [1135, 1615], [1165, 1615]].forEach(([x, y]) => spot('garden', 'relax', x, y, F, 1590));
+[[1135, 1665], [1165, 1665]].forEach(([x, y]) => spot('garden', 'relax', x, y, B, 1690));
+[[1450, 1112, R], [1486, 1100, B], [1452, 1192, R], [1520, 1206, L], [1488, 1230, F]].forEach(([x, y, yaw]) => spot('smoke', 'smoke', x, y, yaw, y));
 
 const LINES = {
   marketing: ['Who is this page really for?', 'Let\u2019s test two headlines.', 'The offer needs more urgency.', 'Can we get a customer quote?', 'Pricing page first, then launch.'],
@@ -466,7 +466,7 @@ function doing(p) {
   if (p.chat === 'thinking') return 'typing in your chat';
   if (p.mode === 'home') return 'gone home for the day';
   if (p.mode === 'walk' && p.spot.kind === 'gate') return 'heading home';
-  if (p.mode === 'walk') return p.spot.kind === 'desk' ? 'walking back to their desk' : 'walking to the ' + ROOMS[p.spot.room].name.toLowerCase();
+  if (p.mode === 'walk') return p.spot.kind === 'desk' ? 'walking back to their desk' : p.spot.kind === 'gate' ? 'heading home' : p.spot.kind === 'relax' ? 'heading outside for a break' : 'walking to the ' + ROOMS[p.spot.room].name.toLowerCase();
   if (p.mode === 'away') return KIND_TXT[p.spot.kind];
   return { type: 'working on: ' + p.task, text: 'texting on their phone', eat: 'eating at their desk', sip: 'having a drink at their desk', call: 'on a phone call', game: 'playing a game at their desk', talk: 'chatting with ' + (p.partner ? p.partner.name : 'a neighbour'), idle: 'at their desk' }[p.act];
 }
@@ -540,13 +540,13 @@ Object.keys(ROOMS).forEach(id => {
   const r = ROOMS[id], team = TEAMS.find(t => t.id === id);
   const color = team ? team.color : r.color;
   if (r.outdoor) {
-    box(1372, C1, 60, 60, 0, 0.008, CORR); studs(1372, C1, 60, 60, 0.008, lighter(CORR), 24, 6, 0.02);
+    [C1, C2].forEach(z => { box(1372, z, 60, 60, 0, 0.008, CORR); studs(1372, z, 60, 60, 0.008, lighter(CORR), 24, 6, 0.02); });
     box(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, -0.08, 0.088, r.floor);
     const nx = Math.round(r.w / 34), nz = Math.round(r.h / 34), tw = r.w / nx, td = r.h / nz;
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) box(r.x + (i + 0.5) * tw, r.y + (j + 0.5) * td, tw - 2, td - 2, 0.008, 0.006, (i + j) % 2 ? '#ADA59A' : '#9A9286');
     [[r.x + r.w - 6, r.y + r.h / 2, 12, r.h], [r.x + r.w / 2 + 20, r.y + r.h - 6, r.w - 40, 12]].forEach(([x, z, w, d]) => { box(x, z, w, d, 0, 0.22, '#6B4F3A'); box(x, z, w - 4, d - 4, 0.22, 0.03, '#3E7A3E'); });
-    [[1450, 750], [1495, 768]].forEach(([x, z]) => { cyl(x, z, 8, 0, 0.62, '#4A4F58'); cyl(x, z, 9, 0.62, 0.04, '#C3C9D4'); cyl(x, z, 6, 0.655, 0.01, '#2A2A2A'); });
-    box(1532, 740, 14, 70, 0.22, 0.05, '#8A5A3B'); box(1540, 740, 4, 70, 0.27, 0.22, '#8A5A3B'); box(1532, 712, 14, 4, 0, 0.22, '#3E3A36'); box(1532, 768, 14, 4, 0, 0.22, '#3E3A36');
+    [[1450, 1150], [1495, 1168]].forEach(([x, z]) => { cyl(x, z, 8, 0, 0.62, '#4A4F58'); cyl(x, z, 9, 0.62, 0.04, '#C3C9D4'); cyl(x, z, 6, 0.655, 0.01, '#2A2A2A'); });
+    box(1532, 1140, 14, 70, 0.22, 0.05, '#8A5A3B'); box(1540, 1140, 4, 70, 0.27, 0.22, '#8A5A3B'); box(1532, 1112, 14, 4, 0, 0.22, '#3E3A36'); box(1532, 1168, 14, 4, 0, 0.22, '#3E3A36');
     return;
   }
   const floor = r.floor || (ok ? '#' + new THREE.Color('#9AA0A8').lerp(new THREE.Color(color), 0.2).getHexString() : '#9AA0A8');
@@ -664,19 +664,19 @@ const ROOMLIGHT = {};
 Object.keys(ROOMS).forEach(id => { const rm = ROOMS[id], nx = Math.max(1, Math.round(rm.w / 130)), nz = Math.max(1, Math.round(rm.h / 130)); ROOMLIGHT[id] = [];
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) ROOMLIGHT[id].push(POOLS.length), downlight(rm.x + rm.w * (i + 0.5) / nx, rm.y + rm.h * (j + 0.5) / nz, 62); });
 [[C1, 160], [C1, 480], [C1, 800], [C1, 1120], [C2, 160], [C2, 480], [C2, 800], [C2, 1120]].forEach(([z, x]) => downlight(x, z, 46));
-floorLamp(1548, 652); floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
+floorLamp(1548, 1052); floorLamp(1262, 1250); floorLamp(1100, 1172); floorLamp(1080, 690); floorLamp(432, 1092); floorLamp(30 + 18, 1340);
 /* grounds: the office sits on a grass island with a lake, a pond, gardens and paths (the island itself is drawn after the bake) */
 const GY = -0.09, LAKES = [{ x: -300, z: 1440, rx: 190, rz: 240 }, { x: 1720, z: 130, rx: 165, rz: 130 }];
 const grng = (() => { let a = 90210; return () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296); })();
 const inLake = (x, z, pad = 0) => LAKES.some(l => ((x - l.x) / (l.rx + pad)) ** 2 + ((z - l.z) / (l.rz + pad)) ** 2 < 1);
-const inOffice = (x, z, pad = 0) => (x > -25 - pad && x < 1395 + pad && z > -25 - pad && z < 1405 + pad) || (x > 1380 - pad && x < 1562 + pad && z > 640 - pad && z < 850 + pad);
-const PATHS = [[-25, 1010, -210, 1010], [-210, 1010, -210, 1170], [1562, 745, 1720, 745], [1720, 745, 1720, 290], [600, 1405, 600, 1560], [600, 1560, 1100, 1560]];
+const inOffice = (x, z, pad = 0) => (x > -25 - pad && x < 1395 + pad && z > -25 - pad && z < 1405 + pad) || (x > 1380 - pad && x < 1562 + pad && z > 1040 - pad && z < 1250 + pad);
+const PATHS = [[-25, 1010, -210, 1010], [-210, 1010, -210, 1170], [1720, 610, 1720, 290], [600, 1405, 600, 1560], [600, 1560, 1100, 1560]];
 const onPath = (x, z, pad = 0) => PATHS.some(([x1, z1, x2, z2]) => x > Math.min(x1, x2) - 22 - pad && x < Math.max(x1, x2) + 22 + pad && z > Math.min(z1, z2) - 22 - pad && z < Math.max(z1, z2) + 22 + pad);
 /* brick trees: a stepped pine, or the classic round tree built from stacked plates; every tier carries its studs */
 function tree(x, z, k = 1) {
   const g = ['#4E9A4F', '#3F8A47', '#5DAA55', '#2F7A3B'][Math.floor(grng() * 4)], u = 12 * k;
   const pine = grng() < 0.5;
-  if (x > 1380 && x < 1760 && z > 500 && z < 670) return; /* keep the entrance clear */
+  if (x > 1380 && x < 1760 && z > 500 && z < 780) return; /* keep the entrance clear */
   box(x, z, u, u, GY, 0.42 * k, '#7A5A3A');
   if (pine) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); studs(x, z, w, w, y + h, i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
   else { let y = GY + 0.42 * k; const L = lighter(g); [[2, 0.18, g], [4, 0.24, g], [5, 0.3, L], [4, 0.24, L], [3, 0.2, g], [2, 0.16, L]].forEach(([n, h, c], i, a) => { const w = n * u; box(x, z, w, w, y, h * k, c); y += h * k; const nx = a[i + 1]; if (!nx || nx[0] < n) studs(x, z, w, w, y, c, u, 3.4 * k, 0.03 * k); }); }
@@ -721,7 +721,7 @@ for (let n = 0, tries = 0; n < 95 && tries < 4000; tries++) { const x = -520 + g
   if (inOffice(x, z, 60) || inLake(x, z, 40) || onPath(x, z, 30) || Math.hypot(x - 300, z - 1570) < 120 || Math.hypot(x - 880, z - 1570) < 120) continue;
   if ((x < -460 || x > 1890) && (z < -280 || z > 1740)) continue; tree(x, z, 0.8 + grng() * 0.6); n++; }
 /* path lamps for the evening */
-[[-120, 1010], [-210, 1100], [1640, 745], [1720, 600], [1720, 400], [700, 1560], [1000, 1560]].forEach(([x, z]) => floorLamp(x + 30, z + 30));
+[[-120, 1010], [-210, 1100], [1400, 630], [1720, 600], [1720, 400], [700, 1560], [1000, 1560]].forEach(([x, z]) => floorLamp(x + 30, z + 30));
 /* bake static geometry */
 let glowMesh = null;
 const tmpC = ok ? new THREE.Color() : null;
@@ -1193,9 +1193,11 @@ if (ok) {
 }
 
 /* ---------- simulation ---------- */
-const ax = room => ROOMS[room].x + 22;
-const doorY = room => ROOMS[room].row === 1 ? ROOMS[room].y + ROOMS[room].h : ROOMS[room].y;
-const corr = room => ROOMS[room].row === 3 ? C2 : C1;
+/* outdoor seats that are not in a room: the pond side is reached past the entrance, the south garden from the lower hallway */
+const OUTSIDE = { yard: C1, garden: C2 };
+const ax = room => OUTSIDE[room] ? 1378 : ROOMS[room].x + 22;
+const doorY = room => OUTSIDE[room] || (ROOMS[room].row === 1 ? ROOMS[room].y + ROOMS[room].h : ROOMS[room].y);
+const corr = room => OUTSIDE[room] || (ROOMS[room].row === 3 ? C2 : C1);
 const out = s => { const a = ax(s.room); if (s.kind === 'gate') return [{ x: s.x, y: s.lane }, { x: a, y: C1 }]; return [{ x: s.x, y: s.lane }, { x: a, y: s.lane }, { x: a, y: doorY(s.room) }, { x: a, y: corr(s.room) }]; };
 function route(from, to) {
   const end = { x: to.x, y: to.y };
@@ -1267,7 +1269,7 @@ function startAct(p, t) {
   else if (Math.random() < 0.3) log(p.name + ({ type: ' started: ' + p.task, text: ' is texting', eat: ' is having lunch at their desk', call: ' took a phone call', game: ' sneaked in a quick game', sip: ' is having a coffee at their desk' }[act]), p.color);
 }
 /* the working day, from the visitor's clock: who is in, lunch and the afternoon break */
-const GATE = { room: 'smoke', kind: 'gate', x: 1690, y: C1, yaw: F, lane: C1, who: null };
+const GATE = { room: 'yard', kind: 'gate', x: 1690, y: C1, yaw: F, lane: C1, who: null };
 let todHour = null;  /* set by the Day / Afternoon / Evening buttons, cleared when the clock moves on */
 function schedule() {
   const d = new Date(), h = todHour !== null ? todHour : d.getHours() + d.getMinutes() / 60;
@@ -1547,9 +1549,10 @@ function view(name, instant) {
 }
 const mouseSvg = k => {
   const on = '#111111', off = '#E2E2E2';
+  if (k === 't') return '<svg aria-hidden="true" width="22" height="30" viewBox="0 0 22 30"><rect x="1" y="6" width="20" height="18" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><circle cx="7.5" cy="15" r="2.4" fill="#111111"/><circle cx="14.5" cy="15" r="2.4" fill="#111111"/></svg>';
   return `<svg aria-hidden="true" width="22" height="30" viewBox="0 0 22 30"><rect x="1" y="1" width="20" height="28" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><path d="M11 1.8 V12 H1.8 A9.5 9.5 0 0 1 11 1.8Z" fill="${k === 'l' ? on : off}"/><path d="M11 1.8 V12 H20.2 A9.5 9.5 0 0 0 11 1.8Z" fill="${k === 'r' ? on : off}"/><rect x="9" y="4" width="4" height="7" rx="2" fill="${k === 'w' ? on : '#9A9A9A'}"/>${k === 'w' ? '<path d="M5 17 L11 21 L17 17" fill="none" stroke="#111111" stroke-width="1.6"/>' : ''}</svg>`;
 };
-$('mouseList').innerHTML = TOUCH.matches ? [['Drag', 'to move around'], ['Pinch', 'to zoom'], ['Two fingers', 'to turn and tilt'], ['Tap a person', 'to see who they are']].map(([a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('') : [['l', 'Drag', 'move around the office'], ['r', 'Shift + drag', 'rotate and tilt (or right-drag)'], ['w', 'Two-finger scroll or pinch', 'zoom'], ['l', 'Double-click a spot', 'fly there'], ['l', 'Hover or tap a person', 'see who they are']]
+$('mouseList').innerHTML = TOUCH.matches ? [['Drag', 'to move around'], ['Pinch', 'to zoom'], ['Two fingers', 'to turn and tilt'], ['Tap a person', 'to see who they are']].map(([a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('') : [['l', 'Drag', 'move around the office'], ['t', 'Two-finger slide', 'turn and tilt (mouse: right-drag)'], ['t', 'Pinch', 'zoom (mouse: scroll wheel)'], ['l', 'Double-click a spot', 'fly there'], ['l', 'Hover or tap a person', 'see who they are']]
   .map(([k, a, b]) => `<li>${mouseSvg(k)}<span><b>${a}</b> ${b}</span></li>`).join('') + '<li><span><b>Or</b> use Go to in the top bar to jump to any room</span></li>';
 function helpOpen(o) { $('hint').classList.toggle('min', !o); $('hintT').setAttribute('aria-expanded', o); if (o && PHONE.matches) sumOpen(false); }
 $('hintT').addEventListener('click', () => helpOpen($('hint').classList.contains('min')));
@@ -1627,6 +1630,37 @@ if (ok) {
   cv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') ptr = { x: e.clientX, y: e.clientY }; });
   cv.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; ptr = null; hover = null; showTip(); });
   cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; camAnim = null; if (e.pointerType === 'touch') { ptr = hover = null; showTip(); } if (PHONE.matches) { helpOpen(false); sumOpen(false); } });
+  /* trackpad pinch: zoom by as much as the fingers move, like on a phone */
+  const pinch = k => {
+    camAnim = null;
+    const off = camera.position.clone().sub(controls.target);
+    off.setLength(Math.max(controls.minDistance, Math.min(controls.maxDistance, off.length() * k)));
+    camera.position.copy(controls.target).add(off); controls.update();
+    document.querySelectorAll('#views button').forEach(v => v.setAttribute('aria-pressed', 'false'));
+  };
+  /* Chrome, Edge and Firefox send a pinch as a wheel event with ctrlKey; the cap keeps Ctrl + mouse wheel gentle */
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); pinch(Math.exp(Math.max(-25, Math.min(25, e.deltaY)) / 100)); }, { passive: false, capture: true });
+  /* two fingers sliding on a trackpad turn and tilt, like on a phone; a mouse wheel still zooms. Decided once per gesture */
+  let pad = false, wheelAt = -1e9;
+  cv.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    const t = now(), ay = Math.abs(e.deltaY), notch = ay / 4.000244140625;
+    if (t - wheelAt > 250) pad = e.deltaMode === 0 && (e.deltaX !== 0 || (ay < 60 && Math.abs(e.wheelDeltaY) === ay * 3 && !(ay % 1 && Math.abs(notch - Math.round(notch)) < 1e-3)));
+    wheelAt = t;
+    if (!pad) { camAnim = null; return; }
+    e.preventDefault(); e.stopImmediatePropagation(); camAnim = null;
+    const k = 0.6 * 2 * Math.PI / H, sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    sph.theta += e.deltaX * k; sph.phi = Math.max(0.05, Math.min(controls.maxPolarAngle, sph.phi + e.deltaY * k));
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph)); controls.update();
+    document.querySelectorAll('#views button').forEach(v => v.setAttribute('aria-pressed', 'false'));
+  }, { passive: false, capture: true });
+  /* Safari on a Mac has its own pinch events; touch screens are left to OrbitControls */
+  if (!navigator.maxTouchPoints) {
+    let gs = 1;
+    stage.addEventListener('gesturestart', e => { e.preventDefault(); gs = e.scale || 1; });
+    stage.addEventListener('gesturechange', e => { e.preventDefault(); if (e.scale > 0) { pinch(gs / e.scale); gs = e.scale; } });
+    stage.addEventListener('gestureend', e => e.preventDefault());
+  }
   cv.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { down = null; return; }
     down = null;
