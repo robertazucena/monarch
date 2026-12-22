@@ -675,12 +675,17 @@ const onPath = (x, z, pad = 0) => PATHS.some(([x1, z1, x2, z2]) => x > Math.min(
 /* brick trees: a stepped pine, or the classic round tree built from stacked plates; every tier carries its studs */
 function tree(x, z, k = 1) {
   const g = ['#4E9A4F', '#3F8A47', '#5DAA55', '#2F7A3B'][Math.floor(grng() * 4)], u = 12 * k;
+  const pine = grng() < 0.5;
+  if (x > 1380 && x < 1760 && z > 500 && z < 670) return; /* keep the entrance clear */
   box(x, z, u, u, GY, 0.42 * k, '#7A5A3A');
-  if (grng() < 0.5) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); studs(x, z, w, w, y + h, i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
+  if (pine) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); studs(x, z, w, w, y + h, i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
   else { let y = GY + 0.42 * k; const L = lighter(g); [[2, 0.18, g], [4, 0.24, g], [5, 0.3, L], [4, 0.24, L], [3, 0.2, g], [2, 0.16, L]].forEach(([n, h, c], i, a) => { const w = n * u; box(x, z, w, w, y, h * k, c); y += h * k; const nx = a[i + 1]; if (!nx || nx[0] < n) studs(x, z, w, w, y, c, u, 3.4 * k, 0.03 * k); }); }
 }
 PATHS.forEach(([x1, z1, x2, z2]) => { const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 30));
   for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, z = z1 + (z2 - z1) * i / n; box(x, z, 40, 40, GY, 0.1, i % 2 ? '#D8CDB8' : '#CFC3AC'); } });
+/* office entrance: a walkway from the garden path to the east end of the hallway, and the plinth of the M sign */
+for (let i = 0; i < 10; i++) box(1411 + i * 30, C1, 30, 40, GY, 0.1, i % 2 ? '#D8CDB8' : '#CFC3AC');
+box(1480, 562, 150, 34, GY, 0.3, '#F7F7F8'); studs(1480, 562, 150, 34, GY + 0.3, '#FFFFFF', 12, 3.6);
 /* jetty on the lake */
 for (let i = 0; i < 7; i++) box(-210, 1185 + i * 14, 46, 12, GY + 0.06, 0.06, i % 2 ? '#9B6B4B' : '#8A5A3B');
 [[-232, 1270], [-188, 1270]].forEach(([x, z]) => cyl(x, z, 3.5, GY - 0.1, 0.3, '#6B4A32'));
@@ -761,6 +766,20 @@ if (ok) {
     const sx = r.row === 1 ? r.x + 24 + sw / 2 : r.x + DOOR + 16 + sw / 2;
     m.position.set(wx(sx), WH + 0.04 + hgt / 2, wz(r.y) + 0.1); scene.add(m);
   });
+  /* entrance: the Monarch mark standing on its plinth (unlit materials, so it still reads at night), its name below, and an M doormat */
+  const poly = a => { const sh = new THREE.Shape(); a.forEach(([x, y], i) => sh[i ? 'lineTo' : 'moveTo']((x - 128) / 100, (129 - y) / 100)); return sh; };
+  const half = [[28, 212], [28, 46], [120, 138], [120, 212], [86, 212], [86, 160], [64, 138], [64, 212]];
+  const M = [poly(half), poly(half.map(([x, y]) => [256 - x, y]))];
+  const tile = (w, h, r) => { const t = new THREE.Shape(), x = w / 2, y = h / 2; t.moveTo(r - x, -y); t.lineTo(x - r, -y); t.quadraticCurveTo(x, -y, x, r - y); t.lineTo(x, y - r); t.quadraticCurveTo(x, y, x - r, y); t.lineTo(r - x, y); t.quadraticCurveTo(-x, y, -x, y - r); t.lineTo(-x, r - y); t.quadraticCurveTo(-x, -y, r - x, -y); return t; };
+  const ent = new THREE.Group(); ent.position.set(wx(1480), GY + 0.3, wz(562)); scene.add(ent);
+  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(tile(2.7, 2.5, 0.5), { depth: 0.24, bevelEnabled: false, curveSegments: 10 }), mat('#141518')); slab.position.set(0, 1.25, -0.12); ent.add(slab);
+  const face = new THREE.Mesh(new THREE.ExtrudeGeometry(M, { depth: 0.1, bevelEnabled: false }), mat('#FFFFFF', true)); face.position.set(0, 1.25, 0.12); ent.add(face);
+  const ec = document.createElement('canvas'); ec.width = 768; ec.height = 128;
+  const es = { ctx: ec.getContext('2d'), tex: new THREE.CanvasTexture(ec), name: 'Monarch', sub: 'Office entrance', color: '#C5FF5F' };
+  es.tex.anisotropy = 4; drawSign(es); signs.push(es);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.5), new THREE.MeshBasicMaterial({ map: es.tex })); plate.position.set(0, 0.02, 0.36); ent.add(plate);
+  const rug = new THREE.Mesh(new THREE.ShapeGeometry(tile(1.1, 1.1, 0.16)), mat('#141518')); rug.rotation.x = -Math.PI / 2; rug.position.set(wx(1372), 0.034, wz(C1)); scene.add(rug);
+  const rugM = new THREE.Mesh(new THREE.ShapeGeometry(M), mat('#FFFFFF', true)); rugM.rotation.x = -Math.PI / 2; rugM.scale.setScalar(0.4); rugM.position.set(wx(1372), 0.038, wz(C1)); scene.add(rugM);
   document.fonts && document.fonts.ready.then(() => signs.forEach(drawSign));
 }
 
@@ -1177,7 +1196,7 @@ if (ok) {
 const ax = room => ROOMS[room].x + 22;
 const doorY = room => ROOMS[room].row === 1 ? ROOMS[room].y + ROOMS[room].h : ROOMS[room].y;
 const corr = room => ROOMS[room].row === 3 ? C2 : C1;
-const out = s => { const a = ax(s.room); return [{ x: s.x, y: s.lane }, { x: a, y: s.lane }, { x: a, y: doorY(s.room) }, { x: a, y: corr(s.room) }]; };
+const out = s => { const a = ax(s.room); if (s.kind === 'gate') return [{ x: s.x, y: s.lane }, { x: a, y: C1 }]; return [{ x: s.x, y: s.lane }, { x: a, y: s.lane }, { x: a, y: doorY(s.room) }, { x: a, y: corr(s.room) }]; };
 function route(from, to) {
   const end = { x: to.x, y: to.y };
   if (from.room === to.room) {
@@ -1248,7 +1267,7 @@ function startAct(p, t) {
   else if (Math.random() < 0.3) log(p.name + ({ type: ' started: ' + p.task, text: ' is texting', eat: ' is having lunch at their desk', call: ' took a phone call', game: ' sneaked in a quick game', sip: ' is having a coffee at their desk' }[act]), p.color);
 }
 /* the working day, from the visitor's clock: who is in, lunch and the afternoon break */
-const GATE = { room: 'smoke', kind: 'gate', x: 1414, y: 652, yaw: F, lane: 652, who: null };
+const GATE = { room: 'smoke', kind: 'gate', x: 1690, y: C1, yaw: F, lane: C1, who: null };
 let todHour = null;  /* set by the Day / Afternoon / Evening buttons, cleared when the clock moves on */
 function schedule() {
   const d = new Date(), h = todHour !== null ? todHour : d.getHours() + d.getMinutes() / 60;
