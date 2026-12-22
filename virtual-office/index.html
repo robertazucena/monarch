@@ -528,6 +528,10 @@ const STD = [];
 const studs = (cx, cz, w, d, top, c, step = 12, rad = 3.6, h = 0.03) => { const nx = Math.max(1, Math.floor(w / step)), nz = Math.max(1, Math.floor(d / step)); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) STD.push({ x: cx - (nx - 1) * step / 2 + i * step, z: cz - (nz - 1) * step / 2 + j * step, w: rad * 2, d: rad * 2, y0: top, h, c }); };
 const lighter = c => ok ? '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), 0.1).getHexString() : c;
 const glow = (x, z, w, d, y0, h, c) => (GL.push({ x, z, w, d, y0, h, c }), GL.length - 1);
+/* Christmas: 1 December to 6 January by the visitor's clock, then it all goes away by itself */
+const XMAS = (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+const SNOW = '#F4F8FC', FAIRY = [], BULBS = ['#FF5A4F', '#FFD166', '#5BD68A', '#6FB7FF'];
+const fairy = (x, z, r, y, n) => { const c = BULBS[n % 4]; FAIRY.push({ i: glow(x, z, r, r, y, r * 0.02, c), c, dim: ok ? '#' + new THREE.Color(c).multiplyScalar(0.45).getHexString() : c, k: n * 2.4 }); };
 const plant = (x, z, s = 1) => { cyl(x, z, 7 * s, 0, 0.2 * s, '#8A5A3B'); ball(x, z, 22 * s, 22 * s, 0.16 * s, 0.38 * s, '#4F8F6A'); ball(x + 3, z - 2, 14 * s, 14 * s, 0.38 * s, 0.26 * s, '#5FA37A'); };
 function chair(x, z, yaw, c = '#2C3342') {
   box(x, z, 22, 20, 0.2, 0.05, c);
@@ -702,8 +706,8 @@ function tree(x, z, k = 1) {
   if (x > 1380 && x < 1760 && z > 500 && z < 780) return; /* keep the entrance clear */
   OBST.push([x, z, 30 * k, 30 * k]);
   box(x, z, u, u, GY, 0.42 * k, '#7A5A3A');
-  if (pine) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); studs(x, z, w, w, y + h, i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
-  else { let y = GY + 0.42 * k; const L = lighter(g); [[2, 0.18, g], [4, 0.24, g], [5, 0.3, L], [4, 0.24, L], [3, 0.2, g], [2, 0.16, L]].forEach(([n, h, c], i, a) => { const w = n * u; box(x, z, w, w, y, h * k, c); y += h * k; const nx = a[i + 1]; if (!nx || nx[0] < n) studs(x, z, w, w, y, c, u, 3.4 * k, 0.03 * k); }); }
+  if (pine) { let y = GY + 0.42 * k; [4, 3, 2, 1].forEach((n, i) => { const w = n * u, h = 0.24 * k; box(x, z, w, w, y, h, i % 2 ? lighter(g) : g); const cap = XMAS && i > 1; if (cap) box(x, z, w, w, y + h, 0.035 * k, SNOW); studs(x, z, w, w, y + h + (cap ? 0.035 * k : 0), cap ? SNOW : i % 2 ? lighter(g) : g, u, 3.4 * k, 0.03 * k); y += h; }); }
+  else { let y = GY + 0.42 * k; const L = lighter(g); [[2, 0.18, g], [4, 0.24, g], [5, 0.3, L], [4, 0.24, L], [3, 0.2, g], [2, 0.16, L]].forEach(([n, h, c], i, a) => { const w = n * u; box(x, z, w, w, y, h * k, c); y += h * k; const nx = a[i + 1]; const cap = XMAS && !nx; if (cap) box(x, z, w, w, y, 0.035 * k, SNOW); if (!nx || nx[0] < n) studs(x, z, w, w, y + (cap ? 0.035 * k : 0), cap ? SNOW : c, u, 3.4 * k, 0.03 * k); }); }
 }
 PATHS.forEach(([x1, z1, x2, z2]) => { const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 30));
   for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, z = z1 + (z2 - z1) * i / n; box(x, z, 40, 40, GY, 0.1, i % 2 ? '#D8CDB8' : '#CFC3AC'); } });
@@ -746,6 +750,19 @@ for (let n = 0, tries = 0; n < 95 && tries < 4000; tries++) { const x = -520 + g
   if ((x < -460 || x > 1890) && (z < -280 || z > 1740)) continue; tree(x, z, 0.8 + grng() * 0.6); n++; }
 /* path lamps for the evening */
 [[-120, 1010], [-210, 1100], [1400, 630], [1720, 600], [1720, 400], [700, 1560], [1000, 1560]].forEach(([x, z]) => { floorLamp(x + 30, z + 30); OBST.push([x + 30, z + 30, 8, 8]); });
+/* Christmas tree and presents by the entrance, and fairy lights along the outer walls */
+if (XMAS) {
+  const tx = 1500, tz = 715, u = 17; let y = GY + 0.4; OBST.push([tx, tz, 66, 60]);
+  box(tx, tz, 24, 24, GY, 0.4, '#7A5A3A');
+  [6, 5, 4, 3, 2, 1].forEach((t, j) => { const w = t * u, h = 0.36, c = j % 2 ? '#2F7A3B' : '#38874A'; box(tx, tz, w, w, y, h, c); studs(tx, tz, w, w, y + h, lighter(c), u, 4.6, 0.04);
+    for (let a = 0; a < t; a++) { const o = (a - (t - 1) / 2) * u, e = w / 2 + 1.5, by = y + (a % 2 ? 0.07 : 0.2); [[o, e], [e, -o], [-o, -e], [-e, o]].forEach(([dx, dz], f) => fairy(tx + dx, tz + dz, 5, by, a + j + f)); }
+    y += h; });
+  glow(tx, tz, 5, 5, y, 0.12, '#FFD84D'); glow(tx, tz, 20, 5, y + 0.12, 0.1, '#FFD84D'); glow(tx, tz, 5, 5, y + 0.22, 0.12, '#FFD84D');
+  [[-58, 34, 24, 0.34, '#D9423A', '#F7F4EE'], [-30, 60, 18, 0.24, '#F7F4EE', '#D9423A'], [34, 60, 26, 0.28, '#2F7A3B', '#FFD166'], [60, 28, 18, 0.4, '#7FB8F5', '#F7F4EE']].forEach(([dx, dz, w, h, c, rib]) => {
+    const x = tx + dx, z = tz + dz; box(x, z, w, w, GY, h, c); box(x, z, w + 1, 4, GY, h + 0.012, rib); box(x, z, 4, w + 1, GY, h + 0.012, rib); box(x, z, 9, 9, GY + h, 0.06, rib); });
+  let b = 0; const wy = WH + 0.09, row = (x1, z1, x2, z2) => { const m = Math.round(Math.hypot(x2 - x1, z2 - z1) / 36); for (let i = 0; i <= m; i++) fairy(x1 + (x2 - x1) * i / m, z1 + (z2 - z1) * i / m, 5.5, wy, b++); };
+  row(20, 20, 1350, 20); row(1350, 40, 1350, 560); row(20, 1360, 1280, 1360); [[40, 560], [660, 960], [1060, 1340]].forEach(([a, c]) => row(20, a, 20, c));
+}
 /* bake static geometry */
 let glowMesh = null;
 const tmpC = ok ? new THREE.Color() : null;
@@ -965,6 +982,7 @@ function drinkProp(hand) {
   return g;
 }
 let WATERMAT = null;
+const santaHat = () => cached('santa', () => merge([part(Cy(0.168, 0.168, 0.055, 20), '#F7F7F2', 0, 0.215, 0), part(Cy(0.1, 0.158, 0.12, 18), '#D9342B', 0, 0.3, 0), part(Cy(0.045, 0.1, 0.12, 14), '#D9342B', 0.03, 0.4, -0.01, 0, 0, -0.4), part(Sp(0.045, 10, 8), '#F7F7F2', 0.075, 0.47, -0.01)]));
 function makePerson(p) {
   const L = p.look, H = L.hero;
   const root = new THREE.Group(), body = new THREE.Group();
@@ -984,6 +1002,7 @@ function makePerson(p) {
   mk(headGeo(), MAT[mk2], head);
   const hg = hairGeo(L);
   if (hg) mk(hg, VCM, head);
+  if (XMAS && !H && !['cap', 'beanie', 'phones'].includes(L.acc) && hash(p.id, 11) % 5 === 0) mk(santaHat(), VCM, head);
   if (H && H.type === 'space') { mk(G.bubble, BUBBLE, head, 0, 0.13, 0); mk(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 20), mat('#C3C9D4'), head, 0, -0.02, 0); }
   const front = grp(body, 0, 0.58, 0.22);
   const prop = (geo, c, parent, basic) => { const o = mk(geo, mat(c, basic), parent); o.visible = false; return o; };
@@ -1200,7 +1219,23 @@ if (ok) {
     const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), mat(lighter(c))); st.position.set(0, 0.335, 0.15); g.add(st);
     scene.add(g); DUCKS.push({ g, l, rr, ph }); });
 }
-function grounds(s) { if (!waterTex) return; wildlife(s); waterTex.offset.set((s * 0.02) % 1, (s * 0.012) % 1);
+/* light snow over the grounds; above the office it stops where the roof would be, so it never snows indoors */
+let flakes = null; const FLK = [];
+if (ok && XMAS) {
+  const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 2, 16, 16, 15); r.addColorStop(0, '#fff'); r.addColorStop(0.55, '#e6e6e6'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 32, 32);
+  const n = innerWidth < 820 ? 500 : 900, geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  for (let i = 0; i < n; i++) { const x = rnd(-540, 1940), z = rnd(-360, 1800); FLK.push({ x: wx(x), z: wz(z), lo: inOffice(x, z, 20) ? 2 : GY, v: rnd(0.45, 0.9), k: rnd(0, 6.28), y: rnd(0, 12) }); }
+  flakes = new THREE.Points(geo, new THREE.PointsMaterial({ alphaMap: new THREE.CanvasTexture(c), color: '#ffffff', size: 0.2, transparent: true, opacity: 0.9, depthWrite: false }));
+  flakes.frustumCulled = false; scene.add(flakes);
+}
+let fairyT = -1;
+function christmas(s) { if (!flakes) return;
+  const a = flakes.geometry.attributes.position; flakes.material.size = 0.18 * Math.max(1, camera.position.distanceTo(controls.target) / 20); /* still visible from the overview */
+  FLK.forEach((f, i) => { const top = 12 - f.lo, y = f.lo + top - (s * f.v + f.y) % top; a.setXYZ(i, f.x + Math.sin(s * 0.6 + f.k) * 0.35, y, f.z + Math.cos(s * 0.45 + f.k) * 0.25); });
+  a.needsUpdate = true;
+  if (fairyT >= 0 && s - fairyT < 0.25) return; fairyT = s;
+  FAIRY.forEach(b => setGlow(b.i, Math.sin(s * 1.3 + b.k) > -0.45 ? b.c : b.dim)); }
+function grounds(s) { if (!waterTex) return; wildlife(s); christmas(s); waterTex.offset.set((s * 0.02) % 1, (s * 0.012) % 1);
   DUCKS.forEach(d => { const a = s * 0.12 + d.ph, x = d.l.x + Math.cos(a) * d.l.rx * d.rr, z = d.l.z + Math.sin(a) * d.l.rz * d.rr;
     d.g.position.set(wx(x), GY + 0.02 + Math.sin(s * 2 + d.ph) * 0.01, wz(z)); d.g.rotation.y = Math.atan2(-Math.sin(a) * d.l.rx, Math.cos(a) * d.l.rz); }); }
 /* friendly animals: dogs that chase each other then rest, rabbits, a cat, grazing sheep, a passing flock, birds over the pond and butterflies.
@@ -2069,6 +2104,7 @@ function start(d) {
   if (d && d.open) openPanel(false);
   log('Heroes on shift today: ' + listOf(people.filter(p => p.look.hero).map(p => p.look.hero.title)), '#F5B94F');
   log('The office is open.', '#6FD3A8');
+  if (XMAS) log('The Christmas tree is up by the entrance.', '#FF5A4F');
   resize();
   if (ok) view('all', true);
   stats(); sync();
