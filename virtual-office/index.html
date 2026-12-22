@@ -1244,13 +1244,13 @@ if (ok) {
   [[-330, 560], [-300, 640], [1800, 900]].forEach(n => add('sheep', n, { speed: 22, pad: 16, min: 25, reach: 90, legsN: [1, 2], still: [7, 16], first: [2, 9] }));
   const bird = (c, c2, k) => { const g = new THREE.Group(); g.scale.setScalar(k); mesh([b(0.13, 0.12, 0.34, 0, 0, 0, c), b(0.1, 0.03, 0.14, 0, 0.01, -0.22, c2), b(0.12, 0.12, 0.12, 0, 0.06, 0.2, c), b(0.05, 0.04, 0.09, 0, 0.05, 0.3, '#F28C28'), ...[-0.063, 0.063].map(x => b(0.01, 0.03, 0.03, x, 0.08, 0.22, '#111111'))], g);
     const wing = s => mesh([b(0.3, 0.025, 0.2, s * 0.15, 0, 0, c), b(0.18, 0.022, 0.14, s * 0.37, 0, -0.02, c2)], g, s * 0.05, 0.04, 0.02); const r = { g, l: wing(-1), r: wing(1) }; g.visible = false; scene.add(g); BIRDS.push(r); return r; };
-  [[0, 0], [-1, -1], [1, -1], [-2, -2], [2, -2]].forEach(([sx, sz], i) => Object.assign(bird('#FFFFFF', '#8FA3B8', 1.25), { flock: 1, sx, sz, ph: i * 0.9 }));
-  [['#5AA9E6', '#2F6FA8', 0], ['#F2C230', '#B8860B', 2.4], ['#EE5A55', '#A8322E', 4.3]].forEach(([c, c2, ph]) => Object.assign(bird(c, c2, 0.8), { ph }));
+  [['#FFFFFF', '#2F6FA8'], ['#F28C28', '#C8401E'], ['#F39BC6', '#C2417F'], ['#6FD3A8', '#1F7A5A']].forEach(([c, c2], f) => [[0, 0], [-1, -1], [1, -1], [-2, -2], [2, -2]].forEach(([sx, sz], i) => Object.assign(bird(c, c2, 1), { flock: f + 1, sx, sz, ph: i * 0.9 + f })));
+  [['#5AA9E6', '#2F6FA8', 0], ['#F2C230', '#B8860B', 2.4], ['#EE5A55', '#A8322E', 4.3], ['#FFFFFF', '#5AA9E6', 1, 1], ['#C9A3F7', '#7A4FC0', 3.1, 1], ['#F5B94F', '#EE5A55', 5.2, 1]].forEach(([c, c2, ph, big]) => Object.assign(bird(c, c2, 1.7), { ph, at: big ? [-300, 1400, 250] : [1700, 180, 210] }));
   [[300, 1500, '#F39BC6'], [880, 1640, '#F5B94F'], [1640, 1050, '#7FB8F5'], [-160, 700, '#C9A3F7'], [1000, -180, '#FFFFFF'], [1640, 1350, '#EE8F7A']].forEach(([x, z, c], i) => { const g = new THREE.Group(); mesh([b(0.025, 0.025, 0.14, 0, 0, 0, '#222222')], g);
     const wing = s => mesh([b(0.12, 0.012, 0.1, s * 0.065, 0, 0.035, c), b(0.09, 0.012, 0.07, s * 0.05, 0, -0.045, lighter(c))], g); scene.add(g); FLIES.push({ g, l: wing(-1), r: wing(1), x, z, ph: i * 1.7 }); });
 }
 function plan(a) { for (let i = 0; i < 50; i++) { const t = rnd(0, Math.PI * 2), d = rnd(a.min, Math.max(a.min + 10, a.reach * (1 - i / 60))), x = a.x + Math.sin(t) * d, z = a.z + Math.cos(t) * d; if (clearLeg(a.x, a.z, x, z, a.pad)) return [x, z]; } return null; }
-let wildAt = null;
+let wildAt = null, birdAt = null;
 function wildlife(s) {
   const dt = wildAt === null ? 0 : Math.max(0, Math.min(0.1, s - wildAt)); wildAt = s;
   WALKERS.forEach(a => {
@@ -1279,12 +1279,13 @@ function wildlife(s) {
     if (a.kind === 'sheep') a.head.position.y = 0.42 - (1 - m) * 0.14;
     if (a.tail) { a.tail.rotation.x = -0.75; a.tail.rotation.z = Math.sin(s * (dog ? 13 : 1.6) + a.ph) * (dog ? 0.55 : 0.3); }
   });
-  /* the flock crosses every half minute, each time from a new side; three small birds circle over the pond */
-  const n = Math.floor((s + 24) / 32), u = ((s + 24) % 32) / 17, ang = n * 2.4, dx = Math.sin(ang), dz = Math.cos(ang), off = ((n * 37) % 9 - 4) * 90, along = (u - 0.5) * 3900;
+  /* four flocks take turns crossing the office, each time from a new side, so there is always one in view; three birds circle over each lake */
+  if (birdAt === null) birdAt = s;
+  const fl = [0, 1, 2, 3].map(k => { const t = s - birdAt + 5 + k * 5.5, n = Math.floor(t / 22), u = (t % 22) / 20, ang = n * 2.4 + k * 1.9; return { u, ang, dx: Math.sin(ang), dz: Math.cos(ang), off: ((n * 5 + k * 2) % 5 - 2) * 110, along: (u - 0.5) * 2700 }; });
   BIRDS.forEach(q => { const flap = Math.sin(s * (q.flock ? 9 : 13) + q.ph) * (q.flock && Math.sin(s * 0.7 + q.ph) > 0.5 ? 0.12 : 0.6);
-    if (q.flock) { q.g.visible = u < 1; if (u >= 1) return; const f = along + q.sz * 48, r = off + q.sx * 48;
-      q.g.position.set(wx(685 + dx * f + dz * r), 5.4 + Math.sin(s * 1.1 + q.ph) * 0.18, wz(690 + dz * f - dx * r)); q.g.rotation.y = ang; q.g.scale.setScalar(1.25 * Math.max(0.01, Math.min(1, u * 14, (1 - u) * 14)));
-    } else { q.g.visible = true; const a = s * 0.42 + q.ph, r = 210 + Math.sin(s * 0.23 + q.ph) * 50; q.g.position.set(wx(1700 + Math.cos(a) * r), 3 + Math.sin(s * 0.5 + q.ph * 2) * 0.5, wz(180 + Math.sin(a) * r)); q.g.rotation.set(0, Math.atan2(-Math.sin(a), Math.cos(a)), 0); }
+    if (q.flock) { const { u, ang, dx, dz, off, along } = fl[q.flock - 1]; q.g.visible = u < 1; if (u >= 1) return; const f = along + q.sz * 85, r = off + q.sx * 85;
+      q.g.position.set(wx(685 + dx * f + dz * r), 4.4 + q.flock * 0.5 + Math.sin(s * 1.1 + q.ph) * 0.25, wz(690 + dz * f - dx * r)); q.g.rotation.y = ang; q.g.scale.setScalar(2.4 * Math.max(0.01, Math.min(1, u * 14, (1 - u) * 14)));
+    } else { q.g.visible = true; const a = s * 0.42 + q.ph, r = q.at[2] + Math.sin(s * 0.23 + q.ph) * 50; q.g.position.set(wx(q.at[0] + Math.cos(a) * r), 3 + Math.sin(s * 0.5 + q.ph * 2) * 0.5, wz(q.at[1] + Math.sin(a) * r)); q.g.rotation.set(0, Math.atan2(-Math.sin(a), Math.cos(a)), 0); }
     q.l.rotation.z = -flap; q.r.rotation.z = flap; });
   FLIES.forEach(q => { q.g.visible = curTod !== 'evening'; const a = s * 0.5 + q.ph, px = Math.cos(a) * 45 + Math.sin(a * 2.3) * 18, pz = Math.sin(a * 1.4) * 42, vx = -Math.sin(a) * 45 + Math.cos(a * 2.3) * 41, vz = Math.cos(a * 1.4) * 59;
     q.g.position.set(wx(q.x + px), 0.55 + Math.sin(s * 1.7 + q.ph) * 0.16, wz(q.z + pz)); q.g.rotation.y = Math.atan2(vx, vz); const f = 0.2 + Math.abs(Math.sin(s * 11 + q.ph)) * 1.05; q.l.rotation.z = -f; q.r.rotation.z = f; });
