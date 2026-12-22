@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monarch's live office</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Monarch's live office: a 3D toy-brick office where our AI skills and agents work, eat, game and meet.">
@@ -189,6 +189,61 @@ header h1{font-size:21px;line-height:1.1}
 #stats .sumPanel[hidden]{display:none}
 #stats .sumGrid{display:flex;flex-direction:column;gap:12px;padding:4px 10px 6px 8px}
 #stats .grp h3{font-size:12.5px;margin-bottom:4px}
+/* phones and small tablets: brand and live on top, the office in the middle, controls within thumb reach.
+   Keep this query the same as PHONE in the script */
+.turn{display:none}
+@media(max-width:820px),(max-height:500px){
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+header,.bar{display:contents}
+.bar>.sep,.dock .sep,.dock .cam [data-cam=left],.dock .cam [data-cam=right],.dock .cam [data-cam=up],.dock .cam [data-cam=down]{display:none}
+.brand{grid-area:1/1/2/3;justify-self:start;gap:10px}
+.brand .mk{width:40px;height:40px;border-radius:12px}
+header h1{font-size:19px}
+.eyebrow{font-size:12px;margin-top:1px;white-space:nowrap}
+.live{grid-area:1/2;place-self:center end;min-height:44px}
+.stage{grid-area:2/1/3/3;border-radius:26px}
+.bar .seg,.bar .goto{border:var(--gb);box-shadow:var(--gs);background-color:rgba(255,255,255,.6)}
+.bar .seg{flex-wrap:nowrap;padding:3px}
+#views{grid-area:3/1/4/3}
+#views button{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 6px;gap:6px;font-size:14px}
+.bar .goto{grid-area:4/1;width:100%;min-height:52px;padding-left:18px;background-position:right 18px center;font-size:16px}
+#tod{grid-area:4/2}
+#tod button{width:44px;min-height:44px}
+/* who is in: a small pill that opens into a card */
+#stats{display:flex;left:10px;top:10px;width:auto;max-width:calc(100% - 20px);max-height:calc(100% - 20px);padding:4px 4px 4px 14px;gap:0;border-radius:26px;z-index:4}
+#stats .fh{gap:8px}
+#stats .fh h2{font-size:14px;white-space:nowrap}
+#stats .fh button{min-height:44px;padding:0 14px;border:0;background:none;font-size:13px;color:var(--muted)}
+#stats:has(.sumPanel:not([hidden])){width:270px;background:rgba(255,255,255,.95)}
+#stats .sumPanel{overflow-y:auto}
+#stats .sumGrid{padding:4px 12px 14px 0}
+/* camera: zoom, reset and help; turning sits in the help card and on two fingers */
+.dock{left:auto;right:10px;bottom:10px;transform:none;flex-direction:column;gap:0;padding:3px;border-radius:26px}
+.dock .cam{flex-direction:column;gap:0}
+.dock button{width:44px;height:44px}
+.helpPop{left:auto;right:calc(100% + 8px);bottom:0;width:min(280px,calc(100vw - 98px));transform:none;max-height:calc(100dvh - 230px);overflow-y:auto}
+.dock.min .helpPop{transform:translateX(6px);visibility:hidden}
+.turn{display:flex;justify-content:space-between;margin-top:12px;padding:2px;border-radius:999px;background:rgba(17,17,17,.06)}
+.tip{max-width:min(270px,calc(100% - 12px))}
+.bub{max-width:160px;font-size:12px}
+}
+@media(max-width:350px){.eyebrow{display:none}#views button{font-size:13px;padding:0 3px}#views button::before{display:none}}
+/* a phone on its side: every control on one row under the office */
+@media(max-height:500px) and (orientation:landscape){
+.wrap{grid-template-columns:minmax(0,1fr) 150px auto;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 8px}
+.eyebrow{display:none}
+.brand .mk{width:34px;height:34px}
+.live{grid-area:1/3}
+.stage{grid-area:2/1/3/4}
+#views{grid-area:3/1}
+.bar .goto{grid-area:3/2}
+#tod{grid-area:3/3}
+.helpPop{width:400px;max-width:calc(100vw - 98px);max-height:calc(100dvh - 150px)}
+.helpPop ul{grid-template-columns:auto auto}
+.helpPop .note{display:none}
+}
+@media(max-height:500px) and (max-width:620px) and (orientation:landscape){.wrap{grid-template-columns:minmax(0,1fr) 110px auto}#views button{font-size:13px;padding:0 3px}#views button::before{display:none}}
 </style>
 </head>
 <body>
@@ -247,7 +302,7 @@ header h1{font-size:21px;line-height:1.1}
 </div>
 <span class="sep" aria-hidden="true"></span>
 <button type="button" class="help" id="hintT" aria-expanded="true" aria-controls="helpPop" aria-label="How to move around" title="How to move around">?</button>
-<div class="helpPop" id="helpPop"><h2>How to move around</h2><ul id="mouseList"></ul><p class="note">A live simulation of the Monarch team.</p></div>
+<div class="helpPop" id="helpPop"><h2>How to move around</h2><ul id="mouseList"></ul><div class="turn" role="group" aria-label="Turn the camera"><button type="button" data-cam="left" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8.5a6 6 0 1 1 .9 5"/><path d="M4 4.5v4h4"/></svg></button><button type="button" data-cam="right" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8.5a6 6 0 1 0-.9 5"/><path d="M16 4.5v4h-4"/></svg></button><button type="button" data-cam="up" aria-label="Tilt up" title="Tilt up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button><button type="button" data-cam="down" aria-label="Tilt down" title="Tilt down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div><p class="note">A live simulation of the Monarch team.</p></div>
 </section>
 </div>
 </div>
@@ -1386,6 +1441,7 @@ function screens() {
 /* bubbles and tooltip */
 const bubEls = new Map(), v3 = ok ? new THREE.Vector3() : null;
 let W = 1, H = 1;
+const bubSize = {}; /* measured bubble sizes by text, so phones do not measure each frame */
 function bubbles() {
   const rt = now(), list = [];
   people.forEach(p => {
@@ -1400,15 +1456,24 @@ function bubbles() {
     list.push({ id: p.id, text, bg, you, x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, d: v3.z });
   });
   const seen = new Set();
-  list.sort((a, b) => b.y - a.y);
-  const placed = [];
+  const phone = PHONE.matches, placed = [];
+  if (phone) { /* small screens: a few at a time, keeping the ones already up, none under the controls or an open card */
+    if (!$('sumPanel').hidden || !$('hint').classList.contains('min')) list.length = 0;
+    list.sort((a, b) => b.you - a.you || bubEls.has(b.id) - bubEls.has(a.id));
+    ['stats', 'hint'].forEach(id => { const e = $(id), q = e.getBoundingClientRect(), o = stage.getBoundingClientRect(); placed.push({ x: q.left - o.left - 6, y: q.top - o.top - 6, w: q.width + 12, h: q.height + 12 }); });
+  } else list.sort((a, b) => b.y - a.y);
+  const at = (b, w, h) => [Math.min(Math.max(b.x - w / 2, 4), W - w - 4), b.y - h - 6];
+  const hits = (x, y, w, h) => placed.some(o => x < o.x + o.w && o.x < x + w && y < o.y + o.h && o.y < y + h);
+  const clash = (b, w, h) => { const [x, y] = at(b, w, h); return y < 4 || hits(x, y, w, h); };
   list.forEach(b => {
+    if (phone && (placed.length > 4 || (bubSize[b.text] && clash(b, ...bubSize[b.text])))) return;
     let el = bubEls.get(b.id);
     if (!el) { el = document.createElement('div'); bubEls.set(b.id, el); $('bubs').appendChild(el); }
     if (el._t !== b.text || el._y !== b.you) { el._t = b.text; el._y = b.you; el.textContent = b.text; el.className = 'bub' + (b.you ? ' you' : ''); el.style.background = b.you ? '' : b.bg; el._w = el.offsetWidth; el._h = el.offsetHeight || 30; }
     const w = el._w, h = el._h;
-    let x = Math.min(Math.max(b.x - w / 2, 4), W - w - 4), y = b.y - h - 6, g = 0;
-    while (g++ < 10 && placed.some(o => x < o.x + o.w && o.x < x + w && y < o.y + o.h && o.y < y + h)) y -= 22;
+    if (phone) { bubSize[b.text] = [w, h]; if (clash(b, w, h)) return; }
+    let [x, y] = at(b, w, h), g = 0;
+    while (g++ < 10 && hits(x, y, w, h)) y -= 22;
     placed.push({ x, y, w, h });
     el.style.transform = `translate(${Math.round(x)}px,${Math.round(Math.max(y, 4))}px)`;
     el.style.zIndex = b.you ? 3 : 1;
@@ -1442,6 +1507,7 @@ function stats() {
 }
 
 /* camera views */
+const PHONE = matchMedia('(max-width:820px),(max-height:500px)'), TOUCH = matchMedia('(pointer:coarse)');
 const VIEWS = { all: [685, 690, 25, 15], desks: [685, 300, 12, 13], breaks: [860, 1180, 9, 10], meet: [520, 1000, 13, 13] };
 let camAnim = null;
 function view(name, instant) {
@@ -1449,7 +1515,7 @@ function view(name, instant) {
   const to = new THREE.Vector3(wx(tx), 0, wz(tz));
   let pos = new THREE.Vector3(wx(tx), hgt * f, wz(tz) + back * f);
   if (name === 'all') {
-    const dir = new THREE.Vector3(0, hgt, back).normalize(), c = camera.clone(), pts = [];
+    const dir = new THREE.Vector3(0, hgt, W < H ? back * 0.6 : back).normalize(), c = camera.clone(), pts = [];
     [[-25, -25], [1562, -25], [-25, 1405], [1562, 1405]].forEach(([x, z]) => [0, 1.3].forEach(y => pts.push(new THREE.Vector3(wx(x), y, wz(z)))));
     const fits = d => { c.position.copy(to).addScaledVector(dir, d); c.lookAt(to); c.updateMatrixWorld(); return pts.every(q => { const v = q.clone().project(c); return Math.abs(v.x) < 0.97 && v.y > -0.96 && v.y < 0.86; }); };
     let lo = 5, hi = 120;
@@ -1464,13 +1530,14 @@ const mouseSvg = k => {
   const on = '#111111', off = '#E2E2E2';
   return `<svg aria-hidden="true" width="22" height="30" viewBox="0 0 22 30"><rect x="1" y="1" width="20" height="28" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><path d="M11 1.8 V12 H1.8 A9.5 9.5 0 0 1 11 1.8Z" fill="${k === 'l' ? on : off}"/><path d="M11 1.8 V12 H20.2 A9.5 9.5 0 0 0 11 1.8Z" fill="${k === 'r' ? on : off}"/><rect x="9" y="4" width="4" height="7" rx="2" fill="${k === 'w' ? on : '#9A9A9A'}"/>${k === 'w' ? '<path d="M5 17 L11 21 L17 17" fill="none" stroke="#111111" stroke-width="1.6"/>' : ''}</svg>`;
 };
-$('mouseList').innerHTML = [['l', 'Drag', 'move around the office'], ['r', 'Shift + drag', 'rotate and tilt (or right-drag)'], ['w', 'Two-finger scroll or pinch', 'zoom'], ['l', 'Double-click a spot', 'fly there'], ['l', 'Hover or tap a person', 'see who they are']]
+$('mouseList').innerHTML = TOUCH.matches ? [['Drag', 'to move around'], ['Pinch', 'to zoom'], ['Two fingers', 'to turn and tilt'], ['Tap a person', 'to see who they are']].map(([a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('') : [['l', 'Drag', 'move around the office'], ['r', 'Shift + drag', 'rotate and tilt (or right-drag)'], ['w', 'Two-finger scroll or pinch', 'zoom'], ['l', 'Double-click a spot', 'fly there'], ['l', 'Hover or tap a person', 'see who they are']]
   .map(([k, a, b]) => `<li>${mouseSvg(k)}<span><b>${a}</b> ${b}</span></li>`).join('') + '<li><span><b>Or</b> use Go to in the top bar to jump to any room</span></li>';
-$('hintT').addEventListener('click', () => { const m = $('hint').classList.toggle('min'); $('hintT').setAttribute('aria-expanded', !m); });
+function helpOpen(o) { $('hint').classList.toggle('min', !o); $('hintT').setAttribute('aria-expanded', o); if (o && PHONE.matches) sumOpen(false); }
+$('hintT').addEventListener('click', () => helpOpen($('hint').classList.contains('min')));
 let sumT = 0;
-function sumOpen(o) { $('sumPanel').hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); $('sumBtn').textContent = o ? 'Hide' : 'Show'; clearTimeout(sumT); if (o) { stats(); sumT = setTimeout(function close() { if ($('stats').matches(':hover')) sumT = setTimeout(close, 2000); else sumOpen(false); }, 8000); } }
+function sumOpen(o) { $('sumPanel').hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); $('sumBtn').textContent = o ? 'Hide' : 'Show'; clearTimeout(sumT); if (o && PHONE.matches) helpOpen(false); if (o) { stats(); if (!PHONE.matches) sumT = setTimeout(function close() { if ($('stats').matches(':hover')) sumT = setTimeout(close, 2000); else sumOpen(false); }, 8000); } }
 $('sumBtn').addEventListener('click', () => sumOpen($('sumPanel').hidden));
-document.querySelector('#hint .cam').addEventListener('click', e => {
+$('hint').addEventListener('click', e => {
   const b = e.target.closest('[data-cam]');
   if (!b || !ok) return;
   const k = b.dataset.cam;
@@ -1508,7 +1575,9 @@ if (ok) renderer.domElement.addEventListener('dblclick', e => {
   const d = Math.max(6, Math.min(camera.position.distanceTo(controls.target) * 0.65, 14));
   fly(hit.x / S + CX, hit.z / S + CZ, d);
 });
+if (PHONE.matches) helpOpen(false); /* phones start with the office in full view */
 setTimeout(() => {
+  if (PHONE.matches) return;
   [['hint', 'hintT'], ['feedbox', 'feedT']].forEach(([p, b]) => { if ($(p).matches(':hover, :focus-within')) return; $(p).classList.add('min'); if (b === 'feedT') $(b).textContent = 'Show'; $(b).setAttribute('aria-expanded', 'false'); });
 }, 8000);
 $('feed').addEventListener('click', e => { const b = e.target.closest('[data-who]'), p = b && byId[b.dataset.who]; if (!p || p.mode === 'home') return; fly(p.x, p.y, 6); });
@@ -1532,19 +1601,19 @@ function showTip() {
   tip.hidden = false;
   tip.innerHTML = `<strong>${esc(hover.name)}${hover.look.hero ? ' \u00b7 aka ' + esc(hover.look.hero.title) : ''}</strong><span>${esc(hover.teamName)} \u00b7 ${esc(hover.spec)}</span><br><span style="color:var(--ink)">Now: ${esc(doing(hover))}</span>`;
   const r = stage.getBoundingClientRect();
-  tip.style.transform = `translate(${Math.min(ptr.x - r.left + 14, r.width - 270)}px,${Math.max(ptr.y - r.top - 70, 6)}px)`;
+  tip.style.transform = `translate(${Math.max(6, Math.min(ptr.x - r.left + 14, r.width - tip.offsetWidth - 6))}px,${Math.max(ptr.y - r.top - 70, 6)}px)`;
 }
 if (ok) {
   const cv = renderer.domElement;
-  cv.addEventListener('pointermove', e => { ptr = { x: e.clientX, y: e.clientY }; });
-  cv.addEventListener('pointerleave', () => { ptr = null; hover = null; showTip(); });
-  cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; camAnim = null; });
+  cv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') ptr = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; ptr = null; hover = null; showTip(); });
+  cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; camAnim = null; if (e.pointerType === 'touch') { ptr = hover = null; showTip(); } if (PHONE.matches) { helpOpen(false); sumOpen(false); } });
   cv.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { down = null; return; }
     down = null;
     const p = hitAt(e.clientX, e.clientY);
     if (!p) return;
-    ptr = { x: e.clientX, y: e.clientY }; hover = p; showTip();
+    ptr = { x: e.clientX, y: e.clientY, tap: e.pointerType === 'touch' }; hover = p; showTip();
   });
 }
 
@@ -1582,13 +1651,13 @@ function frame(tn) {
   people.forEach((p, i) => { pose(p, pd || 16); o3.position.set(wx(p.x), p.mode === 'home' ? -5 : 0.015, wz(p.y)); o3.rotation.set(-Math.PI / 2, 0, 0); o3.updateMatrix(); shadows.setMatrixAt(i, o3.matrix); });
   shadows.instanceMatrix.needsUpdate = true;
   screens(); drawPanels(T / 1000); puffs(T / 1000); grounds(T / 1000);
-  if (ptr && !down) { hover = hitAt(ptr.x, ptr.y); showTip(); }
+  if (ptr && !down) { if (!ptr.tap) hover = hitAt(ptr.x, ptr.y); showTip(); }
   bubbles();
   renderer.render(scene, camera);
 }
 function sync() {
   running = !paused && !mq.matches;
-  $('liveLabel').textContent = mq.matches ? 'Paused: Reduce Motion is on' : paused ? 'Paused' : 'Live';
+  $('liveLabel').textContent = mq.matches && !PHONE.matches ? 'Paused: Reduce Motion is on' : mq.matches ? 'Paused' : paused ? 'Paused' : 'Live';
   $('liveDot').style.background = running ? '#c5ff5f' : '#9a9a9a';
   $('liveDot').className = 'dot' + (running ? ' lo-glow' : '');
   $('toggle').classList.toggle('off', !running); $('toggle').setAttribute('aria-label', paused ? 'Resume' : 'Pause'); $('toggle').title = paused ? 'Resume' : 'Pause';
