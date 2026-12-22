@@ -235,12 +235,10 @@ header h1{font-size:19px}
 @media(hover:none){.dock button:hover{background:none}.dock .help[aria-expanded=true]{background:var(--ink)}}
 .scr .on,.full #fullB .off,.bare #bareB .off{display:none}
 .full #fullB .on,.bare #bareB .on{display:block}
-.bare .bar,.bare #stats,.bare .feedbox,.bare .dock .cam,.bare .dock .help,.bare .helpPop,.full header{display:none}
-.bare .wrap{grid-template-rows:auto minmax(0,1fr)}
+/* the arrow folds the camera strip only; full screen hides everything but its own exit button */
+.bare .dock .cam,.bare .dock .help,.bare .helpPop,.full header,.full #stats,.full .feedbox,.full .dock .cam,.full .dock .help,.full .helpPop,.full #bareB{display:none}
 .full .wrap{display:block;padding:0}
 .full .stage{height:100dvh;border:0;border-radius:0}
-.full #stats{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
-.full .feedbox:not(.left){right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
 .full .dock{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
 }
 @media(max-width:350px){.eyebrow{display:none}#views button{font-size:13px;padding:0 3px}#views button::before{display:none}}
@@ -320,7 +318,7 @@ header h1{font-size:19px}
 <span class="sep" aria-hidden="true"></span>
 <button type="button" class="help" id="hintT" aria-expanded="true" aria-controls="helpPop" aria-label="How to move around" title="How to move around">?</button>
 <button type="button" class="scr" id="fullB" aria-label="Full screen" title="Full screen"><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5v4h-4M16.5 7.5h-4v-4M12.5 16.5v-4h4M3.5 12.5h4v4"/></svg></button>
-<button type="button" class="scr" id="bareB" aria-label="Minimize controls" title="Minimize controls"><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button>
+<button type="button" class="scr" id="bareB" aria-label="Minimize camera controls" title="Minimize camera controls"><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button>
 <div class="helpPop" id="helpPop"><h2>How to move around</h2><ul id="mouseList"></ul><div class="turn" role="group" aria-label="Turn the camera"><button type="button" data-cam="left" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8.5a6 6 0 1 1 .9 5"/><path d="M4 4.5v4h4"/></svg></button><button type="button" data-cam="right" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8.5a6 6 0 1 0-.9 5"/><path d="M16 4.5v4h-4"/></svg></button><button type="button" data-cam="up" aria-label="Tilt up" title="Tilt up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button><button type="button" data-cam="down" aria-label="Tilt down" title="Tilt down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div><p class="note">A live simulation of the Monarch team.</p></div>
 </section>
 </div>
@@ -1580,11 +1578,12 @@ $('hintT').addEventListener('click', () => helpOpen($('hint').classList.contains
 const root = document.documentElement, scrLabel = (b, t) => { $(b).setAttribute('aria-label', t); $(b).title = t; };
 const inFull = () => document.fullscreenElement || document.webkitFullscreenElement;
 function setFull(o) {
+  if (o) { helpOpen(false); sumOpen(false); }
   root.classList.toggle('full', o); scrLabel('fullB', o ? 'Exit full screen' : 'Full screen');
   const go = o ? !inFull() && (root.requestFullscreen || root.webkitRequestFullscreen) : inFull() && (document.exitFullscreen || document.webkitExitFullscreen);
   if (go) try { const q = go.call(o ? root : document); if (q && q.catch) q.catch(() => {}); } catch (e) { /* the page-filling view still works */ }
 }
-function setBare(o) { root.classList.toggle('bare', o); scrLabel('bareB', o ? 'Show controls' : 'Minimize controls'); if (o) { helpOpen(false); if (PHONE.matches) sumOpen(false); } }
+function setBare(o) { root.classList.toggle('bare', o); scrLabel('bareB', o ? 'Show camera controls' : 'Minimize camera controls'); if (o) helpOpen(false); }
 $('fullB').addEventListener('click', () => setFull(!root.classList.contains('full')));
 $('bareB').addEventListener('click', () => setBare(!root.classList.contains('bare')));
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => { if (!inFull() && root.classList.contains('full')) setFull(false); }));
