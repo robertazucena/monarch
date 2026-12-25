@@ -78,11 +78,25 @@
     <span class="cp-card ask"><small>Objective</small><b><u>Plan the Q1 product launch</u></b></span>
     <span class="cp-card yes"><small>Operations and Technology agree</small><b>Launch on 3 March?</b><em><u>Approve</u><u>Approved</u></em></span>`;
 
-  /* Nowhere: three homes change places as your week is pinned. Order and scores are the prototype's own (core.js, the first sample buyer). */
+  /* Nowhere: pin the places in your week and the best home moves to sit between them. Order, scores and minutes are the prototype's own (core.js, the first sample buyer);
+     the map is a sketch, with north at the top. */
   const PIN = [["Work", "M4 8h16v11H4zM9 8V5h6v3M4 13h16"], ["Parents", "M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5"], ["School", "M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5"]];
-  const nowhere = `<span class="nw-pins">${PIN.map(([t, d], i) => `<span class="p${i}"><i><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>${t}</span>`).join("")}</span>
-    <span class="nw-rank"><b>1</b><b>2</b><b>3</b></span>
-    ${[["tiong", "Tiong Bahru", [98, 94, 73]], ["kallang", "Kallang", [96, 98, 82]], ["toa", "Toa Payoh", [93, 96, 85]]].map(([f, n, s]) => `<span class="nw-home ${f}">${pic("nw-" + f)}<b>${n}</b><em>Fit ${s.map((v, i) => `<u class="f${i}">${v}</u>`).join("")}</em></span>`).join("")}`;
+  const HOUSE = PIN[1][1], icon = d => `<i><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>`;
+  const way = (c, d) => `<path class="way ${c}" pathLength="1" d="${d}"/>`;
+  const nowhere = `<svg class="nw-map" viewBox="0 0 500 312.5" preserveAspectRatio="xMidYMid slice">
+      <path class="park" d="M196 -10H322L306 58Q258 82 206 52ZM20 128L82 118 94 176 34 190ZM420 262L510 236V322H404Z"/>
+      <path class="sea" d="M-10 286Q70 262 142 292T330 292Q380 300 402 322H-10ZM452 -10H510V122Q470 108 474 66T452 -10Z"/>
+      <path class="lane" d="M-10 60L196 30M-10 206L180 182 318 206 510 176M60 -10L96 290M182 -10L168 296M322 -10L300 130 318 206 352 322M214 138L230 290M300 130L510 108M366 124L384 284M96 104L206 96M168 236L430 236"/>
+      <path class="road" d="M-10 150Q120 100 248 138T510 138M248 -10V138Q254 220 300 322M420 -10Q404 120 440 322"/>
+    </svg>
+    <span class="nw-week"><svg viewBox="0 0 500 312.5">
+        ${way("a c0", "M128 214Q200 262 300 256")}
+        ${way("b c0", "M400 172Q392 250 300 256")}${way("b c1", "M400 172Q420 116 392 62")}
+        ${way("c c0", "M248 138Q300 180 300 256")}${way("c c1", "M248 138Q330 130 392 62")}${way("c c2", "M248 138Q170 138 112 84")}
+      </svg>
+      ${PIN.map(([t, d], i) => `<span class="nw-pin p${i}">${icon(d)}${t}</span>`).join("")}
+      ${[24, 15, 15].map((m, i) => `<span class="nw-min m${i}">${m} min</span>`).join("")}
+      <span class="nw-home">${icon(HOUSE)}<em>${[["Tiong Bahru", 98], ["Kallang", 98], ["Toa Payoh", 85]].map(([n, v], i) => `<u class="h${i}"><b>${n}</b>Fit ${v}</u>`).join("")}</em></span></span>`;
 
   /* id → [shape, scene, one line about it] */
   const SHOW = {
@@ -180,7 +194,7 @@
       x.addEventListener("pointerleave", () => { x.style.setProperty("--mx", 0); x.style.setProperty("--my", 0); });
     });
   };
-  window.MLCards = { card, watch };
+  window.MLCards = { card, watch, counts: PLACE.map(p => Object.keys(p).length) };
 
   /* the Logistics page: its four cards are written in index.html (their own words, links and places); only the scene goes in here */
   const logistics = () => { const lg = document.querySelector(".lg-work"); if (!lg || lg.dataset.on) return; lg.dataset.on = 1; lg.querySelectorAll("[data-x]").forEach(x => { x.innerHTML = SHOW[x.dataset.x][1]; }); watch(lg, lg.closest(".studio")); };

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- written by build.py from index.html: edit that, not this -->
+<!-- written by build.py from case/: edit that, not this -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -22,57 +22,30 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="expect" href="#drawn" blocking="render">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap">
-<script>/* addresses: every view, service and project has its own (/studio/, /services/strategy/, /work/nowhere/). MLRoute turns an
-   address into a key (studio, work-strategy, p-nowhere; anything unknown is home) and back. Older links (#studio, #work-strategy)
-   still work: they are rewritten to the new address. The view is set on <html> before the first paint */
-(function(){
-  var V={home:"/",studio:"/studio/",capabilities:"/capabilities/",systems:"/design-system/",logistics:"/logistics/",contact:"/contact/"};
-  var path=function(k){return V[k]||(/^work-/.test(k)?"/services/"+k.slice(5)+"/":"/work/"+k.slice(2)+"/")};
-  var of=function(p){p=p.replace(/index\.html$/,"").replace(/\/?$/,"/");for(var k in V)if(V[k]===p)return k;
-    var m=p.match(/^\/(services|work)\/([\w-]+)\/$/);return m?(m[1]==="work"?"p-":"work-")+m[2]:p==="/"?"home":""};
-  window.MLRoute={path:path,
-    key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
-    now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
-  var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="/styles.css?v=63">
-<link rel="stylesheet" href="/studio.css?v=33">
-<link rel="stylesheet" href="/living.css?v=5">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
-<link rel="stylesheet" href="/cards.css?v=10">
+<link rel="stylesheet" href="/styles.css?v=67">
+<link rel="stylesheet" href="/cards.css?v=11">
+<link rel="stylesheet" href="/case/case.css?v=2">
 </head>
 <body>
-<!-- preloader: the Wings fill with the service colours as the page syncs, the name decodes, the percentage counts up (preload.js) -->
-<div class="pre" id="pre" aria-hidden="true">
-  <div class="pre-core">
-    <div class="pre-wings"></div>
-    <p class="pre-name" data-w="MONARCH"><i>M</i><i>O</i><i>N</i><i>A</i><i>R</i><i>C</i><i>H</i></p>
-    <p class="pre-num">0%</p>
-    <div class="pre-log"><p class="pre-log-k"><span>Standby: initializing</span><em>0%</em></p><p class="pre-log-s"><span></span><b></b></p><p class="pre-log-d"><span></span><span></span><em></em></p></div>
-  </div>
-</div>
+<!-- opened from a service: the site's panel is still up when this page arrives, and lifts once the first picture is in -->
+<div class="pre done gone" id="pre" aria-hidden="true"></div>
+<script>(function(){var p=document.getElementById("pre"),t;try{t=sessionStorage.getItem("ml-in");sessionStorage.removeItem("ml-in")}catch(e){}
+if(!t||Date.now()-t>15000)return;p.className="pre";var up=function(){if(!up.d){up.d=1;p.classList.add("done");setTimeout(function(){p.classList.add("gone")},1500)}};
+setTimeout(up,2500);addEventListener("DOMContentLoaded",function(){var i=document.querySelector(".c-hero img");(i.decode?i.decode():Promise.resolve()).then(up,up)})})()</script>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="frame" aria-hidden="true"></div>
-<div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-
-<header class="bar">
-  <a class="mark" href="/" aria-label="Monarch, home">
-    <svg class="sym" viewBox="28 46 200 166" aria-hidden="true"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg>
-    <!-- the logo turns into a sharp-edged house and back, in the colours of the service on show (preload.js, ink) -->
-    <span class="mark-mo" aria-hidden="true"><svg class="wh-mo" viewBox="28 46 200 166" aria-hidden="true"><defs><radialGradient id="wh-m1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></radialGradient><radialGradient id="wh-m2"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:0"/></radialGradient><radialGradient id="wh-m3"><stop offset="0" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:0"/></radialGradient><radialGradient id="wh-m4"><stop offset="0" style="stop-color:var(--m4)"/><stop offset="1" style="stop-color:var(--m4);stop-opacity:0"/></radialGradient><clipPath id="wh-clip"><path d="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z"><animate attributeName="d" values="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines="0 0 1 1;.76 0 .24 1;0 0 1 1;.76 0 .24 1" dur="6s" repeatCount="indefinite"/></path></clipPath></defs><g clip-path="url(#wh-clip)"><rect x="28" y="46" width="200" height="166" style="fill:var(--m0)"/><rect width="300" height="249" fill="url(#wh-m1)"><animate attributeName="x" values="118;-2;118" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-53.6;112.4;-53.6" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m2)"><animate attributeName="x" values="88;-92;88" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="79.2;21.1;79.2" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m3)"><animate attributeName="x" values="-12;98;-12" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-95.1;-3.8;-95.1" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m4)"><animate attributeName="x" values="-162;-62;-162" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="37.7;-78.5;37.7" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect></g></svg></span>
-  </a>
+<header class="bar p-bar">
+  <a class="mark" href="/" aria-label="Monarch, home"><span class="mark-mo" aria-hidden="true"><svg class="wh-mo" viewBox="28 46 200 166" aria-hidden="true"><defs><radialGradient id="wh-m1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></radialGradient><radialGradient id="wh-m2"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:0"/></radialGradient><radialGradient id="wh-m3"><stop offset="0" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:0"/></radialGradient><radialGradient id="wh-m4"><stop offset="0" style="stop-color:var(--m4)"/><stop offset="1" style="stop-color:var(--m4);stop-opacity:0"/></radialGradient><clipPath id="wh-clip"><path d="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z"><animate attributeName="d" values="M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M46 212C46 212 46 162 46 162C46 162 46 114 46 114C46 114 128.6 46 128.6 46C128.6 46 128.6 75 128.6 75C128.6 75 69 124 69 124C69 124 69 156 69 156C69 156 69 190 69 190C69 190 93 190 93 190C93 190 93 138 93 138C93 138 128.6 138 128.6 138C128.6 138 128.6 161 128.6 161C128.6 161 116 161 116 161C116 161 116 212 116 212ZM128.6 93C128.6 93 117.6 104 117.6 104C117.6 104 128.6 115 128.6 115ZM210 212C210 212 140 212 140 212C140 212 140 161 140 161C140 161 127.4 161 127.4 161C127.4 161 127.4 138 127.4 138C127.4 138 163 138 163 138C163 138 163 190 163 190C163 190 187 190 187 190C187 190 187 156 187 156C187 156 187 124 187 124C187 124 127.4 75 127.4 75C127.4 75 127.4 46 127.4 46C127.4 46 210 114 210 114C210 114 210 162 210 162C210 162 210 212 210 212ZM127.4 93C127.4 93 127.4 115 127.4 115C127.4 115 138.4 104 138.4 104C138.4 104 127.4 93 127.4 93Z;M28 212C28 212 28 195 28 195C28 195 28 178 28 178C28 178 28 46 28 46C28 46 74 92 74 92C74 92 120 138 120 138C120 138 120 175 120 175C120 175 120 212 120 212C120 212 86 212 86 212C86 212 86 160 86 160C86 160 75 149 75 149C75 149 64 138 64 138C64 138 64 175 64 175C64 175 64 212 64 212ZM124 137C124 137 123.5 138 123.5 138C123.5 138 124 139 124 139ZM228 212C228 212 192 212 192 212C192 212 192 175 192 175C192 175 192 138 192 138C192 138 181 149 181 149C181 149 170 160 170 160C170 160 170 212 170 212C170 212 136 212 136 212C136 212 136 175 136 175C136 175 136 138 136 138C136 138 182 92 182 92C182 92 228 46 228 46C228 46 228 178 228 178C228 178 228 195 228 195C228 195 228 212 228 212ZM132 137C132 137 132 139 132 139C132 139 132.5 138 132.5 138C132.5 138 132 137 132 137Z" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines="0 0 1 1;.76 0 .24 1;0 0 1 1;.76 0 .24 1" dur="6s" repeatCount="indefinite"/></path></clipPath></defs><g clip-path="url(#wh-clip)"><rect x="28" y="46" width="200" height="166" style="fill:var(--m0)"/><rect width="300" height="249" fill="url(#wh-m1)"><animate attributeName="x" values="118;-2;118" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-53.6;112.4;-53.6" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m2)"><animate attributeName="x" values="88;-92;88" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="79.2;21.1;79.2" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m3)"><animate attributeName="x" values="-12;98;-12" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="-95.1;-3.8;-95.1" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect><rect width="300" height="249" fill="url(#wh-m4)"><animate attributeName="x" values="-162;-62;-162" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="y" values="37.7;-78.5;37.7" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="5.2s" repeatCount="indefinite"/></rect></g></svg></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   <nav class="nav" id="menu" aria-label="Primary">
     <a href="/">Innovations</a>
-    <!-- phones: the six services under Innovations, in place of the bar's dropdown (work.js) -->
-    <div class="nav-sub" role="group" aria-label="Services"><a href="/services/strategy/">Strategy</a><a href="/services/experience/">Experience</a><a href="/services/intelligence/">Intelligence</a><a href="/services/knowledge/">Knowledge</a><a href="/services/automation/">Automation</a><a href="/services/creative/">Creative</a></div>
     <a href="/studio/">Studio Lab</a>
     <a href="/capabilities/">Capabilities</a>
     <a href="/logistics/">Logistics</a>
     <a href="/contact/">Contact</a>
     <p class="nav-foot"><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a><span>Manila / Singapore</span></p>
   </nav>
-  <!-- the bar is the same on every page. Left: the logo, the menu, the services dropdown (work.js). Right: Design System, Sound, Start a brief -->
   <div class="work-menu">
     <button class="work-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="All services">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.4"/></svg>
@@ -81,533 +54,110 @@
     </button>
     <div class="work-drop" role="menu" aria-label="Services"></div>
   </div>
-  <!-- on the Design System view only: the clip's control, Skip intro, then Replay (preload.js) -->
-  <a class="sysb" href="/design-system/" aria-label="Design system intro"><svg class="sysb-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><svg class="sysb-k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6.5 5L4 15zM10.5 5l6 5-6 5"/></svg><svg class="sysb-r" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 8.2A6 6 0 1 1 4 11.6"/><path d="M4 3.6v4.8h4.8"/></svg><span class="sysb-t" aria-hidden="true">Skip intro</span></a>
-  <!-- the design system and the sound switch (sound.js), as text; on phones each is an icon -->
-  <a class="bar-t" href="/design-system/" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
-  <button class="bar-t sound" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8z"/><path class="s-on" d="M12.4 7.6a3.4 3.4 0 0 1 0 4.8M14.7 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="s-off" d="M12.8 7.9l4.2 4.2M17 7.9l-4.2 4.2"/></svg><span class="bar-l">Sound <span aria-hidden="true"><b>On</b><i>/</i><b>Off</b></span></span></button>
   <a class="btn dark" href="/contact/">Start a brief <i aria-hidden="true">↗</i></a>
-  <!-- Design System page, past its intro: the six parts take the place of Design System and Sound (preload.js, system-chapters.js) -->
-  <div class="bar-6" role="group" aria-label="The six parts"><button type="button" data-part="colour">Colour</button><button type="button" data-part="type">Type</button><button type="button" data-part="space">Space</button><button type="button" data-part="surface">Surface</button><button type="button" data-part="motion">Motion</button><button type="button" data-part="sound">Sound</button></div>
-  <a class="btn bar-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Ask on WhatsApp, +65 8927 5568 (opens WhatsApp)"><span class="wa-l">Ask on&nbsp;</span>WhatsApp <i aria-hidden="true">↗</i></a>
 </header>
+<main class="pg lift v2" id="pg" tabindex="-1">  <div class="wrap">
 
-<p class="side side-l" data-v="home" aria-hidden="true">Manila — Singapore</p>
-<div class="side side-r" data-v="home" aria-hidden="true">
-  <span class="count"><b>03</b></span>
-  <span class="ticks"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span>
-  <span class="lbl">Services</span>
-</div>
+    <header class="top name"><a class="p-back" href="/services/experience/"><span aria-hidden="true">←</span> <b>Experience</b></a><h1>Halyard</h1><div class="name-row"><p>A freight website where every shipment flies a flag.</p><a class="try" href="/prototype/halyard/index.html" data-view="Halyard" target="_blank" rel="noopener">View live prototype</a></div></header><figure class="cover c-hero c-photo"><img src="/case/img/halyard-hero.webp" alt="Halyard’s home page on a desktop computer, with shipment tracking on the phone beside it" decoding="sync"></figure>
 
-<main class="hero" data-v="home">
-  <!-- Images in the service words: Unsplash (hotlinked), twelve free abstract colour studies chosen by the client, three per
-       service, never twice in one service (six appear in two services): A 1636690636968 (neon fluid), B 1636690598773 (chrome
-       waves), C 1636690619068 (light streaks on navy), D 1674305281997 (paper petals), E 1741447096121 (violet lines),
-       F 1665186096440 (geometric shapes), G 1690382285917 (magenta folds), H 1688141585058 (teal paper), I 1674371602318 (gold
-       motion blur), J 1694205116354 (curved gradient), K 1652654223242 (pink and blue paint), L 1565502233712 (red streaks).
-       Strategy B H E · Experience J F A · Intelligence C K G · Knowledge H I B · Automation L C F · Creative D K A. -->
-  <h1 class="word" aria-label="Strategy, Experience, Intelligence, Knowledge, Automation, Creative."><span class="reel">
-    <span aria-hidden="true" style="--p:4"><span class="t" style="--lsb:.045">Strategy<b>Strategy</b><b>Strategy</b><b>Strategy</b></span></span>
-    <span aria-hidden="true" style="--p:-1"><span class="t" style="--lsb:.071">Experience<b>Experience</b><b>Experience</b><b>Experience</b></span></span>
-    <span aria-hidden="true" style="--p:0"><span class="t" style="--lsb:.071">Intelligence<b class="on">Intelligence</b><b>Intelligence</b><b>Intelligence</b></span></span>
-    <span aria-hidden="true" style="--p:1"><span class="t" style="--lsb:.071">Knowledge<b>Knowledge</b><b>Knowledge</b><b>Knowledge</b></span></span>
-    <span aria-hidden="true" style="--p:2"><span class="t" style="--lsb:.025">Automation<b>Automation</b><b>Automation</b><b>Automation</b></span></span>
-    <span aria-hidden="true" style="--p:3"><span class="t" style="--lsb:.046">Creative<b>Creative</b><b>Creative</b><b>Creative</b></span></span>
-  </span></h1>
+    <section class="intro" aria-label="About the project">
+      <div class="copy">
+        <p>Halyard is a concept freight forwarder in Singapore, moving sea, air and road freight from its own warehouse.</p>
+        <p>It has two sides: a public website, and a portal where shippers run their account. We designed and built both as one working prototype.</p>
+      </div>
+      <dl class="facts"><div><dt>Industry</dt><dd>Freight forwarding</dd></div><div><dt>Location</dt><dd>Singapore</dd></div><div><dt>Work</dt><dd>Web design</dd></div></dl>
+    </section>
 
-  <div class="row">
-    <div class="info">
-    <p class="desc">
-      <span>AI readiness audits, use-case discovery, roadmaps, and build-versus-buy advice.</span>
-      <span>Websites, digital experiences, branding, interactive storytelling, and campaigns.</span>
-      <span class="on">AI applications, intelligent dashboards, enterprise interfaces, and AI-enabled products.</span>
-      <span>Assistants that answer from your own documents and data, and search all you know.</span>
-      <span>AI agents, workflow automation, business process optimization, and system integrations.</span>
-      <span>AI-assisted production, 3D content, product visualization, and cinematic campaigns.</span>
-    </p>
-    <button class="see" type="button" aria-haspopup="dialog" aria-controls="work"><span>See the work</span><b>01</b><i aria-hidden="true">→</i></button>
+    <section class="say">
+      <h2>The challenge</h2>
+      <p>Forwarders’ sites stop at a contact form, and their portals read like spreadsheets. A small importer can’t tell what a lane costs, or where a box is, without emailing someone.</p>
+      <p>Shippers want to see at a glance where their cargo is and what it needs from them.</p>
+    </section>
+
+    <div class="set">
+      <figure class="cover wide c-still"><img src="/case/img/halyard-deck.webp" width="2400" height="1350" alt="Rows of coloured containers on the deck of a ship, with open sea ahead" loading="lazy"></figure>
     </div>
+
+    <section class="say">
+      <h2>Our approach</h2>
+      <p>Ships already tell each other where they stand. We borrowed their code flags, so each status has one flag and one meaning, from Booked to Delivered.</p>
+      <p>We mapped how Singapore businesses ship, down to the cut-offs that decide a week. The price, the cut-off and the position all sit in plain sight.</p>
+    </section>
+
+    <div class="set">
+      <figure class="cover c-sail" id="sail" data-at="2" role="img" aria-label="Halyard’s live tracking: a shipment sails from Singapore to Jakarta on a 3D map, and its flag changes at every step">
+        <svg class="sea" viewBox="0 0 600 400" aria-hidden="true">
+          <defs>
+            <symbol id="f0" viewBox="0 0 30 20"><path fill="#FFC53D" d="M0 0h15v20H0z"/><path fill="#2346F0" d="M15 0h15v20H15z"/></symbol>
+            <symbol id="f1" viewBox="0 0 30 20"><path fill="#2346F0" d="M0 0h30v20H0z"/><path fill="#fff" d="M10 6.67h10v6.66H10z"/></symbol>
+            <symbol id="f2" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h15v20H0z"/><path fill="#E5322D" d="M15 0h15v20H15z"/></symbol>
+            <symbol id="f3" viewBox="0 0 30 20"><path fill="#FFC53D" d="M0 0h30v20H0z"/></symbol>
+            <symbol id="f4" viewBox="0 0 30 20"><path fill="#2346F0" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 4h30v12H0z"/><path fill="#E5322D" d="M0 8h30v4H0z"/></symbol>
+            <symbol id="f5" viewBox="0 0 30 20"><path fill="#FFC53D" d="M0 0h30v20H0z"/><path fill="#0B1324" d="M15 0h15v10H15zM0 10h15v10H0z"/></symbol>
+          </defs>
+          <path fill="#B9C9EC" d="M40 372h520l-26 20H66z"/><path fill="#081B31" d="M14 360h572v14H14z"/><path fill="#0E2747" d="M104 96h392l90 264H14z"/>
+          <g fill="#fff" opacity=".2"><circle cx="125" cy="115" r="1.2"/><circle cx="154" cy="115" r="1.2"/><circle cx="183" cy="115" r="1.2"/><circle cx="212" cy="115" r="1.2"/><circle cx="242" cy="115" r="1.2"/><circle cx="271" cy="115" r="1.2"/><circle cx="300" cy="115" r="1.2"/><circle cx="329" cy="115" r="1.2"/><circle cx="358" cy="115" r="1.2"/><circle cx="388" cy="115" r="1.2"/><circle cx="417" cy="115" r="1.2"/><circle cx="446" cy="115" r="1.2"/><circle cx="475" cy="115" r="1.2"/><circle cx="114" cy="150" r="1.3"/><circle cx="145" cy="150" r="1.3"/><circle cx="176" cy="150" r="1.3"/><circle cx="207" cy="150" r="1.3"/><circle cx="238" cy="150" r="1.3"/><circle cx="269" cy="150" r="1.3"/><circle cx="300" cy="150" r="1.3"/><circle cx="331" cy="150" r="1.3"/><circle cx="362" cy="150" r="1.3"/><circle cx="393" cy="150" r="1.3"/><circle cx="424" cy="150" r="1.3"/><circle cx="455" cy="150" r="1.3"/><circle cx="486" cy="150" r="1.3"/><circle cx="103" cy="188" r="1.4"/><circle cx="136" cy="188" r="1.4"/><circle cx="169" cy="188" r="1.4"/><circle cx="202" cy="188" r="1.4"/><circle cx="234" cy="188" r="1.4"/><circle cx="267" cy="188" r="1.4"/><circle cx="300" cy="188" r="1.4"/><circle cx="333" cy="188" r="1.4"/><circle cx="366" cy="188" r="1.4"/><circle cx="398" cy="188" r="1.4"/><circle cx="431" cy="188" r="1.4"/><circle cx="464" cy="188" r="1.4"/><circle cx="497" cy="188" r="1.4"/><circle cx="92" cy="229" r="1.5"/><circle cx="127" cy="229" r="1.5"/><circle cx="162" cy="229" r="1.5"/><circle cx="196" cy="229" r="1.5"/><circle cx="231" cy="229" r="1.5"/><circle cx="265" cy="229" r="1.5"/><circle cx="300" cy="229" r="1.5"/><circle cx="335" cy="229" r="1.5"/><circle cx="369" cy="229" r="1.5"/><circle cx="404" cy="229" r="1.5"/><circle cx="438" cy="229" r="1.5"/><circle cx="473" cy="229" r="1.5"/><circle cx="508" cy="229" r="1.5"/><circle cx="82" cy="271" r="1.7"/><circle cx="118" cy="271" r="1.7"/><circle cx="154" cy="271" r="1.7"/><circle cx="191" cy="271" r="1.7"/><circle cx="227" cy="271" r="1.7"/><circle cx="264" cy="271" r="1.7"/><circle cx="300" cy="271" r="1.7"/><circle cx="336" cy="271" r="1.7"/><circle cx="373" cy="271" r="1.7"/><circle cx="409" cy="271" r="1.7"/><circle cx="446" cy="271" r="1.7"/><circle cx="482" cy="271" r="1.7"/><circle cx="518" cy="271" r="1.7"/><circle cx="71" cy="315" r="1.8"/><circle cx="109" cy="315" r="1.8"/><circle cx="147" cy="315" r="1.8"/><circle cx="185" cy="315" r="1.8"/><circle cx="224" cy="315" r="1.8"/><circle cx="262" cy="315" r="1.8"/><circle cx="300" cy="315" r="1.8"/><circle cx="338" cy="315" r="1.8"/><circle cx="376" cy="315" r="1.8"/><circle cx="415" cy="315" r="1.8"/><circle cx="453" cy="315" r="1.8"/><circle cx="491" cy="315" r="1.8"/><circle cx="529" cy="315" r="1.8"/></g>
+          <path class="way" d="M158 152Q250 312 474 306"/><path class="gone" pathLength="100" d="M158 152Q250 312 474 306"/>
+          <circle cx="158" cy="152" r="7" fill="#fff"/><circle cx="474" cy="306" r="8" fill="#0E2747" stroke="#FF6A3D" stroke-width="4"/>
+          <g class="port"><rect class="hair" x="14" y="132" width="126" height="40" rx="8"/><text x="77" y="159">Singapore</text><rect x="424" y="326" width="100" height="40" rx="8"/><text x="474" y="353">Jakarta</text></g>
+          <g class="ship"><circle r="15" fill="#FF6A3D" opacity=".35"/><circle r="8" fill="#fff"/><path d="M0 0V-112" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g class="fly"><use href="#f2" x="2" y="-112" width="93" height="62"/></g></g>
+        </svg>
+        <p class="step" aria-hidden="true"><svg><use href="#f2"/></svg><span><b>Arriving</b><small>Pilot boarded off Tanjung Priok</small></span></p>
+      </figure>
+      <figure class="cover c-flags" id="flags"><ul aria-label="Six flags, one for each status"><li data-f="0"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f0"/></svg>Booked</li><li data-f="1"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f1"/></svg>Departed</li><li data-f="2" class="on"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f2"/></svg>Arriving</li><li data-f="3"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f3"/></svg>Clearing customs</li><li data-f="5"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f5"/></svg>On hold</li><li data-f="4"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f4"/></svg>Delivered</li></ul></figure>
+    </div>
+
+    <section class="say">
+      <h2>The user flow</h2>
+      <p>People come to Halyard with one of two needs: to find a shipment, or to send one. The home page answers both, so nobody has to work out where to start.</p>
+      <p>Anyone with a reference goes straight to tracking, with no account. Everyone else gets a price first, then signs in to book in four steps. Both paths end on the same tracking view, where the flag shows how far the cargo has come.</p>
+    </section>
+
+    <div class="set">
+      <figure class="cover wide c-flow" role="img" aria-label="User flow. From the home page, someone with a shipment already types its reference and tracks it by its flag. Everyone else prices a lane, books it in four steps, and follows it in the shipper portal, which leads to the same tracking page." style="--cta:#D93A14"><svg class="fl-wide" viewBox="0 0 1200 382" aria-hidden="true"><marker id="fl-tip" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" class="fl-tip"/></marker><path d="M204 60H267" class="fl-line" marker-end="url(#fl-tip)"/><path d="M444 60H507" class="fl-line" marker-end="url(#fl-tip)"/><text x="475.5" y="50" text-anchor="middle" class="fl-word">No</text><path d="M684 60H747" class="fl-line" marker-end="url(#fl-tip)"/><path d="M924 60H987" class="fl-line" marker-end="url(#fl-tip)"/><path d="M360 116V292H747" class="fl-line" marker-end="url(#fl-tip)"/><text x="372" y="204" text-anchor="start" class="fl-word">Yes</text><path d="M1080 146V292H933" class="fl-line" marker-end="url(#fl-tip)"/><g transform="translate(36 4) scale(1)"><clipPath id="fl-d0"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-d0)"><rect x="8" y="7" width="20" height="5" rx="2" class="wt"/><rect x="66" y="7.5" width="36" height="4" rx="2" class="wt"/><rect x="136" y="5" width="24" height="9" rx="2" class="wf"/><path d="M0 19H168" class="wl"/><rect x="10" y="34" width="62" height="8" rx="2" class="wt"/><rect x="10" y="46" width="50" height="8" rx="2" class="wt"/><rect x="10" y="61" width="54" height="3.5" rx="2" class="wt"/><rect x="10" y="68" width="44" height="3.5" rx="2" class="wt"/><rect x="98" y="28" width="60" height="58" rx="2" class="wb"/><rect x="104" y="35" width="22" height="4" rx="2" class="wt"/><rect x="104" y="44" width="48" height="9" rx="2" class="wb"/><rect x="104" y="57" width="48" height="9" rx="2" class="wb"/><rect x="132" y="72" width="20" height="9" rx="2" class="wk"/><rect x="10" y="94" width="148" height="11" rx="2" class="wf"/><circle cx="22" cy="99.5" r="2.5" class="wk"/><rect x="34" y="98" width="112" height="3" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="120" y="140" text-anchor="middle" class="fl-t">Home</text><path d="M360 4L444 60L360 116L276 60Z" class="fl-ask"/><text x="360" y="55.5" text-anchor="middle" class="fl-q">Shipment</text><text x="360" y="74.5" text-anchor="middle" class="fl-q">on its way?</text><g transform="translate(516 4) scale(1)"><clipPath id="fl-d2"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-d2)"><rect x="20" y="12" width="40" height="5" rx="2" class="wt"/><rect x="20" y="22" width="128" height="14" rx="2" class="wb"/><path d="M136 27l4 4 4-4" class="wl"/><rect x="20" y="42" width="128" height="13" rx="2" class="wb"/><rect x="22" y="44" width="30" height="9" rx="2" class="wf"/><path d="M52 42V55M84 42V55M116 42V55" class="wl"/><rect x="20" y="61" width="60" height="13" rx="2" class="wb"/><rect x="88" y="61" width="60" height="13" rx="2" class="wb"/><rect x="20" y="85" width="62" height="9" rx="2" class="wt"/><rect x="20" y="98" width="44" height="3.5" rx="2" class="wt"/><rect x="114" y="84" width="34" height="15" rx="2" class="wk"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="600" y="140" text-anchor="middle" class="fl-t">Price a lane</text><g transform="translate(756 4) scale(1)"><clipPath id="fl-d3"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-d3)"><rect x="0" y="0" width="36" height="112" rx="0" class="wf"/><rect x="7" y="9" width="18" height="5" rx="2" class="wt"/><rect x="7" y="24" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="34" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="44" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="54" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="64" width="20" height="3.5" rx="2" class="wt"/><rect x="44" y="9" width="46" height="6" rx="2" class="wt"/><rect x="44" y="21" width="14" height="7" rx="2" class="wk"/><rect x="62" y="21" width="14" height="7" rx="2" class="wb"/><rect x="80" y="21" width="14" height="7" rx="2" class="wb"/><rect x="98" y="21" width="14" height="7" rx="2" class="wb"/><rect x="44" y="34" width="74" height="68" rx="2" class="wb"/><rect x="50" y="42" width="62" height="10" rx="2" class="wb"/><rect x="50" y="58" width="29" height="16" rx="2" class="wb"/><rect x="83" y="58" width="29" height="16" rx="2" class="wb"/><rect x="50" y="78" width="29" height="16" rx="2" class="wb"/><rect x="83" y="78" width="29" height="16" rx="2" class="wb"/><rect x="124" y="34" width="36" height="50" rx="2" class="wb"/><rect x="129" y="40" width="22" height="4" rx="2" class="wt"/><path d="M129 50H155" class="wl"/><rect x="129" y="56" width="26" height="3" rx="2" class="wt"/><rect x="129" y="63" width="20" height="3" rx="2" class="wt"/><rect x="129" y="72" width="26" height="6" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="840" y="140" text-anchor="middle" class="fl-t">Book in four steps</text><g transform="translate(996 4) scale(1)"><clipPath id="fl-d4"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-d4)"><rect x="0" y="0" width="36" height="112" rx="0" class="wf"/><rect x="7" y="9" width="18" height="5" rx="2" class="wt"/><rect x="7" y="24" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="34" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="44" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="54" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="64" width="20" height="3.5" rx="2" class="wt"/><rect x="44" y="9" width="40" height="6" rx="2" class="wt"/><rect x="138" y="8" width="22" height="9" rx="2" class="wk"/><rect x="44" y="24" width="26" height="18" rx="2" class="wb"/><rect x="49" y="30" width="12" height="6" rx="2" class="wt"/><rect x="74" y="24" width="26" height="18" rx="2" class="wb"/><rect x="79" y="30" width="12" height="6" rx="2" class="wt"/><rect x="104" y="24" width="26" height="18" rx="2" class="wb"/><rect x="109" y="30" width="12" height="6" rx="2" class="wt"/><rect x="134" y="24" width="26" height="18" rx="2" class="wb"/><rect x="139" y="30" width="12" height="6" rx="2" class="wt"/><rect x="44" y="48" width="70" height="54" rx="2" class="wb"/><rect x="50" y="55" width="8" height="8" rx="2" class="wf"/><rect x="62" y="57" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="55" width="13" height="8" rx="2" class="wb"/><rect x="50" y="70" width="8" height="8" rx="2" class="wf"/><rect x="62" y="72" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="70" width="13" height="8" rx="2" class="wb"/><rect x="50" y="85" width="8" height="8" rx="2" class="wf"/><rect x="62" y="87" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="85" width="13" height="8" rx="2" class="wb"/><rect x="120" y="48" width="40" height="54" rx="2" class="wb"/><rect x="126" y="56" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="66" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="76" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="86" width="27" height="3.5" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="1080" y="140" text-anchor="middle" class="fl-t">Shipper portal</text><g transform="translate(756 236) scale(1)"><clipPath id="fl-d5"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-d5)"><rect x="8" y="7" width="20" height="5" rx="2" class="wt"/><rect x="66" y="7.5" width="36" height="4" rx="2" class="wt"/><rect x="136" y="5" width="24" height="9" rx="2" class="wf"/><path d="M0 19H168" class="wl"/><rect x="10" y="27" width="58" height="11" rx="2" class="wb"/><rect x="72" y="27" width="16" height="11" rx="2" class="wk"/><path d="M44 48H124L152 98H16Z" class="wf"/><path d="M52 57Q66 88 122 84" class="wr"/><circle cx="52" cy="57" r="3" class="wd"/><circle cx="122" cy="84" r="3.5" class="wk"/><path d="M122 84V58" class="wd2"/><rect x="122" y="58" width="20" height="12" rx="0" class="wk"/><rect x="10" y="48" width="24" height="3.5" rx="2" class="wt"/><rect x="10" y="55" width="18" height="3.5" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="840" y="372" text-anchor="middle" class="fl-t">Track by its flag</text></svg><svg class="fl-phone" viewBox="0 0 360 443.6" aria-hidden="true"><marker id="fl-tipm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" class="fl-tip"/></marker><path d="M157.2 48.800000000000004H193.8" class="fl-line" marker-end="url(#fl-tipm)"/><path d="M270 93.60000000000001V155" class="fl-line" marker-end="url(#fl-tipm)"/><text x="282" y="130.8" text-anchor="start" class="fl-word">No</text><path d="M202.8 208.8H166.2" class="fl-line" marker-end="url(#fl-tipm)"/><path d="M90 279.6V315" class="fl-line" marker-end="url(#fl-tipm)"/><path d="M337.2 48.800000000000004H355V368.8H346.2" class="fl-line" marker-end="url(#fl-tipm)"/><text x="355" y="20.800000000000004" text-anchor="end" class="fl-word">Yes</text><path d="M157.2 368.8H193.8" class="fl-line" marker-end="url(#fl-tipm)"/><g transform="translate(22.799999999999997 4) scale(0.8)"><clipPath id="fl-m0"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-m0)"><rect x="8" y="7" width="20" height="5" rx="2" class="wt"/><rect x="66" y="7.5" width="36" height="4" rx="2" class="wt"/><rect x="136" y="5" width="24" height="9" rx="2" class="wf"/><path d="M0 19H168" class="wl"/><rect x="10" y="34" width="62" height="8" rx="2" class="wt"/><rect x="10" y="46" width="50" height="8" rx="2" class="wt"/><rect x="10" y="61" width="54" height="3.5" rx="2" class="wt"/><rect x="10" y="68" width="44" height="3.5" rx="2" class="wt"/><rect x="98" y="28" width="60" height="58" rx="2" class="wb"/><rect x="104" y="35" width="22" height="4" rx="2" class="wt"/><rect x="104" y="44" width="48" height="9" rx="2" class="wb"/><rect x="104" y="57" width="48" height="9" rx="2" class="wb"/><rect x="132" y="72" width="20" height="9" rx="2" class="wk"/><rect x="10" y="94" width="148" height="11" rx="2" class="wf"/><circle cx="22" cy="99.5" r="2.5" class="wk"/><rect x="34" y="98" width="112" height="3" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="90" y="113.60000000000001" text-anchor="middle" class="fl-t">Home</text><path d="M270 4L337.2 48.800000000000004L270 93.60000000000001L202.8 48.800000000000004Z" class="fl-ask"/><text x="270" y="45.800000000000004" text-anchor="middle" class="fl-q">Shipment</text><text x="270" y="61.800000000000004" text-anchor="middle" class="fl-q">on its way?</text><g transform="translate(202.8 164) scale(0.8)"><clipPath id="fl-m2"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-m2)"><rect x="20" y="12" width="40" height="5" rx="2" class="wt"/><rect x="20" y="22" width="128" height="14" rx="2" class="wb"/><path d="M136 27l4 4 4-4" class="wl"/><rect x="20" y="42" width="128" height="13" rx="2" class="wb"/><rect x="22" y="44" width="30" height="9" rx="2" class="wf"/><path d="M52 42V55M84 42V55M116 42V55" class="wl"/><rect x="20" y="61" width="60" height="13" rx="2" class="wb"/><rect x="88" y="61" width="60" height="13" rx="2" class="wb"/><rect x="20" y="85" width="62" height="9" rx="2" class="wt"/><rect x="20" y="98" width="44" height="3.5" rx="2" class="wt"/><rect x="114" y="84" width="34" height="15" rx="2" class="wk"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="270" y="273.6" text-anchor="middle" class="fl-t">Price a lane</text><g transform="translate(22.799999999999997 164) scale(0.8)"><clipPath id="fl-m3"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-m3)"><rect x="0" y="0" width="36" height="112" rx="0" class="wf"/><rect x="7" y="9" width="18" height="5" rx="2" class="wt"/><rect x="7" y="24" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="34" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="44" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="54" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="64" width="20" height="3.5" rx="2" class="wt"/><rect x="44" y="9" width="46" height="6" rx="2" class="wt"/><rect x="44" y="21" width="14" height="7" rx="2" class="wk"/><rect x="62" y="21" width="14" height="7" rx="2" class="wb"/><rect x="80" y="21" width="14" height="7" rx="2" class="wb"/><rect x="98" y="21" width="14" height="7" rx="2" class="wb"/><rect x="44" y="34" width="74" height="68" rx="2" class="wb"/><rect x="50" y="42" width="62" height="10" rx="2" class="wb"/><rect x="50" y="58" width="29" height="16" rx="2" class="wb"/><rect x="83" y="58" width="29" height="16" rx="2" class="wb"/><rect x="50" y="78" width="29" height="16" rx="2" class="wb"/><rect x="83" y="78" width="29" height="16" rx="2" class="wb"/><rect x="124" y="34" width="36" height="50" rx="2" class="wb"/><rect x="129" y="40" width="22" height="4" rx="2" class="wt"/><path d="M129 50H155" class="wl"/><rect x="129" y="56" width="26" height="3" rx="2" class="wt"/><rect x="129" y="63" width="20" height="3" rx="2" class="wt"/><rect x="129" y="72" width="26" height="6" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="90" y="273.6" text-anchor="middle" class="fl-t">Book in four steps</text><g transform="translate(22.799999999999997 324) scale(0.8)"><clipPath id="fl-m4"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-m4)"><rect x="0" y="0" width="36" height="112" rx="0" class="wf"/><rect x="7" y="9" width="18" height="5" rx="2" class="wt"/><rect x="7" y="24" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="34" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="44" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="54" width="20" height="3.5" rx="2" class="wt"/><rect x="7" y="64" width="20" height="3.5" rx="2" class="wt"/><rect x="44" y="9" width="40" height="6" rx="2" class="wt"/><rect x="138" y="8" width="22" height="9" rx="2" class="wk"/><rect x="44" y="24" width="26" height="18" rx="2" class="wb"/><rect x="49" y="30" width="12" height="6" rx="2" class="wt"/><rect x="74" y="24" width="26" height="18" rx="2" class="wb"/><rect x="79" y="30" width="12" height="6" rx="2" class="wt"/><rect x="104" y="24" width="26" height="18" rx="2" class="wb"/><rect x="109" y="30" width="12" height="6" rx="2" class="wt"/><rect x="134" y="24" width="26" height="18" rx="2" class="wb"/><rect x="139" y="30" width="12" height="6" rx="2" class="wt"/><rect x="44" y="48" width="70" height="54" rx="2" class="wb"/><rect x="50" y="55" width="8" height="8" rx="2" class="wf"/><rect x="62" y="57" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="55" width="13" height="8" rx="2" class="wb"/><rect x="50" y="70" width="8" height="8" rx="2" class="wf"/><rect x="62" y="72" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="70" width="13" height="8" rx="2" class="wb"/><rect x="50" y="85" width="8" height="8" rx="2" class="wf"/><rect x="62" y="87" width="28" height="3.5" rx="2" class="wt"/><rect x="96" y="85" width="13" height="8" rx="2" class="wb"/><rect x="120" y="48" width="40" height="54" rx="2" class="wb"/><rect x="126" y="56" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="66" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="76" width="27" height="3.5" rx="2" class="wt"/><rect x="126" y="86" width="27" height="3.5" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="90" y="433.6" text-anchor="middle" class="fl-t">Shipper portal</text><g transform="translate(202.8 324) scale(0.8)"><clipPath id="fl-m5"><rect width="168" height="112" rx="6"/></clipPath><rect width="168" height="112" rx="6" fill="#fff"/><g clip-path="url(#fl-m5)"><rect x="8" y="7" width="20" height="5" rx="2" class="wt"/><rect x="66" y="7.5" width="36" height="4" rx="2" class="wt"/><rect x="136" y="5" width="24" height="9" rx="2" class="wf"/><path d="M0 19H168" class="wl"/><rect x="10" y="27" width="58" height="11" rx="2" class="wb"/><rect x="72" y="27" width="16" height="11" rx="2" class="wk"/><path d="M44 48H124L152 98H16Z" class="wf"/><path d="M52 57Q66 88 122 84" class="wr"/><circle cx="52" cy="57" r="3" class="wd"/><circle cx="122" cy="84" r="3.5" class="wk"/><path d="M122 84V58" class="wd2"/><rect x="122" y="58" width="20" height="12" rx="0" class="wk"/><rect x="10" y="48" width="24" height="3.5" rx="2" class="wt"/><rect x="10" y="55" width="18" height="3.5" rx="2" class="wt"/></g><rect width="168" height="112" rx="6" class="fl-frame"/></g><text x="270" y="433.6" text-anchor="middle" class="fl-t">Track by its flag</text></svg></figure>
+    </div>
+
+    <section class="say">
+      <h2>The design</h2>
+      <p>Surfaces are light, with navy for the ship and one signal red. A string of real code flags is the mark, the preloader and the status system.</p>
+      <p>Hanken Grotesk carries the reading. References and times use JetBrains Mono, so they line up like a shipping schedule.</p>
+    </section>
+
+    <div class="set">
+      <figure class="cover wide c-still"><img src="/case/img/halyard-phone.webp" width="2800" height="1575" alt="The shipper portal on a phone, on an orange desk beside a drone, a plant and a laptop" loading="lazy"></figure>
+    </div>
+
+    <section class="say">
+      <h2>What we built</h2>
+      <p>The quote desk gives an all-in range, the transit time and the next cut-off counting down. Any reference opens its route and its flag, with no account needed.</p>
+      <p>The portal shows what needs you today, a four-step booking, documents and PayNow invoices. The 3D maps are drawn in SVG, with no libraries.</p>
+    </section>
+
+    <div class="set">
+      <figure class="cover wide c-portal brow"><i aria-hidden="true"></i><img src="/case/img/halyard-portal-long.webp" width="2800" height="3204" alt="The shipper portal in a browser: shipments, a list of things to do, a map and open invoices" loading="lazy"></figure>
+      <figure class="cover c-two" style="--t:#E6EAF0"><div class="ph"><img src="/case/img/halyard-m-a.webp" width="600" height="1298" alt="The home page on a phone" loading="lazy"></div><div class="ph"><img src="/case/img/halyard-m-c.webp" width="600" height="1298" alt="The freight services on a phone" loading="lazy"></div></figure>
+      <figure class="cover c-quote" id="quote" role="img" aria-label="Halyard’s instant quote: choose how a shipment travels from Singapore to Jakarta and the price changes at once">
+        <div class="form" aria-hidden="true">
+          <p class="lab">Ship to <span>from Singapore</span></p>
+          <p class="fld">Jakarta, Tanjung Priok <svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+          <p class="lab">How it travels</p>
+          <p class="modes"><i></i><b class="on">Sea LCL</b><b>20′</b><b>40′</b><b>Air</b></p>
+          <div class="two"><p><span class="lab" data-q="unit">Volume, cbm</span><span class="fld" data-q="qty">6</span></p><p><span class="lab">At the door in</span><span class="fld" data-q="days">4 to 5 days</span></p></div>
+          <div class="sum"><p><strong>S$ <span data-n="0">440</span> – <span data-n="1">510</span></strong><small data-q="basis">all in, to the door</small></p><em>Book <svg viewBox="0 0 16 12" width="16" height="12"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></em></div>
+        </div>
+      </figure>
+    </div>
+
+    <a class="next" href="/work/howely/" data-next="howely"><p class="nl">Next case study</p><h2>Howely <i aria-hidden="true">→</i></h2><figure class="cover c-hero c-photo"><img src="/case/img/howely-hero.webp" alt="Howely’s home page on a computer" style="object-position:65% 50%" decoding="sync"></figure></a><footer class="st-foot"><span>© Monarch 2026 · Manila / Singapore</span><span>PHT / SGT · UTC +8</span></footer>
   </div>
 </main>
-
-<!-- ============ #studio ============ -->
-<p class="side side-l" data-v="studio" aria-hidden="true">Studio Lab — Manila / Singapore</p>
-<div class="side side-r" data-v="studio" aria-hidden="true">
-  <span class="count"><b>01</b></span>
-  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="lbl">Studio Lab</span>
-</div>
-
-<!-- Copy from the earlier Monarch site (mnrch-studio.com, Studio / Point of view / Working method / Built to
-     transfer / Start a conversation), with the studio named Monarch -->
-<template class="later"><main class="studio" data-v="studio" tabindex="-1">
-
-  <section class="st-intro" data-sec>
-    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>AI-native design studio <span>/</span> Manila <span>/</span> Singapore <span>/</span> Accepting Q1 projects</p>
-    <h1 class="st-title rv">From Manila and Singapore, we design what Southeast Asia uses next.</h1>
-    <div class="st-under">
-      <div class="st-home rv">
-        <p><b>PH</b> Manila <span>14.5995° N, 120.9842° E</span></p>
-        <p><b>SG</b> Singapore <span>1.3521° N, 103.8198° E</span></p>
-        <p class="st-time">UTC +8 <time id="pht">--:--</time> in both studios</p>
-      </div>
-      <p class="st-lede rv">An independent agency for AI, creative and digital growth across the Philippines and Singapore: strategists, creatives, engineers and AI specialists turning bold ideas into brands, products and experiences, then taking that standard to the world.</p>
-    </div>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-principles">
-    <h2 class="st-label rv" id="h-principles"><small>01</small>How we work</h2>
-    <ol class="st-principles">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" pathLength="1"/><circle cx="24" cy="24" r="6" pathLength="1"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6M5 18h6M5 30h6M37 18h6M37 30h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01</small><h3>AI-native, not AI-added</h3><p>AI is built in from day one, not bolted on at the end: models chosen for the job, answers that show their sources, with guardrails and human review.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><ellipse cx="24" cy="24" rx="7.5" ry="17" pathLength="1"/><path d="M7 24h34M10 15h28M10 33h28" pathLength="1"/><circle class="a" cx="31.5" cy="27.5" r="2.4"/></svg></span><small>02</small><h3>Southeast Asia–first, world-ready</h3><p>Products in Filipino, English and Taglish, built for every island of the Philippines, for Singapore’s pace, and for global scale.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 9h-19a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2v-19" pathLength="1"/><path d="M22 26L40 8M29 8h11v11" pathLength="1"/><circle class="a" cx="17" cy="31" r="2.4"/></svg></span><small>03</small><h3>Shipped, not pitched</h3><p>Small senior teams that prototype in week one and launch in slices, with outcomes measured from day one.</p></li>
-    </ol>
-    <p class="st-now rv"><svg class="st-now-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.8h4M6.6 1.8v4.4L2.9 12.6a1.1 1.1 0 0 0 1 1.6h8.2a1.1 1.1 0 0 0 1-1.6L9.4 6.2V1.8M4.6 9.8h6.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Now in the studio</b> Prototyping a bilingual AI intake for a clinic network</p>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-pov">
-    <h2 class="st-label rv" id="h-pov"><small>02</small>Point of view</h2>
-    <p class="st-quote rv">Technology becomes valuable only when people can understand, trust and use it.</p>
-    <p class="st-quote-2 rv">We don’t decorate complexity. We edit it into a clear advantage.</p>
-    <dl class="st-stats">
-      <div class="rv"><dt>04×</dt><dd><b>Faster discovery</b>With human-guided AI research</dd></div>
-      <div class="rv"><dt>+186%</dt><dd><b>Qualified visibility</b>Across semantic search surfaces</dd></div>
-      <div class="rv"><dt>8.7<small>/10</small></dt><dd><b>Product usefulness</b>Average post-launch user score</dd></div>
-    </dl>
-  </section>
-
-  <section class="st-sec st-method" data-sec aria-labelledby="h-method">
-    <h2 class="st-label rv" id="h-method"><small>03</small>Working method</h2>
-    <div class="st-method-head">
-      <p class="st-big rv">Four moves. No black box.</p>
-      <p class="st-text rv">We make progress visible, invite the right friction early, and leave teams with a system they can own. A website moves through all four in 3–4 weeks; the times below are for larger products.</p>
-    </div>
-    <ol class="st-steps">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17V8h9M31 8h9v9M40 31v9h-9M17 40H8v-9" pathLength="1"/><rect x="17" y="17" width="14" height="14" rx="1" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>1–2 weeks</span></small><h3>Frame</h3><p>Define the consequential problem, users, evidence and a measurable definition of useful.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" pathLength="1"/><path d="M30 30l10 10" pathLength="1"/><path d="M15 21h12M21 15v12" pathLength="1"/><circle class="a" cx="21" cy="21" r="2.2"/></svg></span><small>02 <span>2–3 weeks</span></small><h3>Find</h3><p>Research behaviour and systems; model the opportunity before polishing the answer.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="20" height="20" rx="3" pathLength="1"/><circle cx="30" cy="30" r="11" pathLength="1"/><path d="M7 41h12" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>03 <span>3–6 weeks</span></small><h3>Form</h3><p>Prototype content, interactions and technology together until the whole system clicks.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 7v34" pathLength="1"/><path d="M12 33l8-8 6 5 12-14" pathLength="1"/><path d="M32 16h6v6" pathLength="1"/><circle class="a" cx="20" cy="25" r="2.4"/></svg></span><small>04 <span>4–12 weeks</span></small><h3>Field</h3><p>Ship in slices, instrument outcomes and improve with the people who use it.</p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-transfer">
-    <h2 class="st-label rv" id="h-transfer"><small>04</small>Built to transfer</h2>
-    <p class="st-big rv">We leave behind more than a launch: clear decisions, capable teams and a living system.</p>
-    <p class="st-tags rv"><span>Small core team</span><span>Embedded with yours</span><span>No junior hand-off</span></p>
-  </section>
-
-  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-studio">
-    <h2 class="st-label rv" id="h-cta-studio"><small>05</small>Start a conversation</h2>
-    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
-    <div class="st-cta-row rv">
-      <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
-      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
-    </div>
-    <footer class="st-foot">
-      <span>© Monarch 2026 · Manila / Singapore</span>
-      <span>PHT / SGT · UTC +8</span>
-    </footer>
-  </section>
-
-</main></template>
-
-<!-- ============ #capabilities ============ -->
-<p class="side side-l" data-v="capabilities" aria-hidden="true">Capabilities — Manila / Singapore</p>
-<div class="side side-r" data-v="capabilities" aria-hidden="true">
-  <span class="count"><b>01</b></span>
-  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="lbl">Capabilities</span>
-</div>
-
-<!-- Copy from the earlier Monarch site (mnrch-studio.com, Capabilities / Selected work), with the studio named
-     Monarch and both cities; the six services and their lines are the Labs hero's -->
-<template class="later"><main class="studio" data-v="capabilities" tabindex="-1">
-
-  <section class="st-intro" data-sec>
-    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Capabilities <span>/</span> Manila <span>/</span> Singapore</p>
-    <h1 class="st-title rv">Strategy that survives contact with delivery.</h1>
-    <div class="st-under">
-      <p class="cp-list rv"><span>AI solutions</span><span>Semantic SEO</span><span>Web + mobile</span></p>
-      <p class="st-lede rv">A senior, multidisciplinary team in Manila and Singapore, configured around the problem. Three disciplines, six services, one standard: measurable usefulness.</p>
-    </div>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-disc">
-    <h2 class="st-label rv" id="h-disc"><small>01</small>Disciplines</h2>
-    <ol class="st-principles cp-disc">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 10h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" pathLength="1"/><path d="M16 22l5 5 10-10" pathLength="1"/><circle class="a" cx="36" cy="16" r="2.4"/></svg></span><small>01 <span>Strategy</span></small><h3>AI solutions</h3><p>Useful AI products, copilots and internal systems for teams in the Philippines, Singapore and beyond, designed around evidence, control and the real job to be done.</p><ul class="cp-tags"><li>AI strategy</li><li>Retrieval systems</li><li>Prototyping</li><li>Governance UX</li></ul><p class="cp-out"><b>Outcome</b>Faster discovery / verified answers</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="5" pathLength="1"/><circle cx="36" cy="14" r="5" pathLength="1"/><circle cx="14" cy="37" r="5" pathLength="1"/><circle cx="35" cy="35" r="5" pathLength="1"/><path d="M17 12.5l14 1M15.5 33.5l16-16M13 17v15M19 37h11" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><small>02 <span>Systems</span></small><h3>Semantic SEO</h3><p>Search ecosystems organised around intent, entities and credible expertise—for Southeast Asian and global audiences, and for people and machine readers.</p><ul class="cp-tags"><li>Research</li><li>Information architecture</li><li>Structured content</li><li>Measurement</li></ul><p class="cp-out"><b>Outcome</b>Qualified visibility / topic journeys</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="30" height="22" rx="2.5" pathLength="1"/><path d="M5 15h30" pathLength="1"/><rect x="29" y="19" width="14" height="23" rx="3" pathLength="1"/><path d="M34 38h4" pathLength="1"/><circle class="a" cx="9" cy="12" r="1.6"/></svg></span><small>03 <span>Workshop</span></small><h3>Web + mobile</h3><p>Distinctive digital services and products that make complex journeys feel legible, fast and human, from Metro Manila to Singapore and beyond.</p><ul class="cp-tags"><li>Product strategy</li><li>UX + UI</li><li>Design systems</li><li>Engineering</li></ul><p class="cp-out"><b>Outcome</b>Useful journeys / shipped systems</p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec st-method" data-sec aria-labelledby="h-svc">
-    <h2 class="st-label rv" id="h-svc"><small>02</small>Services</h2>
-    <div class="st-method-head">
-      <p class="st-big rv">Six ways in. One team behind them.</p>
-      <p class="st-text rv">Start with the one that fits the problem; the rest of the studio is already in the room.</p>
-    </div>
-    <ol class="cp-svc">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><circle cx="24" cy="24" r="10" pathLength="1"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.6"/></svg></span><small>01</small><h3>Strategy</h3><p>AI readiness audits, use-case discovery, roadmaps, and build-versus-buy advice.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><path d="M22 16l9 7-4 1 2.5 5-2 1-2.5-5-3 3z" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><small>02</small><h3>Experience</h3><p>Websites, immersive digital experiences, branding, interactive storytelling, and digital campaigns.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" pathLength="1"/><path d="M13 34V25M20 34V19M27 34V22M34 34V13" pathLength="1"/><circle class="a" cx="34" cy="13" r="2.4"/></svg></span><small>03</small><h3>Intelligence</h3><p>AI applications, intelligent dashboards, enterprise interfaces, and AI-enabled digital products.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 13c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V10c-7-1-13 0-17 3z" pathLength="1"/><path d="M24 13v26" pathLength="1"/><path d="M12 18h7M12 24h7M29 18h7" pathLength="1"/><circle class="a" cx="32.5" cy="24" r="2.2"/></svg></span><small>04</small><h3>Knowledge</h3><p>Assistants that answer from your own documents and data, and search across everything you know.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="18" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="6" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="31" width="11" height="11" rx="2.5" pathLength="1"/><path d="M16 23.5h7V11.5h9M23 23.5v13h9" pathLength="1"/><circle class="a" cx="23" cy="23.5" r="2.2"/></svg></span><small>05</small><h3>Automation</h3><p>AI agents, workflow automation, business process optimization, and system integrations.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" pathLength="1"/><path d="M7 14.5L24 24l17-9.5M24 24v19" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><small>06</small><h3>Creative</h3><p>AI-assisted visual production, 3D content, product visualization, and cinematic campaigns.</p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-proof">
-    <h2 class="st-label rv" id="h-proof"><small>03</small>Capability, demonstrated</h2>
-    <p class="st-quote rv">Proof over performance theatre.</p>
-    <dl class="st-stats cp-proof">
-      <div class="rv"><dt>12</dt><dd><b>Pages across buyers and agents</b>From first search to a confirmed viewing <span>Nowhere / Singapore property · Product design</span></dd></div>
-      <div class="rv"><dt>5</dt><dd><b>Sports, one booking flow</b>To a confirmed slot in a few taps <span>Courtly / Sports court booking · Product design</span></dd></div>
-      <div class="rv"><dt>1 tap</dt><dd><b>AI companion on every screen</b>Present without getting in the way <span>Steady / Health and wellness · Product design</span></dd></div>
-    </dl>
-  </section>
-
-  <!-- Testimonials: client-approved quotes, named with the clients' permission, with their own signatures
-       (a photo of each project's world in place of a portrait; Unsplash: Siddharth Patel, Ella Christenson, Galen Crout) -->
-  <section class="st-sec" data-sec aria-labelledby="h-voices">
-    <h2 class="st-label rv" id="h-voices"><small>04</small>What clients say</h2>
-    <div class="tm rv" data-tm aria-roledescription="carousel" aria-label="Client testimonials">
-      <div class="tm-left">
-        <div class="tm-people">
-          <div class="tm-person is-on" data-tm-i="0">
-            <img class="tm-photo" src="/img/rr_will.jpg" alt="" width="88" height="88" loading="lazy">
-            <p class="tm-name"><b>Ryan Rey Williams</b>Co-founder &amp; CEO, Courtly</p>
-            <p class="tm-proj">Sports court booking · 2025</p>
-          </div>
-          <div class="tm-person" data-tm-i="1">
-            <img class="tm-photo" src="/img/mich_avatar.jpg" alt="" width="88" height="88" loading="lazy">
-            <p class="tm-name"><b>Melanie Nickelsen</b>Head of Product, Steady</p>
-            <p class="tm-proj">Health and wellness · 2026</p>
-          </div>
-          <div class="tm-person" data-tm-i="2">
-            <img class="tm-photo" src="/img/ryan-ang.jpg" alt="" width="88" height="88" loading="lazy">
-            <p class="tm-name"><b>Ryan Ang</b>Founder, Nowhere</p>
-            <p class="tm-proj">Singapore property · 2026</p>
-          </div>
-        </div>
-        <div class="tm-ctrl">
-          <button class="tm-arrow" type="button" data-tm-prev aria-label="Previous testimonial"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M27.3 6H1.1M5.6 1.6 1.1 6l4.5 4.4"/></svg></button>
-          <p class="tm-count" aria-live="polite"><b data-tm-n>01</b><i aria-hidden="true"></i><span>03</span></p>
-          <button class="tm-arrow" type="button" data-tm-next aria-label="Next testimonial"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M.7 6h26.2M22.4 1.6 26.9 6l-4.5 4.4"/></svg></button>
-        </div>
-      </div>
-      <div class="tm-stage">
-          <blockquote class="tm-slide is-on" data-tm-i="0" aria-label="Ryan Rey Williams, Co-founder &amp; CEO, Courtly"><p>We used to run bookings through calls and group chats. Monarch turned that into one calm flow, and left us a design system our team keeps building on.</p><img class="tm-sig" src="/img/sig-courtly.png" alt="Signed, Ryan Rey Williams" width="853" height="184" loading="lazy"></blockquote>
-          <blockquote class="tm-slide" data-tm-i="1" aria-label="Melanie Nickelsen, Head of Product, Steady"><p>Every health app we tested shouted numbers at people. Monarch found a quieter voice: one view of the day, and a companion that’s there when you ask.</p><img class="tm-sig" src="/img/sig-steady.png" alt="Signed, Melanie Nickelsen" width="619" height="184" loading="lazy"></blockquote>
-          <blockquote class="tm-slide" data-tm-i="2" aria-label="Ryan Ang, Founder, Nowhere"><p>Buyers don’t search by bedrooms, they search by their week. Monarch ranked every home by the commute and the cash after CPF, and agents finally speak the same language.</p><img class="tm-sig" src="/img/sig-nowhere.png" alt="Signed, Ryan Ang" width="519" height="184" loading="lazy"></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-capabilities">
-    <h2 class="st-label rv" id="h-cta-capabilities"><small>05</small>Start a conversation</h2>
-    <p class="st-cta-q rv"><a class="st-cta-link" href="/contact/">What should be more useful?</a></p>
-    <div class="st-cta-row rv">
-      <p class="st-text">Tell us the problem, not the deliverables: the brief takes two minutes, and we reply within 24 hours from Manila and Singapore. <span>New partnerships / Jan—Mar 2027</span></p>
-      <a class="see" href="/contact/">Start the brief <i aria-hidden="true">→</i></a>
-    </div>
-    <footer class="st-foot">
-      <span>© Monarch 2026 · Manila / Singapore</span>
-      <span>PHT / SGT · UTC +8</span>
-    </footer>
-  </section>
-
-</main></template>
-
-<!-- ============ #logistics ============ -->
-<p class="side side-l" data-v="logistics" aria-hidden="true">Logistics — Singapore</p>
-<div class="side side-r" data-v="logistics" aria-hidden="true">
-  <span class="count"><b>01</b></span>
-  <span class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="lbl">Logistics</span>
-</div>
-
-<!-- For the Singapore logistics outreach (freight forwarders, 3PLs, movers): the four logistics concepts, what every
-     site comes with, the free-sample offer with a starting price, and the questions owners ask. Prices from the
-     studio's package sheet: Launch S$2,500 is the lowest. The note under the projects says they are concepts. -->
-<template class="later"><main class="studio" data-v="logistics" tabindex="-1">
-
-  <section class="st-intro" data-sec>
-    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Websites for logistics <span>/</span> Freight forwarders <span>/</span> 3PL <span>/</span> Movers <span>/</span> Singapore</p>
-    <h1 class="st-title rv">Websites that win the quote, for Singapore freight and logistics.</h1>
-    <div class="st-under">
-      <p class="cp-list rv"><span>Free homepage sample first</span><span>From S$2,500</span><span>Live in 3–4 weeks</span></p>
-      <p class="st-lede rv">Most shippers check you out on their phone before they ever call. We build sites that look as established as your business, take a quote request in a minute, and put it in your WhatsApp. See a sample of your own homepage before you pay anything.</p>
-    </div>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-lg-work">
-    <h2 class="st-label rv" id="h-lg-work"><small>01</small>Logistics work</h2>
-    <p class="st-big rv">Four ways a freight business can look online.</p>
-    <!-- the same animated displays and loose collage as the service pages: the scenes come from cards.js (data-x), their looks from cards.css;
-         --c, --s and --y are the first column, how many columns, and how far down: each project's place on the Experience page, the second pair moved up and Sentron brought in beside Pelorus -->
-    <ol class="x-grid lg-work">
-      <li class="rv x-card x-wide" data-z="0.04" style="--c:1;--s:6;--y:1"><a href="/prototype/halyard/index.html" target="_blank" rel="noopener" aria-label="Halyard, Freight forwarder: open the live prototype (new tab)"><span class="x x-halyard" data-x="halyard" aria-hidden="true"></span><h3 class="x-name">Halyard<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder’s site built for phones: a step-by-step quote, WhatsApp on every page, and tracking where every shipment flies a flag.</span><span class="x-tags">Freight forwarder</span></a></li>
-      <li class="rv x-card x-square" data-z="-0.07" style="--c:9;--s:3;--y:7"><a href="/prototype/howely/index.html" target="_blank" rel="noopener" aria-label="Howely, 3PL and warehousing: open the live prototype (new tab)"><span class="x x-howely" data-x="howely" aria-hidden="true"></span><h3 class="x-name">Howely<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A logistics site where one parcel carries you from port to porch, with services, guides and a contact that answers fast.</span><span class="x-tags">3PL and warehousing</span></a></li>
-      <li class="rv x-card x-tall" data-z="-0.07" style="--c:1;--s:3;--y:29"><a href="/prototype/pelorus/index.html" target="_blank" rel="noopener" aria-label="Pelorus, Freight platform with AI: open the live prototype (new tab)"><span class="x x-pelorus" data-x="pelorus" aria-hidden="true"></span><h3 class="x-name">Pelorus<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">A forwarder you book in one message: say what’s moving, and it prices, books and tracks it in the same thread.</span><span class="x-tags">Freight platform with AI</span></a></li>
-      <li class="rv x-card x-square" data-z="-0.02" style="--c:6;--s:4;--y:26"><a href="/prototype/sentron/index.html?theme=light#overview" target="_blank" rel="noopener" aria-label="Sentron Ops, Operations dashboard: open the live prototype (new tab)"><span class="x x-sentron" data-x="sentron" aria-hidden="true"></span><h3 class="x-name">Sentron Ops<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">An operations console: live jobs, dispatch and signed reports in one place, for the team behind the website.</span><span class="x-tags">Operations dashboard</span></a></li>
-    </ol>
-    <p class="lg-note rv">These are concept studies for fictional Singapore companies, built to the standard we build for clients. Each opens as a working prototype.</p>
-    <!-- opens the work view on Experience, which holds all twelve projects (work.js handles the service links) -->
-    <p class="lg-more rv"><a class="see" href="/services/experience/" aria-label="See all our projects: 12 working prototypes">See all our projects <i aria-hidden="true">→</i></a></p>
-  </section>
-
-  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-in">
-    <h2 class="st-label rv" id="h-lg-in"><small>02</small>Every site comes with</h2>
-    <div class="st-method-head">
-      <p class="st-big rv">Built to bring in the enquiry, not just look the part.</p>
-      <p class="st-text rv">The things shippers look for first, on the phone they look with.</p>
-    </div>
-    <ol class="cp-svc">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4" pathLength="1"/><path d="M21 38h6" pathLength="1"/><circle class="a" cx="24" cy="12" r="2"/></svg></span><small>01</small><h3>Phone first</h3><p>Designed for the phone and fast on Singapore mobile data, then made to look just as good on a desktop.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 10h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" pathLength="1"/><path d="M15 20h18M15 26h11" pathLength="1"/><circle class="a" cx="36" cy="16" r="2.4"/></svg></span><small>02</small><h3>WhatsApp on every page</h3><p>One tap opens a chat with your sales team, with the page they were reading already in the message.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" pathLength="1"/><path d="M15 15h18M15 23h18M15 31h10" pathLength="1"/><circle class="a" cx="33" cy="31" r="2.4"/></svg></span><small>03</small><h3>Step-by-step quote form</h3><p>Sea, air, road or warehousing; from, to, cargo, weight and ready date, one question at a time. It lands in your email and WhatsApp.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><circle cx="24" cy="19" r="5" pathLength="1"/><circle class="a" cx="24" cy="19" r="2"/></svg></span><small>04</small><h3>Tracking</h3><p>A reference lookup or a link to your carrier’s tracking, so customers stop calling to ask where their box is.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" pathLength="1"/><path d="M30 30l10 10" pathLength="1"/><circle class="a" cx="21" cy="21" r="2.4"/></svg></span><small>05</small><h3>Found on Google</h3><p>Pages written around what shippers search for, your Google Business profile set up, and redirects so your old pages keep their ranking.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" pathLength="1"/><circle cx="24" cy="24" r="6" pathLength="1"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>06 <span>Optional</span></small><h3>An AI assistant</h3><p>Answers questions about your lanes, cut-offs and services out of hours, collects the quote details and hands them to your team.</p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-how">
-    <h2 class="st-label rv" id="h-lg-how"><small>03</small>How it works</h2>
-    <div class="st-method-head">
-      <p class="st-big rv">See it first. Pay when you like it.</p>
-      <p class="st-text rv">Websites from S$2,500, at a fixed price agreed before we start. No call needed: everything can happen by email or WhatsApp.</p>
-    </div>
-    <ol class="st-steps">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M17 20l5 5 9-9" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>01 <span>Today</span></small><h3>Say yes</h3><p>Tell us your company name, or just reply “yes” to our email. Nothing to fill in.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><small>02 <span>A few days</span></small><h3>Free sample</h3><p>A new homepage for your company, designed with your services. Free, and yours to keep thinking about.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>Fixed quote</h3><p>Pages, features and price in writing. 50% to start, 50% at launch, two rounds of changes.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 7v34" pathLength="1"/><path d="M12 33l8-8 6 5 12-14" pathLength="1"/><circle class="a" cx="20" cy="25" r="2.4"/></svg></span><small>04 <span>3–4 weeks</span></small><h3>Live</h3><p>Your site goes live on your domain, with HTTPS, and your old pages pointing to the new ones.</p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec st-method" data-sec aria-labelledby="h-lg-faq">
-    <h2 class="st-label rv" id="h-lg-faq"><small>04</small>Questions owners ask</h2>
-    <div class="st-method-head">
-      <p class="st-big rv">What owners ask us first.</p>
-      <p class="st-text rv">Something else on your mind? Ask on WhatsApp, we reply within 24 hours.</p>
-    </div>
-    <!-- every answer is open: they are short, and nobody should have to click to read them -->
-    <div class="lg-faq">
-      <div class="lg-q rv"><p class="lg-q-t">Before you start</p><div><h3>Is the sample really free?</h3><p><strong>Yes.</strong> We design your homepage first so you can judge the work, not a pitch. If it isn’t right for you, you owe nothing.</p></div><div><h3>Do we own the website?</h3><p><strong>Yes.</strong> The site, the domain and the content are yours. If you ever move on, we hand everything over.</p></div></div>
-      <div class="lg-q rv"><p class="lg-q-t">When we replace your site</p><div><h3>Will we lose our Google ranking?</h3><p><strong>No.</strong> When we replace a site, every old page is redirected to its new address, so the ranking it earned carries over.</p></div><div><h3>What about customer data and the PDPA?</h3><p>Quote forms and the AI assistant carry a consent line under Singapore’s PDPA, and enquiries go only to your own email and WhatsApp.</p></div></div>
-      <div class="lg-q rv"><p class="lg-q-t">After it’s live</p><div><h3>What does it cost to keep running?</h3><p>The optional care plan is S$120 a month: hosting, domain, HTTPS, updates, backups and small text and photo edits. The AI assistant, if you add it, has its own monthly fee for usage and upkeep.</p></div><div><h3>Can our team change things ourselves?</h3><p>Small edits are included in the care plan, sent by WhatsApp or email. If your team would rather edit pages themselves, tell us and we’ll set the site up for it.</p></div></div>
-    </div>
-  </section>
-
-  <section class="st-sec st-cta" data-sec aria-labelledby="h-cta-logistics">
-    <h2 class="st-label rv" id="h-cta-logistics"><small>05</small>Your free sample</h2>
-    <p class="st-cta-q rv"><a class="st-cta-link" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener">See your company’s new homepage, free.</a></p>
-    <div class="st-cta-row rv">
-      <p class="st-text">Send us your company name on WhatsApp, or start a brief. We reply within 24 hours. <span>Singapore / Taking new sites for Jan—Mar 2027</span></p>
-      <a class="see ct-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20we%E2%80%99d%20like%20a%20free%20homepage%20sample." target="_blank" rel="noopener" aria-label="Ask for a free sample on WhatsApp, +65 8927 5568 (opens WhatsApp)">Ask on WhatsApp <i aria-hidden="true">→</i></a>
-    </div>
-    <footer class="st-foot">
-      <span>© Monarch 2026 · Manila / Singapore</span>
-      <span><a href="/contact/">Start a brief instead</a></span>
-    </footer>
-  </section>
-
-</main></template>
-
-<!-- ============ #contact ============ -->
-<!-- Systems: the Monarch design system, its intro clip first (system.html, framed here; loaded only while this view is open) -->
-<main class="sysv" data-v="systems"><iframe class="sysv-f" title="Monarch Design System" allow="autoplay" data-src="/system.html?embed&amp;v=32"></iframe></main>
-
-<p class="side side-l" data-v="contact" aria-hidden="true">Contact — Manila / Singapore</p>
-<div class="side side-r" data-v="contact" aria-hidden="true">
-  <span class="count"><b>01</b></span>
-  <span class="ticks"><i class="on"></i><i></i><i></i><i></i></span>
-  <span class="lbl">Contact</span>
-</div>
-
-<!-- Copy from the earlier Monarch site (mnrch-studio.com, Start a conversation / footer), with both cities. The brief asks
-     one thing at a time (as the Greed reservation console) and fills a brief card as you answer; sending posts
-     the brief and any attached file to the form service in data-endpoint (contact.js) -->
-<template class="later"><main class="studio" data-v="contact" tabindex="-1">
-
-  <section class="st-intro bf" data-sec aria-labelledby="h-brief">
-    <h1 class="sr" id="h-brief">Start a conversation with Monarch</h1>
-    <p class="st-eye rv"><i class="dot" aria-hidden="true"></i>Start a conversation <span>/</span> Manila <span>/</span> Singapore <span>/</span> New partnerships Jan—Mar 2027</p>
-    <!-- data-endpoint: FormSubmit emails each brief (and its file) to the studio inbox. The visitor's email is the
-         reply-to. The very first send triggers a one-time "Activate" email to the inbox; after that, briefs arrive
-         directly. FormSubmit's activation email also gives a random alias that can replace the address below. -->
-    <form class="bf-form rv" data-bf data-endpoint="https://formsubmit.co/ajax/hey@mnrch-studio.com" method="post" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="_subject" value="New brief — Monarch">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="reference" value="">
-      <input type="hidden" name="services" value="">
-      <p class="bf-hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
-      <fieldset class="bf-q on">
-        <legend><small>01</small>What should be more useful?</legend>
-        <textarea class="bf-in" name="problem" rows="2" placeholder="Tell us the problem, not the deliverables" required aria-describedby="bf-err"></textarea>
-      </fieldset>
-      <fieldset class="bf-q">
-        <legend><small>02 <em>optional</em></small>Have a brief already?</legend>
-        <label class="bf-drop" data-bf-drop>
-          <input type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.key,.pages,.txt,.md,.rtf,.png,.jpg,.jpeg,.zip" aria-describedby="bf-err bf-drop-note">
-          <span class="bf-drop-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 6H13a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V14z"/><path d="M30 6v8h8"/><path d="M24 34V21M18.5 26.5L24 21l5.5 5.5"/><circle class="a" cx="24" cy="21" r="2"/></svg></span>
-          <span class="bf-drop-t"><b data-bf-file>Drop your file here, or browse</b><span id="bf-drop-note">PDF, Word, PowerPoint, Keynote, images or a zip · up to 10 MB</span></span>
-          <button type="button" class="bf-ghost bf-drop-x" data-bf-unfile hidden>Remove</button>
-        </label>
-      </fieldset>
-      <fieldset class="bf-q">
-        <legend><small>03 <em>optional</em></small>Where would you start?</legend>
-        <div class="bf-opts"><button class="bf-opt" type="button" data-svc="Strategy" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><circle cx="24" cy="24" r="10" pathLength="1"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.6"/></svg></span><b>Strategy</b><span>Audits, discovery, roadmaps</span></button><button class="bf-opt" type="button" data-svc="Experience" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3" pathLength="1"/><path d="M17 42h14M24 34v8" pathLength="1"/><path d="M22 16l9 7-4 1 2.5 5-2 1-2.5-5-3 3z" pathLength="1"/><circle class="a" cx="13" cy="15" r="2"/></svg></span><b>Experience</b><span>Websites, brands, campaigns</span></button><button class="bf-opt" type="button" data-svc="Intelligence" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" pathLength="1"/><path d="M13 34V25M20 34V19M27 34V22M34 34V13" pathLength="1"/><circle class="a" cx="34" cy="13" r="2.4"/></svg></span><b>Intelligence</b><span>AI apps, dashboards, interfaces</span></button><button class="bf-opt" type="button" data-svc="Knowledge" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 13c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V10c-7-1-13 0-17 3z" pathLength="1"/><path d="M24 13v26" pathLength="1"/><path d="M12 18h7M12 24h7M29 18h7" pathLength="1"/><circle class="a" cx="32.5" cy="24" r="2.2"/></svg></span><b>Knowledge</b><span>Answers from your own data</span></button><button class="bf-opt" type="button" data-svc="Automation" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="5" y="18" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="6" width="11" height="11" rx="2.5" pathLength="1"/><rect x="32" y="31" width="11" height="11" rx="2.5" pathLength="1"/><path d="M16 23.5h7V11.5h9M23 23.5v13h9" pathLength="1"/><circle class="a" cx="23" cy="23.5" r="2.2"/></svg></span><b>Automation</b><span>Agents, workflows, integrations</span></button><button class="bf-opt" type="button" data-svc="Creative" aria-pressed="false"><span class="bf-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" pathLength="1"/><path d="M7 14.5L24 24l17-9.5M24 24v19" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.4"/></svg></span><b>Creative</b><span>AI visuals, 3D, film</span></button></div>
-      </fieldset>
-      <fieldset class="bf-q">
-        <legend><small>04 <em>optional</em></small>Who is it for?</legend>
-        <input class="bf-in" name="company" autocomplete="organization" placeholder="Company or team" aria-describedby="bf-err">
-      </fieldset>
-      <fieldset class="bf-q">
-        <legend><small>05</small>What should we call you?</legend>
-        <input class="bf-in" name="name" autocomplete="name" placeholder="Your name" required aria-describedby="bf-err">
-      </fieldset>
-      <fieldset class="bf-q">
-        <legend><small>06</small>Where should we reply?</legend>
-        <input class="bf-in" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="bf-err">
-      </fieldset>
-      <fieldset class="bf-q bf-done">
-        <legend><small>OK</small>Your brief is on its way.</legend>
-        <p class="st-text">Thanks, <span data-bf-first>there</span>. It reached the studio with reference <b data-bf-ref2>ML-26-0000</b>. We reply within 24 hours from Manila and Singapore.</p>
-        <div class="bf-row">
-          <button type="button" class="bf-ghost" data-bf-again>Send another brief</button>
-        </div>
-      </fieldset>
-      <p class="bf-err" id="bf-err" role="alert" data-bf-err></p>
-      <div class="bf-nav">
-        <button type="button" class="bf-ghost" data-bf-back>Back</button>
-        <button type="submit" class="btn dark" data-bf-next><span>Next</span> <i aria-hidden="true">→</i></button>
-        <span class="bf-hint">or press Enter</span>
-      </div>
-    </form>
-    <aside class="bf-card rv" aria-label="Your brief so far" data-bf-card>
-      <div class="bf-card-top"><span class="ct-ava" aria-hidden="true"><svg viewBox="28 46 200 166"><path d="M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z"/></svg></span><b>Brief</b><span class="bf-state" data-bf-state>Drafting</span></div>
-      <dl>
-        <div><dt>The problem</dt><dd class="blank" data-bf-show="problem">—</dd></div>
-        <div><dt>Attachment</dt><dd class="blank" data-bf-show="file">—</dd></div>
-        <div><dt>Start with</dt><dd class="blank" data-bf-show="services">—</dd></div>
-        <div><dt>Company</dt><dd class="blank" data-bf-show="company">—</dd></div>
-        <div><dt>Name</dt><dd class="blank" data-bf-show="name">—</dd></div>
-        <div><dt>Email</dt><dd class="blank" data-bf-show="email">—</dd></div>
-      </dl>
-      <p class="bf-card-foot"><span data-bf-ref>ML-26-0000</span><span>Manila / Singapore</span></p>
-    </aside>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-write">
-    <h2 class="st-label rv" id="h-write"><small>01</small>Or write directly</h2>
-    <p class="st-big rv">Tell us the problem, not the deliverables.</p>
-    <div class="st-under ct-write">
-      <p class="ct-mail rv"><a class="see ct-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp, +65 8927 5568 (opens WhatsApp)"><svg class="ct-wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg>Chat on WhatsApp <i aria-hidden="true">→</i></a></p>
-      <p class="st-lede rv">We reply within 24 hours from Manila and Singapore.</p>
-    </div>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-studios">
-    <h2 class="st-label rv" id="h-studios"><small>02</small>Two studios, one clock</h2>
-    <ol class="st-principles ct-places">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><circle cx="24" cy="19" r="5" pathLength="1"/><circle class="a" cx="24" cy="19" r="2"/></svg></span><small>PH <span>Home base</span></small><h3>Manila</h3><p>14.5995° N, 120.9842° E</p><p class="ct-time">PHT <time data-time>--:--</time></p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z" pathLength="1"/><path d="M17 27h14M20 22v5M28 22v5M24 13v14" pathLength="1"/><circle class="a" cx="24" cy="10" r="2"/></svg></span><small>SG <span>Studio</span></small><h3>Singapore</h3><p>1.3521° N, 103.8198° E</p><p class="ct-time">SGT <time data-time>--:--</time></p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3" pathLength="1"/><path d="M6 12l18 14 18-14" pathLength="1"/><circle class="a" cx="38" cy="15" r="2.4"/></svg></span><small>@ <span>Channels</span></small><h3>Write to us</h3><p><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a></p></li>
-    </ol>
-  </section>
-
-  <section class="st-sec" data-sec aria-labelledby="h-next">
-    <h2 class="st-label rv" id="h-next"><small>03</small>What happens next</h2>
-    <ol class="st-principles">
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" pathLength="1"/><path d="M24 13v11l7 5" pathLength="1"/><circle class="a" cx="24" cy="24" r="2.2"/></svg></span><small>01 <span>Within 24 hours</span></small><h3>We reply</h3><p>A person from the studio, not an auto-responder, with the questions that matter.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H25l-8 7v-7h-6a3 3 0 0 1-3-3z" pathLength="1"/><path d="M16 18h16M16 24h10" pathLength="1"/><circle class="a" cx="32" cy="24" r="2.2"/></svg></span><small>02 <span>Within days</span></small><h3>We show you</h3><p>For a website, a free sample of your homepage; for a bigger problem, a short written take. A call only if you want one.</p></li>
-      <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" pathLength="1"/><path d="M29 5v9h9" pathLength="1"/><path d="M18 23h14M18 29h14M18 35h8" pathLength="1"/><circle class="a" cx="31" cy="35" r="2.2"/></svg></span><small>03 <span>When you’re ready</span></small><h3>A fixed quote</h3><p>Scope, price and timeline in writing, before any work you pay for begins.</p></li>
-    </ol>
-    <footer class="st-foot">
-      <span>© Monarch 2026 · Manila / Singapore</span>
-      <span>PHT / SGT · UTC +8</span>
-    </footer>
-  </section>
-
-</main></template>
-
-<!-- work: each service is a category of concept studies. Opening zooms into the service word: its photo grows
-     out of the letters to cover the screen, then a white sheet opens over it, leaving the photo as a border all
-     round. Projects (Pelorus, The American Club Singapore, Halyard, Helio Energy, Cipher, Capture, DOST Philippines, Sentron Ops, DepEd Philippines, Howely, DFA Philippines, Nowhere, Courtly, Steady, Jollibee) and their screens from the portfolio (work.js, screens in work/) -->
-<section class="work" id="work" role="region" aria-label="Work" hidden>
-  <div class="work-bg" aria-hidden="true"><i></i><i></i></div>
-  <div class="sheet">
-    <div class="work-top">
-      <!-- empty: the room the site's own bar (above, the same on every page) takes at the top of the sheet -->
-    </div>
-    <div class="work-scroll" tabindex="-1"><div class="work-in"><article class="w-study" id="s-halyard" aria-labelledby="h-halyard">
-      <div class="s-info">
-        <button class="s-min" type="button" aria-expanded="true" aria-controls="sc-halyard" aria-label="Hide the study, widen the prototype" title="Hide the study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-        <button class="s-tab" type="button" tabindex="-1" aria-hidden="true" data-unmin><span>The study · Halyard</span></button>
-        <div class="s-rail" aria-hidden="true"><i></i></div>
-        <div class="s-scroll" id="sc-halyard" tabindex="0" aria-label="About Halyard">
-          <div class="s-head"><span class="s-idx">01 / 12<i class="dot" aria-hidden="true"></i>2026</span><a class="work-live" href="#" target="_blank" rel="noopener"><span>Open live prototype</span><i aria-hidden="true">↗</i></a></div>
-          <h3 class="s-name" id="h-halyard" tabindex="-1">Halyard</h3>
-          <p class="s-field">Web design · Freight forwarding, Singapore</p>
-          <p class="s-title">A freight forwarder’s website where every shipment flies a flag, from the quote to the door.</p>
-          <p class="s-caps">Brand · Web design · Shipper portal · 3D data visualisation · Prototype</p>
-          <section class="s-sec"><h4>Overview</h4><p class="s-lead">Halyard is a concept freight forwarder out of Singapore, moving sea, air and road freight from its own warehouse at Penjuru, with customs and bonded storage alongside. The site is built around the line that hoists a ship’s flags: six signals from the International Code of Signals become the status of every shipment, from Booked to Delivered. Visitors can price a lane in a minute on the home page, read five services with their lanes, rates and cut-offs, and follow any shipment by its reference without an account. Shippers sign in to a portal that holds the rest: what needs them today, a four-step booking, a 3D tracking disc for each shipment, documents, invoices paid by PayNow, and messages with their coordinator.</p></section>
-          <section class="s-sec"><h4>Challenge, insight, solution</h4><ol class="s-story"><li><small>01</small><h5>Challenge</h5><p>Forwarders’ sites stop at a contact form and their portals read like spreadsheets, so a small importer can’t tell what a lane costs or where a box is without emailing someone.</p></li><li><small>02</small><h5>Insight</h5><p>Shippers don’t want more data. They want <em>to see at a glance where their cargo is and what it needs from them</em>.</p></li><li><small>03</small><h5>Solution</h5><p>Give every shipment a flag that means one thing, put the price, the cut-off and the position in plain sight, and keep one coordinator a message away.</p></li></ol></section>
-          <section class="s-sec"><h4>Approach</h4><ol class="s-steps"><li><small>01 · Frame</small><b>Research</b><p>Mapped how Singapore businesses ship: LCL and full boxes out of Pasir Panjang and Tuas, air from Changi, trucks over the Causeway, TradeNet permits, GST and the cut-offs that decide a week.</p></li><li><small>02 · Find</small><b>Direction</b><p>Light surfaces, navy for the ship and one signal red, with a voyage bar that carries a sample shipment along the page as you scroll.</p></li><li><small>03 · Form</small><b>Brand</b><p>A halyard of real code flags as the mark, the preloader and the status system, set in Hanken Grotesk with JetBrains Mono for references and times.</p></li><li><small>04 · Field</small><b>Build</b><p>Hand-built in HTML, CSS and JavaScript as one hash-routed site that opens from a file, with SVG 3D maps drawn by a small projection and no libraries.</p></li></ol></section>
-          <section class="s-sec"><h4>What we built</h4><ul class="s-built"><li><b>Quote desk</b><p>Pick a port, a mode and a volume to get an all-in range, the transit time and the next cut-off counting down, then book it in one click.</p></li><li><b>Lanes disc</b><p>A tilted 3D disc with Singapore at its hub and every port as far out as the trip takes; drag it to turn, hover to lean it.</p></li><li><b>Public tracking</b><p>Any reference opens its route, its stages and the flag it is flying, with no account needed.</p></li><li><b>Shipper portal</b><p>An overview of what needs you, booking, a 3D tracking disc with distance and stages, documents, PayNow invoices and messages, behind one sign-in.</p></li></ul></section>
-          <footer class="w-foot w-foot-in">
-        <button class="w-next" type="button" data-open="howely"><small>Next project</small><span>Howely</span><i aria-hidden="true">→</i></button>
-        <div class="w-foot-row">
-          <p class="w-note">Selected projects. Each one opens as a working prototype.</p>
-          <a class="btn dark" href="/contact/">Start a project <i aria-hidden="true">↗</i></a>
-        </div>
-      </footer>
-        </div>
-        <span class="s-fade s-fade-t" aria-hidden="true"></span><span class="s-fade s-fade-b" aria-hidden="true"></span>
-        <p class="s-more" aria-hidden="true">Scroll <i>↓</i></p>
-      </div>
-      <div class="s-live">
-        <div class="b-bench" data-bench="halyard">
-      <div class="b-stage">
-        <div class="b-win">
-          <div class="b-chrome"><span aria-hidden="true"><i></i><i></i><i></i></span><em>halyard<b>/</b></em></div>
-          <div class="b-view" style="--poster:url('/work/halyard-0.webp')">
-            <button type="button" class="b-shield"><span>Tap to try the prototype</span></button></div>
-        </div>
-      </div>
-      <div class="b-cap"><p><i class="dot" aria-hidden="true"></i><span>Live prototype · <b data-bpage>Home</b></span></p><button type="button" class="b-done">Done</button>
-        <div class="b-dev" role="group" aria-label="Device"><button type="button" data-bdev="desk" aria-pressed="true">Desktop</button><button type="button" data-bdev="phone" aria-pressed="false">Phone</button></div></div>
-    </div>
-        <ol class="s-four" aria-label="More Halyard screens"><li><button type="button" data-shot="1" aria-pressed="false" aria-label="Open Sea freight in the prototype"><img src="/work/halyard-1.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><span>Sea freight</span></button></li><li><button type="button" data-shot="2" aria-pressed="false" aria-label="Open Tracking in the prototype"><img src="/work/halyard-2.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><span>Tracking</span></button></li><li><button type="button" data-shot="4" aria-pressed="false" aria-label="Open Dashboard in the prototype"><img src="/work/halyard-4.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><span>Dashboard</span></button></li><li><button type="button" data-shot="5" aria-pressed="false" aria-label="Open Booking in the prototype"><img src="/work/halyard-5.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><span>Booking</span></button></li></ol>
-      </div>
-    </article>
-      <footer class="w-foot w-foot-out">
-        <button class="w-next" type="button" data-open="howely"><small>Next project</small><span>Howely</span><i aria-hidden="true">→</i></button>
-        <div class="w-foot-row">
-          <p class="w-note">Selected projects. Each one opens as a working prototype.</p>
-          <a class="btn dark" href="/contact/">Start a project <i aria-hidden="true">↗</i></a>
-        </div>
-      </footer></div></div>
-  </div>
-</section>
-<script>/* each page carries its own words only; the other views wait in <template>s (build.py) and join the page at the first sign of a
-   visitor, or before a page change. ml:mount hands the new views to the scripts that run them */
-window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!t.length)return;var n=[];
-  t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
-  document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
-["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
-<script src="/preload.js?v=34" defer></script>
-<script src="/hero.js?v=12" defer></script>
-<script src="/living.js?v=11" defer></script>
-<script src="/cards.js?v=9" defer></script>
-<script src="/work.js?v=32" defer></script>
-<script src="/studio.js?v=12" defer></script>
-<script src="/contact.js?v=7" defer></script>
-<script src="/sound.js?v=15" defer></script>
+<script src="/cards.js?v=11"></script>
+<script src="/case/projects.js?v=1"></script>
+<script src="/case/shared.js?v=2"></script>
+<script src="/case/view.js?v=1"></script>
+<script src="/case/ui.js?v=1"></script>
+<script src="/case/case.js?v=1"></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<i id="drawn" hidden></i>
 </body>
 </html>

@@ -35,11 +35,11 @@
     key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
     now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
   var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="/styles.css?v=63">
+<link rel="stylesheet" href="/styles.css?v=67">
 <link rel="stylesheet" href="/studio.css?v=33">
 <link rel="stylesheet" href="/living.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
-<link rel="stylesheet" href="/cards.css?v=10">
+<link rel="stylesheet" href="/cards.css?v=11">
 </head>
 <body>
 <!-- preloader: the Wings fill with the service colours as the page syncs, the name decodes, the percentage counts up (preload.js) -->
@@ -64,15 +64,13 @@
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   <nav class="nav" id="menu" aria-label="Primary">
     <a href="/">Innovations</a>
-    <!-- phones: the six services under Innovations, in place of the bar's dropdown (work.js) -->
-    <div class="nav-sub" role="group" aria-label="Services"><a href="/services/strategy/">Strategy</a><a href="/services/experience/">Experience</a><a href="/services/intelligence/">Intelligence</a><a href="/services/knowledge/">Knowledge</a><a href="/services/automation/">Automation</a><a href="/services/creative/">Creative</a></div>
     <a href="/studio/">Studio Lab</a>
     <a href="/capabilities/">Capabilities</a>
     <a href="/logistics/">Logistics</a>
     <a href="/contact/">Contact</a>
     <p class="nav-foot"><a href="mailto:hey@mnrch-studio.com">hey@mnrch-studio.com</a><span>Manila / Singapore</span></p>
   </nav>
-  <!-- the bar is the same on every page. Left: the logo, the menu, the services dropdown (work.js). Right: Design System, Sound, Start a brief -->
+  <!-- the bar is the same on every page. Left: the logo, the menu, the services dropdown (work.js). Right: Design System, Start a brief -->
   <div class="work-menu">
     <button class="work-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="All services">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.4"/></svg>
@@ -83,11 +81,10 @@
   </div>
   <!-- on the Design System view only: the clip's control, Skip intro, then Replay (preload.js) -->
   <a class="sysb" href="/design-system/" aria-label="Design system intro"><svg class="sysb-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><svg class="sysb-k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6.5 5L4 15zM10.5 5l6 5-6 5"/></svg><svg class="sysb-r" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 8.2A6 6 0 1 1 4 11.6"/><path d="M4 3.6v4.8h4.8"/></svg><span class="sysb-t" aria-hidden="true">Skip intro</span></a>
-  <!-- the design system and the sound switch (sound.js), as text; on phones each is an icon -->
-  <a class="bar-t" href="/design-system/" aria-label="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg><span class="bar-l">Design System</span></a>
-  <button class="bar-t sound" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8z"/><path class="s-on" d="M12.4 7.6a3.4 3.4 0 0 1 0 4.8M14.7 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="s-off" d="M12.8 7.9l4.2 4.2M17 7.9l-4.2 4.2"/></svg><span class="bar-l">Sound <span aria-hidden="true"><b>On</b><i>/</i><b>Off</b></span></span></button>
+  <!-- the design system, as an icon -->
+  <a class="bar-t" href="/design-system/" aria-label="Design System" title="Design System"><svg class="bar-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><path d="M6 11.2l3.1 5.6H2.9z"/><circle class="f" cx="14" cy="14" r="2.6"/></svg></a>
   <a class="btn dark" href="/contact/">Start a brief <i aria-hidden="true">↗</i></a>
-  <!-- Design System page, past its intro: the six parts take the place of Design System and Sound (preload.js, system-chapters.js) -->
+  <!-- Design System page, past its intro: the six parts take the place of Design System (preload.js, system-chapters.js) -->
   <div class="bar-6" role="group" aria-label="The six parts"><button type="button" data-part="colour">Colour</button><button type="button" data-part="type">Type</button><button type="button" data-part="space">Space</button><button type="button" data-part="surface">Surface</button><button type="button" data-part="motion">Motion</button><button type="button" data-part="sound">Sound</button></div>
   <a class="btn bar-wa" href="https://api.whatsapp.com/send?phone=6589275568&amp;text=Hi%20Monarch%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Ask on WhatsApp, +65 8927 5568 (opens WhatsApp)"><span class="wa-l">Ask on&nbsp;</span>WhatsApp <i aria-hidden="true">↗</i></a>
 </header>
@@ -546,7 +543,7 @@
     </div>
     <div class="work-scroll" tabindex="-1"><div class="work-in"><div class="w-intro">
         <p class="w-eye"><i class="dot" aria-hidden="true"></i>02 / 06 &nbsp;·&nbsp; 12 projects</p>
-        <h2 class="w-word" id="w-title">Experience</h2>
+        <h1 class="w-word" id="w-title">Experience</h1>
         <p class="w-desc">Websites, digital experiences, branding, interactive storytelling, and campaigns.</p>
       </div>
       <section class="w-grid x-grid" aria-label="Experience projects"><article class="w-card x-card x-wide" id="c-halyard" data-z="0.04" style="--c:1;--s:6;--y:1">
@@ -642,11 +639,10 @@ window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!
 <script src="/preload.js?v=34" defer></script>
 <script src="/hero.js?v=12" defer></script>
 <script src="/living.js?v=11" defer></script>
-<script src="/cards.js?v=9" defer></script>
-<script src="/work.js?v=32" defer></script>
+<script src="/cards.js?v=11" defer></script>
+<script src="/work.js?v=36" defer></script>
 <script src="/studio.js?v=12" defer></script>
 <script src="/contact.js?v=7" defer></script>
-<script src="/sound.js?v=15" defer></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

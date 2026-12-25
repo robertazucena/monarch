@@ -339,7 +339,7 @@
     const markup = id ? `${studyHTML(id, ids.indexOf(id), k)}
       ${footHTML(k, id, "w-foot-out")}` : `<div class="w-intro">
         <p class="w-eye"><i class="dot" aria-hidden="true"></i>${pad(k + 1)} / ${pad(SV.length)} &nbsp;·&nbsp; ${pad(ids.length)} ${ids.length > 1 ? "projects" : "project"}</p>
-        <h2 class="w-word" id="w-title">${s.name}</h2>
+        <h1 class="w-word" id="w-title">${s.name}</h1>
         <p class="w-desc">${s.desc}</p>
       </div>
       <section class="w-grid x-grid" aria-label="${s.name} projects">${ids.map(id => MLCards.card(id, S[id], k)).join("")}</section>
@@ -500,12 +500,13 @@
     at: (key, st) => {                                         /* back or forward to a service or a project (preload.js) */
       const { id, k } = spot(key, st);
       if (k < 0 || loading()) return;
+      if (id) { location.href = MLRoute.path(key); return; }
       if (!isOpen()) { if (window.MLHero) MLHero.jump(k); fromPage(k, id, null, true); }
       else if (k === cur && proj === id) return;
-      else if (id) toProject(id, k, true);
       else if (k === cur) toGrid(true);
       else switchTo(k, true);
     },
+    project: id => S[id],                                      /* for case/markup.js */
     screens: id => [0, ...FOUR[id]].map(n => ({ src: `/work/${id}-${n}.webp`, name: S[id].pages[n][0] })),
     shut: () => {
     if (!isOpen()) return;
@@ -549,9 +550,7 @@
     const m = (window.MLMesh && MLMesh[k]) || [];
     return `<button type="button" role="menuitem" data-m="${k}" style="--n:${k};--sw:linear-gradient(135deg,${m[1] || "#222"},${m[3] || m[2] || "#555"})"><i aria-hidden="true"></i><span>${s.name}</span><em>${pad(BY[k].length)}</em></button>`;
   }).join("");
-  /* the same six in the phone menu: the line before each word takes its service's gradient */
-  $$(".nav-sub a").forEach(a => { const m = window.MLMesh && MLMesh[kOf(a.getAttribute("href"))]; if (m) a.style.setProperty("--sw", `linear-gradient(90deg,${m[0]},${m[1]},${m[2]})`); });
-  const menuMark = k => { $("b", mBtn).textContent = k < 0 ? "Services" : SV[k].name; mBtn.setAttribute("aria-label", k < 0 ? "Services" : `Services, now ${SV[k].name}`); $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); $$(".nav-sub a").forEach(a => { if (kOf(a.getAttribute("href")) === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); };
+  const menuMark = k => { $("b", mBtn).textContent = k < 0 ? "Services" : SV[k].name; mBtn.setAttribute("aria-label", k < 0 ? "Services" : `Services, now ${SV[k].name}`); $$("[data-m]", drop).forEach(b => b.setAttribute("aria-current", +b.dataset.m === k)); };
   document.addEventListener("ml:work", e => menuMark(e.detail.on ? e.detail.k : -1));
   const menuSet = on => { menu.classList.toggle("open", on); mBtn.setAttribute("aria-expanded", on); if (on) setTimeout(() => ($('[aria-current="true"]', drop) || $("[data-m]", drop)).focus({ preventScroll: true }), 60); };
   mBtn.addEventListener("click", () => menuSet(!menu.classList.contains("open")));
@@ -684,10 +683,9 @@
   /* the project shows only its prototype and screens first; once the page is in, the study unfolds after 3 s
      (unless the visitor folded or unfolded it themselves, or left, in the meantime) */
   const unfold = id => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); };
-  const toProject = (id, k = cur, back) => {
-    const p = page(() => { if (k !== cur) { cur = k; setBg(shownImg(k), false); } address("p-" + id, k, back); render(k, id); scroll.scrollTop = 0; focusName(); }, frameLoad, true);   /* going in: the panel counts the prototype in */
-    if (p) p.then(() => unfold(id));
-  };
+  /* a project is a page of its own (/work/<id>/, written by build.py from case/): the panel covers, the browser goes there, and the
+     page lifts the same panel (ml-in). If the page never answers, the panel lifts again here */
+  const toProject = id => { page(() => { try { sessionStorage.setItem("ml-in", Date.now()); } catch {} location.href = MLRoute.path("p-" + id); }, () => new Promise(() => {}), true); };
   const toGrid = back => {
     const was = proj;
     page(() => {

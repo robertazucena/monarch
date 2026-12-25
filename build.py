@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Monarch: writes a real page for every view, service and project, from index.html and work.js.
+"""Monarch: writes a real page for every view and service from index.html and work.js, and for every project from case/.
 
   python3 build.py           write the pages, their share pictures, sitemap.xml and robots.txt
   python3 build.py --check   change nothing; say whether the pages are out of date (exit 1)
 
-Run it after ANY change to index.html, or to the projects in work.js / cards.js. Never edit the written pages by hand.
+Run it after ANY change to index.html, to case/, or to the projects in work.js / cards.js. Never edit the written pages by hand.
 Each page is index.html with its own title, description, address and share picture. It carries its own words only: the
 other views wait in <template class="later"> until a visitor does something (MLMount in index.html), so search engines
 do not see 26 copies of one page. Needs Playwright and Pillow."""
@@ -35,7 +35,7 @@ def once(pattern, new, s):
     assert n == 1, f"expected one match, got {n}: {pattern}"
     return s
 
-def page(src, key, path, title, about, picture=None, alt=None, body=""):
+def head(src, path, title, about, picture=None, alt=None):
     t, d, u = html.escape(title), html.escape(about), SITE + path
     s = once(r"<title>.*?</title>", f"<title>{t}</title>", src)
     s = once(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{d}">', s)
@@ -45,10 +45,15 @@ def page(src, key, path, title, about, picture=None, alt=None, body=""):
     if picture:
         s = once(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{SITE}{picture}">', s)
         s = once(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{html.escape(alt)}">', s)
+    return s
+
+DOC = "<!doctype html>"
+def page(src, key, path, title, about, body=""):
+    s = head(src, path, title, about)
     s, n = re.subn(r'<main class="studio" data-v="(\w+)".*?</main>', lambda m: m[0] if m[1] == key else f'<template class="later">{m[0]}</template>', s, flags=re.S)
     assert n == 4, n
     if body: s = once(r'<div class="work-in"></div>', f'<div class="work-in">{body}</div>', s)
-    return s.replace("<!doctype html>", "<!doctype html>\n<!-- written by build.py from index.html: edit that, not this -->", 1)
+    return s.replace(DOC, DOC + "\n<!-- written by build.py from index.html: edit that, not this -->", 1)
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -60,22 +65,28 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page()
         g.goto(f"http://127.0.0.1:{srv.server_port}/"); g.wait_for_function("window.MLWork && MLWork.keys")
-        work = g.evaluate("MLWork.keys().map(k => ({ k, path: MLRoute.path(k), title: MLWork.title(k), about: MLWork.about(k), body: MLWork.markup(k) }))")
+        work = g.evaluate("MLWork.keys().map(k => ({ k, path: MLRoute.path(k), title: MLWork.title(k), about: MLWork.about(k), body: k.startsWith('p-') ? '' : MLWork.markup(k) }))")
+        for f in ("projects", "shared", "flow", "ui", "markup"): g.add_script_tag(url=f"/case/{f}.js")
+        own = open(os.path.join(ROOT, "case/halyard.html")).read()
+        case = {w["k"]: g.evaluate("([id, own]) => CaseMarkup(id, own)", [w["k"][2:], own if w["k"] == "p-halyard" else ""]) for w in work if w["k"].startswith("p-")}
+        shell = once(r'<meta name="robots" content="noindex">\n', "", open(os.path.join(ROOT, "case/page.html")).read())   # the empty page itself stays out of Google
         b.close()
     srv.shutdown()
     urls = ["/"]
     for key, (path, title, about) in VIEWS.items():
         put(path[1:] + "index.html", page(src, key, path, title, about)); urls.append(path)
     for w in work:
-        body = re.sub(r"<iframe.*?</iframe>|<canvas.*?</canvas>", "", w["body"], flags=re.S)   # the words, not the running prototype
-        pic = alt = None
+        about = html.unescape(re.sub(r"<[^>]+>", "", w["about"]))
         if w["k"].startswith("p-"):
             pid = w["k"][2:]; pic = f"/img/share/{pid}.jpg"; alt = f"The {w['title'].split(',')[0]} website"
             if not os.path.exists(os.path.join(ROOT, pic[1:])) or os.path.getmtime(os.path.join(ROOT, f"work/{pid}-0.webp")) > os.path.getmtime(os.path.join(ROOT, pic[1:])):
                 im = Image.open(os.path.join(ROOT, f"work/{pid}-0.webp")).convert("RGB"); out = io.BytesIO()
                 im.resize((1200, round(im.height * 1200 / im.width))).crop((0, 0, 1200, 630)).save(out, "JPEG", quality=84, optimize=True)
                 put(pic[1:], out.getvalue())
-        put(w["path"][1:] + "index.html", page(src, w["k"], w["path"], w["title"], html.unescape(re.sub(r"<[^>]+>", "", w["about"])), pic, alt, body)); urls.append(w["path"])
+            doc = once(r'(?<=tabindex="-1">)(?=</main>)', case[w["k"]], head(shell, w["path"], w["title"], about, pic, alt))
+            doc = doc.replace(DOC, DOC + "\n<!-- written by build.py from case/: edit that, not this -->", 1)
+        else: doc = page(src, w["k"], w["path"], w["title"], about, w["body"])
+        put(w["path"][1:] + "index.html", doc); urls.append(w["path"])
     put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     put("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     print(f"{len(urls)} addresses; " + (f"{len(stale)} files " + ("out of date" if CHECK else "written") if stale else "everything up to date"))

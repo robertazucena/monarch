@@ -275,32 +275,37 @@
 @keyframes cp-u1{0%,71%{opacity:1}72%,100%{opacity:0}}@keyframes cp-u2{0%,71%{opacity:0}73%,100%{opacity:1}}
 
 /* ---------- Nowhere: three places (--s, 30cqw apart); every home moves between them at 33% and 62% ---------- */
-.x-nowhere{background:#faf8f3;color:#242421}
-.nw-pins{position:absolute;left:6.5cqw;top:5cqw;display:flex;gap:2cqw;font:500 max(11px,2.5cqw)/1 var(--sans)}
-.nw-pins>span{display:flex;align-items:center;gap:1.4cqw;padding:1cqw 2.4cqw 1cqw 1cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 0 0 1px #e2ded5}
-.nw-pins i{display:grid;place-items:center;width:4.8cqw;height:4.8cqw;border-radius:1cqw;background:#3d5a8a}.nw-pins .p1 i{background:#a0522d}.nw-pins .p2 i{background:#6a5590}
-.nw-pins svg{width:64%;fill:none;stroke:#fff;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
-.nw-pins .p0{animation:nw-p0 11s infinite both}.nw-pins .p1{animation:nw-p1 11s infinite both}.nw-pins .p2{animation:nw-p2 11s infinite both}
-@keyframes nw-p0{0%,100%{opacity:1}}
-@keyframes nw-p1{0%,29%{opacity:0;translate:0 -60%;animation-timing-function:cubic-bezier(.16,1,.3,1)}34%,93%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
-@keyframes nw-p2{0%,58%{opacity:0;translate:0 -60%;animation-timing-function:cubic-bezier(.16,1,.3,1)}63%,93%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
-.nw-rank b{position:absolute;top:15.5cqw;left:6.5cqw;font:500 6cqw/1 "Libre Bodoni",serif}.nw-rank b:nth-child(2){left:36.5cqw}.nw-rank b:nth-child(3){left:66.5cqw}
-.nw-home{position:absolute;left:6.5cqw;top:23cqw;width:27cqw;display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:1.8cqw;background:#faf8f3}
-.nw-home img{grid-column:1/-1;width:100%;height:28.5cqw;object-fit:cover;border-radius:1.2cqw}
-.nw-home b{font:500 max(12px,3.1cqw)/1.1 "Libre Bodoni",serif;white-space:nowrap}
-.nw-home em{display:grid;grid-template-columns:auto auto;gap:.8cqw;color:#5f5b54;font:500 max(10px,2.3cqw)/1.1 var(--sans)}
-.nw-home u{grid-area:1/2}.nw-home :is(.f0,.f1){opacity:0}
-.nw-home .f0{animation:nw-f0 11s linear infinite both}.nw-home .f1{animation:nw-f1 11s linear infinite both}.nw-home .f2{animation:nw-f2 11s linear infinite both}
-@keyframes nw-f0{0%,36%{opacity:1}38%,95%{opacity:0}97%,100%{opacity:1}}@keyframes nw-f1{0%,36%{opacity:0}38%,65%{opacity:1}67%,100%{opacity:0}}@keyframes nw-f2{0%,65%{opacity:0}67%,95%{opacity:1}97%,100%{opacity:0}}
-.nw-home.toa{z-index:3;animation:nw-toa 11s cubic-bezier(.6,0,.15,1) infinite both}
-.nw-home.kallang{z-index:2;translate:30cqw 0;animation:nw-kallang 11s cubic-bezier(.6,0,.15,1) infinite both}
-.nw-home.tiong{translate:60cqw 0;animation:nw-tiong 11s cubic-bezier(.6,0,.15,1) infinite both}
-@keyframes nw-toa{0%,33%{translate:60cqw 0}41%,62%{translate:30cqw 0}70%,94%{translate:0 0}100%{translate:60cqw 0}}
-@keyframes nw-kallang{0%,33%{translate:30cqw 0}41%,62%{translate:0 0}70%,94%{translate:30cqw 0}100%{translate:30cqw 0}}
-@keyframes nw-tiong{0%,33%{translate:0 0}41%,94%{translate:60cqw 0}100%{translate:0 0}}
-
-/* a narrow card: the score goes under the name, so the two never touch */
-@container (max-width:440px){.nw-home b{grid-column:1/-1}.nw-home em{grid-column:1/-1;justify-content:start}.nw-home{row-gap:1.4cqw}.nw-home img{height:24.5cqw}}
+.x-nowhere{background:#f1ece1;color:#242421}
+.nw-map,.nw-week,.nw-week>svg{position:absolute;inset:0;width:100%;height:100%}
+.nw-map path{fill:none;stroke:#fff}.nw-map .park{fill:#e0e6d3;stroke:none}.nw-map .sea{fill:#d3e0e4;stroke:none}.nw-map .lane{stroke-width:3.500;opacity:.75}.nw-map .road{stroke-width:9}
+.nw-week{--c0:#3d5a8a;--c1:#a0522d;--c2:#6a5590;animation:nw-week 13s linear infinite both}
+.nw-week i{display:grid;place-items:center;border-radius:1cqw}.nw-week i svg{width:64%;fill:none;stroke:#fff;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.way{fill:none;stroke-width:4;stroke-dasharray:1}.way.c0{stroke:var(--c0)}.way.c1{stroke:var(--c1)}.way.c2{stroke:var(--c2)}.way:is(.a,.b){stroke-dashoffset:1}
+.way.a{animation:nw-a 13s infinite both}.way.b{animation:nw-b 13s infinite both}.way.c{animation:nw-c 13s infinite both}
+.nw-week>span{position:absolute;translate:-50% -50%;white-space:nowrap}
+.nw-pin{display:flex;align-items:center;gap:1.4cqw;padding:1cqw 2.4cqw 1cqw 1cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 1.2cqw 2.4cqw -1.2cqw rgba(40,34,24,.45);font:500 max(11px,2.6cqw)/1 var(--sans)}
+.nw-pin i{width:5cqw;height:5cqw}
+.nw-pin.p0{left:60%;top:82%;animation:nw-p0 13s infinite both}.nw-pin.p1{left:78.4%;top:19.800%;animation:nw-p1 13s infinite both}.nw-pin.p2{left:22.4%;top:26.900%;animation:nw-p2 13s infinite both}
+.p0 i{background:var(--c0)}.p1 i{background:var(--c1)}.p2 i{background:var(--c2)}
+.nw-min{padding:.9cqw 1.4cqw;border-radius:1cqw;color:#fff;font:500 max(10px,2.2cqw)/1 var(--sans);animation:nw-min 13s infinite both}
+.nw-min.m0{left:59.2%;top:68.500%;background:var(--c0)}.nw-min.m1{left:65.600%;top:36.500%;background:var(--c1)}.nw-min.m2{left:34.5%;top:39.500%;background:var(--c2)}
+.nw-week>.nw-home{left:49.600%;top:44.160%;translate:-50% -4cqw;display:grid;justify-items:center;gap:1cqw;animation:nw-home 13s cubic-bezier(.6,0,.15,1) infinite both}
+.nw-home i{width:8cqw;height:8cqw;border-radius:1.6cqw;background:#1e1c1a;box-shadow:0 0 0 .7cqw #fff,0 2cqw 3cqw -1cqw rgba(40,34,24,.6)}
+.nw-home em{display:grid;animation:nw-em 13s linear infinite both;justify-items:center;padding:1.2cqw 2cqw;border-radius:1.4cqw;background:#fff;box-shadow:0 1.2cqw 2.4cqw -1.2cqw rgba(40,34,24,.45);font:500 max(10px,2.3cqw)/1.1 var(--sans);color:#5f5b54}
+.nw-home u{grid-area:1/1}.nw-home b{margin-right:1.4cqw;color:#242421;font:500 max(12px,3.1cqw)/1.1 "Libre Bodoni",serif}
+.nw-home :is(.h0,.h1){opacity:0}.nw-home .h0{animation:nw-h0 13s linear infinite both}.nw-home .h1{animation:nw-h1 13s linear infinite both}.nw-home .h2{animation:nw-h2 13s linear infinite both}
+/* one 13 s week: pin Work (home appears), pin Parents (home moves), pin School (home settles, with the minutes) */
+@keyframes nw-week{0%{opacity:0}1.5%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes nw-p0{0%,2%{opacity:0;translate:-50% -130%;animation-timing-function:cubic-bezier(.16,1,.3,1)}7%,100%{opacity:1;translate:-50% -50%}}
+@keyframes nw-p1{0%,29%{opacity:0;translate:-50% -130%;animation-timing-function:cubic-bezier(.16,1,.3,1)}34%,100%{opacity:1;translate:-50% -50%}}
+@keyframes nw-p2{0%,58%{opacity:0;translate:-50% -130%;animation-timing-function:cubic-bezier(.16,1,.3,1)}63%,100%{opacity:1;translate:-50% -50%}}
+@keyframes nw-home{0%,8%{opacity:0;scale:.7;left:25.600%;top:68.480%}12%,34%{opacity:1;scale:1;left:25.600%;top:68.480%}42%,63%{left:80%;top:55.040%}71%,100%{opacity:1;scale:1;left:49.600%;top:44.160%}}
+@keyframes nw-a{0%,12%{stroke-dashoffset:1}18%,30%{stroke-dashoffset:0}34%,100%{stroke-dashoffset:1}}
+@keyframes nw-b{0%,42%{stroke-dashoffset:1}48%,59%{stroke-dashoffset:0}63%,100%{stroke-dashoffset:1}}
+@keyframes nw-c{0%,71%{stroke-dashoffset:1}78%,100%{stroke-dashoffset:0}}
+@keyframes nw-min{0%,78%{opacity:0;scale:.8;animation-timing-function:cubic-bezier(.16,1,.3,1)}82%,100%{opacity:1;scale:1}}
+@keyframes nw-h0{0%,38%{opacity:1}38.1%,100%{opacity:0}}@keyframes nw-h1{0%,38%{opacity:0}38.1%,67%{opacity:1}67.1%,100%{opacity:0}}@keyframes nw-h2{0%,67%{opacity:0}67.1%,100%{opacity:1}}
+@keyframes nw-em{0%,33%{opacity:1}35%,41%{opacity:0}43%,62%{opacity:1}64%,70%{opacity:0}72%,100%{opacity:1}}   /* the label steps out while the home moves */
 
 /* tablets: two columns, the right one lower; phones: one after the other */
 @media (min-width:1101px){.lg-work{padding-bottom:96px}}   /* room for the drift above the note under the Logistics cards */
