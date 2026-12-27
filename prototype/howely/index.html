@@ -5,14 +5,11 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eeece6">
+<meta name="theme-color" content="#eff0f1">
 <meta name="color-scheme" content="light">
 <title>Howely · Logistics, end to end</title>
 <meta name="description" content="Howely is a Singapore third-party logistics partner for growing brands: freight, customs clearance, warehousing, fulfilment and last-mile delivery on one line.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230e0f11'/%3E%3Cpath d='M10 10h6.5v28H10zM31.5 10H38v28h-6.5z' fill='%23eeece6'/%3E%3Crect x='18.5' y='18.5' width='11' height='11' rx='1.5' fill='%23ff4f17'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23101214'/%3E%3Cpath d='M10 10h6.5v28H10zM31.5 10H38v28h-6.5z' fill='%23f2f3f4'/%3E%3Crect x='18.5' y='18.5' width='11' height='11' rx='1.5' fill='%23ff4f17'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="media/hero.webp">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -30,7 +27,7 @@
   <div class="ld__bg"></div>
   <div class="ld__ui">
     <div class="ld__bar"><i id="ldFill"></i></div>
-    <p class="ld__row"><span id="ldLabel">Loading Home</span><b id="ldPct">000</b></p>
+    <p class="ld__row"><span id="ldLabel">Loading Home</span><b id="ldPct">0%</b></p>
   </div>
   <div class="ld__cube" id="ldCube">
     <div class="parcel" id="ldParcel">
@@ -69,11 +66,11 @@
 
 <div class="sheet" id="sheet" hidden>
   <nav aria-label="Mobile">
-    <a href="#home"><span>01</span>Home</a>
-    <a href="#about"><span>02</span>About</a>
-    <a href="#services"><span>03</span>Services</a>
-    <a href="#resources"><span>04</span>Resources</a>
-    <a href="#contact"><span>05</span>Contact</a>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact">Contact</a>
   </nav>
   <div class="sheet__foot"><a href="tel:+6590491368">+65 9049 1368</a><span>3 Lorong Bakar Batu, Singapore 348741</span></div>
 </div>
@@ -90,15 +87,14 @@
         <h1 id="hero-h" class="hero__h">
           <span class="ln"><span data-in="2">From port</span></span>
           <span class="ln"><span data-in="3">to porch,</span></span>
-          <span class="ln"><span data-in="4"><em>one partner.</em></span></span>
+          <span class="ln"><span data-in="4">one partner.</span></span>
         </h1>
         <p class="hero__sub" data-in="5">Freight, customs clearance, warehousing and last-mile delivery for small and growing brands, run as one connected line, so you can get back to the business.</p>
         <div class="hero__cta" data-in="6">
-          <a class="btn btn--ink" href="#contact">Book a free consultation<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+          <a class="btn btn--ink" href="#contact">Book a free consultation<svg aria-hidden="true"><use href="#arr"/></svg></a>
           <button class="link" type="button" data-scroll="#track">Follow a shipment<svg aria-hidden="true"><use href="#arr"/></svg></button>
         </div>
         <dl class="hero__meta" data-in="7">
-          <div><dt>Local time</dt><dd><span id="clock">--:--</span> SGT</dd></div>
           <div><dt>Base</dt><dd>Lorong Bakar Batu</dd></div>
           <div><dt>Built for</dt><dd>SMEs &amp; start-ups</dd></div>
         </dl>
@@ -121,12 +117,11 @@
     </div>
   </section>
 
-  <!-- 01 · consignment log -->
+  <!-- consignment log -->
   <section class="track panel" id="track" aria-labelledby="track-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>01</span>Follow a consignment</p>
-        <h2 id="track-h" class="h2" data-reveal>One shipment,<br><em>start to finish.</em></h2>
+        <h2 id="track-h" class="h2" data-reveal>One shipment,<br>start to finish.</h2>
         <p class="lede" data-reveal>An example consignment through Howely, from the ship's hold to your customer's door. Every handoff happens inside one team, so nothing waits on someone else's inbox.</p>
       </header>
 
@@ -154,22 +149,21 @@
         </div>
 
         <ol class="log" id="log">
-          <li data-word="At port"><time>Day 1 · 06:40</time><h3>Container discharged at port</h3><p>Your stock lands in Singapore by sea or air. We booked the freight and tracked it all the way in.</p><span class="log__tag">Air &amp; sea freight</span></li>
-          <li data-word="Cleared"><time>Day 1 · 11:20</time><h3>Customs declaration cleared</h3><p>Paperwork is filed and cleared before it can hold your cargo up, then the container is released to us.</p><span class="log__tag">Customs clearance</span></li>
-          <li data-word="In storage"><time>Day 1 · 16:05</time><h3>Received, counted and stored</h3><p>Every carton is checked against your packing list, logged into inventory and put away in secured space.</p><span class="log__tag">Warehousing</span></li>
-          <li data-word="Packed"><time>Day 2 · 09:30</time><h3>Order picked and packed</h3><p>A customer orders from your store. The order reaches us by API, and we pick, pack and label it.</p><span class="log__tag">3PL fulfilment</span></li>
-          <li data-word="Delivered"><time>Day 2 · 15:45</time><h3>Delivered to the door</h3><p>Out for last-mile delivery and signed for. Your customer only ever sees your brand.</p><span class="log__tag">Door-to-door delivery</span></li>
+          <li data-word="At port"><time>Day 1, 06:40</time><h3>Container discharged at port</h3><p>Your stock lands in Singapore by sea or air. We booked the freight and tracked it all the way in.</p><span class="log__tag">Air &amp; sea freight</span></li>
+          <li data-word="Cleared"><time>Day 1, 11:20</time><h3>Customs declaration cleared</h3><p>Paperwork is filed and cleared before it can hold your cargo up, then the container is released to us.</p><span class="log__tag">Customs clearance</span></li>
+          <li data-word="In storage"><time>Day 1, 16:05</time><h3>Received, counted and stored</h3><p>Every carton is checked against your packing list, logged into inventory and put away in secured space.</p><span class="log__tag">Warehousing</span></li>
+          <li data-word="Packed"><time>Day 2, 09:30</time><h3>Order picked and packed</h3><p>A customer orders from your store. The order reaches us by API, and we pick, pack and label it.</p><span class="log__tag">3PL fulfilment</span></li>
+          <li data-word="Delivered"><time>Day 2, 15:45</time><h3>Delivered to the door</h3><p>Out for last-mile delivery and signed for. Your customer only ever sees your brand.</p><span class="log__tag">Door-to-door delivery</span></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 02 · services configurator -->
+  <!-- services configurator -->
   <section class="svc" aria-labelledby="svc-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>02</span>Services</p>
-        <h2 id="svc-h" class="h2" data-reveal>Ten services.<br><em>Tick what you need.</em></h2>
+        <h2 id="svc-h" class="h2" data-reveal>Ten services.<br>Tick what you need.</h2>
         <p class="lede" data-reveal>Choose the parts of the chain you want handed over. We'll come to your free consultation with a plan for exactly that setup.</p>
       </header>
 
@@ -200,24 +194,23 @@
             <p class="setup__k">Your setup <span id="setupN">0 of 10</span></p>
             <p class="setup__chain" id="setupChain" aria-live="polite">Nothing ticked yet. Pick the services you need above.</p>
           </div>
-          <a class="btn btn--signal" id="setupGo" href="#contact">Plan this setup<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+          <a class="btn btn--signal" id="setupGo" href="#contact">Plan this setup<svg aria-hidden="true"><use href="#arr"/></svg></a>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 03 · why + packing slip -->
+  <!-- why + packing slip -->
   <section class="fit" aria-labelledby="fit-h">
     <div class="wrap fit__grid">
       <div class="fit__copy">
-        <p class="kicker"><span>03</span>Why Howely</p>
-        <h2 id="fit-h" class="h2" data-reveal>Big-carrier reach,<br><em>small-team attention.</em></h2>
+        <h2 id="fit-h" class="h2" data-reveal>Big-carrier reach,<br>small-team attention.</h2>
         <p class="lede" data-reveal>We built Howely for small and medium businesses, start-ups and overseas brands landing in Singapore. You get one team that answers, and logistics priced for where you are now.</p>
-        <p class="moves" data-reveal>We move for <em>beauty</em>, <em>healthcare</em>, <em>fashion</em>, <em>perishables</em>, <em>household appliances</em> and <em>electronics</em>.</p>
+        <p class="moves" data-reveal>We move for <b>beauty</b>, <b>healthcare</b>, <b>fashion</b>, <b>perishables</b>, <b>household appliances</b> and <b>electronics</b>.</p>
         <dl class="stats" data-reveal>
-          <div><dt>Business cost saved</dt><dd><span class="num" data-count="60">60</span><small>%</small></dd><p>Up to, by Howely's own estimate</p></div>
-          <div><dt>Services</dt><dd><span class="num" data-count="10">10</span></dd><p>Move, store and run, on one account</p></div>
-          <div><dt>Outlets served</dt><dd><span class="num" data-count="30">30</span><small>+</small></dd><p>Islandwide, for one F&amp;B client</p></div>
+          <div><dt>Business cost saved</dt><dd><span class="num" data-count="60">60</span><small>%</small></dd><dd class="stats__n">Up to, by Howely's own estimate</dd></div>
+          <div><dt>Services</dt><dd><span class="num" data-count="10">10</span></dd><dd class="stats__n">Move, store and run, on one account</dd></div>
+          <div><dt>Outlets served</dt><dd><span class="num" data-count="30">30</span><small>+</small></dd><dd class="stats__n">Islandwide, for one F&amp;B client</dd></div>
         </dl>
       </div>
 
@@ -228,14 +221,14 @@
           <h3 class="slip__h">Value-added services</h3>
           <p class="slip__sub">Add any of these to your setup.</p>
           <ol class="slip__list">
-            <li><span class="slip__n">01</span><span class="slip__t">Quality &amp; quantity check</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">02</span><span class="slip__t">Repacking &amp; labelling</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">03</span><span class="slip__t">Secured area for sensitive stock</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">04</span><span class="slip__t">Multi-criteria inventory reports</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">05</span><span class="slip__t">Expiry date management</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">06</span><span class="slip__t">Replenishment reports</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">07</span><span class="slip__t">Serial &amp; batch tracking</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
-            <li><span class="slip__n">08</span><span class="slip__t">Reverse logistics</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Quality &amp; quantity check</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Repacking &amp; labelling</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Secured area for sensitive stock</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Multi-criteria inventory reports</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Expiry date management</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Replenishment reports</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Serial &amp; batch tracking</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
+            <li><span class="slip__t">Reverse logistics</span><i></i><svg class="slip__tick" aria-hidden="true"><use href="#tick"/></svg></li>
           </ol>
           <div class="slip__foot"><span>Checked by Howely</span><i class="slip__bars"></i></div>
         </div>
@@ -243,17 +236,15 @@
     </div>
   </section>
 
-  <!-- 04 · cases -->
+  <!-- cases -->
   <section class="cases panel" aria-labelledby="cases-h">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker"><span>04</span>In practice</p>
-        <h2 id="cases-h" class="h2" data-reveal>Two problems,<br><em>solved quietly.</em></h2>
+        <h2 id="cases-h" class="h2" data-reveal>Two problems,<br>solved quietly.</h2>
       </header>
       <div class="cases__grid">
         <article class="case case--signal" data-reveal>
           <span class="dock dock--case" data-dock aria-hidden="true"></span>
-          <span class="case__ghost" aria-hidden="true">Launch</span>
           <p class="case__k">Grocery e-commerce start-up</p>
           <h3 class="case__h">Ready to ship before launch day.</h3>
           <p class="case__p">We set up their upstream supply chain, helped untangle the website bugs between their store and the delivery integration, and had orders flowing before they opened.</p>
@@ -262,7 +253,7 @@
         <article class="case case--photo" data-reveal>
           <img src="media/courier.webp" alt="A courier in an orange jacket cycling through a city street at night" width="1000" height="1250" loading="lazy">
           <div class="case__body">
-            <p class="case__k">Food court chain · 30+ outlets</p>
+            <p class="case__k">Food court chain, 30+ outlets</p>
             <h3 class="case__h">Islandwide delivery, hygiene first.</h3>
             <p class="case__p">Order fulfilment, transport and hygiene-compliant delivery to every outlet, plus a returns loop that inspects and repacks before stock goes back out.</p>
             <ul class="case__tags"><li>Distribution</li><li>Transport</li><li>Returns</li></ul>
@@ -272,13 +263,12 @@
     </div>
   </section>
 
-  <!-- 05 · journal -->
+  <!-- journal -->
   <section class="journal" aria-labelledby="journal-h">
     <div class="wrap">
       <header class="sec-head sec-head--row">
         <div>
-          <p class="kicker"><span>05</span>Resources</p>
-          <h2 id="journal-h" class="h2" data-reveal>Notes from<br><em>the floor.</em></h2>
+          <h2 id="journal-h" class="h2" data-reveal>Notes from<br>the floor.</h2>
         </div>
         <a class="link link--lg" href="#resources" data-reveal>All articles<svg aria-hidden="true"><use href="#arr"/></svg></a>
       </header>
@@ -315,12 +305,12 @@
         <nav class="hero__top hero__top--on" aria-label="Breadcrumb" data-in="1"><a class="hero__brand" href="#home">Howely</a><span class="hero__crumb" aria-current="page">About</span></nav>
         <h1 id="about-h" class="phero__h">
           <span class="ln"><span data-in="2">Connecting the dots</span></span>
-          <span class="ln"><span data-in="3"><em>for your business.</em></span></span>
+          <span class="ln"><span data-in="3">for your business.</span></span>
         </h1>
       </div>
       <div class="phero__note" data-in="4">
         <p>Howely is a third-party logistics provider known for fast, efficient logistics at affordable prices. We join up freight, clearance, warehousing, inventory and last-mile delivery, so you can put your energy into growing revenue.</p>
-        <a class="btn btn--signal" href="#contact">Get in touch<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+        <a class="btn btn--signal" href="#contact">Get in touch<svg aria-hidden="true"><use href="#arr"/></svg></a>
       </div>
     </div>
   </section>
@@ -328,8 +318,7 @@
   <section class="roster" aria-labelledby="roster-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>01</span>Why a 3PL</p>
-        <h2 id="roster-h" class="h2" data-reveal>Scale is hard<br><em>when you're small.</em></h2>
+        <h2 id="roster-h" class="h2" data-reveal>Scale is hard<br>when you're small.</h2>
         <p class="lede" data-reveal>Economies of scale are tough for start-ups and SMEs, so running logistics in-house rarely reaches its best cost. Flip the switch to see who does what.</p>
       </header>
       <div class="roster__card" data-reveal>
@@ -356,27 +345,23 @@
 
   <section class="vm panel" aria-labelledby="vm-h">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="kicker"><span>02</span>Vision &amp; mission</p>
-        <h2 id="vm-h" class="sr-only">Vision and mission</h2>
-      </header>
-      <div class="vm__row" data-reveal><p class="vm__k">Vision</p><p class="vm__t">Effective, customised service that makes every customer <em>more competitive.</em></p></div>
-      <div class="vm__row" data-reveal><p class="vm__k">Mission</p><p class="vm__t">Professional, reliable, value-adding solutions, with <em>open lines</em> to every customer.</p></div>
+      <h2 id="vm-h" class="sr-only">Vision and mission</h2>
+      <div class="vm__row" data-reveal><p class="vm__k">Vision</p><p class="vm__t">Effective, customised service that makes every customer more competitive.</p></div>
+      <div class="vm__row" data-reveal><p class="vm__k">Mission</p><p class="vm__t">Professional, reliable, value-adding solutions, with open lines to every customer.</p></div>
     </div>
   </section>
 
   <section class="stamps" aria-labelledby="stamps-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>03</span>How we work</p>
-        <h2 id="stamps-h" class="h2" data-reveal>Four things<br><em>we sign off on.</em></h2>
+        <h2 id="stamps-h" class="h2" data-reveal>Four things<br>we sign off on.</h2>
         <p class="lede" data-reveal>Every job leaves our hands checked against the same four commitments.</p>
       </header>
       <div class="stamps__grid">
-        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:-8deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring1" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring1">HOWELY · CHECKED · SINGAPORE · No.01 ·</textPath></text></svg><b>Linked</b></div><h3>Connecting the dots</h3><p>Freight, clearance, warehousing, inventory and last-mile delivery, joined up and shaped around your business model.</p></article>
-        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:6deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring2" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring2">HOWELY · CHECKED · SINGAPORE · No.02 ·</textPath></text></svg><b>Devoted</b></div><h3>A passionate, dedicated team</h3><p>One goal across the whole team: helping your business grow, however complex the job gets.</p></article>
-        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:-3deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring3" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring3">HOWELY · CHECKED · SINGAPORE · No.03 ·</textPath></text></svg><b>On call</b></div><h3>Always there for your business</h3><p>We work in tandem with you as a one-stop provider, with bespoke service that keeps you competitive.</p></article>
-        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:9deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring4" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring4">HOWELY · CHECKED · SINGAPORE · No.04 ·</textPath></text></svg><b>Lean</b></div><h3>Efficiency oriented</h3><p>We know SMEs. Staying fast and efficient with limited resources is exactly what we're built for.</p></article>
+        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:-8deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring1" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring1" textLength="284">HOWELY · CHECKED · SINGAPORE ·</textPath></text></svg><b>Linked</b></div><h3>Connecting the dots</h3><p>Freight, clearance, warehousing, inventory and last-mile delivery, joined up and shaped around your business model.</p></article>
+        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:6deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring2" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring2" textLength="284">HOWELY · CHECKED · SINGAPORE ·</textPath></text></svg><b>Devoted</b></div><h3>A passionate, dedicated team</h3><p>One goal across the whole team: helping your business grow, however complex the job gets.</p></article>
+        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:-3deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring3" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring3" textLength="284">HOWELY · CHECKED · SINGAPORE ·</textPath></text></svg><b>On call</b></div><h3>Always there for your business</h3><p>We work in tandem with you as a one-stop provider, with bespoke service that keeps you competitive.</p></article>
+        <article class="stamp" data-reveal><div class="stamp__mark" style="--r:9deg" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring4" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#ring4" textLength="284">HOWELY · CHECKED · SINGAPORE ·</textPath></text></svg><b>Lean</b></div><h3>Efficiency oriented</h3><p>We know SMEs. Staying fast and efficient with limited resources is exactly what we're built for.</p></article>
       </div>
     </div>
   </section>
@@ -384,8 +369,7 @@
   <section class="rack" aria-labelledby="rack-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>04</span>Industries</p>
-        <h2 id="rack-h" class="h2" data-reveal>Every industry<br><em>gets its own aisle.</em></h2>
+        <h2 id="rack-h" class="h2" data-reveal>Every industry<br>gets its own aisle.</h2>
         <p class="lede" data-reveal>Every business is unique and deserves attention to detail to stand out from its competitors. These are the industries we've worked with, and the services they tend to pair with.</p>
       </header>
       <div class="rack__frame" data-reveal>
@@ -408,11 +392,11 @@
         <nav class="hero__top" aria-label="Breadcrumb" data-in="1"><a class="hero__brand" href="#home">Howely</a><span class="hero__crumb" aria-current="page">Services</span></nav>
         <h1 id="svcp-h" class="phero__h">
           <span class="ln"><span data-in="2">Save up to 60%.</span></span>
-          <span class="ln"><span data-in="3"><em>Spend it on growth.</em></span></span>
+          <span class="ln"><span data-in="3">Spend it on growth.</span></span>
         </h1>
         <p class="hero__sub" data-in="4">A 3PL built on warehousing and distribution, for small businesses through to international brands that need mid-range to high-level contract logistics. Talk to us for a setup shaped to you, at a sustainable price.</p>
         <div class="hero__cta" data-in="5">
-          <a class="btn btn--ink" href="#contact">Book a free consultation<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+          <a class="btn btn--ink" href="#contact">Book a free consultation<svg aria-hidden="true"><use href="#arr"/></svg></a>
           <button class="link" type="button" data-scroll="#flow">See how it works<svg aria-hidden="true"><use href="#arr"/></svg></button>
         </div>
       </div>
@@ -430,62 +414,61 @@
   <section class="cat" aria-labelledby="cat-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>01</span>Catalogue</p>
-        <h2 id="cat-h" class="h2" data-reveal>Ten services,<br><em>one account.</em></h2>
+        <h2 id="cat-h" class="h2" data-reveal>Ten services,<br>one account.</h2>
         <p class="lede" data-reveal>Pick a service to see what it covers, who it suits and what it pairs well with.</p>
       </header>
       <div class="cat__grid" data-reveal>
         <div class="cat__index" role="tablist" aria-orientation="vertical" aria-label="Services">
-          <div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Move</p><button class="cat__tab" type="button" role="tab" id="tab-air" aria-controls="pane-air" aria-selected="true" tabindex="0"><span>01</span>Air freight</button><button class="cat__tab" type="button" role="tab" id="tab-sea" aria-controls="pane-sea" aria-selected="false" tabindex="-1"><span>02</span>Sea freight</button><button class="cat__tab" type="button" role="tab" id="tab-courier" aria-controls="pane-courier" aria-selected="false" tabindex="-1"><span>03</span>Courier services</button><button class="cat__tab" type="button" role="tab" id="tab-door" aria-controls="pane-door" aria-selected="false" tabindex="-1"><span>04</span>Door-to-door delivery</button><button class="cat__tab" type="button" role="tab" id="tab-home" aria-controls="pane-home" aria-selected="false" tabindex="-1"><span>05</span>Home shifting</button></div><div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Store</p><button class="cat__tab" type="button" role="tab" id="tab-wh" aria-controls="pane-wh" aria-selected="false" tabindex="-1"><span>06</span>Warehousing</button><button class="cat__tab" type="button" role="tab" id="tab-dist" aria-controls="pane-dist" aria-selected="false" tabindex="-1"><span>07</span>Distribution</button><button class="cat__tab" type="button" role="tab" id="tab-contract" aria-controls="pane-contract" aria-selected="false" tabindex="-1"><span>08</span>Contract logistics</button></div><div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Run</p><button class="cat__tab" type="button" role="tab" id="tab-tpl" aria-controls="pane-tpl" aria-selected="false" tabindex="-1"><span>09</span>3PL fulfilment</button><button class="cat__tab" type="button" role="tab" id="tab-supply" aria-controls="pane-supply" aria-selected="false" tabindex="-1"><span>10</span>Supply chain solutions</button></div>
+          <div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Move</p><button class="cat__tab" type="button" role="tab" id="tab-air" aria-controls="pane-air" aria-selected="true" tabindex="0">Air freight</button><button class="cat__tab" type="button" role="tab" id="tab-sea" aria-controls="pane-sea" aria-selected="false" tabindex="-1">Sea freight</button><button class="cat__tab" type="button" role="tab" id="tab-courier" aria-controls="pane-courier" aria-selected="false" tabindex="-1">Courier services</button><button class="cat__tab" type="button" role="tab" id="tab-door" aria-controls="pane-door" aria-selected="false" tabindex="-1">Door-to-door delivery</button><button class="cat__tab" type="button" role="tab" id="tab-home" aria-controls="pane-home" aria-selected="false" tabindex="-1">Home shifting</button></div><div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Store</p><button class="cat__tab" type="button" role="tab" id="tab-wh" aria-controls="pane-wh" aria-selected="false" tabindex="-1">Warehousing</button><button class="cat__tab" type="button" role="tab" id="tab-dist" aria-controls="pane-dist" aria-selected="false" tabindex="-1">Distribution</button><button class="cat__tab" type="button" role="tab" id="tab-contract" aria-controls="pane-contract" aria-selected="false" tabindex="-1">Contract logistics</button></div><div class="cat__grp" role="presentation"><p class="cat__g" aria-hidden="true">Run</p><button class="cat__tab" type="button" role="tab" id="tab-tpl" aria-controls="pane-tpl" aria-selected="false" tabindex="-1">3PL fulfilment</button><button class="cat__tab" type="button" role="tab" id="tab-supply" aria-controls="pane-supply" aria-selected="false" tabindex="-1">Supply chain solutions</button></div>
         </div>
         <div class="cat__sheet">
           <div class="cat__pane" role="tabpanel" id="pane-air" aria-labelledby="tab-air" tabindex="0">
-            <figure class="cat__img"><img src="media/air.webp" alt="A jet parked on an airport apron" loading="lazy"><figcaption>Move · 01</figcaption></figure>
+            <figure class="cat__img"><img src="media/air.webp" alt="A jet parked on an airport apron" loading="lazy"></figure>
             <div class="cat__body"><h3>Air freight</h3><p>When time matters more than cost. We book the space, prepare the paperwork and track your cargo into Singapore, then hand it straight to clearance and the warehouse.</p>
               <dl><div><dt>Good for</dt><dd>Launch stock, urgent restocks, high-value goods</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="sea">Sea freight<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="wh">Warehousing<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="tpl">3PL fulfilment<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-sea" aria-labelledby="tab-sea" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/sea.webp" alt="A container ship docked at a port, seen from above" loading="lazy"><figcaption>Move · 02</figcaption></figure>
+            <figure class="cat__img"><img src="media/sea.webp" alt="A container ship docked at a port, seen from above" loading="lazy"></figure>
             <div class="cat__body"><h3>Sea freight</h3><p>The cost-efficient way to move volume. Full or shared container loads, booked and tracked, then cleared and brought into storage on arrival.</p>
               <dl><div><dt>Good for</dt><dd>Bulk inventory, regular restocks, heavy goods</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="air">Air freight<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="wh">Warehousing<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="dist">Distribution<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-courier" aria-labelledby="tab-courier" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/courier.webp" alt="A courier cycling through the city at night" loading="lazy"><figcaption>Move · 03</figcaption></figure>
+            <figure class="cat__img"><img src="media/courier.webp" alt="A courier cycling through the city at night" loading="lazy"></figure>
             <div class="cat__body"><h3>Courier services</h3><p>Parcels and documents moved across the island, collected and delivered on a schedule that suits you.</p>
               <dl><div><dt>Good for</dt><dd>Documents, samples, small business parcels</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="door">Door-to-door delivery<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="tpl">3PL fulfilment<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-door" aria-labelledby="tab-door" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/van.webp" alt="Boxes being loaded into a delivery van" loading="lazy"><figcaption>Move · 04</figcaption></figure>
+            <figure class="cat__img"><img src="media/van.webp" alt="Boxes being loaded into a delivery van" loading="lazy"></figure>
             <div class="cat__body"><h3>Door-to-door delivery</h3><p>One booking covers pickup, transport and delivery to the doorstep, so your customer gets a smooth handover.</p>
               <dl><div><dt>Good for</dt><dd>Online orders, business drops, bulky items</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="tpl">3PL fulfilment<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="courier">Courier services<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="dist">Distribution<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-home" aria-labelledby="tab-home" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/handover.webp" alt="A person handing over a cardboard box" loading="lazy"><figcaption>Move · 05</figcaption></figure>
+            <figure class="cat__img"><img src="media/handover.webp" alt="A person handing over a cardboard box" loading="lazy"></figure>
             <div class="cat__body"><h3>Home shifting</h3><p>Domestic moves handled with care: packed, carried and set down in the new place.</p>
               <dl><div><dt>Good for</dt><dd>Household moves within Singapore</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="door">Door-to-door delivery<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-wh" aria-labelledby="tab-wh" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/aisle.webp" alt="A warehouse aisle lined with tall shelves" loading="lazy"><figcaption>Store · 06</figcaption></figure>
+            <figure class="cat__img"><img src="media/aisle.webp" alt="A warehouse aisle lined with tall shelves" loading="lazy"></figure>
             <div class="cat__body"><h3>Warehousing</h3><p>Secured storage, with stock received, inspected and logged into inventory, plus reports you can actually act on.</p>
               <dl><div><dt>Good for</dt><dd>Seasonal stock, overflow, sensitive products</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="tpl">3PL fulfilment<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="dist">Distribution<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="contract">Contract logistics<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-dist" aria-labelledby="tab-dist" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/hero.webp" alt="A forklift moving down a warehouse aisle" loading="lazy"><figcaption>Store · 07</figcaption></figure>
+            <figure class="cat__img"><img src="media/hero.webp" alt="A forklift moving down a warehouse aisle" loading="lazy"></figure>
             <div class="cat__body"><h3>Distribution</h3><p>Stock positioned and dispatched to stores, outlets and partners, so every location has what it needs.</p>
               <dl><div><dt>Good for</dt><dd>Multi-outlet F&amp;B and retail, wholesale</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="wh">Warehousing<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="door">Door-to-door delivery<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-contract" aria-labelledby="tab-contract" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/port.webp" alt="An aerial view of a container yard" loading="lazy"><figcaption>Store · 08</figcaption></figure>
+            <figure class="cat__img"><img src="media/port.webp" alt="An aerial view of a container yard" loading="lazy"></figure>
             <div class="cat__body"><h3>Contract logistics</h3><p>A dedicated operation for mid-range to high-level needs, scoped to your volumes, processes and service levels.</p>
               <dl><div><dt>Good for</dt><dd>Growing brands with steady volume, overseas businesses entering Singapore</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="wh">Warehousing<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="supply">Supply chain solutions<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-tpl" aria-labelledby="tab-tpl" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/van.webp" alt="Boxes being loaded into a delivery van" loading="lazy"><figcaption>Run · 09</figcaption></figure>
+            <figure class="cat__img"><img src="media/van.webp" alt="Boxes being loaded into a delivery van" loading="lazy"></figure>
             <div class="cat__body"><h3>3PL fulfilment</h3><p>Receive, store, pick, pack and ship under one roof. Orders reach us by API and often ship the same day they are placed.</p>
               <dl><div><dt>Good for</dt><dd>Online stores, direct-to-consumer brands, start-ups</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="wh">Warehousing<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="door">Door-to-door delivery<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="supply">Supply chain solutions<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
           </div><div class="cat__pane" role="tabpanel" id="pane-supply" aria-labelledby="tab-supply" tabindex="0" hidden>
-            <figure class="cat__img"><img src="media/sea.webp" alt="A container ship docked at a port" loading="lazy"><figcaption>Run · 10</figcaption></figure>
+            <figure class="cat__img"><img src="media/sea.webp" alt="A container ship docked at a port" loading="lazy"></figure>
             <div class="cat__body"><h3>Supply chain solutions</h3><p>Every stage from supplier to customer, including reverse logistics and aftermarket support, mapped and improved over time.</p>
               <dl><div><dt>Good for</dt><dd>Brands with many suppliers, complex returns</dd></div><div><dt>Pairs with</dt><dd class="cat__pairs"><button type="button" class="cat__pair" data-go="contract">Contract logistics<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="tpl">3PL fulfilment<svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="cat__pair" data-go="sea">Sea freight<svg aria-hidden="true"><use href="#arr"/></svg></button></dd></div></dl>
             </div>
@@ -498,9 +481,8 @@
   <section class="flow panel" id="flow" aria-labelledby="flow-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>02</span>How it works</p>
-        <h2 id="flow-h" class="h2" data-reveal>One order,<br><em>through the building.</em></h2>
-        <p class="lede" data-reveal>Keep scrolling and ride the belt: this is the route every order takes with Howely, from your supplier to your customer's door.</p>
+        <h2 id="flow-h" class="h2" data-reveal>One order,<br>through the building.</h2>
+        <p class="lede" data-reveal>This is the route every order takes with Howely, from your supplier to your customer's door.</p>
       </header>
     </div>
     <div class="flow__track" id="flowTrack">
@@ -509,7 +491,6 @@
         <div class="flow__belt" id="flowBelt" aria-hidden="true">
           <div class="flow__box"><div class="parcel parcel--belt"><div class="pf pf--front"><svg class="pf__mk"><use href="#hs"/></svg><span class="pf__tape"></span></div><div class="pf pf--back"><span class="pf__tape"></span></div><div class="pf pf--right"><div class="label"><b>HOWELY</b><span>BAY → DOOR</span><i class="label__bars"></i><span class="label__id">HW-0348741</span></div></div><div class="pf pf--left"></div><div class="pf pf--top"><span class="pf__tape"></span></div><div class="pf pf--bottom"></div></div></div>
         </div>
-        <p class="flow__count" aria-hidden="true"><b id="flowN">01</b> / 07</p>
       </div>
     </div>
   </section>
@@ -517,8 +498,7 @@
   <section class="plan" aria-labelledby="plan-h">
     <div class="wrap">
       <header class="sec-head sec-head--split">
-        <p class="kicker"><span>03</span>Inside the warehouse</p>
-        <h2 id="plan-h" class="h2" data-reveal>Walk the floor.<br><em>Tap a zone.</em></h2>
+        <h2 id="plan-h" class="h2" data-reveal>Walk the floor.<br>Tap a zone.</h2>
         <p class="lede" data-reveal>Everything we do in the building, and the value-added services you can switch on, zone by zone.</p>
       </header>
       <div class="plan__grid" data-reveal>
@@ -532,10 +512,9 @@
   <section class="faq" aria-labelledby="faq-h">
     <div class="wrap faq__grid">
       <header>
-        <p class="kicker"><span>04</span>Questions</p>
-        <h2 id="faq-h" class="h2" data-reveal>Asked often,<br><em>answered plainly.</em></h2>
+        <h2 id="faq-h" class="h2" data-reveal>Asked often,<br>answered plainly.</h2>
       </header>
-      <div class="faq__list" data-reveal><details class="qa"><summary><span>01</span>What logistics services does Howely offer?<i aria-hidden="true"></i></summary><p>Transportation, warehousing, inventory management, order fulfilment and customs clearance, as one connected service or separately.</p></details><details class="qa"><summary><span>02</span>Can the services be customised?<i aria-hidden="true"></i></summary><p>Yes. Every setup is shaped to fit into the way your business already runs.</p></details><details class="qa"><summary><span>03</span>How do you make a supply chain more efficient?<i aria-hidden="true"></i></summary><p>By streamlining the process end to end: shorter transit times, lower costs and fewer handoffs between suppliers.</p></details><details class="qa"><summary><span>04</span>Do you handle international shipping?<i aria-hidden="true"></i></summary><p>Yes. We work with a network of partners to move shipments in and out of Singapore promptly and safely.</p></details><details class="qa"><summary><span>05</span>Which industries do you serve?<i aria-hidden="true"></i></summary><p>E-commerce, retail, manufacturing and healthcare among others, including beauty, fashion, perishables, appliances and electronics brands.</p></details><details class="qa"><summary><span>06</span>Can you handle large-scale operations?<i aria-hidden="true"></i></summary><p>Yes. We have the experience, resources and infrastructure for complex supply chains, from mid-range to high-level contract logistics.</p></details><details class="qa"><summary><span>07</span>How do you keep goods secure in transit?<i aria-hidden="true"></i></summary><p>GPS tracking, secure warehousing and trained people handling your stock at every stage.</p></details></div>
+      <div class="faq__list" data-reveal><details class="qa"><summary>What logistics services does Howely offer?<i aria-hidden="true"></i></summary><p>Transportation, warehousing, inventory management, order fulfilment and customs clearance, as one connected service or separately.</p></details><details class="qa"><summary>Can the services be customised?<i aria-hidden="true"></i></summary><p>Yes. Every setup is shaped to fit into the way your business already runs.</p></details><details class="qa"><summary>How do you make a supply chain more efficient?<i aria-hidden="true"></i></summary><p>By streamlining the process end to end: shorter transit times, lower costs and fewer handoffs between suppliers.</p></details><details class="qa"><summary>Do you handle international shipping?<i aria-hidden="true"></i></summary><p>Yes. We work with a network of partners to move shipments in and out of Singapore promptly and safely.</p></details><details class="qa"><summary>Which industries do you serve?<i aria-hidden="true"></i></summary><p>E-commerce, retail, manufacturing and healthcare among others, including beauty, fashion, perishables, appliances and electronics brands.</p></details><details class="qa"><summary>Can you handle large-scale operations?<i aria-hidden="true"></i></summary><p>Yes. We have the experience, resources and infrastructure for complex supply chains, from mid-range to high-level contract logistics.</p></details><details class="qa"><summary>How do you keep goods secure in transit?<i aria-hidden="true"></i></summary><p>GPS tracking, secure warehousing and trained people handling your stock at every stage.</p></details></div>
     </div>
   </section>
 </div>
@@ -548,7 +527,7 @@
         <nav class="hero__top" aria-label="Breadcrumb" data-in="1"><a class="hero__brand" href="#home">Howely</a><span class="hero__crumb" aria-current="page">Resources</span></nav>
         <h1 id="res-h" class="phero__h">
           <span class="ln"><span data-in="2">Notes from</span></span>
-          <span class="ln"><span data-in="3"><em>the floor.</em></span></span>
+          <span class="ln"><span data-in="3">the floor.</span></span>
         </h1>
         <p class="hero__sub" data-in="4">Plain guides to customs, storage, transport and fulfilment, for businesses moving goods into and around Singapore.</p>
       </div>
@@ -559,7 +538,7 @@
   <section class="lib" aria-labelledby="lib-h">
     <div class="wrap">
       <header class="lib__head">
-        <h2 id="lib-h" class="h2" data-reveal>Every guide,<br><em>one manifest.</em></h2>
+        <h2 id="lib-h" class="h2" data-reveal>Every guide,<br>one manifest.</h2>
         <div class="lib__filter" role="group" aria-label="Filter by topic" id="libFilter"></div>
       </header>
       <div class="mf" data-reveal>
@@ -584,7 +563,7 @@
         <nav class="hero__top" aria-label="Breadcrumb" data-in="1"><a class="hero__brand" href="#home">Howely</a><span class="hero__crumb" aria-current="page">Contact</span></nav>
         <h1 id="ct-h" class="phero__h">
           <span class="ln"><span data-in="2">Let's move</span></span>
-          <span class="ln"><span data-in="3"><em>something.</em></span></span>
+          <span class="ln"><span data-in="3">something.</span></span>
         </h1>
         <p class="hero__sub" data-in="4">The first consultation is free. Tell us what you ship and where it needs to go, and we'll come back with a plan for exactly that setup.</p>
       </div>
@@ -627,7 +606,7 @@
         </fieldset>
 
         <div class="docket__foot">
-          <button class="btn btn--signal" type="submit">Send booking request<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></button>
+          <button class="btn btn--signal" type="submit">Send booking request<svg aria-hidden="true"><use href="#arr"/></svg></button>
           <p>We reply within one working day.</p>
         </div>
         <div class="docket__done" id="bookDone" role="status" tabindex="-1" hidden></div>
@@ -654,9 +633,9 @@
   <div class="wrap">
     <div class="foot__top">
       <span class="dock dock--foot" data-dock aria-hidden="true"></span>
-      <h2 class="foot__h">Have something to move?</h2>
+      <h2 class="foot__h">Have something<br>to move?</h2>
       <p>The first consultation is free. Tell us what you ship and where it needs to go.</p>
-      <a class="btn btn--signal" href="#contact">Book a free consultation<span class="btn__ic"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
+      <a class="btn btn--signal" href="#contact">Book a free consultation<svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
     <div class="foot__cols">
       <div><p class="foot__k">Call</p><a class="foot__big" href="tel:+6590491368">+65 9049 1368</a></div>

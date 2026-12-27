@@ -115,7 +115,7 @@
     root.classList.remove('ld-hand'); ldCube.style.visibility = '';
     ld.classList.remove('is-out', 'is-warp', 'is-gone');
     ld.classList.add('is-on');
-    ldFill.style.setProperty('--p', 0); ldPct.textContent = '000';
+    ldFill.style.setProperty('--p', 0); ldPct.textContent = '0%';
     ldLabel.textContent = 'Loading ' + ROUTES[name][0];
     startSpin();
   }
@@ -143,7 +143,7 @@
       shown += (target - shown) * 0.16;
       if (target >= 1 && shown > 0.996) shown = 1;
       ldFill.style.setProperty('--p', shown.toFixed(4));
-      ldPct.textContent = ('00' + Math.round(shown * 100)).slice(-3);
+      ldPct.textContent = Math.round(shown * 100) + '%';
       if (shown < 1) requestAnimationFrame(step); else exit(name, tok);
     }
     requestAnimationFrame(step);
@@ -177,13 +177,6 @@
       fin(tok); root.classList.remove('ld-hand'); ldCube.style.visibility = '';
     }, dur + 60);
   }
-
-  /* ---------- clock ---------- */
-  var clock = $('#clock');
-  function tick() {
-    try { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Singapore' }).format(new Date()); } catch (e) {}
-  }
-  tick(); setInterval(tick, 20000);
 
   /* ---------- phone menu (dock) ---------- */
   var menuBtn = $('#menuBtn'), sheet = $('#sheet'), menuT = 0;
@@ -301,7 +294,7 @@
     });
     var f0 = ARTS[0];
     resFeat.href = '#' + f0.slug;
-    resFeat.innerHTML = '<img class="res-feat__img" src="' + f0.img + '" alt="" width="1600" height="1067"><span class="res-feat__in"><span class="foot__k">Latest guide</span><b class="res-feat__t">' + esc(f0.title) + '</b><span class="res-feat__m">' + fmtDate(f0.date) + ' · ' + mins(f0) + ' min read · ' + esc(f0.topic) + '</span><span class="link">Read the guide' + arrUse + '</span></span>';
+    resFeat.innerHTML = '<img class="res-feat__img" src="' + f0.img + '" alt="" width="1600" height="1067"><span class="res-feat__in"><span class="foot__k">Latest guide</span><b class="res-feat__t">' + esc(f0.title) + '</b><span class="res-feat__m">' + fmtDate(f0.date) + ', ' + mins(f0) + ' min read' + '</span><span class="link">Read the guide' + arrUse + '</span></span>';
   }
 
   /* ---------- Article view ---------- */
@@ -588,7 +581,7 @@
   });
 
   /* ---------- Services: conveyor ---------- */
-  var flowTrack = $('#flowTrack'), signs = $$('#flowSigns .sign'), signRow = $('#flowSigns'), belt = $('#flowBelt'), flowN = $('#flowN'), flowBox = $('.parcel--belt'), flowOn = -1;
+  var flowTrack = $('#flowTrack'), signs = $$('#flowSigns .sign'), signRow = $('#flowSigns'), belt = $('#flowBelt'), flowBox = $('.parcel--belt'), flowOn = -1;
   function onFlow() {
     if (current !== 'services' || !flowTrack || innerWidth <= 900) return;
     var r = flowTrack.getBoundingClientRect(), vh = innerHeight;
@@ -603,7 +596,6 @@
     if (i !== flowOn) {
       flowOn = i;
       signs.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
-      flowN.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
     }
     var near = Math.abs(travel - i);
     flowBox.style.transform = 'translate3d(0,' + (reduce ? 0 : (-Math.max(0, 0.18 - near) * 40).toFixed(2)) + 'px,0) rotateX(-14deg) rotateY(' + (-32 + (reduce ? 0 : travel * 6)).toFixed(2) + 'deg)';

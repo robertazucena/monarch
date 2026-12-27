@@ -99,7 +99,7 @@
         "Let one parcel make the journey on screen, and let visitors build their setup as they read."],
       steps: [["Research", "Read howely.com.sg end to end: ten services, the value-added extras, the industries served, the free consultation and seven guides."],
         ["Direction", "Split editorial frames, monochrome plus one signal orange, and an object that breaks the frame, chosen over the usual icon grid."],
-        ["Brand", "Redrew the HS monogram as two posts with an orange box between them, set everything in Archivo, and kept the palette to paper, ink and signal."],
+        ["Brand", "Redrew the HS monogram as two posts with an orange box between them, set everything in Overpass, a typeface drawn from road signs, and kept the palette to paper, ink and signal."],
         ["Build", "Hand-built in HTML, CSS and JavaScript as one hash-routed site that opens from a file, with a CSS 3D parcel and no libraries."]],
       built: [["The travelling parcel", "One 3D box that spins in the preloader, lands on a looping port-to-porch reel in the hero and glides to a dock in every section."],
         ["Tick-box setup", "Pick from ten services, watch the chain build in a sticky bar, and find it waiting on the booking form."],
