@@ -8,15 +8,15 @@ window.Flow = (() => {
   const nav = text(8, 7, 20, 5) + text(66, 7.5, 36, 4) + fill(136, 5, 24, 9) + P("M0 19H168", "wl");
   const side = fill(0, 0, 36, 112, 0) + text(7, 9, 18, 5) + [24, 34, 44, 54, 64].map(y => text(7, y, 20, 3.5)).join("");
   const halyard = {
-    say: "User flow. From the home page, someone with a shipment already types its reference and tracks it by its flag. Everyone else prices a lane, books it in four steps, and follows it in the shipper portal, which leads to the same tracking page.",
+    say: "User flow. From the home page, someone with a shipment already types its reference and sees where it is in the 3D world. Everyone else prices a lane, books it in four steps, and follows it in the shipper portal, which leads to the same tracking page.",
     cta: "#D93A14", cols: 5, rows: 2,
     nodes: [
-      { t: "Home", to: [0, 0], m: [0, 0], art: nav + text(10, 34, 62, 8) + text(10, 46, 50, 8) + text(10, 61, 54, 3.5) + text(10, 68, 44, 3.5) + box(98, 28, 60, 58) + text(104, 35, 22, 4) + box(104, 44, 48, 9) + box(104, 57, 48, 9) + key(132, 72, 20, 9) + fill(10, 94, 148, 11) + O(22, 99.500, 2.500, "wk") + text(34, 98, 112, 3) },
+      { t: "Home", to: [0, 0], m: [0, 0], art: nav + text(10, 30, 52, 8) + text(10, 42, 62, 8) + P("M62 70L140 48L150 54L146 62L70 82Z", "wf") + fill(84, 54, 14, 9) + fill(101, 50, 14, 9) + fill(118, 46, 14, 9) + P("M132 24V58M132 26L104 34", "wl") + box(10, 88, 148, 17) + text(16, 95, 20, 4) + text(46, 95, 20, 4) + text(76, 95, 12, 4) + text(100, 95, 22, 4) + key(130, 91, 24, 11) },
       { ask: "Shipment|on its way?", to: [1, 0], m: [1, 0] },
       { t: "Price a lane", to: [2, 0], m: [1, 1], art: text(20, 12, 40, 5) + box(20, 22, 128, 14) + P("M136 27l4 4 4-4", "wl") + box(20, 42, 128, 13) + fill(22, 44, 30, 9) + P("M52 42V55M84 42V55M116 42V55", "wl") + box(20, 61, 60, 13) + box(88, 61, 60, 13) + text(20, 85, 62, 9) + text(20, 98, 44, 3.5) + key(114, 84, 34, 15) },
       { t: "Book in four steps", to: [3, 0], m: [0, 1], art: side + text(44, 9, 46, 6) + [44, 62, 80, 98].map((x, i) => (i ? box : key)(x, 21, 14, 7)).join("") + box(44, 34, 74, 68) + box(50, 42, 62, 10) + [[50, 58], [83, 58], [50, 78], [83, 78]].map(([x, y]) => box(x, y, 29, 16)).join("") + box(124, 34, 36, 50) + text(129, 40, 22, 4) + P("M129 50H155", "wl") + text(129, 56, 26, 3) + text(129, 63, 20, 3) + text(129, 72, 26, 6) },
-      { t: "Shipper portal", to: [4, 0], m: [0, 2], art: side + text(44, 9, 40, 6) + key(138, 8, 22, 9) + [44, 74, 104, 134].map(x => box(x, 24, 26, 18) + text(x + 5, 30, 12, 6)).join("") + box(44, 48, 70, 54) + [55, 70, 85].map(y => fill(50, y, 8, 8) + text(62, y + 2, 28, 3.500) + box(96, y, 13, 8)).join("") + box(120, 48, 40, 54) + [56, 66, 76, 86].map(y => text(126, y, 27, 3.5)).join("") },
-      { t: "Track by its flag", to: [3, 1], m: [1, 2], art: nav + box(10, 27, 58, 11) + key(72, 27, 16, 11) + P("M44 48H124L152 98H16Z", "wf") + P("M52 57Q66 88 122 84", "wr") + O(52, 57, 3, "wd") + O(122, 84, 3.500, "wk") + P("M122 84V58", "wd2") + key(122, 58, 20, 12, 0) + text(10, 48, 24, 3.5) + text(10, 55, 18, 3.5) }],
+      { t: "Shipper portal", to: [4, 0], m: [0, 2], art: side + text(44, 9, 40, 6) + key(138, 8, 22, 9) + box(44, 22, 116, 26) + text(50, 28, 50, 4) + key(136, 26, 18, 7) + text(50, 39, 42, 4) + box(136, 37, 18, 7) + box(44, 53, 116, 50) + [60, 71, 82, 93].map(y => text(50, y, 38, 3.5)).join("") + fill(100, 59, 54, 38) + P("M112 68Q122 90 142 88", "wr") + O(142, 88, 3, "wk") },
+      { t: "See where it is", to: [3, 1], m: [1, 2], art: nav + P("M52 52L126 32L136 38L132 46L60 64Z", "wf") + fill(74, 38, 13, 8) + fill(90, 34, 13, 8) + fill(106, 30, 13, 8) + box(14, 68, 140, 36) + text(20, 74, 44, 5) + text(92, 74, 24, 5) + P("M22 92H146", "wl") + [22, 53, 84].map(x => O(x, 92, 3, "wk")).join("") + [115, 146].map(x => O(x, 92, 3, "wb")).join("") }],
     links: [[0, 1], [1, 2, "No"], [2, 3], [3, 4], [1, 5, "Yes"], [4, 5]]
   };
 

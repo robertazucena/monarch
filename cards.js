@@ -7,10 +7,9 @@
   const pic = (f, c = "") => `<img src="/work/x/${f}.webp" alt="" loading="lazy" decoding="async"${c ? ` class="${c}"` : ""}>`;
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 
-  /* Halyard: the Logistics page's laptop (its frame: .lg-mb in studio.css) with the real site running on it. The page is one tall
-     picture that scrolls; the quote's three states and the shipment bar's four lie over it in their true places. */
-  const halyard = `<span class="lg-mb"><span class="lg-scr"><span class="hl-view">
-      <span class="hl-page">${pic("hl-page")}${each(3, i => pic("hl-q" + i, "hl-q q" + i))}</span>${each(4, i => pic("hl-b" + i, "hl-b b" + i))}
+  /* Halyard: a laptop (its frame: .lg-mb in studio.css) with the real site on it, one round of five screens: the price desk, the same
+     desk after choosing Air (the world flies to the plane), the services, the tracking and the shipper portal. */
+  const halyard = `<span class="lg-mb"><span class="lg-scr"><span class="hl-view">${each(5, i => `<span class="hl-s" style="--i:${i}">${pic("hl-" + i)}</span>`)}
       <svg class="hl-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.3L9.5 18.5z"/></svg></span></span><i class="lg-mb-base"></i></span>`;
 
   /* Jollibee: its own hero (prototype/jollibee, .lh): a dish is served, the colour follows it, and "Langhap-sarap." condenses out of the steam */
@@ -100,7 +99,7 @@
 
   /* id → [shape, scene, one line about it] */
   const SHOW = {
-    halyard: ["wide", halyard, "Every shipment flies a flag, from the quote to the door."],
+    halyard: ["wide", halyard, "One small 3D port, from the quote to the door."],
     howely: ["square", howely, "One parcel carries you from port to porch."],
     jollibee: ["tall", jollibee, "A menu you can almost smell, and an order in a few taps."],
     "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen."],

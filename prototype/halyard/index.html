@@ -12,31 +12,34 @@
 <meta property="og:image" content="media/hero-bow.webp">
 <meta name="theme-color" content="#F4F5F7">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/hero-bow-1920.webp" imagesrcset="media/hero-bow-1280.webp 1280w, media/hero-bow-1920.webp 1920w, media/hero-bow.webp 2400w" imagesizes="(min-width:1101px) 75vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="media/world.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=86">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 </head>
 <body>
 
-<!-- Signal flags from the International Code of Signals, drawn at 3:2. Each status a shipment can have is one of these, with its real meaning. -->
+<!-- The status marks: one line from the warehouse to the door. Orange as far as the cargo has come, a knot where it is now, a tangle when something holds it. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="f-h" viewBox="0 0 30 20"><rect width="15" height="20" fill="#FFFFFF"/><rect x="15" width="15" height="20" fill="#E5322D"/></symbol>
-  <symbol id="f-k" viewBox="0 0 30 20"><rect width="15" height="20" fill="#FFC53D"/><rect x="15" width="15" height="20" fill="#2346F0"/></symbol>
-  <symbol id="f-p" viewBox="0 0 30 20"><rect width="30" height="20" fill="#2346F0"/><rect x="10" y="6.67" width="10" height="6.66" fill="#FFFFFF"/></symbol>
-  <symbol id="f-q" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFC53D"/></symbol>
-  <symbol id="f-l" viewBox="0 0 30 20"><rect width="15" height="10" fill="#FFC53D"/><rect x="15" width="15" height="10" fill="#0B1324"/><rect y="10" width="15" height="10" fill="#0B1324"/><rect x="15" y="10" width="15" height="10" fill="#FFC53D"/></symbol>
-  <symbol id="f-c" viewBox="0 0 30 20"><rect width="30" height="20" fill="#2346F0"/><rect y="4" width="30" height="4" fill="#FFFFFF"/><rect y="8" width="30" height="4" fill="#E5322D"/><rect y="12" width="30" height="4" fill="#FFFFFF"/></symbol>
-  <symbol id="f-a" viewBox="0 0 30 20"><rect width="15" height="20" fill="#FFFFFF"/><path d="M15 0H30L22 10L30 20H15Z" fill="#2346F0"/></symbol>
-  <symbol id="f-r" viewBox="0 0 30 20"><rect width="30" height="20" fill="#E5322D"/><rect x="12.5" width="5" height="20" fill="#FFC53D"/><rect y="7.5" width="30" height="5" fill="#FFC53D"/></symbol>
-  <symbol id="f-d" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFC53D"/><rect y="5" width="30" height="10" fill="#2346F0"/></symbol>
-  <symbol id="f-y" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFC53D"/><path d="M-20 20 0 0h4l-20 20zM-12 20 8 0h4l-20 20zM-4 20 16 0h4L0 20zM4 20 24 0h4L8 20zM12 20 32 0h4L16 20zM20 20 40 0h4L24 20zM28 20 48 0h4L32 20z" fill="#E5322D"/></symbol>
+  <symbol id="logo" viewBox="0 0 256 256"><g fill="currentColor"><path d="M17 12h56a5 5 0 0 1 5 5v94a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5zM17 196h56a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5v-38a5 5 0 0 1 5-5zM183 12h56a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5zM183 140h56a5 5 0 0 1 5 5v94a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-94a5 5 0 0 1 5-5z"/></g><g fill="#E8431A"><path d="M12 128H78C128 128 128 72 178 72H244V128H178C128 128 128 184 78 184H12Z"/></g></symbol>
+  <symbol id="s-k" viewBox="0 0 30 20"><path d="M3 10h24" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/><circle cx="5" cy="10" r="4.4" fill="#fff" stroke="#E8501F" stroke-width="2.8"/></symbol>
+  <symbol id="s-p" viewBox="0 0 30 20"><path d="M3 10h24" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/><path d="M3 10h8" fill="none" stroke="#E8501F" stroke-width="4.4" stroke-linecap="round"/><circle cx="11" cy="10" r="4.4" fill="#fff" stroke="#E8501F" stroke-width="2.8"/></symbol>
+  <symbol id="s-h" viewBox="0 0 30 20"><path d="M3 10h24" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/><path d="M3 10h15" fill="none" stroke="#E8501F" stroke-width="4.4" stroke-linecap="round"/><circle cx="18" cy="10" r="4.4" fill="#fff" stroke="#E8501F" stroke-width="2.8"/></symbol>
+  <symbol id="s-q" viewBox="0 0 30 20"><path d="M3 10h24" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/><path d="M3 10h20" fill="none" stroke="#E8501F" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="10" r="4.4" fill="#fff" stroke="#E8501F" stroke-width="2.8"/></symbol>
+  <symbol id="s-l" viewBox="0 0 30 20"><path d="M20 13.500h7" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/><path d="M3 13.500h5c8 0 12.500-2 12.500-5.700C20.500 5.300 18 4 15 4S9.500 5.300 9.500 7.800c0 3.700 4 5.700 10.500 5.700" fill="none" stroke="#D98A00" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="s-c" viewBox="0 0 30 20"><path d="M3 10h18" fill="none" stroke="#12805A" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="10" r="6" fill="#12805A"/><path d="M20.300 10.200l1.900 1.900 3.500-3.900" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z M14 3.5V8h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11.5v10H2.5zM14 10h4l3.5 3.5v3H14z"/><circle cx="7" cy="17.5" r="2" fill="#fff"/><circle cx="17.5" cy="17.5" r="2" fill="#fff"/></g></symbol>
+  <symbol id="i-permit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5"/><path d="M8.5 14.5l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.500"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.500"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.500"/></g></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500h14V21l-2.400-1.600L14.300 21 12 19.400 9.700 21l-2.300-1.600L5 21z"/><path d="M8.500 8.500h7M8.500 12.500h7"/></g></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 7.500h9M18.500 7.500h2M3.500 16.500h2M11.500 16.500h9"/><circle cx="15.500" cy="7.500" r="2.700"/><circle cx="8.500" cy="16.500" r="2.700"/></g></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 21V8.5L12 3l9.5 5.5V21"/><path d="M7 21v-9h10v9M7 16.5h10M12 16.5V21"/></g></symbol>
   <symbol id="i-ship" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15V11h12v4M9 11V7h5v4"/><path d="M2.5 21.5c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8"/></g></symbol>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v5.6l7.5 4.4v2l-7.5-2.3v4.6l2.2 1.7v1.5L12 20l-3.7 1v-1.5l2.2-1.7v-4.6L3 15.5v-2l7.5-4.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -48,26 +51,26 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 </svg>
 
-<!-- Preloader: the name run up a halyard in signal flags, read top to bottom, as a ship would hoist it -->
-<div class="hoist" id="hoist" aria-hidden="true">
-  <div class="hoist__in">
-    <div class="hoist__mast"><i class="hoist__truck"></i><i class="hoist__line"></i><ol class="hoist__flags"><li style="--i:0"><svg class="flag" viewBox="0 0 30 20"><use href="#f-h"/></svg><b class="mono">H</b></li><li style="--i:1"><svg class="flag" viewBox="0 0 30 20"><use href="#f-a"/></svg><b class="mono">A</b></li><li style="--i:2"><svg class="flag" viewBox="0 0 30 20"><use href="#f-l"/></svg><b class="mono">L</b></li><li style="--i:3"><svg class="flag" viewBox="0 0 30 20"><use href="#f-y"/></svg><b class="mono">Y</b></li><li style="--i:4"><svg class="flag" viewBox="0 0 30 20"><use href="#f-a"/></svg><b class="mono">A</b></li><li style="--i:5"><svg class="flag" viewBox="0 0 30 20"><use href="#f-r"/></svg><b class="mono">R</b></li><li style="--i:6"><svg class="flag" viewBox="0 0 30 20"><use href="#f-d"/></svg><b class="mono">D</b></li></ol></div>
-    <p class="hoist__cap"><span class="mono" data-hoist-cap>Hoisting the signal</span><i class="hoist__bar"><b></b></i></p>
-  </div>
+<!-- Preloader: four containers, and the line that runs between them -->
+<div class="load" id="load" aria-hidden="true">
+  <div class="load__in"><svg class="load__mark" viewBox="0 0 256 256"><g fill="#0E2846"><path d="M17 12h56a5 5 0 0 1 5 5v94a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5zM17 196h56a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5v-38a5 5 0 0 1 5-5zM183 12h56a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5zM183 140h56a5 5 0 0 1 5 5v94a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-94a5 5 0 0 1 5-5z"/></g><g class="load__line" fill="#E8431A"><path d="M12 128H78C128 128 128 72 178 72H244V128H178C128 128 128 184 78 184H12Z"/></g></svg><p class="load__cap" data-load-cap></p></div>
 </div>
+<!-- The mark's rising line, as a crop: for the sea film and the page pictures -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="step" clipPathUnits="objectBoundingBox"><path d="M0 .3H.34C.52 .3 .52 0 .7 0H1V.7H.7C.52 .7 .52 1 .34 1H0Z"/></clipPath><clipPath id="step-s" clipPathUnits="objectBoundingBox"><path d="M0 .16H.4C.62 .16 .58 0 .8 0H1V.84H.8C.58 .84 .62 1 .4 1H0Z"/></clipPath><clipPath id="rise" clipPathUnits="objectBoundingBox"><path d="M0 .4H.1C.34 .4 .3 0 .54 0H1V1H0Z"/></clipPath></svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
   <div class="bar__in">
-    <a class="brand" href="#home" aria-label="Halyard, home"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><span>Halyard</span></a>
-    <a class="bar__desk" href="#contact" data-desk>
-      <i class="bar__dot" aria-hidden="true"></i>
-      <span><b data-desk-state>Desk open</b> <span class="bar__sep">·</span> <span class="mono" data-desk-clock>10:14</span> in Singapore</span>
-      <span class="bar__desk-sub" data-desk-sub>A coordinator replies within the hour</span>
-    </a>
+    <a class="brand" href="#home" aria-label="Halyard, home"><svg class="logo" viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg><span>Halyard</span></a>
+    <nav class="bar__nav" aria-label="Main"><a href="#services">Services</a><a href="#tracking">Tracking</a><a href="#lanes">Rates</a><a href="#contact">Contact</a></nav>
     <div class="bar__end">
+      <a class="bar__desk" href="#contact" data-desk>
+        <i class="bar__dot" aria-hidden="true"></i>
+        <span><b data-desk-state>Desk open</b> <span class="bar__sep">·</span> <span data-desk-clock>10:14</span> in Singapore</span>
+      </a>
       <a class="btn btn--light btn--sm bar__login" href="#portal">Shipper log in</a>
+      <details class="bar__menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#services">Services</a><a href="#tracking">Tracking</a><a href="#lanes">Rates</a><a href="#contact">Contact</a></nav></details>
     </div>
   </div>
 </header>
@@ -75,171 +78,75 @@
 <main id="main" tabindex="-1">
 
 <!-- ======================================================= HOME ======================================================= -->
-<!-- The home page is one shipment, HLY-24117, travelling from Penjuru to a door in Cikarang. Each chapter is a stop, with the flag it raised. -->
+<!-- The home page is one shipment, HLY-24117, travelling from Penjuru to a door in Cikarang. Each chapter is a stop on its line. -->
 <div class="view" data-view="home">
 
-  <!-- The voyage bar: the page's navigation is the route of one shipment. A ship sails along it as you scroll, flying the flag of the stop you are on. -->
-  <nav class="voyage" aria-label="Sections, along the route of shipment HLY-24117">
-    <p class="voyage__ref"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use data-v="flag" href="#f-k"/></svg><span><b class="mono">HLY-24117</b><span data-v="status">Booked at Penjuru</span></span></p>
-    <div class="voyage__route">
-      <span class="voyage__track" aria-hidden="true"><i class="voyage__done"></i><span class="voyage__ship"><svg class="flag" viewBox="0 0 30 20"><use data-v="shipflag" href="#f-k"/></svg></span></span>
-      <ol>
-        <li><a href="#home" data-ch="0"><i class="voyage__dot"></i><b>Quote</b><small>Penjuru</small></a></li>
-        <li><a href="#services" data-ch="1"><i class="voyage__dot"></i><b>Services</b><small>Pasir Panjang</small></a></li>
-        <li><a href="#tracking" data-ch="2"><i class="voyage__dot"></i><b>Tracking</b><small>Java Sea</small></a></li>
-        <li><a href="#lanes" data-ch="3"><i class="voyage__dot"></i><b>Rates</b><small>Tanjung Priok</small></a></li>
-        <li><a href="#contact" data-ch="4"><i class="voyage__dot"></i><b>Contact</b><small>Cikarang</small></a></li>
-      </ol>
-    </div>
-    <a class="btn btn--blue btn--sm voyage__cta" href="#quote">Get a quote</a>
-  </nav>
 
   <!-- 01 · Booked at Penjuru: the promise and the quote -->
-  <section class="ch ch--photo ch--mesh hero" id="home-top" data-ch="0" aria-labelledby="hero-title">
-    <div class="hero__mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <figure class="hero__pic"><img src="media/hero-bow-1920.webp" srcset="media/hero-bow-1280.webp 1280w, media/hero-bow-1920.webp 1920w, media/hero-bow.webp 2400w" sizes="(min-width:1101px) 75vw, 100vw" width="2400" height="1350" alt="Rows of containers on the deck of a ship heading out to a hazy horizon" fetchpriority="high"></figure>
-    <div class="wrap ch__in hero__in">
-      <div class="hero__copy">
-        <p class="ch__stamp"><span class="mono">01</span>Booked at Penjuru · Wed 3 Dec, 10:14</p>
-        <h1 id="hero-title" class="display"><span>Freight that</span> <span>keeps you posted</span></h1>
-        <p class="lead">Sea, air and road freight out of Singapore. Price it in a minute, book it in one click, and watch it go from our warehouse to the door, one flag at a time.</p>
-        <p class="hero__cut"><svg aria-hidden="true"><use href="#i-clock"/></svg>Next Jakarta sailing closes in <b class="mono" id="cut-count">2d 04h</b></p>
+  <div class="world" id="world" aria-hidden="true"><canvas></canvas><div class="pins" id="pins"></div></div>
+  <section class="ch w-hero" id="home-top" data-ch="0" aria-labelledby="hero-title">
+    <div class="wrap w-hero__in" id="quote">
+      <div class="w-hero__copy">
+        <h1 id="hero-title">Freight that<br>keeps you posted</h1>
+        <p>Sea, air and road freight out of Singapore<span class="m-off">, looked after by one person from our warehouse to your door</span>.</p>
       </div>
-      <div class="glass glass--desk">
-<div class="desk" id="quote">
-          <div class="desk__tabs" role="tablist" aria-label="Quote or track">
-            <button type="button" role="tab" id="tab-quote" aria-controls="quote-form" aria-selected="true">Book a rate</button>
-            <button type="button" role="tab" id="tab-track" aria-controls="track-form" aria-selected="false" tabindex="-1">Track a shipment</button>
-            <span class="desk__ink" aria-hidden="true"></span>
-          </div>
-
-          <form class="quote" id="quote-form" role="tabpanel" aria-labelledby="tab-quote" novalidate>
-            <div class="quote__fields">
-              <label class="fld fld--to"><span class="fld__k">Ship to <small data-q="origin-line">from Pasir Panjang</small></span>
-                <select name="dest" id="q-dest">
-                  <option value="jakarta">Jakarta, Tanjung Priok</option>
-                  <option value="klang">Port Klang, Malaysia</option>
-                  <option value="bangkok">Bangkok, Laem Chabang</option>
-                  <option value="hcmc">Ho Chi Minh City, Cat Lai</option>
-                  <option value="manila">Manila, MICT</option>
-                  <option value="shanghai">Shanghai, Yangshan</option>
-                  <option value="chennai">Chennai</option>
-                  <option value="sydney">Sydney, Port Botany</option>
-                  <option value="kl">Kuala Lumpur, by road</option>
-                  <option value="jb">Johor Bahru, by road</option>
-                </select>
-              </label>
-              <fieldset class="fld fld--mode">
-                <legend class="fld__k">How it travels</legend>
-                <div class="seg">
-                  <label><input type="radio" name="mode" value="lcl" checked><span>Sea LCL</span></label>
-                  <label><input type="radio" name="mode" value="f20"><span>20′</span></label>
-                  <label><input type="radio" name="mode" value="f40"><span>40′</span></label>
-                  <label><input type="radio" name="mode" value="air"><span>Air</span></label>
-                  <label><input type="radio" name="mode" value="road"><span>Road</span></label>
-                </div>
-              </fieldset>
-              <label class="fld fld--qty"><span class="fld__k"><span data-q="unit-label">Volume, cbm</span></span>
-                <input type="number" name="qty" id="q-qty" value="6" min="1" max="999" inputmode="decimal">
-              </label>
-              <label class="fld fld--date"><span class="fld__k">Ready on</span>
-                <input type="date" name="ready" id="q-ready">
-              </label>
-            </div>
-            <div class="quote__out" aria-live="polite">
-              <div class="quote__price">
-                <p class="v"><span data-q="price">S$ 470 – 540</span></p>
-                <p class="s"><span data-q="basis">all in, to the door</span> · <span data-q="days">4 to 5 days</span></p>
-              </div>
-              <button class="btn btn--blue quote__go" type="submit">Book <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-            <p class="quote__note">Next cut-off <b data-q="cutoff">Thu 11 Dec, 12:00</b> · sample rates, confirmed by a coordinator within the hour</p>
-          </form>
-
-          <form class="trackf" id="track-form" role="tabpanel" aria-labelledby="tab-track" hidden novalidate>
-            <label class="fld fld--ref"><span class="fld__k">Booking reference or container number</span>
-              <span class="trackf__box"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="t-ref" name="ref" value="HLY-24117" autocomplete="off" spellcheck="false"></span>
-            </label>
-            <div class="trackf__go">
-              <button class="btn btn--blue" type="submit">Find shipment <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="trackf__hint">Try <button type="button" data-try="HLY-24117">HLY-24117</button>, <button type="button" data-try="HLY-24124">HLY-24124</button> or <button type="button" data-try="HLY-24112">HLY-24112</button>. <span class="trackf__msg" role="status" aria-live="polite"></span></p>
-            </div>
-          </form>
+      <div class="ask">
+        <div class="desk__tabs ask__tabs" role="tablist" aria-label="Price or track">
+          <button type="button" role="tab" id="tab-quote" aria-controls="quote-form" aria-selected="true">Price a shipment</button>
+          <button type="button" role="tab" id="tab-track" aria-controls="track-form" aria-selected="false" tabindex="-1">Track a shipment</button>
         </div>
+        <form class="ask__row" id="quote-form" role="tabpanel" aria-labelledby="tab-quote" novalidate>
+          <label class="ask__f"><span>Ship to</span><select name="dest" id="q-dest"><option value="jakarta">Jakarta</option><option value="klang">Port Klang</option><option value="bangkok">Bangkok</option><option value="hcmc">Ho Chi Minh City</option><option value="manila">Manila</option><option value="shanghai">Shanghai</option><option value="chennai">Chennai</option><option value="sydney">Sydney</option><option value="kl">Kuala Lumpur</option><option value="jb">Johor Bahru</option></select></label>
+          <label class="ask__f"><span>How it travels</span><select name="mode" id="q-mode"><option value="lcl">Sea, shared</option><option value="f20">Sea, 20 ft box</option><option value="f40">Sea, 40 ft box</option><option value="air">Air</option><option value="road">Road</option></select></label>
+          <label class="ask__f ask__f--n"><span data-q="unit-label">Volume, cbm</span><input type="number" name="qty" id="q-qty" value="6" min="1" max="999" inputmode="decimal"></label>
+          <label class="ask__f ask__f--d"><span>Ready on</span><input type="date" name="ready" id="q-ready"></label>
+          <p class="ask__p" aria-live="polite"><span data-q="days">4 to 5 days to the door</span><b class="quote__price" data-q="price">S$ 440 – 510</b></p>
+          <button class="ask__go" type="submit">Book <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <form class="ask__row ask__row--t" id="track-form" role="tabpanel" aria-labelledby="tab-track" hidden novalidate>
+          <label class="ask__f"><span>Booking reference or container number</span><input id="t-ref" name="ref" value="HLY-24117" autocomplete="off" spellcheck="false"></label>
+          <span class="trackf__msg" role="status" aria-live="polite"></span>
+          <button class="ask__go" type="submit">Track <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- 02 · Departed Pasir Panjang: what we move -->
-  <section class="ch ch--2 svc" id="services" data-ch="1" aria-labelledby="svc-title">
-    <div class="wrap ch__in">
-      <header class="ch__head">
-        <p class="ch__stamp"><span class="mono">02</span>Departed Pasir Panjang, berth 21 · Fri 5 Dec, 23:40</p>
-        <h2 id="svc-title" class="h2">Five ways to move it</h2>
-        <p>One desk for the ship, the plane, the truck and the paperwork between them, run from our warehouse at Penjuru.</p>
-      </header>
-      <ul class="svc__grid">
-        <li class="glass svc__card svc__card--pic svc__card--sea"><figure class="svc__pic"><img src="media/svc-sea-card.webp" width="800" height="450" alt="Container stacks and gantry cranes at a terminal, seen from above" loading="lazy" decoding="async"></figure><p class="svc__mode">Sea</p><h3>Sea freight</h3><p>Full boxes and LCL from Pasir Panjang and Tuas, consolidated at our own CFS in Penjuru.</p><div class="svc__foot"><p class="svc__rate">from <b>S$32</b> / cbm</p><a class="svc__more" href="#service/sea" aria-label="Sea freight: how it works and rates"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-        <li class="glass svc__card svc__card--pic"><figure class="svc__pic"><img src="media/svc-air-card.webp" width="800" height="450" alt="Baggage and cargo carts on an airport apron, seen from a plane window" loading="lazy" decoding="async"></figure><p class="svc__mode">Air</p><h3>Air freight</h3><p>Next flight out or consolidated, from Changi Airfreight Centre.</p><div class="svc__foot"><p class="svc__rate">from <b>S$2.90</b> / kg</p><a class="svc__more" href="#service/air" aria-label="Air freight: how it works and rates"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-        <li class="glass svc__card svc__card--pic"><figure class="svc__pic"><img src="media/svc-road-card.webp" width="800" height="450" alt="A truck on a road beside a depot, seen from above" loading="lazy" decoding="async"></figure><p class="svc__mode">Road</p><h3>Road to Malaysia</h3><p>Sealed trucks over the Causeway and the Second Link, every night.</p><div class="svc__foot"><p class="svc__rate">from <b>S$180</b> / pallet</p><a class="svc__more" href="#service/road" aria-label="Road to Malaysia: how it works and rates"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-        <li class="glass svc__card svc__card--text"><figure class="svc__pic"><img src="media/svc-customs-card.webp" width="800" height="450" alt="Rows of stacked containers in a terminal yard, seen from above" loading="lazy" decoding="async"></figure><p class="svc__mode">Customs</p><h3>Customs and permits</h3><p>TradeNet permits, HS codes and import GST, filed by our own declarants.</p><div class="svc__foot"><p class="svc__rate">same-day permits</p><a class="svc__more" href="#service/customs" aria-label="Customs and permits: how it works and rates"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-        <li class="glass svc__card svc__card--text"><figure class="svc__pic"><img src="media/svc-storage-card.webp" width="800" height="450" alt="A warehouse aisle of pallet racking, with a forklift crossing" loading="lazy" decoding="async"></figure><p class="svc__mode">Storage</p><h3>Bonded storage</h3><p>Hold goods under bond and pay GST only on what you release.</p><div class="svc__foot"><p class="svc__rate">by the pallet, by the week</p><a class="svc__more" href="#service/storage" aria-label="Bonded storage: how it works and rates"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+  <section class="ch w-ways" id="services" data-ch="1" aria-labelledby="svc-title">
+    <div class="w-pin"><div class="wrap w-dock">
+      <h2 id="svc-title" class="w-dock__h">Five ways to move it</h2>
+      <ul id="ways">
+        <li class="is-on" data-way="sea"><button type="button" aria-expanded="true" aria-controls="way-sea"><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Sea<span> freight</span></b></button><div class="w-ways__d" id="way-sea"><div><p>Full boxes and shared boxes, packed at our own warehouse in Penjuru.</p><dl><div><dt>Price</dt><dd>From S$32 a cbm</dd></div><div><dt>At sea</dt><dd>1 to 9 days</dd></div></dl><a class="btn btn--blue w-go" href="#service/sea">See sea freight <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li data-way="air"><button type="button" aria-expanded="false" aria-controls="way-air"><svg aria-hidden="true"><use href="#i-plane"/></svg><b>Air<span> freight</span></b></button><div class="w-ways__d" id="way-air"><div><p>The next flight out,<br> or a shared one for less.</p><dl><div><dt>Price</dt><dd>From S$2.90 a kg</dd></div><div><dt>To the door</dt><dd>2 to 3 days</dd></div></dl><a class="btn btn--blue w-go" href="#service/air">See air freight <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li data-way="road"><button type="button" aria-expanded="false" aria-controls="way-road"><svg aria-hidden="true"><use href="#i-truck"/></svg><b>Road<span> to Malaysia</span></b></button><div class="w-ways__d" id="way-road"><div><p>Sealed trucks over the Causeway and the Second Link, every night.</p><dl><div><dt>Price</dt><dd>From S$180 a pallet</dd></div><div><dt>To the door</dt><dd>From the same day</dd></div></dl><a class="btn btn--blue w-go" href="#service/road">See road freight <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li data-way="customs"><button type="button" aria-expanded="false" aria-controls="way-customs"><svg aria-hidden="true"><use href="#i-permit"/></svg><b>Customs</b></button><div class="w-ways__d" id="way-customs"><div><p>Permits, HS codes and import GST, filed by our own people.</p><dl><div><dt>Price</dt><dd>S$45 a permit</dd></div><div><dt>Approved</dt><dd>Usually within the hour</dd></div></dl><a class="btn btn--blue w-go" href="#service/customs">See customs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li data-way="storage"><button type="button" aria-expanded="false" aria-controls="way-storage"><svg aria-hidden="true"><use href="#i-store"/></svg><b><span>Bonded </span>storage</b></button><div class="w-ways__d" id="way-storage"><div><p>Keep goods under bond and pay GST only on what you release.</p><dl><div><dt>Price</dt><dd>S$9 a pallet, a week</dd></div><div><dt>In and out</dt><dd>The same day</dd></div></dl><a class="btn btn--blue w-go" href="#service/storage">See bonded storage <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></li>
       </ul>
-    </div>
+    </div></div>
   </section>
 
-  <!-- 03 · Arriving: how tracking reads -->
-  <section class="ch ch--3 flags" id="tracking" data-ch="2" aria-labelledby="flags-title">
-    <div class="wrap ch__in flags__in">
-      <div class="flags__copy">
-        <p class="ch__stamp"><span class="mono">03</span>Pilot on board off Tanjung Priok · Sat 6 Dec, 21:10</p>
-        <h2 id="flags-title" class="h2">Read a shipment at a glance</h2>
-        <p class="ch__lead">Ships have talked in flags since before radio. Every Halyard shipment does too: six flags from the International Code of Signals, each keeping its meaning at sea.</p>
-        <ul class="glass flaglist">
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-k"/></svg><div><b>Booked</b><span>K · “I wish to communicate with you”</span></div></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-p"/></svg><div><b>Departed</b><span>P · “About to sail”</span></div></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><div><b>Arriving</b><span>H · “I have a pilot on board”</span></div></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-q"/></svg><div><b>Clearing customs</b><span>Q · “I request free pratique”</span></div></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-l"/></svg><div><b>On hold</b><span>L · “Stop your vessel instantly”</span></div></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-c"/></svg><div><b>Delivered</b><span>C · “Yes”</span></div></li>
-        </ul>
+  <!-- 03 · Tracking: one shipment followed from the booking to the door. Stops and dates come from the sample shipment in app.js -->
+  <section class="ch w-trk" id="tracking" data-ch="2" aria-labelledby="follow-title">
+    <div class="w-pin"><div class="wrap w-dock">
+      <h2 id="follow-title" class="w-dock__h">You always know where it is</h2>
+      <div class="w-ans">
+        <div class="w-ans__now" aria-live="polite"><p class="w-ans__k" id="trk-when"></p><p class="w-ans__v" id="trk-now"></p><p class="w-ans__s" id="trk-you"></p></div>
+        <div class="w-ans__eta"><p class="w-ans__k">At the door in Jakarta</p><p class="w-ans__v" id="peek-arr">Tue 9 Dec</p><p class="w-ans__s"><a href="#track/HLY-24117">Open this shipment</a></p></div>
+        <form class="w-ans__f" id="trk-find" novalidate><label for="trk-ref">Track your own</label><div><input id="trk-ref" name="ref" placeholder="Booking or container no." autocomplete="off" spellcheck="false"><button class="btn btn--blue" type="submit">Track</button></div></form>
+        <ol id="trk-stops"></ol>
       </div>
-      <article class="glass peek" aria-label="Sample shipment HLY-24117 in the shipper portal">
-        <header class="peek__head">
-          <div><p class="peek__ref">HLY-24117 · Sea LCL</p><p class="peek__title">Singapore to Jakarta</p></div>
-          <span class="status"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg>Arriving</span>
-        </header>
-        <div class="peek__map" id="peek-map"></div>
-        <ol class="peek__log">
-          <li class="is-now"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><span>Pilot boarded off Tanjung Priok</span><time>Sat 21:10</time></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-p"/></svg><span>Sailed from Pasir Panjang, berth 21</span><time>Fri 23:40</time></li>
-          <li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-k"/></svg><span>Booked by Lumen Kitchenware</span><time>Wed 10:14</time></li>
-        </ol>
-        <a class="btn btn--dark" href="#portal">Open the shipper portal <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </article>
-    </div>
+    </div></div>
   </section>
-
-  <!-- between 03 and 04: the crossing, a slow aerial loop of a ship at sea that moves slower than the page.
-       The video loads only near the screen; reduced motion keeps the still. -->
-  <figure class="pass" aria-labelledby="pass-line">
-    <div class="pass__pic" data-parallax><video class="pass__vid" data-src="media/crossing.mp4" poster="media/crossing-poster.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Seen from above, a cargo ferry cuts a white wake through deep blue sea"></video></div>
-    <button class="pass__play" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 5v14m6-14v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-    <figcaption class="wrap pass__in">
-      <p class="pass__stamp mono">Java Sea · 5°12′S 106°40′E · Sun 7 Dec, 04:00</p>
-      <p class="pass__line" id="pass-line">Two nights at sea, and you know where your cargo is the whole way.</p>
-    </figcaption>
-  </figure>
 
   <!-- 04 · Clearing customs: the lanes and what they cost, on the time map -->
-  <section class="ch ch--4 lanes" id="lanes" data-ch="3" aria-labelledby="lanes-title">
+  <section class="ch ch--4 w-lanes lanes" id="lanes" data-ch="3" aria-labelledby="lanes-title">
     <div class="wrap ch__in">
       <header class="ch__head">
-        <p class="ch__stamp"><span class="mono">04</span>Clearing customs, Tanjung Priok · Mon 8 Dec, 09:30</p>
         <h2 id="lanes-title" class="h2">Where we ship, and what it costs</h2>
-        <p>Singapore sits in the middle. Each port is drawn in its true direction and as far out as the trip takes. Pick a lane to see its rate and cut-off.</p>
+        <p>Pick a lane to see the way it goes, what it costs and when it closes.</p>
       </header>
-      <div class="glass lanes__panel">
+      <div class="lanes__panel">
         <div class="lanes__side">
           <div class="lanes__tabs" role="tablist" aria-label="Mode">
             <button type="button" role="tab" aria-selected="true" data-lmode="sea">By sea <small>8</small></button>
@@ -252,7 +159,7 @@
               <li data-mode="sea" data-dest="bangkok" data-lon="100.88" data-lat="13.08" data-t="4"><button type="button"><b>Bangkok, Laem Chabang</b><span class="lane__price">S$44 / cbm</span><span class="lane__meta">Weekly LCL, four days at sea · Cut-off Tue 12:00</span></button></li>
               <li data-mode="sea" data-dest="hcmc" data-lon="106.79" data-lat="10.76" data-t="3"><button type="button"><b>Ho Chi Minh City, Cat Lai</b><span class="lane__price">S$46 / cbm</span><span class="lane__meta">Weekly LCL, three days at sea · Cut-off Wed 12:00</span></button></li>
               <li data-mode="sea" data-dest="manila" data-lon="120.95" data-lat="14.61" data-t="4"><button type="button"><b>Manila, MICT</b><span class="lane__price">S$52 / cbm</span><span class="lane__meta">Weekly LCL, four days at sea · Cut-off Thu 12:00</span></button></li>
-              <li data-mode="sea" data-dest="shanghai" data-lon="122.07" data-lat="30.63" data-t="6"><button type="button"><b>Shanghai, Yangshan</b><span class="lane__price">S$1,180 / 20′</span><span class="lane__meta">Three weekly services, six days at sea · Cut-off Fri 18:00</span></button></li>
+              <li data-mode="sea" data-dest="shanghai" data-lon="122.07" data-lat="30.63" data-t="6"><button type="button"><b>Shanghai, Yangshan</b><span class="lane__price">S$1,180 / 20 ft</span><span class="lane__meta">Three weekly services, six days at sea · Cut-off Fri 18:00</span></button></li>
               <li data-mode="sea" data-dest="chennai" data-lon="80.3" data-lat="13.1" data-t="5"><button type="button"><b>Chennai</b><span class="lane__price">S$58 / cbm</span><span class="lane__meta">Weekly LCL, five days at sea · Cut-off Mon 12:00</span></button></li>
               <li data-mode="sea" data-dest="sydney" data-lon="151.21" data-lat="-33.97" data-t="9"><button type="button"><b>Sydney, Port Botany</b><span class="lane__price">S$64 / cbm</span><span class="lane__meta">Weekly LCL, nine days at sea · Cut-off Fri 12:00</span></button></li>
               <li data-mode="air" data-dest="jakarta" data-lon="106.65" data-lat="-6.13" data-t="1.8" hidden><button type="button"><b>Jakarta, Soekarno–Hatta</b><span class="lane__price">S$2.90 / kg</span><span class="lane__meta">Daily, 45 kg minimum · Cut-off 16:00 for the evening flight</span></button></li>
@@ -279,28 +186,26 @@
   </section>
 
   <!-- 05 · Delivered in Cikarang: who we are, and how to reach the desk -->
-  <section class="ch ch--5 contact" id="contact" data-ch="4" aria-labelledby="contact-title">
-    <div class="wrap ch__in contact__in">
-      <div class="contact__copy" id="about">
-        <p class="ch__stamp"><span class="mono">05</span>Delivered to PT Dapur Lumen, Cikarang · Tue 9 Dec, 14:05</p>
-        <h2 id="contact-title" class="h2">Talk to the desk, not a bot</h2>
-        <p class="ch__lead">Halyard is a small Singapore forwarder for companies that ship a few boxes a week and want one person who knows every one of them. A coordinator replies within the hour, from 7 in the morning to 11 at night.</p>
-        <dl class="facts">
-          <div><dt>Desk</dt><dd>7 Penjuru Close, #05-11</dd></div>
-          <div><dt>Hours</dt><dd>07:00 to 23:00, every day</dd></div>
-          <div><dt>Call</dt><dd><a href="tel:+6560184720">+65 6018 4720</a></dd></div>
-          <div><dt>Write</dt><dd><a href="mailto:desk@halyard-freight.sg">desk@halyard-freight.sg</a></dd></div>
-        </dl>
+  <section class="ch w-door contact" id="contact" data-ch="4" aria-labelledby="contact-title">
+    <div class="wrap w-dock" id="about">
+      <h2 id="contact-title" class="w-dock__h">Talk to the desk, not a bot</h2>
+      <div class="w-talk">
+        <form id="contact-form" novalidate>
+          <fieldset class="w-talk__t"><legend>What do you need?</legend><label><input type="radio" name="topic" value="price" checked><span>A price</span></label><label><input type="radio" name="topic" value="track"><span>Track a box</span></label><label><input type="radio" name="topic" value="customs"><span>Customs help</span></label><label><input type="radio" name="topic" value="storage"><span>Storage</span></label><label><input type="radio" name="topic" value="other"><span>Something else</span></label></fieldset>
+          <label class="w-talk__m"><span id="c-what-l">What are you moving, and where to?</span><textarea id="c-what" name="what" rows="2" placeholder="e.g. 4 pallets of cookware to Jakarta every month"></textarea></label>
+          <label><span>Your name</span><input id="c-name" name="name" autocomplete="name" required></label>
+          <label><span>Work email</span><input id="c-mail" name="email" type="email" autocomplete="email" required></label>
+          <button class="btn btn--blue" type="submit">Send to the desk <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="contact__msg" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="w-talk__d" aria-label="Reach the desk">
+          <p class="w-talk__s"><i aria-hidden="true"></i><b data-talk-state>Desk open</b></p>
+          <p class="w-talk__r" data-talk-reply>A coordinator answers within the hour.</p>
+          <a class="w-talk__p" href="tel:+6560184720">+65 6018 4720</a>
+          <a class="w-talk__e" href="mailto:desk@halyard-freight.sg">desk@halyard-freight.sg</a>
+          <p class="w-talk__a">7 Penjuru Close, #05-11<br>07:00 to 23:00, every day</p>
+        </aside>
       </div>
-      <form class="glass contact__form" id="contact-form" novalidate>
-        <p class="contact__title">Tell us what you are moving</p>
-        <label class="fld"><span class="fld__k">Your name</span><input id="c-name" name="name" autocomplete="name" required></label>
-        <label class="fld"><span class="fld__k">Company</span><input id="c-co" name="company" autocomplete="organization"></label>
-        <label class="fld fld--full"><span class="fld__k">Work email</span><input id="c-mail" name="email" type="email" autocomplete="email" required></label>
-        <label class="fld fld--full"><span class="fld__k">What, and where to?</span><textarea id="c-what" name="what" rows="3" placeholder="e.g. 4 pallets of cookware to Jakarta every month"></textarea></label>
-        <button class="btn btn--blue fld--full" type="submit">Send to the desk <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <p class="contact__msg fld--full" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </section>
 </div>
@@ -309,11 +214,10 @@
 <div class="view portal" data-view="portal" hidden>
   <div class="pt">
     <section class="pt-login" data-pt="login" aria-labelledby="login-title">
-      <figure class="pt-login__pic"><video class="loopvid" muted loop playsinline preload="none" data-poster="media/login-poster.webp" data-src="media/login.mp4" aria-hidden="true"></video>
+      <figure class="pt-login__pic"><img src="media/w-login.webp" width="1300" height="1400" alt="" loading="lazy" decoding="async">
         <figcaption>
-          <p class="pt-login__kick mono">Shipper portal</p>
-          <p class="pt-login__line">Every shipment, document and invoice, with the flag it is flying right now.</p>
-          <ul class="pt-login__strip" aria-label="A sample of what you will see"><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><span><b class="mono">HLY-24117</b> to Jakarta</span><small>Arriving, pilot on board</small></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-p"/></svg><span><b class="mono">HLY-24121</b> to Port Klang</span><small>Sailed from Tuas, berth 7</small></li><li><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-l"/></svg><span><b class="mono">HLY-24112</b> to Manila</span><small>On hold, one invoice to fix</small></li></ul>
+          <p class="pt-login__line">Every shipment, document and invoice, and where each one is right now.</p>
+          <ul class="pt-login__strip" aria-label="A sample of what you will see"><li><svg class="mk" viewBox="0 0 30 20" aria-hidden="true"><use href="#s-h"/></svg><span><b>HLY-24117</b> to Jakarta</span><small>Arriving, pilot on board</small></li><li><svg class="mk" viewBox="0 0 30 20" aria-hidden="true"><use href="#s-p"/></svg><span><b>HLY-24121</b> to Port Klang</span><small>Sailed from Tuas, berth 7</small></li><li><svg class="mk" viewBox="0 0 30 20" aria-hidden="true"><use href="#s-l"/></svg><span><b>HLY-24112</b> to Manila</span><small>On hold, one invoice to fix</small></li></ul>
         </figcaption>
       </figure>
       <div class="pt-login__side">
@@ -341,32 +245,33 @@
         <p class="pt-co"><span class="pt-co__av" aria-hidden="true">LK</span><span><b>Lumen Kitchenware</b><small>Account HLY-0412</small></span></p>
         <a class="btn btn--blue btn--sm pt-newbook" href="#portal/book"><svg aria-hidden="true"><use href="#i-plus"/></svg>New booking</a>
         <nav class="pt-nav" aria-label="Portal">
-          <a href="#portal/overview" data-tab="overview">Overview <i data-count="todo" class="is-warn"></i></a>
-          <a href="#portal/shipments" data-tab="shipments">Shipments <i data-count="active"></i></a>
-          <a href="#portal/track/HLY-24117" data-tab="track">Tracking</a>
-          <a href="#portal/documents" data-tab="documents">Documents</a>
-          <a href="#portal/invoices" data-tab="invoices">Invoices <i data-count="due"></i></a>
-          <a href="#portal/messages" data-tab="messages">Messages <i data-count="msgs"></i></a>
-          <a href="#portal/settings" data-tab="settings">Settings</a>
+          <a href="#portal/overview" data-tab="overview"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span><i data-count="todo" class="is-warn"></i></a>
+          <a href="#portal/shipments" data-tab="shipments"><svg aria-hidden="true"><use href="#i-ship"/></svg><span>Shipments</span></a>
+          <a href="#portal/track/HLY-24117" data-tab="track"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Tracking</span></a>
+          <a href="#portal/documents" data-tab="documents"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Documents</span></a>
+          <a href="#portal/invoices" data-tab="invoices"><svg aria-hidden="true"><use href="#i-bill"/></svg><span>Invoices</span></a>
+          <a href="#portal/messages" data-tab="messages"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Messages</span><i data-count="msgs"></i></a>
+          <a href="#portal/settings" data-tab="settings"><svg aria-hidden="true"><use href="#i-set"/></svg><span>Settings</span></a>
         </nav>
-        <div class="pt-person"><p><span class="pt-co__av pt-co__av--b" aria-hidden="true">NH</span><span><b>Nurul Huda</b><small>Your coordinator · +65 6018 4720</small></span></p><div class="pt-person__go"><a class="btn btn--ghost btn--sm" href="#portal/messages">Message</a><a class="btn btn--ghost btn--sm" href="#home" data-signout>Sign out</a></div></div>
+        <div class="pt-person"><p><img class="pt-co__av pt-co__av--b" src="media/nurul.webp" width="44" height="44" alt="" decoding="async"><span><b>Nurul Huda</b><small>Your coordinator</small></span></p><div class="pt-person__go"><a class="btn btn--ghost btn--sm" href="#portal/messages">Message</a><a class="btn btn--ghost btn--sm" href="tel:+6560184720">Call</a></div></div>
       </aside>
 
       <div class="pt-main">
         <section class="pt-pane" data-pane="overview" aria-labelledby="ov-title" hidden>
-          <header class="pt-top"><div><p class="pt-ref" id="ov-date"></p><h1 id="ov-title">Overview</h1><p class="pt-sub" id="ov-sub"></p></div><a class="btn btn--blue btn--sm" href="#portal/book">New booking</a></header>
-          <ul class="pt-kpis ov-stats" id="ov-stats"></ul>
-          <div class="ov-grid">
-            <section class="pt-card ov-todo" aria-labelledby="ov-todo-h"><header class="ov-h"><h2 id="ov-todo-h">Needs you</h2><span id="ov-todo-n"></span></header><ol id="ov-todo"></ol></section>
-            <section class="pt-card ov-cuts" aria-labelledby="ov-cuts-h"><header class="ov-h"><h2 id="ov-cuts-h">Next cut-offs on your lanes</h2></header><ol id="ov-cuts"></ol></section>
-            <section class="pt-card ov-fleet" aria-labelledby="ov-fleet-h"><header class="ov-h"><h2 id="ov-fleet-h">On the water and in the air</h2><a href="#portal/shipments">All shipments</a></header><div class="ov-fleet__map" id="ov-fleet"></div><ul class="ov-fleet__key" id="ov-fleet-key"></ul></section>
-            <section class="pt-card ov-feed" aria-labelledby="ov-feed-h"><header class="ov-h"><h2 id="ov-feed-h">Latest flags</h2></header><ol id="ov-feed"></ol></section>
-            <section class="pt-card ov-inv" aria-labelledby="ov-inv-h"><header class="ov-h"><h2 id="ov-inv-h">Open invoices</h2><a href="#portal/invoices">All invoices</a></header><ol id="ov-inv"></ol><p class="ov-inv__sum" id="ov-inv-sum"></p></section>
+          <header class="pt-top"><div><h1 id="ov-title">Overview</h1><p class="pt-sub" id="ov-sub"></p></div></header>
+          <div class="ov">
+            <section class="pt-card ov-todo" aria-labelledby="ov-todo-h"><h2 class="ov-t" id="ov-todo-h">Needs you</h2><ol id="ov-todo"></ol></section>
+            <section class="pt-card ov-next" aria-labelledby="ov-next-h">
+              <header class="ov-h"><h2 class="ov-t" id="ov-next-h">Arriving next</h2><a href="#portal/shipments" id="ov-all">All shipments</a></header>
+              <div class="ov-next__in"><ol class="ov-next__list" id="ov-fleet-key"></ol><div class="ov-fleet__map" id="ov-fleet"></div></div>
+            </section>
+            <section class="pt-card ov-cuts" aria-labelledby="ov-cuts-h"><h2 class="ov-t" id="ov-cuts-h">Book before it closes</h2><ol id="ov-cuts"></ol></section>
+            <section class="pt-card ov-owe" aria-labelledby="ov-owe-h"><header class="ov-h"><h2 class="ov-t" id="ov-owe-h">To pay</h2><a href="#portal/invoices">All invoices</a></header><p class="ov-owe__v" id="ov-inv-sum"></p><ol id="ov-inv"></ol></section>
           </div>
         </section>
 
         <section class="pt-pane" data-pane="book" aria-labelledby="bk-title" hidden>
-          <header class="pt-top"><div><p class="pt-ref">New booking</p><h1 id="bk-title">Book a shipment</h1><p class="pt-sub">Four short steps. Nothing is charged until Nurul confirms the booking with you.</p></div></header>
+          <header class="pt-top"><div><h1 id="bk-title">Book a shipment</h1><p class="pt-sub">Four short steps. Nothing is charged until Nurul confirms the booking with you.</p></div></header>
           <ol class="bk-steps" id="bk-steps" aria-label="Booking steps"></ol>
           <div class="bk">
             <form class="pt-card bk-form" id="bk-form" novalidate></form>
@@ -377,7 +282,7 @@
         <section class="pt-pane" data-pane="messages" aria-labelledby="msg-title" hidden>
           <header class="pt-top"><div><h1 id="msg-title">Messages</h1><p class="pt-sub">Nurul Huda is your coordinator. She replies within the hour, 07:00 to 23:00.</p></div><a class="btn btn--ghost btn--sm" href="tel:+6560184720">Call +65 6018 4720</a></header>
           <div class="pt-card msg">
-            <header class="msg__head"><span class="pt-co__av pt-co__av--b" aria-hidden="true">NH</span><div><b>Nurul Huda</b><small id="msg-state">Online · usually replies in minutes</small></div></header>
+            <header class="msg__head"><img class="pt-co__av pt-co__av--b" src="media/nurul.webp" width="44" height="44" alt="" decoding="async"><div><b>Nurul Huda</b><small id="msg-state">Online · usually replies in minutes</small></div></header>
             <ol class="msg__log" id="msg-log" aria-live="polite"></ol>
             <form class="msg__form" id="msg-form">
               <div class="msg__quick" id="msg-quick"></div>
@@ -392,14 +297,14 @@
         </section>
 
         <section class="pt-pane" data-pane="shipments" aria-labelledby="sh-title">
-          <header class="pt-top"><div><h1 id="sh-title">Shipments</h1><p class="pt-sub">Good morning, Wei Ling. One shipment needs you.</p></div><a class="btn btn--blue btn--sm" href="#portal/book">New booking</a></header>
+          <header class="pt-top"><div><h1 id="sh-title">Shipments</h1><p class="pt-sub" id="sh-sub"></p></div></header>
           <ul class="pt-kpis" id="kpis"></ul>
           <div class="pt-card">
             <div class="pt-tools">
               <div class="pt-filters" role="group" aria-label="Filter by status" id="sh-filters"></div>
               <label class="pt-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="vh">Search shipments</span><input id="sh-search" type="search" placeholder="Search reference, port or vessel"></label>
             </div>
-            <div class="pt-table-wrap"><table class="pt-table" id="sh-table">
+            <div class="pt-table-wrap"><table class="pt-table pt-table--sh" id="sh-table">
               <thead><tr><th scope="col">Status</th><th scope="col">Reference</th><th scope="col">Route</th><th scope="col">Mode</th><th scope="col">Cargo</th><th scope="col">ETA</th></tr></thead>
               <tbody></tbody>
             </table></div>
@@ -407,7 +312,7 @@
         </section>
 
         <section class="pt-pane" data-pane="track" aria-labelledby="tr-title" hidden>
-          <header class="pt-top"><div><p class="pt-ref" id="tr-ref">HLY-24117</p><h1 id="tr-title">Singapore to Jakarta</h1></div><p id="tr-now"></p></header>
+          <header class="pt-top"><div><h1 id="tr-title">Singapore to Jakarta</h1><p class="pt-sub" id="tr-ref"></p></div><div class="arr" id="tr-now"></div></header>
           <div class="pt-track">
             <div class="pt-card pt-mapcard">
               <div class="pt-mapcard__head" id="tr-head"></div>
@@ -417,7 +322,7 @@
             </div>
             <div class="pt-track__side">
               <dl class="pt-card pt-facts" id="tr-facts"></dl>
-              <ol class="pt-card pt-log" id="tr-log"></ol>
+              <ol class="pt-card pt-log knots" id="tr-log"></ol>
             </div>
           </div>
         </section>
@@ -429,7 +334,7 @@
 
         <section class="pt-pane" data-pane="invoices" aria-labelledby="inv-title" hidden>
           <header class="pt-top"><div><h1 id="inv-title">Invoices</h1><p class="pt-sub" id="inv-sum"></p></div></header>
-          <div class="pt-card"><div class="pt-table-wrap"><table class="pt-table" id="inv-table">
+          <div class="pt-card"><div class="pt-table-wrap"><table class="pt-table pt-table--inv" id="inv-table">
             <thead><tr><th scope="col">Invoice</th><th scope="col">Shipment</th><th scope="col">Issued</th><th scope="col">Due</th><th scope="col" class="num">Charges</th><th scope="col" class="num">GST 9%</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
             <tbody></tbody>
           </table></div></div>
@@ -451,11 +356,8 @@
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <a class="brand" href="#home"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><span>Halyard</span></a>
-        <p>A halyard is the line that hoists a ship's flags. Ours raises one for every step of your shipment.</p>
-        <p class="foot__hoist" aria-label="Halyard spelled in signal flags">
-          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-h"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-a"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-l"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-y"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-a"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-r"/></svg><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-d"/></svg>
-        </p>
+        <a class="brand" href="#home"><svg class="logo" viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg><span>Halyard</span></a>
+        <p>A halyard is a line on a ship. Ours runs from our warehouse to your door.</p>
       </div>
       <nav aria-label="Services"><h2>Services</h2><a href="#service/sea">Sea freight</a><a href="#service/air">Air freight</a><a href="#service/road">Road to Malaysia</a><a href="#service/customs">Customs and permits</a><a href="#service/storage">Bonded storage</a></nav>
       <nav aria-label="Ship with us"><h2>Ship with us</h2><a href="#quote">Instant quote</a><a href="#lanes">Lanes and rates</a><a href="#track/HLY-24117">Track a shipment</a><a href="#portal">Shipper log in</a></nav>
@@ -465,7 +367,6 @@
         <p><a href="tel:+6560184720">+65 6018 4720</a><br><a href="mailto:desk@halyard-freight.sg">desk@halyard-freight.sg</a></p>
       </div>
     </div>
-    <p class="foot__credits">Pictures: the view over the container deck by Rinson Chory, on Unsplash. Video: the crossing, the terminals, the apron, the road, the warehouse, the ship at sea and the cranes at dusk, from Pexels.</p>
     <div class="foot__last">
       <p>© 2026 Halyard Freight Pte. Ltd. · UEN 201912345K</p>
       <nav class="foot__legal" aria-label="Legal"><a href="#terms">Trading terms</a><a href="#privacy">Privacy</a><a href="#home">Back to top ↑</a></nav>
@@ -473,7 +374,9 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="world.js?v=86"></script>
+<script src="map.js?v=86"></script>
+<script src="app.js?v=86"></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

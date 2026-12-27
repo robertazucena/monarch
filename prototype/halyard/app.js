@@ -6,32 +6,54 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
-  var flag = function (k, cls) { return '<svg class="flag' + (cls ? ' ' + cls : '') + '" aria-hidden="true" viewBox="0 0 30 20"><use href="#f-' + k + '"/></svg>'; };
+  /* a status mark: how far along its line a shipment is */
+  var stMark = function (k) { return '<svg class="mk" aria-hidden="true" viewBox="0 0 30 20"><use href="#s-' + k + '"/></svg>'; };
+  var KNOT = '<i class="kn" aria-hidden="true"></i>';
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* The sample shipments were written on Sunday 7 December 2025. Every date in them moves with today, so the demo never goes stale. */
+  var FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var AHEAD = (function () { var n = new Date(); return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(2025, 11, 7)) / 864e5); })();
+  function when(t) {
+    var turn = function (list, d) { return list[(((list.indexOf(d) + AHEAD) % 7) + 7) % 7]; };
+    return t.replace(/(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?\b(\d{1,2}) (Oct|Nov|Dec|Jan)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?= \d\d:)|\b((?:Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day)\b/g, function (all, wd, d, m, short, full) {
+      if (short) return turn(DAYS, short);
+      if (full) return turn(FULL, full);
+      var x = new Date(Date.UTC(m === 'Jan' ? 2026 : 2025, MONTHS.indexOf(m), +d + AHEAD));
+      return (wd ? DAYS[x.getUTCDay()] + ' ' : '') + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()];
+    });
+  }
+  function dated(v) {
+    if (typeof v === 'string') return when(v);
+    if (Array.isArray(v)) return v.map(dated);
+    if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = dated(v[k]); return o; }
+    return v;
+  }
   var store = {
     get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
     set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var FLAG = { k: 'Booked', p: 'Departed', h: 'Arriving', q: 'Clearing customs', l: 'On hold', c: 'Delivered' };
+  var STATUS = { k: 'Booked', p: 'Departed', h: 'Arriving', q: 'Clearing customs', l: 'On hold', c: 'Delivered' };
 
   /* ---------------------------------------------------------------- bar */
   var bar = $('#bar');
-  /* the bar follows the reader: it tucks away while they scroll down and returns on any scroll up */
-  var lastY = window.scrollY, away = false;
+  /* the bar stays through the opening scene and for the first two or three scrolls after it, then tucks away; any scroll up brings it back */
+  var lastY = window.scrollY, away = false, downs = 0, downPx = 0, lastT = 0, hold = 0;
+  doc.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) hold = performance.now() + 1600; }); /* a link is travelling: keep the bar */
   function setAway(on) {
     if (on === away) return; away = on;
     bar.classList.toggle('is-away', on); doc.documentElement.classList.toggle('bar-away', on);
   }
   function stick() {
-    var y = window.scrollY, d = y - lastY;
+    var y = window.scrollY, d = y - lastY, now = performance.now(), vh = window.innerHeight;
     bar.classList.toggle('is-stuck', y > 8 || currentView === 'portal');
-    var busy = bar.contains(doc.activeElement) && doc.activeElement !== doc.body;
-    if (y < 120 || busy) setAway(false);
-    else if (d > 6) setAway(true);
-    else if (d < -6) setAway(false);
-    if (Math.abs(d) > 6 || y < 120) lastY = y;
+    var h = currentView === 'home' ? $('.w-hero') : currentView === 'page' ? $('.w-top') : null, past = h ? h.getBoundingClientRect().bottom < vh * .5 : y > 120;
+    var busy = bar.contains(doc.activeElement) && doc.activeElement !== doc.body && doc.activeElement.matches(':focus-visible');
+    if (!past || busy || now < hold || d < -6 || d > vh * .9) { setAway(false); downs = downPx = 0; } /* a jump from a link lands with the bar showing */
+    else if (d > 0) { if (now - lastT > 180) downs++; downPx += d; if ((downs > 3 && downPx > 240) || downPx > vh * 1.5) setAway(true); }
+    if (d > 0) lastT = now;
+    if (d > 0 || d < -6 || y < 120) lastY = y;
   }
   window.addEventListener('scroll', stick, { passive: true });
   bar.addEventListener('focusin', function () { setAway(false); });
@@ -47,6 +69,7 @@
   }
   var currentView = null;
   function showView(name) {
+    if (name === 'home') homeWorld();
     if (currentView === name) return false;
     views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
     currentView = name;
@@ -71,7 +94,14 @@
     };
     glide = requestAnimationFrame(step);
   }
-  function barLogin(reg) { var a = $('.bar__login'); if (!a) return; a.textContent = reg ? 'Register' : 'Shipper log in'; a.setAttribute('href', reg ? '#contact' : '#portal'); }
+  /* the header's button: sign in, register on the sign-in page, and once signed in the way back to the portal or out of it */
+  function barLogin(reg) {
+    var a = $('.bar__login'); if (!a) return;
+    var inn = !reg && store.get('hly-in'), here = inn && currentView === 'portal';
+    a.textContent = reg ? 'Register' : here ? 'Sign out' : inn ? 'My shipments' : 'Shipper log in';
+    a.setAttribute('href', reg ? '#contact' : here ? '#home' : inn ? '#portal/overview' : '#portal');
+    a.toggleAttribute('data-signout', !!here);
+  }
   function route(first) {
     var r = parse();
     barLogin(false);
@@ -110,35 +140,42 @@
       } else if (!first) { if (smooth === 'smooth') slideTo(0); else window.scrollTo(0, 0); }
     };
     if (first) setTimeout(go, 60); else go();
+    if (changedHome && target && !first) { hold = 0; setTimeout(function () { if (window.scrollY > 120 && !bar.matches(':hover')) setAway(true); lastY = window.scrollY; }, 900); } /* arriving mid-page from another page: the bar steps aside */
   }
-  /* ---------------------------------------------------------------- the hoist: preloader on arrival, curtain between pages.
-     The name goes up the halyard in signal flags; the screen lifts away once the page is ready. */
-  var hoist = $('#hoist'), hoistCap = hoist && $('[data-hoist-cap]', hoist), hoistT0 = performance.now();
-  function hoistRun(t) {
-    if (!hoist) return;
-    hoist.style.setProperty('--hoist-t', (t || 1200) + 'ms');
-    hoist.classList.remove('is-run'); void hoist.offsetWidth; hoist.classList.add('is-run');
+  /* ---------------------------------------------------------------- the loader: a line pulled tight under the name on arrival, and a short curtain between pages */
+  var load = $('#load'), loadCap = load && $('[data-load-cap]', load), loadT0 = performance.now();
+  function loadRun(t) {
+    if (!load) return;
+    load.style.setProperty('--load-t', (t || 600) + 'ms');
+    load.classList.remove('is-run'); void load.offsetWidth; load.classList.add('is-run');
   }
-  var hoistUp = !!hoist;
-  function hoistLift() { if (!hoist) return; hoist.classList.add('is-out'); hoistUp = false; setTimeout(observeAll, reduce ? 0 : 180); }
-  function hoistCover(cap, then) {
-    if (!hoist) { then(); return; }
-    hoistUp = true;
-    hoistCap.textContent = cap;
-    hoist.classList.remove('is-out'); hoist.classList.add('is-pre'); void hoist.offsetWidth; hoist.classList.remove('is-pre');
-    var t = reduce ? 300 : 1100;
-    hoistRun(t);
-    setTimeout(function () { then(); setTimeout(hoistLift, reduce ? 0 : 120); }, t);
+  var loadUp = !!load;
+  function loadLift() { if (!load) return; load.classList.add('is-out'); loadUp = false; setTimeout(observeAll, reduce ? 0 : 180); }
+  function loadCover(cap, then) {
+    if (!load) { then(); return; }
+    loadUp = true;
+    loadCap.textContent = cap;
+    load.classList.remove('is-out'); load.classList.add('is-pre'); void load.offsetWidth; load.classList.remove('is-pre');
+    var t = reduce ? 120 : 420;
+    loadRun(t);
+    setTimeout(function () { then(); setTimeout(loadLift, reduce ? 0 : 120); }, t);
   }
-  if (hoist) {
-    hoistRun(1300);
-    var lifted = false, liftOnce = function () { if (lifted) return; lifted = true; hoistLift(); };
-    var ready = function () { setTimeout(liftOnce, Math.max(0, (reduce ? 300 : 1500) - (performance.now() - hoistT0))); };
+  if (load) {
+    loadRun(600);
+    var lifted = false, liftOnce = function () { if (lifted) return; lifted = true; loadLift(); };
+    var ready = function () { setTimeout(liftOnce, Math.max(0, (reduce ? 200 : 650) - (performance.now() - loadT0))); };
     if (doc.readyState === 'complete') ready(); else window.addEventListener('load', ready);
     setTimeout(liftOnce, 5000); /* never hold the page hostage to a slow asset */
   }
   /* moving between the home page and the portal goes behind the curtain; slides within a page do not */
-  var routeNow = route, lastSub = '';
+  var routeNow = route, lastSub = '', leaveT = 0;
+  /* what is on screen lets go before the next page arrives; a second click during it simply wins */
+  function leave(el, then) {
+    clearTimeout(leaveT); if (reduce || !el || el.hidden || !el.animate) { then(); return; }
+    var out = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out', fill: 'forwards' });
+    leaveT = setTimeout(function () { then(); $$('[data-pane], #page, [data-pt="login"]').forEach(function (x) { x.getAnimations().forEach(function (n) { if (n.id === 'leave') n.cancel(); }); }); }, 140);
+    out.id = 'leave';
+  }
   function capFor(r) {
     if (r.name === 'portal') return 'Opening the shipper portal';
     if (r.name === 'service') return 'Opening ' + ((SERV[r.sub] || SERV.sea).title).toLowerCase();
@@ -149,15 +186,22 @@
   }
   route = function (first) {
     var r = parse(), to = viewFor(r);
-    if (first || !currentView || to === currentView || !hoist) {
+    if (first || !currentView || to === currentView || !load) {
       var wasSub = lastSub; lastSub = r.name + '/' + r.sub + '/' + r.arg;
-      if (!first && to !== 'home' && wasSub !== lastSub) { replay($('[data-view="' + to + '"]')); routeNow(first); if (!reduce) tagReveals(); requestAnimationFrame(observeAll); return; }
+      if (!first && to !== 'home' && wasSub !== lastSub) {
+        /* inside the portal the side menu holds still and only the page beside it changes */
+        var app = $('[data-pt="app"]'), inApp = to === 'portal' && app && !app.hidden && r.sub;
+        leave(to === 'page' ? $('#page') : inApp ? $('[data-pane]:not([hidden])') : $('[data-pt="login"]'), function () {
+          replay(inApp ? $('.pt-main') : $('[data-view="' + to + '"]')); routeNow(first); if (!reduce) tagReveals(); requestAnimationFrame(observeAll);
+        });
+        return;
+      }
       routeNow(first);
       if (!first && to !== 'home' && !reduce) { tagReveals(); requestAnimationFrame(observeAll); } /* anything just redrawn enters too */
       return;
     }
-    lastSub = r.name + '/' + r.sub + '/' + r.arg;
-    hoistCover(capFor(r), function () { replay($('[data-view="' + to + '"]')); routeNow(false); if (!reduce) tagReveals(); });
+    lastSub = r.name + '/' + r.sub + '/' + r.arg; clearTimeout(leaveT);
+    loadCover(capFor(r), function () { replay($('[data-view="' + to + '"]')); routeNow(false); if (!reduce) tagReveals(); });
   };
   window.addEventListener('hashchange', function () { route(false); });
 
@@ -178,20 +222,21 @@
   /* Every component enters on its own: whatever comes into view together arrives one after another,
      in reading order, 60ms apart. Once in, an element drops its entrance so its own hovers stay quick. */
   var RV = [
-    '.bar__in > *', '.voyage',
-    '.hero__copy > *', '.glass--desk', '.desk__tabs > *', '.quote__fields > *', '.quote__out', '.quote__note', '.trackf > *',
+    '.bar__in > *',
+    '.w-hero__copy > *', '.ask__tabs', '.ask__row', '.w-dock__h', '#ways > li', '.w-ans', '.w-ans > *', '.w-how', '.w-talk', '#contact-form > *', '.w-talk__d > *',
+    '.w-panel__in > *', '.w-base', '.w-base > *', '.t-route', '.t-log', '.t-yours', '.t-yours > *',
     '.ch__head > *', '.svc__card', '.svc__card > *',
-    '.flags__copy > *', '.flaglist > li', '.peek', '.peek__head', '.peek__map', '.peek__log > li', '.peek > .btn',
+    '.follow__copy > *', '.lines > li', '.peek', '.peek__head', '.peek__map', '.peek__log > li', '.peek > .btn',
     '.pass__in > *',
     '.lanes__panel', '.lanes__tabs > *', '.lane-list > li', '.tmap', '.tmap__card > *', '.ch__note',
     '.contact__copy > *', '.facts > div', '.contact__form', '.contact__form > *',
-    '.foot__top > *', '.foot__brand > *', '.foot__addr > *', '.foot__credits', '.foot__last > *',
-    '.pt-login__pic', '.pt-login__card > *', '.pt-side > *', '.pt-nav > *',
-    '.pt-pane > .pt-card', '.pt-top > *', '.pt-kpis > *', '.pt-tools > *', '.pt-filters > *', '.pt-table-wrap', '.pt-table tbody tr',
+    '.foot__top > *', '.foot__brand > *', '.foot__addr > *', '.foot__last > *',
+    '.pt-login__pic', '.pt-login__card > *', '.pt-side > *', '.pt-nav > a',
+    '.pt-pane > .pt-card', '.pt-pane > .pt-small', '.pt-top > *', '.pt-kpis > *', '.pt-tools > *', '.pt-filters > *', '.pt-table-wrap', '.pt-table tbody tr',
     '.pt-map', '.pt-mapcard', '.ov-inv', '.pt-track__side > *', '.pt-docs > *', '.pt-log li', '.pt-newbook',
-    '.ov-stats > *', '.ov-grid > *', '#ov-todo > li', '#ov-cuts > li', '#ov-feed > li', '.ov-fleet__key > li',
+    '.ov > *', '#ov-todo > li', '.ov-next__list > li', '.ov-fleet__map', '#ov-cuts > li', '.ov-owe__v', '#ov-inv > li',
     '.bk-steps > li', '.bk-form > *', '.bk-sum', '.msg', '.set__sec',
-    '.pg-hero__copy > *', '.pg-hero__pic', '.sp-head > *', '.sp-route > li', '.sp-rates', '.sp-papers__col', '.sp-coord', '.sp-faq > details', '.sp-band', '.sp-more__h', '.sp-more > li',
+    '.pg-hero__copy > *', '.pg-hero__pic', '.sp-head > *', '.w-calc__in > *', '.sp-rates', '.sp-papers__col', '.sp-coord', '.sp-faq > details', '.sp-band', '.sp-more__h', '.sp-more > li',
     '.pg-track__main', '.pg-track__side > *', '.pg-toc', '.pg-article > section'
   ].join(',');
   function tagReveals() {
@@ -207,7 +252,7 @@
   function reveal(list) {
     list.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
     list.forEach(function (el, k) {
-      var d = Math.min(k, 16) * 60;
+      var d = currentView === 'portal' ? Math.min(k, 14) * 38 : Math.min(k, 16) * 60; /* working screens arrive quicker */
       el.style.transitionDelay = d + 'ms';
       el.classList.add('is-in');
       setTimeout(function () { if (el.classList.contains('is-in')) { el.setAttribute('data-rv', 'done'); el.style.transitionDelay = ''; } }, d + 750);
@@ -215,7 +260,7 @@
   }
   function observeAll() {
     if (reduce || !('IntersectionObserver' in window)) return;
-    if (hoistUp) return; /* entrances wait for the preloader; it calls again as it fades */
+    if (loadUp) return; /* entrances wait for the preloader; it calls again as it fades */
     tagReveals();
     if (!io) {
       io = new IntersectionObserver(function (entries) {
@@ -228,34 +273,18 @@
   }
   if (!reduce && 'IntersectionObserver' in window) { tagReveals(); root.classList.add('rv-on'); }
 
-  /* ---------------------------------------------------------------- the voyage bar: a ship sails the route as you read, flying the flag of the stop you are on */
-  var voyage = $('.voyage');
-  if (voyage) {
-    var chs = $$('.ch[data-ch]'), stops = $$('.voyage li'), foot = $('#foot');
-    var STOP = [['k', 'Booked at Penjuru'], ['p', 'Departed Pasir Panjang'], ['h', 'Arriving, pilot on board'], ['q', 'Clearing customs, Tanjung Priok'], ['c', 'Delivered in Cikarang']];
-    var lastOn = -1;
-    var sail = function () {
-      if ($('[data-view="home"]').hidden) return;
-      var mid = window.innerHeight * .45, on = 0, p = 0;
-      chs.forEach(function (c, i) {
-        var r = c.getBoundingClientRect();
-        if (r.top <= mid) { on = i; p = i + Math.max(0, Math.min(1, (mid - r.top) / r.height)); }
-      });
-      var prog = Math.max(0, Math.min(1, (p - .5) / (chs.length - 1)));
-      voyage.style.setProperty('--p', prog.toFixed(4));
-      if (on !== lastOn) {
-        lastOn = on;
-        stops.forEach(function (li, i) { li.classList.toggle('is-on', i === on); li.classList.toggle('is-past', i < on); var a = $('a', li); if (i === on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-        $('[data-v="flag"]', voyage).setAttribute('href', '#f-' + STOP[on][0]);
-        $('[data-v="shipflag"]', voyage).setAttribute('href', '#f-' + STOP[on][0]);
-        $('[data-v="status"]', voyage).textContent = STOP[on][1];
-      }
-      voyage.classList.toggle('is-gone', foot.getBoundingClientRect().top < window.innerHeight - 40);
+  /* ---------------------------------------------------------------- the header links: the section you are in is marked; the phone menu closes itself */
+  (function () {
+    var chs = $$('.ch[data-ch]').filter(function (c) { return c.id && $('.bar__nav a[href="#' + c.id + '"]'); }), links = $$('.bar__nav a, .bar__menu nav a'), menu = $('.bar__menu'), was = null;
+    var here = function () {
+      var id = ''; if (!$('[data-view="home"]').hidden) chs.forEach(function (c) { if (c.getBoundingClientRect().top <= window.innerHeight * .45) id = c.id; });
+      if (id === was) return; was = id; links.forEach(function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
-    window.addEventListener('scroll', sail, { passive: true });
-    window.addEventListener('resize', sail);
-    sail();
-  }
+    window.addEventListener('scroll', here, { passive: true }); window.addEventListener('hashchange', function () { setTimeout(here, 500); }); here();
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+    doc.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  })();
 
   /* ---------------------------------------------------------------- the crossing: its picture drifts at a slower pace than the page */
   var px = $$('[data-parallax]');
@@ -313,11 +342,11 @@
     jb: { name: 'Johor Bahru', road: 180, roadDays: 'Same day', cut: [[1, 11], [2, 11], [3, 11], [4, 11], [5, 11], [6, 11]], lon: 103.76, lat: 1.46 }
   };
   var MODE = {
-    lcl: { unit: 'Volume, cbm', def: 6, min: 1, origin: 'from Pasir Panjang', basis: 'all in, to the door' },
-    f20: { unit: 'Boxes, 20′', def: 1, min: 1, origin: 'from Pasir Panjang or Tuas', basis: 'per shipment, to the door' },
-    f40: { unit: 'Boxes, 40′', def: 1, min: 1, origin: 'from Pasir Panjang or Tuas', basis: 'per shipment, to the door' },
-    air: { unit: 'Weight, kg', def: 120, min: 1, origin: 'from Changi Airfreight Centre', basis: 'all in, to the door' },
-    road: { unit: 'Pallets', def: 3, min: 1, origin: 'from Penjuru, by truck', basis: 'all in, permits both sides' }
+    lcl: { unit: 'Volume, cbm', def: 6, min: 1, origin: 'from Pasir Panjang', basis: 'All in, to the door' },
+    f20: { unit: 'Boxes, 20 ft', def: 1, min: 1, origin: 'from Pasir Panjang or Tuas', basis: 'Per shipment, to the door' },
+    f40: { unit: 'Boxes, 40 ft', def: 1, min: 1, origin: 'from Pasir Panjang or Tuas', basis: 'Per shipment, to the door' },
+    air: { unit: 'Weight, kg', def: 120, min: 1, origin: 'from Changi Airfreight Centre', basis: 'All in, to the door' },
+    road: { unit: 'Pallets', def: 3, min: 1, origin: 'from Penjuru, by truck', basis: 'All in, permits both sides' }
   };
   var fmt = function (n) { return 'S$ ' + Math.round(n).toLocaleString('en-SG'); };
   var r5 = function (n) { return Math.round(n / 5) * 5; };
@@ -363,7 +392,7 @@
   countdown(); setInterval(countdown, 30000);
 
   /* the desk in the top bar: Singapore time, and whether a coordinator is on (07:00 to 23:00) */
-  var desk = $('[data-desk]');
+  var desk = $('[data-desk]'), deskOpen = true;
   if (desk) {
     var deskTick = function () {
       var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
@@ -371,7 +400,8 @@
       var open = hh >= 7 && hh < 23;
       $('[data-desk-clock]', desk).textContent = (hh < 10 ? '0' : '') + hh + ':' + mm;
       $('[data-desk-state]', desk).textContent = open ? 'Desk open' : 'Desk closed';
-      $('[data-desk-sub]', desk).textContent = open ? 'A coordinator replies within the hour' : 'Back at 07:00, leave a note';
+      deskOpen = open; $('[data-talk-state]').textContent = open ? 'The desk is open' : 'The desk is closed'; $('.w-talk__d').classList.toggle('is-open', open); $('[data-talk-reply]').textContent = open ? 'A coordinator answers within the hour.' : 'Leave a note. It is answered first, from 07:00.';
+      var dsub = $('[data-desk-sub]', desk); if (dsub) dsub.textContent = open ? 'A coordinator replies within the hour' : 'Back at 07:00, leave a note';
       desk.classList.toggle('is-shut', !open);
     };
     deskTick(); setInterval(deskTick, 20000);
@@ -406,26 +436,19 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeInk);
 
   /* ---------------------------------------------------------------- quote desk: the instant quote */
-  var form = $('#quote-form'), last = null;
+  var form = $('#quote-form'), last = null, world = null, heroMode = 'lcl', way = 'sea', steer = function () {};
   function setQtyDefault(m) { form.qty.value = MODE[m].def; }
   function quote() {
     if (!form) return;
-    var dk = form.dest.value, d = DEST[dk];
-    var radios = $$('input[name="mode"]', form);
-    radios.forEach(function (r) { r.disabled = !(r.value === 'road' ? d.road : r.value === 'air' ? d.air : d[r.value]); });
-    var cur = $('input[name="mode"]:checked', form);
-    if (!cur || cur.disabled) { cur = radios.filter(function (r) { return !r.disabled; })[0]; cur.checked = true; setQtyDefault(cur.value); }
-    var m = cur.value, Q = calcQuote(dk, m, form.qty.value, form.ready.value), q = Q.qty, days = Q.days, cut = Q.cut, chain = Q.chain, price = Q.price;
-    var out = $('.quote__price', form), span = $('[data-q="price"]', form);
-    if (span.textContent !== price) { span.textContent = price; out.classList.remove('is-tick'); void out.offsetWidth; out.classList.add('is-tick'); }
-    $('[data-q="basis"]', form).textContent = MODE[m].basis;
-    $('[data-q="days"]', form).textContent = days;
-    $('[data-q="cutoff"]', form).textContent = cut ? dateFmt(cut, true) : 'Call the desk';
-    $('[data-q="origin-line"]', form).textContent = MODE[m].origin;
+    var dk = form.dest.value, sel = form.mode;
+    Array.prototype.forEach.call(sel.options, function (o) { o.disabled = !modeOk(dk, o.value); });
+    if (sel.options[sel.selectedIndex].disabled) { sel.value = Array.prototype.filter.call(sel.options, function (o) { return !o.disabled; })[0].value; setQtyDefault(sel.value); }
+    var m = sel.value, Q = calcQuote(dk, m, form.qty.value, form.ready.value), p = $('[data-q="price"]', form);
+    if (p.textContent !== Q.price) { p.textContent = Q.price; p.classList.remove('is-tick'); void p.offsetWidth; p.classList.add('is-tick'); }
+    $('[data-q="days"]', form).textContent = Q.days + (/\d/.test(Q.days) ? ' to the door' : ', to the door');
     $('[data-q="unit-label"]', form).textContent = MODE[m].unit;
-    var chainEl = $('[data-q="chain"]', form);
-    if (chainEl) chainEl.innerHTML = chain.split('').map(function (k) { return '<li title="' + FLAG[k] + '">' + flag(k) + '</li>'; }).join('');
-    last = { dest: dk, mode: m, qty: q, price: price, days: days, cut: cut ? dateFmt(cut, false) : '' };
+    last = { dest: dk, mode: m, qty: Q.qty, price: Q.price, days: Q.days, cut: Q.cut ? dateFmt(Q.cut, false) : '' };
+    heroMode = m; if (world) { world.carry(m); steer(); }
   }
   if (form) {
     var ready = new Date(); ready.setDate(ready.getDate() + 1);
@@ -471,38 +494,40 @@
 
   /* ---------------------------------------------------------------- contact */
   var cform = $('#contact-form');
-  if (cform) cform.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = null;
-    [cform.name, cform.email].forEach(function (f) {
-      var ok = f.value.trim() && (f.type !== 'email' || /.+@.+\..+/.test(f.value));
-      f.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok && !bad) bad = f;
+  var ASK = { price: ['What are you moving, and where to?', 'e.g. 4 pallets of cookware to Jakarta every month'], track: ['Which booking or container?', 'e.g. HLY-24117, and what you would like to know'], customs: ['What are you clearing, and where?', 'e.g. steel pans into Indonesia, invoice ready'], storage: ['How many pallets, and for how long?', 'e.g. 24 pallets for 4 weeks'], other: ['What can we help with?', 'A line or two is plenty'] };
+  function askTopic(k, text) { cform.topic.value = k; $('#c-what-l').textContent = ASK[k][0]; cform.what.placeholder = ASK[k][1]; if (text) cform.what.value = text; }
+  if (cform) {
+    cform.addEventListener('change', function (e) { if (e.target.name === 'topic') askTopic(e.target.value); });
+    /* a page that already knows the question asks it for you */
+    doc.addEventListener('click', function (e) { var a = e.target.closest('a[data-ask]'); if (a) askTopic(a.getAttribute('data-ask'), a.hasAttribute('data-ask-keep') ? keep.p + (keep.p === 1 ? ' pallet' : ' pallets') + ' for ' + keep.w + (keep.w === 1 ? ' week' : ' weeks') : ''); });
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault(); var bad = null, msg = $('.contact__msg', cform);
+      [cform.name, cform.email].forEach(function (f) { var ok = f.value.trim() && (f.type !== 'email' || /.+@.+\..+/.test(f.value)); f.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = f; });
+      msg.classList.remove('is-ok');
+      if (bad) { msg.textContent = bad === cform.name ? 'Add your name so the desk knows who to call.' : 'Add a work email we can reply to.'; bad.focus(); return; }
+      cform.classList.add('is-sent'); msg.classList.add('is-ok');
+      msg.innerHTML = '<b>Thanks, ' + esc(cform.name.value.trim().split(' ')[0]) + '. The desk has your note.</b><span>' + (deskOpen ? 'A coordinator writes back to ' + esc(cform.email.value.trim()) + ' within the hour.' : 'The desk opens at 07:00 and writes back to ' + esc(cform.email.value.trim()) + ' first thing.') + '</span><button type="button" class="btn btn--ghost">Write another</button>';
+      $('button', msg).addEventListener('click', function () { cform.classList.remove('is-sent'); msg.classList.remove('is-ok'); msg.textContent = ''; cform.what.value = ''; cform.what.focus(); }); $('button', msg).focus();
     });
-    var msg = $('.contact__msg', cform);
-    msg.classList.remove('is-ok');
-    if (bad) { msg.textContent = bad === cform.name ? 'Add your name so the desk knows who to call.' : 'Add a work email we can reply to.'; bad.focus(); return; }
-    msg.classList.add('is-ok');
-    msg.innerHTML = flag('k') + '<span>Thanks, ' + esc(cform.name.value.trim().split(' ')[0]) + '. Flag K is up: the desk will write back within the hour.</span>';
-  });
+  }
 
   /* ================================================================ SAMPLE DATA */
   var SH = [
     { id: 'HLY-24117', f: 'h', dest: 'jakarta', to: 'Jakarta', port: 'Tanjung Priok', mode: 'Sea LCL', cargo: '6.2 cbm · 38 cartons', eta: 'Mon 8 Dec', vessel: 'Selat Mas · 118S', box: 'HLYU 204117 3', p: .78,
       log: [['h', 'Pilot boarded off Tanjung Priok', 'Sat 6 Dec 21:10'], ['p', 'Sailed from Pasir Panjang, berth 21', 'Fri 5 Dec 23:40'], ['p', 'Export permit approved on TradeNet', 'Thu 4 Dec 15:02'], ['k', 'Booked by Lumen Kitchenware', 'Wed 3 Dec 10:14']],
       next: [['q', 'Indonesian customs clearance', 'Mon 8 Dec'], ['c', 'Delivered to PT Dapur Lumen, Cikarang', 'Tue 9 Dec']] },
-    { id: 'HLY-24121', f: 'p', dest: 'klang', to: 'Port Klang', port: 'Westport', mode: 'Sea FCL', cargo: '1 × 40′ high cube', eta: 'Tue 9 Dec', vessel: 'Tanjung Biru · 52N', box: 'TGHU 881204 6', p: .4,
+    { id: 'HLY-24121', f: 'p', dest: 'klang', to: 'Port Klang', port: 'Westport', mode: 'Sea FCL', cargo: '1 × 40 ft high cube', eta: 'Tue 9 Dec', vessel: 'Tanjung Biru · 52N', box: 'TGHU 881204 6', p: .4,
       log: [['p', 'Sailed from Tuas, berth 7', 'Sat 6 Dec 18:05'], ['p', 'Gated in at Tuas', 'Fri 5 Dec 09:30'], ['k', 'Booked', 'Tue 2 Dec 16:48']],
       next: [['h', 'Pilot on board at Westport', 'Mon 8 Dec'], ['q', 'Malaysian customs, K1 declaration', 'Tue 9 Dec'], ['c', 'Delivered, Shah Alam', 'Tue 9 Dec']] },
-    { id: 'HLY-24124', f: 'p', dest: 'shanghai', to: 'Shanghai', port: 'Yangshan', mode: 'Sea FCL', cargo: '2 × 20′ standard', eta: 'Sun 14 Dec', vessel: 'Harbour Wren · 0217E', box: 'HLYU 210988 0', p: .3,
+    { id: 'HLY-24124', f: 'p', dest: 'shanghai', to: 'Shanghai', port: 'Yangshan', mode: 'Sea FCL', cargo: '2 × 20 ft standard', eta: 'Sun 14 Dec', vessel: 'Harbour Wren · 0217E', box: 'HLYU 210988 0', p: .3,
       log: [['p', 'Sailed from Pasir Panjang', 'Fri 5 Dec 06:20'], ['p', 'Export permit approved on TradeNet', 'Wed 3 Dec 11:40'], ['k', 'Booked', 'Mon 1 Dec 09:02']],
       next: [['h', 'Pilot on board, Yangshan', 'Sat 13 Dec'], ['q', 'China customs clearance', 'Sun 14 Dec'], ['c', 'Delivered, Songjiang', 'Tue 16 Dec']] },
     { id: 'HLY-24112', f: 'l', dest: 'manila', to: 'Manila', port: 'MICT', mode: 'Sea LCL', cargo: '3.4 cbm · 12 cartons', eta: 'On hold', vessel: 'Awaiting next sailing', box: 'LCL, CFS Penjuru', p: .08, hold: 'Commercial invoice has no unit values. Upload a corrected copy and it sails Thursday.',
       log: [['l', 'Held at Penjuru: invoice values missing', 'Fri 5 Dec 14:26'], ['k', 'Received at Penjuru CFS', 'Thu 4 Dec 10:51'], ['k', 'Booked', 'Mon 1 Dec 17:30']],
       next: [['p', 'Next sailing from Pasir Panjang', 'Thu 11 Dec'], ['h', 'Arriving Manila', 'Mon 15 Dec'], ['c', 'Delivered, Pasig', 'Wed 17 Dec']] },
-    { id: 'HLY-24126', f: 'q', dest: 'sydney', to: 'Sydney', port: 'Sydney Airport', mode: 'Air', cargo: '412 kg · 6 pieces', eta: 'Sat 6 Dec', vessel: 'Flight to SYD · AWB 0001 4472', box: 'ULD PMC 18831', p: .9,
+    { id: 'HLY-24126', f: 'q', dest: 'sydney', to: 'Sydney', port: 'Sydney Airport', mode: 'Air', cargo: '412 kg · 6 pieces', eta: 'Sun 7 Dec', vessel: 'Flight to SYD · AWB 0001 4472', box: 'ULD PMC 18831', p: .9,
       log: [['q', 'Lodged with Australian Border Force', 'Sat 6 Dec 07:15'], ['h', 'Landed at Sydney', 'Sat 6 Dec 05:40'], ['p', 'Departed Changi', 'Fri 5 Dec 21:55'], ['k', 'Booked', 'Thu 4 Dec 12:10']],
-      next: [['c', 'Delivered, Alexandria NSW', 'Sat 6 Dec']] },
+      next: [['c', 'Delivered, Alexandria NSW', 'Sun 7 Dec']] },
     { id: 'HLY-24128', f: 'h', dest: 'chennai', to: 'Chennai', port: 'Chennai Airport', mode: 'Air', cargo: '96 kg · 2 pieces', eta: 'Sun 7 Dec', vessel: 'Flight to MAA · AWB 0001 4519', box: 'Loose', p: .82,
       log: [['h', 'On approach to Chennai', 'Sat 6 Dec 22:05'], ['p', 'Departed Changi', 'Sat 6 Dec 19:30'], ['k', 'Booked', 'Fri 5 Dec 15:44']],
       next: [['q', 'Indian customs, bill of entry', 'Sun 7 Dec'], ['c', 'Delivered, Guindy', 'Mon 8 Dec']] },
@@ -514,7 +539,7 @@
       next: [['p', 'Leaves Penjuru', 'Mon 8 Dec'], ['q', 'Woodlands and BSI checkpoints', 'Mon 8 Dec'], ['c', 'Delivered, Senai', 'Mon 8 Dec']] },
     { id: 'HLY-24109', f: 'c', dest: 'kl', to: 'Kuala Lumpur', port: 'Second Link', mode: 'Road', cargo: '5 pallets', eta: 'Thu 4 Dec', vessel: 'Truck SH 4402 B', box: 'Sealed trailer', p: 1,
       log: [['c', 'Delivered, signed by A. Rahman', 'Thu 4 Dec 10:42'], ['q', 'Cleared Tuas and Gelang Patah checkpoints', 'Wed 3 Dec 23:58'], ['p', 'Left Penjuru', 'Wed 3 Dec 22:00'], ['k', 'Booked', 'Tue 2 Dec 09:15']], next: [] },
-    { id: 'HLY-24103', f: 'c', dest: 'hcmc', to: 'Ho Chi Minh City', port: 'Cat Lai', mode: 'Sea FCL', cargo: '1 × 20′ standard', eta: 'Tue 2 Dec', vessel: 'Saigon Lark · 330N', box: 'HLYU 199021 4', p: 1,
+    { id: 'HLY-24103', f: 'c', dest: 'hcmc', to: 'Ho Chi Minh City', port: 'Cat Lai', mode: 'Sea FCL', cargo: '1 × 20 ft standard', eta: 'Tue 2 Dec', vessel: 'Saigon Lark · 330N', box: 'HLYU 199021 4', p: 1,
       log: [['c', 'Delivered, District 7', 'Tue 2 Dec 15:20'], ['q', 'Cleared at Cat Lai', 'Mon 1 Dec 16:05'], ['h', 'Berthed at Cat Lai', 'Mon 1 Dec 07:30'], ['p', 'Sailed from Pasir Panjang', 'Fri 28 Nov 20:10'], ['k', 'Booked', 'Mon 24 Nov 10:02']], next: [] }
   ];
   var INV = [
@@ -525,6 +550,7 @@
     { id: 'INV-26-1152', sh: 'HLY-24103', issued: '24 Nov', due: '24 Nov', freight: 1010.00, local: 280.00, status: 'paid' },
     { id: 'INV-26-1097', sh: 'HLY-24088', issued: '28 Oct', due: '27 Nov', freight: 456.00, local: 180.00, status: 'late' }
   ];
+  SH = dated(SH); INV = dated(INV);
   var DOCS = {
     sea: ['Bill of lading', 'Commercial invoice', 'Packing list', 'Export permit (TradeNet)', 'Certificate of origin', 'Delivery order'],
     air: ['Air waybill', 'Commercial invoice', 'Packing list', 'Export permit (TradeNet)', 'Proof of delivery'],
@@ -537,20 +563,32 @@
     if (b) {
       var d = DEST[b.dest];
       var modeName = { lcl: 'Sea LCL', f20: 'Sea FCL', f40: 'Sea FCL', air: 'Air', road: 'Road' }[b.mode];
-      var unit = { lcl: ' cbm', f20: ' × 20′ standard', f40: ' × 40′ high cube', air: ' kg', road: ' pallets' }[b.mode];
+      var unit = { lcl: ' cbm', f20: ' × 20 ft standard', f40: ' × 40 ft high cube', air: ' kg', road: ' pallets' }[b.mode];
       list.unshift({ id: 'HLY-24132', f: 'k', dest: b.dest, to: d.name, port: d.port || 'By road', mode: modeName, cargo: b.qty + unit, eta: 'In ' + b.days, vessel: b.cut ? 'Next cut-off ' + b.cut : 'To be assigned', box: 'To be assigned', p: 0, fresh: true,
         log: [['k', 'Booked online at ' + b.price, 'Just now']], next: [['p', 'Departs after the cut-off', b.cut || 'Soon'], ['c', 'Delivered', 'In ' + b.days]] });
     }
     return applyDone(list);
   }
   function find(id) { return allShipments().filter(function (s) { return s.id === id; })[0]; }
+  /* one shipment as a line: solid as far as it has come, a knot where it is, a tangle when it is held */
+  function lineOf(s) {
+    return '<span class="line' + (s.f === 'l' ? ' is-held' : s.f === 'c' ? ' is-there' : '') + '" style="--p:' + (s.f === 'l' ? .3 : s.p) + '" aria-hidden="true"><i></i>' +
+      (s.f === 'l' ? '<svg viewBox="0 0 44 30"><path d="M0 24h9c13 0 24-4 24-11.500C33 7 28 3.500 22 3.500S11 7 11 12.500C11 20 22 24 35 24h9"/></svg>' : '<b></b>') + '</span>';
+  }
+  /* the one answer people come for: when it is at the door */
+  function arrival(s) {
+    var door = s.next.filter(function (e) { return e[0] === 'c'; })[0];
+    if (s.f === 'c') return ['Delivered', s.log[0][2].replace(/ \d\d:\d\d$/, '')];
+    if (s.f === 'l') return ['On hold', 'Needs you'];
+    return ['At the door', door ? door[2] : s.eta];
+  }
   /* what the shipper has done this visit: a held invoice replaced, invoices paid */
   function applyDone(list) {
     if (!store.get('hly-fixed')) return list;
     return list.map(function (s) {
       if (s.f !== 'l') return s;
       var c = {}; for (var k in s) c[k] = s[k];
-      c.f = 'k'; c.hold = ''; c.eta = 'Sails Thu 11 Dec'; c.vessel = 'Booked on the Thursday sailing';
+      c.f = 'k'; c.hold = ''; c.eta = when('Sails Thu 11 Dec'); c.vessel = when('Booked on the Thursday sailing');
       c.log = [['k', 'Corrected commercial invoice received, back on the sailing', 'Just now']].concat(s.log);
       return c;
     });
@@ -585,7 +623,7 @@
       '<path class="done" d="' + path + '" fill="none" stroke="#D93A14" stroke-width="5" stroke-linecap="round"/>' +
       '<g transform="translate(' + a[0] + ' ' + a[1] + ')"><rect x="-9" y="-9" width="18" height="18" rx="5" fill="#0E1116"/></g>' + label(a[0], a[1], 'Singapore', true) +
       '<g transform="translate(' + b[0] + ' ' + b[1] + ')"><circle r="9" fill="#fff" stroke="#D93A14" stroke-width="4"/></g>' + label(b[0], b[1], s.to) +
-      '<g class="ship"><svg x="-27" y="-68" width="54" height="36" viewBox="0 0 30 20"><use href="#f-' + s.f + '"/></svg><rect x="-1.5" y="-34" width="3" height="34" fill="#0E1116"/><circle r="11" fill="#D93A14" stroke="#fff" stroke-width="4"/></g>' +
+      '<g class="ship"><circle r="13" fill="#fff" stroke="#D93A14" stroke-width="7"/></g>' +
       '</svg>' + (opt.legend ? '<p class="pt-map__legend"><i style="--p:' + s.p + '"><b></b></i>' + Math.round(s.p * 100) + '% of the way · sample position</p>' : '');
     var done = $('.done', el), ship = $('.ship', el);
     var len = done.getTotalLength(), at = done.getPointAtLength(len * s.p);
@@ -656,7 +694,9 @@
     var rp = '', n = 48;
     for (i = 0; i <= n; i++) { var r = road(i / n), pp = P(r[0], r[1], 0); rp += (i ? 'L' : 'M') + pt(pp); }
     out.push('<path d="' + rp + '" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>');
-    out.push('<path class="done" d="' + rp + '" fill="none" stroke="#FF6A3D" stroke-width="5" stroke-linecap="round"/>');
+    var ROPE = s.f === 'l' ? '#FFC53D' : '#FF6A3D', tw = '';
+    for (i = 0; i <= n; i++) { var r2 = road(s.p * i / n); tw += (i ? 'L' : 'M') + pt(P(r2[0], r2[1], 0)); }
+    out.push('<path class="done" d="' + rp + '" fill="none" stroke="' + ROPE + '" stroke-width="9" stroke-linecap="round"/><path class="twist" d="' + tw + '" fill="none" stroke="#8F2A0C" stroke-opacity=".5" stroke-width="9" stroke-dasharray="1.6 7" style="opacity:' + (reduce ? 1 : 0) + '"/>');
     /* standing things, far ones first */
     var mast = function (w, hgt, body) {
       var g0 = P(w[0], w[1], 0), g1 = P(w[0], w[1], hgt);
@@ -672,15 +712,13 @@
       mast(b, 46, function (p) { return '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + f1(10 * p.s) + '" fill="#0E2846" stroke="#FF6A3D" stroke-width="' + f1(4 * p.s) + '"/>' + tag(P(b[0], b[1], 46 + 10), s.to); })
     ].sort(function (x, y) { return x.d - y.d; });
     things.forEach(function (t) { out.push(t.html); });
-    var at = road(s.p), sg = P(at[0], at[1], 0), st = P(at[0], at[1], 62);
+    var at = road(s.p), sg = P(at[0], at[1], 0);
     out.push('<g class="ship" style="opacity:0"><ellipse cx="' + f1(sg.x) + '" cy="' + f1(sg.y) + '" rx="' + f1(16 * sg.s) + '" ry="' + f1(16 * sg.s * Math.cos(tilt)) + '" fill="rgba(0,8,20,.5)" filter="url(#' + id + 's)"/>' +
-      '<circle cx="' + f1(sg.x) + '" cy="' + f1(sg.y) + '" r="' + f1(9 * sg.s) + '" fill="#FF6A3D" stroke="#fff" stroke-width="' + f1(3.5 * sg.s) + '"/>' +
-      '<line x1="' + f1(sg.x) + '" y1="' + f1(sg.y) + '" x2="' + f1(st.x) + '" y2="' + f1(st.y) + '" stroke="#FFFFFF" stroke-width="' + f1(3 * st.s) + '" stroke-linecap="round"/>' +
-      '<svg x="' + f1(st.x) + '" y="' + f1(st.y) + '" width="' + f1(48 * st.s) + '" height="' + f1(32 * st.s) + '" viewBox="0 0 30 20"><use href="#f-' + s.f + '"/></svg></g>');
+      '<circle cx="' + f1(sg.x) + '" cy="' + f1(sg.y) + '" r="' + f1(13 * sg.s) + '" fill="#fff" stroke="' + ROPE + '" stroke-width="' + f1(7 * sg.s) + '"/></g>');
     el.innerHTML = '<svg class="route route--3d" viewBox="0 0 ' + VW + ' ' + VH + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route from Singapore to ' + esc(s.to) + ', ' + Math.round(s.p * 100) + ' percent of the way">' + out.join('') + '</svg>';
     var done = $('.done', el), ship = $('.ship', el), len = done.getTotalLength();
     done.style.strokeDasharray = len;
-    var show = function () { ship.style.transition = 'opacity .5s ease 1.1s'; ship.style.opacity = 1; };
+    var show = function () { [ship, $('.twist', el)].forEach(function (x) { x.style.transition = 'opacity .5s ease 1.1s'; x.style.opacity = 1; }); };
     done.style.strokeDashoffset = reduce ? len * (1 - s.p) : len;
     if (reduce) { ship.style.opacity = 1; return; }
     var play = function () { done.style.transition = 'stroke-dashoffset 1600ms cubic-bezier(.22,1,.36,1)'; done.style.strokeDashoffset = len * (1 - s.p); show(); };
@@ -688,9 +726,124 @@
       var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .4 }); o.observe(el);
     } else requestAnimationFrame(function () { requestAnimationFrame(play); });
   }
-  var peek = $('#peek-map');
-  if (peek) {
-    drawRoute3D(peek, SH[0], { onView: true });
+  /* the tracking chapter: the stops fill as the ship crosses with the scroll */
+  var stopsEl = $('#trk-stops'), stopNow = -1;
+  if (stopsEl) {
+    var s0 = SH[0], a0 = arrival(s0); $('#peek-arr').textContent = a0[1] || a0[0];
+    stopsEl.innerHTML = ['k', 'p', 'h', 'q', 'c'].map(function (k) { var e = s0.log.filter(function (x) { return x[0] === k; })[0] || s0.next.filter(function (x) { return x[0] === k; })[0]; return '<li><button type="button"><i></i><b>' + STATUS[k].replace('Clearing ', '<em>Clearing </em>') + '</b><span>' + esc(e[2].replace(/ \d\d:\d\d$/, '')).replace(/^(\w+ )/, '<em>$1</em>') + (k === s0.f ? '<u>Now</u>' : '') + '</span></button></li>'; }).join('');
+    stopsEl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var n = $$('button', stopsEl).indexOf(b), t = $('.w-trk'); window.scrollTo({ top: t.offsetTop + (t.offsetHeight - window.innerHeight) * [.07, .3, .58, .75, .93][n], behavior: 'instant' }); });
+    $('#trk-find').addEventListener('submit', function (e) { e.preventDefault(); var v = $('#trk-ref').value.trim().toUpperCase(); if (!v) { $('#trk-ref').focus(); return; } location.hash = 'track/' + encodeURIComponent(v); });
+  }
+  /* each stop in plain words: where it is, and whether you have to do anything */
+  var SAY = [['Packed at our Penjuru warehouse', 'Nothing to do. We filed the export permit.'], ['On the water to Jakarta', 'Nothing to do. We watch the ship for you.'], ['Coming in to Tanjung Priok', 'Nothing to do. The papers are ready ahead.'], ['Being cleared by customs', 'Nothing to do. Our broker is on it.'], ['At the door in Cikarang', 'Sign for it, and the proof is in your portal.']];
+  function stopAt(n) {
+    if (n === stopNow || !stopsEl) return; stopNow = n;
+    $$('li', stopsEl).forEach(function (li, i) { li.classList.toggle('is-past', i < n); li.classList.toggle('is-now', i === n); var b = $('button', li); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    var L = SH[0].log, N = SH[0].next, e = [L[3], L[1], L[0], N[0], N[1]][n]; $('#trk-when').textContent = (n > 2 ? 'Expected ' : '') + e[2]; $('#trk-now').textContent = SAY[n][0]; $('#trk-you').textContent = SAY[n][1];
+  }
+
+  /* The world behind the page: one 3D model, shared by the home page and the five service pages.
+     Scrolling moves the camera from place to place; small labels stay pinned to the things they name. */
+  var wbox = $('#world'), pinBox = $('#pins'), pinsNow = '', liveK = '', ORDER = ['sea', 'air', 'road', 'customs', 'storage'];
+  var KM = 1050, sailNow = 0;
+  var liveT = null; /* the shipment a tracking page is about */
+  function pinSet(v, home) {
+    if (home === 'one') { if (!liveT || !liveT.id || liveT.f === 'c' && v !== 'home') return []; var L = liveT, at = { cross: 'stack', land: 'stack', jgate: 'stack', home: 'shop', fly: 'plane', air: 'loader', aircus: 'aircus', road: 'convoy', johor: 'johor', yard: 'truck', dock: 'lorry' }[v]; return [[at, L.id, L.f === 'c' ? 'signed for in ' + L.to : L.f === 'l' || L.f === 'k' ? 'at our Penjuru warehouse' : L.f === 'q' ? 'with customs, for ' + L.to : 'on its way to ' + L.to]]; }
+    var L = SH[0].log, N = SH[0].next, day = function (e) { return e[2]; };
+    var g = { sea: [['box', 'Your box', 'going aboard at berth 21'], ['bridge', 'Selat Mas', 'to Jakarta, weekly']], air: [['loader', 'Screened and built', 'then onto the evening flight'], ['aircus', 'Air customs', 'cleared before it flies']], aircus: [['aircus', 'Cleared on arrival', 'papers filed while it was in the air']], fly: [['plane', 'In the air', 'papers filed on the way']], road: [['convoy', 'Sealed at Penjuru', 'the seal number is in your portal'], ['johor', 'Johor Bahru', 'permits filed on both sides']], yard: [['truck', 'Loaded and sealed', 'on the road by 22:00']], customs: [['booth', 'Permit approved', 'filed on TradeNet'], ['check', 'Checked by us first', 'HS code, value, weight']], dock: [liveK === 'storage' ? ['lorry', 'Straight to dock 3', 'with GST still on hold'] : ['lorry', 'Our own warehouse', 'in Penjuru, dock 3']], johor: [['johor', 'Johor Bahru', 'the same day']], storage: [['racks', 'Under bond', 'no GST paid yet'], ['count', 'Counted', 'and shown in your portal']] };
+    var t = { dock: [['lorry', L[3][1], day(L[3])]], cross: [['stack', 'km', L[1][1]]], land: [['pilot', L[0][1], day(L[0])]], jgate: [['jgate', N[0][1], 'Expected ' + day(N[0])]], home: [['shop', N[1][1], 'Expected ' + day(N[1])]] };
+    if (home === 'desk') return [deskOpen ? ['nurul', 'Nurul is on the desk', 'and answers within the hour'] : ['nurul', 'Nurul gets your note', 'first thing, at 07:00']];
+    return (home === 'trk' ? t : home === 'on' ? g : {})[v] || [];
+  }
+  function drawPins(v, set) {
+    var key = set + v; if (key === pinsNow) return; pinsNow = key; pinBox.classList.remove('is-in');
+    pinBox.innerHTML = pinSet(v, set).map(function (p) { return '<div class="pin" data-at="' + p[0] + '"><span class="pin__t"><b>' + (p[1] === 'km' ? '<i data-km></i> km to go' : esc(p[1])) + '</b>' + esc(p[2]) + '</span></div>'; }).join('');
+    clearTimeout(drawPins.t); drawPins.t = setTimeout(function () { pinBox.classList.add('is-in'); movePins(); }, reduce ? 0 : 460);
+  }
+  function movePins() {
+    if (!world) return; var W = wbox.clientWidth, H = wbox.clientHeight, small = W < 760, left = small ? 8 : panelW(), trk = pinsNow.indexOf('trk') === 0, lo = away ? 14 : small ? 68 : 84, hi = inDesk && currentView === 'home' ? $('.w-door .w-dock').getBoundingClientRect().top : onSteps && $('.w-steps .w-dock') ? $('.w-steps .w-dock').getBoundingClientRect().top : trk || pinsNow.indexOf('on') === 0 && currentView === 'home' ? $(trk ? '.w-trk .w-dock' : '.w-ways .w-dock').getBoundingClientRect().top : small ? ($('.view:not([hidden]) .w-panel') || pinBox).getBoundingClientRect().top || H * .5 : H * .84;
+    var put = []; /* labels already placed: a later one that would cover them waits */
+    $$('.pin', pinBox).forEach(function (p) {
+      var q = world.at(p.getAttribute('data-at')), t = p.firstChild, w = t.offsetWidth, h = t.offsetHeight, x = Math.max(left + 12, Math.min(W - w - 12, q[0] - 22));
+      p.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; t.style.transform = 'translate(' + (x - q[0]).toFixed(1) + 'px,' + (-h - 34) + 'px)';
+      var y = q[1] - h - 34, out = q[0] < left + 20 || q[0] > W - 14 || q[1] - h - 38 < lo || q[1] > hi - 6 || put.some(function (o) { return x < o[0] + o[2] + 6 && x + w + 6 > o[0] && y < o[1] + o[3] + 6 && y + h + 6 > o[1]; });
+      if (!out) put.push([x, y, w, h]); p.classList.toggle('is-out', out);
+    });
+    var k = $('[data-km]', pinBox); if (k) k.textContent = Math.max(0, Math.round(KM * (1 - Math.max(0, world.ship() - 20) / 214) / 5) * 5).toLocaleString('en-SG');
+  }
+  function panelW() { var p = $('.view:not([hidden]) .w-panel'); return onSteps || pinsNow.indexOf('trk') === 0 || !p ? 0 : p.getBoundingClientRect().right; }
+  /* which place each step of a service happens in */
+  var STEPV = { sea: ['dock', 'dock', 'sea', 'jgate', 'home'], air: ['dock', 'air', 'fly', 'aircus', 'home'], road: ['dock', 'yard', 'road', 'johor'], customs: ['dock', 'customs', 'customs', 'yard'], storage: ['dock', 'storage', 'customs', 'sea'] };
+  var POSTER = { sea: 'sea', quote: 'sea', air: 'air', fly: 'air', aircus: 'air', road: 'road', johor: 'road', yard: 'sea', customs: 'customs', storage: 'storage', dock: 'storage' }; /* no 3D: the picture still follows */
+  /* where a shipment is, as a place in the world: [view, how far the ship has sailed] */
+  function sceneOf(s) {
+    if (!s || !s.id) return ['cross', .5]; var k = kindOf(s), jkt = s.dest === 'jakarta';
+    if (s.f === 'c') return jkt ? ['home', 1] : k === 'road' ? ['johor', 0] : ['dock', 0]; /* only Jakarta's front door is built */ if (s.f === 'l' || s.f === 'k') return k === 'road' ? ['yard', 0] : k === 'air' ? ['air', 0] : ['dock', 0];
+    if (k === 'air') return [s.f === 'q' ? 'aircus' : 'fly', 0]; if (k === 'road') return [s.f === 'p' ? 'road' : 'johor', 0];
+    return jkt && s.f === 'h' ? ['land', .88] : jkt && s.f === 'q' ? ['jgate', 1] : ['cross', Math.max(.25, Math.min(.7, s.p))];
+  }
+  function mountTrack(s) { mountWorld(''); liveT = s || {}; var v = sceneOf(liveT)[0]; wbox.style.backgroundImage = 'url(media/w-' + ({ cross: 'wide', land: 'wide', jgate: 'wide', home: 'wide' }[v] || POSTER[v]) + '.webp)'; }
+  function mountWorld(k) { /* a service page borrows the same world */
+    liveT = null; liveK = k; if (!wbox) return; var v = $('[data-view="page"]'); if (wbox.parentNode !== v) v.insertBefore(wbox, v.firstChild); wbox.style.backgroundImage = 'url(media/w-' + k + '.webp)'; pinsNow = ''; pinBox.innerHTML = '';
+    if (wake3d) wake3d(); setTimeout(function () { steer(true); }, 60);
+  }
+  function homeWorld() { liveK = ''; liveT = null; if (lanesMap) lanesMap(); if (!wbox) return; var v = $('[data-view="home"]'); if (wbox.parentNode !== v) { v.insertBefore(wbox, v.firstChild); wbox.style.backgroundImage = ''; pinsNow = ''; pinBox.innerHTML = ''; } setTimeout(function () { if (steer) steer(true); }, 60); }
+  var wake3d = null, lanesMap = null, onSteps = false, inDesk = false;
+  if (wbox) {
+    var hero = $('.w-hero'), waysS = $('.w-ways'), trkS = $('.w-trk'), lanesS = $('.w-lanes'), doorS = $('.w-door'), foot = $('#foot'), where = '', wasV = '';
+    var topOf = function (e) { return e.getBoundingClientRect().top; }, through = function (e) { return Math.max(0, Math.min(1, -topOf(e) / Math.max(1, e.offsetHeight - window.innerHeight))); };
+    var setWay = function (k) { if (k === way && $('#ways .is-on').getAttribute('data-way') === k) return; way = k; $$('#ways li').forEach(function (li) { var on = li.getAttribute('data-way') === k; li.classList.toggle('is-on', on); $('button', li).setAttribute('aria-expanded', on); }); };
+    var spread = function (u, a, b) { return Math.max(0, Math.min(1, (u - a) / (b - a))); };
+    steer = function (cut) {
+      onSteps = false; var vh = window.innerHeight, mid = vh * .5, v, sail = 0, dx = 0, set = 'on', shown, drift = 0, along = function (u) { return u % 1 - .5; };
+      if (currentView === 'home') {
+        if (topOf(waysS) < vh && topOf(trkS) > 0) setWay(ORDER[Math.min(4, Math.floor(through(waysS) * 5))]);
+        var q = through(trkS), n = q < .14 ? 0 : q < .5 ? 1 : q < .67 ? 2 : q < .84 ? 3 : 4; stopAt(n);
+        if (topOf(doorS) < vh * 1.2) { v = 'desk'; sail = 1; set = 'desk'; }
+        else if (topOf(trkS) < mid) { set = 'trk'; v = ['dock', 'cross', 'land', 'jgate', 'home'][n]; sail = n === 0 ? 0 : n === 1 ? .2 + spread(q, .14, .5) * .5 : n === 2 ? .88 : 1; if (n === 1) dx = sail * 260; }
+        else if (topOf(waysS) < mid) v = way; else { v = heroMode === 'air' ? 'fly' : heroMode === 'road' ? 'road' : 'quote'; set = ''; }
+        /* inside a stop the view keeps turning a little with the scroll, so it never sits frozen */
+        drift = topOf(trkS) < mid ? (topOf(doorS) < vh * 1.2 ? 0 : q - .5) : topOf(waysS) < mid ? along(Math.min(4.999, through(waysS) * 5)) : Math.min(1, window.scrollY / vh) * .8;
+        shown = topOf(lanesS) > 0 || topOf(doorS) < vh;
+      } else if (currentView === 'page' && liveK && $('.w-steps')) {
+        var st = $('.w-steps'), ca = $('.w-calc'), end = $('.sp'), V = STEPV[liveK], u = through(st) * V.length, k = Math.min(V.length - 1, Math.floor(u)), hb = $('.w-how');
+        v = liveK; if (ca && topOf(ca) < mid) v = 'storage'; else if (topOf(st) < mid) { v = V[k]; onSteps = true; drift = along(Math.min(V.length - .001, u)); } if (v === 'jgate' || v === 'home') sail = 1;
+        $$('.w-steps li').forEach(function (li, i) { li.classList.toggle('is-past', i < k); li.classList.toggle('is-now', i === k); li.style.setProperty('--f', Math.max(0, Math.min(1, u - i)).toFixed(3)); $$('.w-how__seg span', hb)[i].style.setProperty('--f', Math.max(0, Math.min(1, u - i)).toFixed(3)); var b = $('button', li); if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); hb.style.setProperty('--k', k);
+        shown = topOf(end) > 0;
+      } else if (currentView === 'page' && liveT && $('.t-live')) {
+        var sc = sceneOf(liveT); v = sc[0]; sail = sc[1]; if (v === 'cross') dx = sail * 260; set = 'one'; shown = $('.t-live').getBoundingClientRect().bottom > 0;
+      } else { if (world) world.stop(); return; }
+      if (!world) { wake3d(); var still1 = POSTER[v]; if (still1 && wbox.classList.contains('is-poster')) wbox.style.backgroundImage = 'url(media/w-' + still1 + '.webp)'; return; }
+      world.stock(currentView === 'page' && ca ? keep.p : 86); world.sail(sail); world.drift(drift); world.go(v, dx, onSteps || set === 'one' || currentView === 'home' && (set === 'trk' || set === 'on' || set === 'desk')); if ((v === 'desk') !== inDesk) { inDesk = v === 'desk'; world.jump(); } drawPins(v, set);
+      if ((reduce || cut === true) && v + sail.toFixed(1) !== where) { world.jump(); movePins(); } where = v + sail.toFixed(1);
+      if (shown && !doc.hidden && topOf(foot) > 0 && !reduce) world.play(); else world.stop();
+      if (reduce) movePins();
+    };
+    window.addEventListener('scroll', steer, { passive: true }); window.addEventListener('resize', steer); doc.addEventListener('visibilitychange', steer); window.addEventListener('hashchange', function () { setTimeout(function () { steer(); }, 500); });
+    var waking = false;
+    wake3d = function () {
+      if (!window.HalyardWorld || world || waking) return; waking = true;
+      window.HalyardWorld($('canvas', wbox), { still: reduce, onframe: function () { movePins(); } }).then(function (a) { world = a; world.carry(heroMode); steer(true); world.jump(); steer(); wbox.classList.add('is-live'); }).catch(function () { wbox.classList.add('is-poster'); steer(); });
+    };
+    steer(); setTimeout(steer, 0); setTimeout(steer, 600);
+    $('#ways').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var n = ORDER.indexOf(b.parentNode.getAttribute('data-way')); setWay(ORDER[n]); window.scrollTo({ top: waysS.offsetTop + (waysS.offsetHeight - window.innerHeight) * (n + .5) / 5, behavior: 'instant' }); steer(); });
+  }
+  /* the questions open and close at the same easy pace, and can be turned round halfway */
+  doc.addEventListener('click', function (e) {
+    var s = e.target.closest('.sp-faq summary'); if (!s) return; e.preventDefault();
+    var d = s.parentNode, a = $('.sp-faq__a', d), opening = !d.open || d.classList.contains('is-shut'), from = d.open ? a.offsetHeight : 0, o = d.open ? getComputedStyle(a).opacity : 0;
+    d.open = true; d.classList.toggle('is-shut', !opening); if (a.run) a.run.cancel();
+    if (reduce || !a.animate) { d.open = opening; d.classList.remove('is-shut'); return; }
+    var run = a.run = a.animate([{ height: from + 'px', opacity: o }, { height: (opening ? a.scrollHeight : 0) + 'px', opacity: opening ? 1 : 0 }], { duration: opening ? 420 : 320, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'forwards' });
+    run.onfinish = function () { a.run = null; if (!opening) d.open = false; d.classList.remove('is-shut'); run.cancel(); };
+  });
+
+  /* the store: pallets and weeks set the price, and fill the racks */
+  var keep = { p: 24, w: 4 };
+  function calcKeep() {
+    var a = $('#kp-p'), b = $('#kp-w'); if (!a) return; keep.p = +a.value; keep.w = +b.value; var S = 9 * keep.p * keep.w, H = 24 * keep.p, f = function (n) { return 'S$ ' + n.toLocaleString('en-SG'); };
+    [a, b].forEach(function (x) { x.style.setProperty('--at', ((x.value - x.min) / (x.max - x.min) * 100) + '%'); });
+    $('#kp-po').textContent = keep.p + (keep.p === 1 ? ' pallet' : ' pallets'); $('#kp-wo').textContent = keep.w + (keep.w === 1 ? ' week' : ' weeks'); $('#kp-t').textContent = f(S + H); $('#kp-s').textContent = f(S); $('#kp-h').textContent = f(H); if (world) world.stock(keep.p);
   }
 
   /* ---------------------------------------------------------------- the time map: each port at its true bearing from Singapore, as far out as the trip takes */
@@ -724,8 +877,25 @@
     for (i = 0; i <= n; i++) { p = tmProj(r * Math.cos(i / n * 2 * Math.PI), r * Math.sin(i / n * 2 * Math.PI), z); d += (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }
     return d + 'Z';
   }
+  /* the 3D map: one, shared by the rates, the tracking page and the portal. No WebGL or no network: the flat drawing it replaced */
+  var MAP = null, mapDead = !window.HalyardMap, laneSel = 0;
+  function onMap(el, cfg, plain) {
+    if (!el) return; if (mapDead) { plain(); return; }
+    MAP = MAP || window.HalyardMap({ still: reduce });
+    MAP.then(function (m) { if (doc.contains(el)) m.mount(el, cfg()); }).catch(function (e) { mapDead = true; plain(); });
+  }
+  function kindOf(s) { return s.mode.indexOf('Sea') === 0 ? 'sea' : s.mode === 'Air' ? 'air' : 'road'; }
+  function wayOf(s) { var d = DEST[s.dest] || DEST.jakarta; return { name: s.to, key: s.dest, mode: kindOf(s), lon: d.lon, lat: d.lat, p: s.f === 'l' || s.f === 'k' ? .02 : s.p }; }
   function drawTimeMap() {
     if (!tmap) return;
+    if (!mapDead) {
+      onMap(tmap, function () {
+        var lis = $$('#lane-list li[data-mode="' + lmode + '"]');
+        return { sel: Math.max(0, lis.indexOf(laneOn)), avoid: $('#tmap-cap'), pad: tmap.clientWidth < 560 ? [56, 56, 54, 56] : [70, 80, 232, 70], onpick: function (i) { pickLane(lis[i]); },
+          routes: lis.map(function (li) { return { name: $('b', li).textContent.split(',')[0].replace(' and Klang Valley', ''), key: li.getAttribute('data-dest') || 'penang', mode: lmode, lon: +li.getAttribute('data-lon'), lat: +li.getAttribute('data-lat') }; }) };
+      }, function () { drawTimeMap(); if (laneOn) pickLane(laneOn); });
+      return;
+    }
     var R = RINGS[lmode], sc = function (t) { return Math.sqrt(t / R.max) * RMAX; };
     var lis = $$('#lane-list li[data-mode="' + lmode + '"]');
     tmap.innerHTML = '';
@@ -878,7 +1048,7 @@
     tmFrame(now);
     if (TM.seen && !reduce) TM.raf = requestAnimationFrame(tmLoop);
   }
-  function tmKick() { if (!reduce && TM.seen && !TM.raf) { tmLast = 0; TM.raf = requestAnimationFrame(tmLoop); } }
+  function tmKick() { if (TM.els && !reduce && TM.seen && !TM.raf) { tmLast = 0; TM.raf = requestAnimationFrame(tmLoop); } }
   function pickLane(li) {
     if (!li) return;
     laneOn = li;
@@ -886,7 +1056,8 @@
     $$('#lane-list li').forEach(function (x) { x.classList.toggle('is-on', x === li); });
     $$('#lane-list li button').forEach(function (b) { b.setAttribute('aria-pressed', b.parentNode === li); });
     TM.onIdx = n; TM.t0 = performance.now();
-    if (reduce || !TM.seen) tmFrame(performance.now());
+    if (!mapDead && MAP) MAP.then(function (m) { if (m.host() === tmap) m.pick(n); }).catch(function () {});
+    else if (reduce || !TM.seen) tmFrame(performance.now());
     var cap = $('#tmap-cap');
     $('[data-l="when"]', cap).textContent = laneWhen(li);
     $('[data-l="name"]', cap).textContent = $('b', li).textContent;
@@ -902,7 +1073,7 @@
       var g = e.target.closest && e.target.closest('.tm-port');
       if (g) pickLane($$('#lane-list li[data-mode="' + lmode + '"]')[+g.getAttribute('data-i')]);
     });
-    tmap.addEventListener('pointerdown', function (e) { TM.drag = { x: e.clientX, yaw: TM.yaw, id: e.pointerId }; TM.moved = false; });
+    tmap.addEventListener('pointerdown', function (e) { if (!TM.els) return; TM.drag = { x: e.clientX, yaw: TM.yaw, id: e.pointerId }; TM.moved = false; });
     tmap.addEventListener('pointermove', function (e) {
       if (!TM.drag) return;
       var dx = e.clientX - TM.drag.x;
@@ -932,7 +1103,7 @@
       if (!dest || !form) return;
       form.dest.value = dest;
       var m = { sea: dest === 'shanghai' ? 'f20' : 'lcl', air: 'air', road: 'road' }[li.getAttribute('data-mode')];
-      var r = $('input[name="mode"][value="' + m + '"]', form); if (r) { r.checked = true; setQtyDefault(m); }
+      form.mode.value = m; setQtyDefault(m);
       setTab('quote'); quote();
     });
     var ltabs = $$('.lanes__tabs [role="tab"]');
@@ -950,7 +1121,7 @@
       drawTimeMap();
       pickLane($('#lane-list li[data-mode="' + m + '"]'));
     }
-    setLmode('sea');
+    setLmode('sea'); lanesMap = function () { if (MAP) MAP.then(function (m) { if (m.host() !== tmap) drawTimeMap(); }).catch(function () {}); };
   }
 
   /* ================================================================ PORTAL */
@@ -960,23 +1131,25 @@
     el.textContent = t; el.classList.add('is-on');
     clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('is-on'); }, 4200);
   }
-  var st = function (k) { return '<span class="pt-st pt-st--' + k + '">' + flag(k) + FLAG[k] + '</span>'; };
+  var st = function (k) { return '<span class="pt-st pt-st--' + k + '">' + stMark(k) + STATUS[k] + '</span>'; };
 
-  var filterFlag = 'all';
+  var filterBy = 'all';
   function renderShipments() {
     var list = allShipments();
-    $('[data-count="active"]').textContent = list.filter(function (s) { return s.f !== 'c'; }).length;
-    $('[data-count="due"]').textContent = INV.filter(function (i) { return i.status !== 'paid'; }).length;
     var count = function (k) { return list.filter(function (s) { return s.f === k; }).length; };
     $('#kpis').innerHTML = [['p', count('p') + count('h'), 'On the water or in the air'], ['q', count('q'), 'With customs'], ['l', count('l'), 'On hold, needs you'], ['c', count('c'), 'Delivered this week']]
-      .map(function (k) { return '<li' + (k[0] === 'l' && k[1] ? ' class="is-warn"' : '') + '>' + flag(k[0]) + '<b>' + k[1] + '</b><span>' + k[2] + '</span></li>'; }).join('');
+      .map(function (k) { return '<li' + (k[0] === 'l' && k[1] ? ' class="is-warn"' : '') + '>' + stMark(k[0]) + '<b>' + k[1] + '</b><span>' + k[2] + '</span></li>'; }).join('');
+    var held = count('l');
+    $('#sh-sub').textContent = held ? 'Wei Ling, ' + (held === 1 ? 'one shipment needs' : held + ' shipments need') + ' you.' : 'Nothing needs you. Everything is moving.';
     var opts = [['all', 'All'], ['k', 'Booked'], ['p', 'Departed'], ['h', 'Arriving'], ['q', 'Customs'], ['l', 'On hold'], ['c', 'Delivered']];
-    $('#sh-filters').innerHTML = opts.map(function (o) {
-      return '<button type="button" data-f="' + o[0] + '" aria-pressed="' + (filterFlag === o[0]) + '">' + (o[0] === 'all' ? '' : flag(o[0])) + o[1] + '</button>';
+    var fb = $$('#sh-filters button');
+    if (fb.length) fb.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === filterBy); });
+    else $('#sh-filters').innerHTML = opts.map(function (o) {
+      return '<button type="button" data-f="' + o[0] + '" aria-pressed="' + (filterBy === o[0]) + '">' + (o[0] === 'all' ? '' : stMark(o[0])) + o[1] + '</button>';
     }).join('');
     var qy = ($('#sh-search').value || '').toLowerCase().trim();
     var rows = list.filter(function (s) {
-      return (filterFlag === 'all' || s.f === filterFlag) && (!qy || (s.id + s.to + s.port + s.vessel + s.mode).toLowerCase().indexOf(qy) > -1);
+      return (filterBy === 'all' || s.f === filterBy) && (!qy || (s.id + s.to + s.port + s.vessel + s.mode).toLowerCase().indexOf(qy) > -1);
     });
     $('#sh-table tbody').innerHTML = rows.length ? rows.map(function (s) {
       return '<tr data-id="' + s.id + '"><td>' + st(s.f) + '</td>' +
@@ -987,7 +1160,7 @@
 
   /* The dashboard's tracking map: the same solid disc as the lanes map, for one shipment.
      Singapore at the hub, the port as far out as the trip takes, the route arcing over the water,
-     solid as far as the vessel has come and dotted after, the vessel flying its current flag.
+     solid as far as the cargo has come and dotted after, with a knot where it is.
      Hover leans the disc toward the pointer, a drag turns it, both ease back. Reduced motion: still. */
   var TD = { pt: .74, el: null, raf: 0, seen: false, yaw: 0, pitch: 1, hx: 0, hy: 0, hover: false, drag: null, moved: false, rise: 1, sweep: 0, last: 0, E: null };
   function tdProj(x, y, z) {
@@ -1023,6 +1196,8 @@
     E.north = tmEl('text', { class: 'tm3-n', 'text-anchor': 'middle' }, svg); E.north.textContent = 'N';
     E.ahead = tmEl('path', { class: 'tm3-route' }, svg);
     E.done = tmEl('path', { class: 'tm3-route is-on' }, svg);
+    E.twist = tmEl('path', { class: 'tm3-twist' }, svg);
+    if (s.f === 'l') E.done.style.stroke = '#FFC53D';
     E.pin = tmEl('g', { class: 'tm-port is-on td-port' }, svg);
     E.foot = tmEl('ellipse', { class: 'tm3-foot', filter: 'url(#td-soft)' }, E.pin);
     E.stem = tmEl('line', { class: 'tm3-stem' }, E.pin);
@@ -1036,8 +1211,6 @@
     tmEl('rect', { x: -74, y: -25, width: 148, height: 50, rx: 6 }, E.hubTag);
     tmEl('text', { y: 8, 'text-anchor': 'middle' }, E.hubTag).textContent = 'Singapore';
     E.ship = tmEl('g', { class: 'td-ship' }, svg);
-    E.mast = tmEl('line', {}, E.ship);
-    E.flag = tmEl('use', { href: '#f-' + s.f, width: 30, height: 20 }, E.ship);
     E.dot = tmEl('circle', { class: 'tm3-ship', r: 7 }, E.ship);
     TD.E = E; TD.el = el; TD.yaw = 0; TD.pitch = reduce ? TD.pt : TD.pt * .55; TD.rise = reduce ? 1 : 0;
     tdFrame();
@@ -1075,7 +1248,7 @@
     });
     /* the route draws out to the vessel as the disc settles */
     var k = 1 - Math.pow(1 - TD.rise, 3), pv = E.s.p * k;
-    E.done.setAttribute('d', tdArc(E, 0, Math.max(.001, pv)));
+    var run = tdArc(E, 0, Math.max(.001, pv)); E.done.setAttribute('d', run); E.twist.setAttribute('d', run);
     E.ahead.setAttribute('d', tdArc(E, pv, 1));
     /* the port: a pin on a stalk, its name on an orange plate */
     b = tdProj(E.x, E.y, 0); h = tdProj(E.x, E.y, (PIN + 16) * k);
@@ -1094,11 +1267,9 @@
     E.hubStem.setAttribute('x1', b.x.toFixed(1)); E.hubStem.setAttribute('y1', b.y.toFixed(1)); E.hubStem.setAttribute('x2', h.x.toFixed(1)); E.hubStem.setAttribute('y2', h.y.toFixed(1));
     E.hubBase.setAttribute('cx', b.x.toFixed(1)); E.hubBase.setAttribute('cy', b.y.toFixed(1)); E.hubBase.setAttribute('rx', (16 * b.s).toFixed(1)); E.hubBase.setAttribute('ry', (16 * b.s * Math.cos(TILT * TD.pitch)).toFixed(1));
     E.hubTag.setAttribute('transform', 'translate(' + h.x.toFixed(1) + ' ' + (h.y - 22 * h.s * ls).toFixed(1) + ') scale(' + (h.s * ls).toFixed(3) + ')');
-    /* the vessel, flying its current flag on a short mast */
-    p = tdProj(E.x * pv, E.y * pv, 4 * E.h * pv * (1 - pv)); q = { x: p.x, y: p.y - 46 * p.s * ls };
-    E.mast.setAttribute('x1', p.x.toFixed(1)); E.mast.setAttribute('y1', p.y.toFixed(1)); E.mast.setAttribute('x2', q.x.toFixed(1)); E.mast.setAttribute('y2', q.y.toFixed(1));
-    var fw = 36 * p.s * ls; E.flag.setAttribute('x', (q.x + 1).toFixed(1)); E.flag.setAttribute('y', q.y.toFixed(1)); E.flag.setAttribute('width', fw.toFixed(1)); E.flag.setAttribute('height', (fw * 2 / 3).toFixed(1));
-    E.dot.setAttribute('cx', p.x.toFixed(1)); E.dot.setAttribute('cy', p.y.toFixed(1)); E.dot.setAttribute('r', (8 * p.s).toFixed(1));
+    /* the knot: where the cargo is now */
+    p = tdProj(E.x * pv, E.y * pv, 4 * E.h * pv * (1 - pv));
+    E.dot.setAttribute('cx', p.x.toFixed(1)); E.dot.setAttribute('cy', p.y.toFixed(1)); E.dot.setAttribute('r', (11 * p.s * ls).toFixed(1));
     E.ship.style.opacity = E.s.p < .12 ? 0 : Math.min(1, k * 1.5);
     svg_raise(E);
   }
@@ -1134,18 +1305,18 @@
 
   function renderTrack(id) {
     var s = find(id) || SH[0];
-    $('#tr-ref').textContent = s.id + ' · ' + s.mode;
+    $('#tr-ref').innerHTML = '<span class="status">' + stMark(s.f) + STATUS[s.f] + '</span> ' + esc(s.id + ', ' + s.mode);
     $('#tr-title').textContent = 'Singapore to ' + s.to;
-    $('#tr-now').innerHTML = '<span class="status">' + flag(s.f) + FLAG[s.f] + (s.f === 'h' ? ' · pilot on board' : s.f === 'l' ? ' · needs you' : '') + '</span>';
-    $('#tr-facts').innerHTML = '<div class="pt-prog"><dt>' + Math.round(s.p * 100) + '% of the way <small>· sample position</small></dt><dd><i style="--p:' + s.p + '"><b></b></i></dd></div>' + [['Vessel or flight', s.vessel], ['Equipment', s.box], ['Cargo', s.cargo], ['Estimated arrival', s.eta]]
+    var A = arrival(s); $('#tr-now').className = 'arr' + (s.f === 'l' ? ' is-held' : ''); $('#tr-now').innerHTML = '<p class="arr__k">' + esc(A[0]) + '</p><p class="arr__v">' + esc(A[1]) + '</p>';
+    $('#tr-facts').innerHTML = '<div class="pt-prog"><dt>' + Math.round(s.p * 100) + '% of the way <small>(sample position)</small></dt><dd>' + lineOf(s) + '</dd></div>' + [['Vessel or flight', s.vessel], ['Equipment', s.box], ['Cargo', s.cargo], ['Estimated arrival', s.eta]]
       .map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + (s.hold ? '<div class="is-hold"><dt>Why it is on hold</dt><dd>' + esc(s.hold) + '</dd></div>' : '');
-    $('#tr-log').innerHTML = s.next.slice().reverse().map(function (e) { return '<li class="is-next">' + flag(e[0]) + '<div><b>' + esc(e[1]) + '</b><span>Expected ' + esc(e[2]) + '</span></div></li>'; }).join('') +
-      s.log.map(function (e, i) { return '<li' + (i === 0 ? ' class="is-now"' : '') + '>' + flag(e[0]) + '<div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></div></li>'; }).join('');
+    $('#tr-log').innerHTML = s.next.slice().reverse().map(function (e) { return '<li class="is-next">' + KNOT + '<div><b>' + esc(e[1]) + '</b><span>Expected ' + esc(e[2]) + '</span></div></li>'; }).join('') +
+      s.log.map(function (e, i) { return '<li' + (i === 0 ? ' class="is-now' + (e[0] === 'l' ? ' is-held' : '') + '"' : '') + '>' + KNOT + '<div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></div></li>'; }).join('');
     /* around the disc: where it is now and what comes next, the distance run, and the five stages */
     var D = DEST[s.dest] || DEST.jakarta, rr = Math.PI / 180;
     var km = Math.round(6371 * 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((D.lat - SG.lat) * rr / 2), 2) + Math.cos(SG.lat * rr) * Math.cos(D.lat * rr) * Math.pow(Math.sin((D.lon - SG.lon) * rr / 2), 2))) * (s.mode === 'Air' ? 1 : 1.18) / 10) * 10;
     var nowE = s.log[0], nextE = s.next[0];
-    $('#tr-head').innerHTML = '<div class="pt-mapcard__now">' + flag(nowE[0]) + '<div><small>Latest · ' + esc(nowE[2]) + '</small><b>' + esc(nowE[1]) + '</b></div></div>' +
+    $('#tr-head').innerHTML = '<div class="pt-mapcard__now">' + stMark(nowE[0]) + '<div><small>Latest · ' + esc(nowE[2]) + '</small><b>' + esc(nowE[1]) + '</b></div></div>' +
       (nextE ? '<div class="pt-mapcard__next"><small>Next · expected ' + esc(nextE[2]) + '</small><b>' + esc(nextE[1]) + '</b></div>' : '');
     var fmt = function (n) { return n.toLocaleString('en-SG') + ' km'; };
     $('#tr-stats').innerHTML = [['Route', fmt(km), s.mode === 'Air' ? 'Changi to ' + s.port : 'Singapore to ' + s.port], ['Covered', fmt(Math.round(km * s.p / 10) * 10), Math.round(s.p * 100) + '% of the way'], ['To go', fmt(Math.round(km * (1 - s.p) / 10) * 10), s.f === 'l' ? 'waiting to sail' : s.p >= .99 ? 'arrived' : 'on the water'.replace('water', s.mode === 'Air' ? 'way' : 'water')], ['Arrives', s.eta, s.f === 'l' ? 'once released' : 'estimated']]
@@ -1155,9 +1326,10 @@
       var done = s.log.filter(function (e) { return e[0] === f; }), fut = s.next.filter(function (e) { return e[0] === f; })[0];
       var when = done.length ? (f === 'k' ? done[done.length - 1][2] : done[0][2]).replace(/ \d\d:\d\d$/, '') : fut ? fut[2] : '';
       var st = s.f === 'l' && i === 1 ? 'hold' : i < cur ? 'done' : i === cur ? 'now' : 'next';
-      return '<li class="is-' + st + '">' + flag(st === 'hold' ? 'l' : f) + '<b>' + (st === 'hold' ? 'On hold' : FLAG[f]) + '</b><small>' + (when ? (st === 'next' || (st === 'hold' && !done.length) ? 'Due ' : '') + esc(when) : '') + '</small></li>';
+      return '<li class="is-' + st + '">' + KNOT + '<b>' + (st === 'hold' ? 'On hold' : STATUS[f]) + '</b><small>' + (when ? (st === 'next' || (st === 'hold' && !done.length) ? 'Due ' : '') + esc(when) : '') + '</small></li>';
     }).join('');
-    drawTrackDisc($('#tr-map'), s);
+    var trm = $('#tr-map'), plainTr = function () { var c = $$('.td-chip', trm); drawTrackDisc(trm, s); c.forEach(function (x) { trm.appendChild(x); }); };
+    if (mapDead) plainTr(); else { $$('.td-chip,.td-key', trm).forEach(function (x) { x.remove(); }); onMap(trm, function () { return { sel: 0, pad: trm.clientWidth < 560 ? [54, 56, 50, 56] : [158, 90, 64, 90], routes: [wayOf(s)] }; }, plainTr); }
     /* on the map: the vessel, where it is, and a key */
     var air = s.mode === 'Air', hdg = Math.round((bearing(D.lon, D.lat) * 180 / Math.PI + 360) % 360);
     var plat = SG.lat + (D.lat - SG.lat) * s.p, plon = SG.lon + (D.lon - SG.lon) * s.p;
@@ -1167,8 +1339,8 @@
       : s.f === 'h' ? '4 kn at the pilot station' : (km / ((D.sea || 3) * 24) / 1.852).toFixed(1) + ' kn · heading ' + hdg + '°';
     $('#tr-map').insertAdjacentHTML('beforeend',
       '<div class="td-chip td-chip--vessel">' + ico(air ? 'i-plane' : 'i-ship') + '<div><small>' + (air ? 'Flight' : 'Vessel') + '</small><b>' + esc(s.vessel) + '</b><span>' + esc(spd) + '</span></div></div>' +
-      '<div class="td-chip td-chip--pos"><small>Position · ' + esc(nowE[2].replace(/^\w+ /, '')) + '</small><b class="mono">' + (s.f === 'l' || s.f === 'k' ? '1.26° N · 103.82° E' : pos) + '</b><span>' + (s.f === 'l' || s.f === 'k' ? 'Singapore' : 'Sample position, updated hourly') + '</span></div>' +
-      '<ul class="td-key" aria-hidden="true"><li><i class="td-key__done"></i>' + (air ? 'Flown' : 'Sailed') + '</li><li><i class="td-key__ahead"></i>To go</li><li><i class="td-key__ring"></i>' + (air ? 'Hours out' : 'Days out') + '</li></ul>');
+      '<div class="td-chip td-chip--pos"><small>Position · ' + esc(nowE[2].replace(/^\w+ /, '')) + '</small><b>' + (s.f === 'l' || s.f === 'k' ? '1.26° N · 103.82° E' : pos) + '</b><span>' + (s.f === 'l' || s.f === 'k' ? 'Singapore' : 'Sample position, updated hourly') + '</span></div>' +
+      '<ul class="td-key" aria-hidden="true"><li><i class="td-key__done"></i>' + (air ? 'Flown' : 'Sailed') + '</li><li><i class="td-key__ahead"></i>To go</li></ul>');
     doc.title = s.id + ' · Tracking · Halyard';
   }
 
@@ -1197,19 +1369,58 @@
     $('#inv-sum').textContent = 'S$ ' + money(open) + ' open across ' + INV.filter(function (i) { return i.status !== 'paid'; }).length + ' invoices. One is overdue.';
   }
 
+  /* the white marker behind the current page slides to the next one */
+  function placeTab() {
+    var nav = $('.pt-nav'), a = nav && $('a[aria-current]', nav); if (!a || !a.offsetWidth) return;
+    var m = $('.pt-nav__on', nav), fresh = !m; if (fresh) { m = doc.createElement('span'); m.className = 'pt-nav__on'; m.setAttribute('aria-hidden', 'true'); nav.insertBefore(m, nav.firstChild); }
+    if (fresh) m.style.transition = 'none';
+    m.style.width = a.offsetWidth + 'px'; m.style.height = a.offsetHeight + 'px'; m.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+    if (fresh) { void m.offsetWidth; m.style.transition = ''; }
+    if (nav.scrollWidth > nav.clientWidth + 2) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: reduce || fresh ? 'auto' : 'smooth' }); /* on a phone the current page is always in view */
+  }
+  window.addEventListener('resize', function () { if (currentView === 'portal') placeTab(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { if (currentView === 'portal') placeTab(); });
+
+  /* a list that changes: rows that stay glide to their new place, new ones fade in, ones that are done fade away, and the box eases to its new height */
+  var EASE = 'cubic-bezier(.22,1,.36,1)';
+  function rowKey(li) { var k = li.getAttribute('data-id') || (li.matches('[data-k]') && li.getAttribute('data-k')); return k || (li.querySelector('[data-ovpay]') ? li.querySelector('[data-ovpay]').getAttribute('data-ovpay') : li.querySelector('[data-ship]') ? li.querySelector('[data-ship]').getAttribute('data-ship') : li.querySelector('[data-todo]') ? li.querySelector('[data-todo]').getAttribute('data-todo') : li.textContent.slice(0, 30)); }
+  function listState(box) { var o = { h: box.offsetHeight, rows: {} }; [].slice.call(box.children).forEach(function (li) { if (!li.classList.contains('is-gone')) o.rows[rowKey(li)] = { y: li.offsetTop, x: li.offsetLeft, w: li.offsetWidth, el: li, html: li.innerHTML }; }); return o; }
+  function listEase(box, was) {
+    if (reduce || !box.animate || !box.offsetWidth) return;
+    var now = {}, n = 0, table = box.tagName === 'TBODY';
+    [].slice.call(box.children).forEach(function (li) {
+      var k = rowKey(li), o = was.rows[k]; now[k] = 1; li.setAttribute('data-rv', 'done');
+      if (!o) { li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(n++, 10) * 30, easing: EASE, fill: 'backwards' }); return; }
+      if (o.y !== li.offsetTop) li.animate([{ transform: 'translateY(' + (o.y - li.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 420, easing: EASE });
+      if (o.html !== li.innerHTML) li.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    });
+    if (table) return;
+    Object.keys(was.rows).forEach(function (k) {
+      if (now[k]) return; var o = was.rows[k], g = o.el; g.classList.add('is-gone'); g.setAttribute('aria-hidden', 'true'); g.inert = true; g.setAttribute('data-rv', 'done');
+      g.style.cssText = 'position:absolute;margin:0;top:' + o.y + 'px;left:' + o.x + 'px;width:' + o.w + 'px'; box.appendChild(g);
+      g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(24px)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' }); setTimeout(function () { g.remove(); }, 260);
+    });
+    if (box.offsetHeight !== was.h) box.animate([{ height: was.h + 'px' }, { height: box.offsetHeight + 'px' }], { duration: 420, easing: EASE });
+  }
+  /* an amount that changes counts to its new value */
+  function countTo(el, a, b, say) {
+    if (reduce || a === b) return; var t0 = performance.now(), end = el.textContent; cancelAnimationFrame(countTo.raf);
+    (function step(t) { var u = Math.min(1, Math.max(0, (t - t0) / 700)); if (u < 1 && el.isConnected) { el.textContent = say(a + (b - a) * (1 - Math.pow(1 - u, 4))); countTo.raf = requestAnimationFrame(step); } else el.textContent = end; })(t0);
+  }
   function portal(r) {
     var login = $('[data-pt="login"]'), app = $('[data-pt="app"]');
     if (!r.sub && !store.get('hly-in')) { login.hidden = false; app.hidden = true; doc.title = 'Shipper portal · Halyard'; barLogin(true); return; }
     if (!r.sub) { location.replace(store.get('hly-next') || '#portal/overview'); store.set('hly-next', null); return; }
-    store.set('hly-in', 1);
+    store.set('hly-in', 1); barLogin(false);
     login.hidden = true; app.hidden = false;
     var pane = ['overview', 'book', 'shipments', 'track', 'documents', 'invoices', 'messages', 'settings'].indexOf(r.sub) > -1 ? r.sub : 'overview';
     $$('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== pane; });
     $$('.pt-nav a').forEach(function (a) { if (a.getAttribute('data-tab') === pane) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    placeTab();
     renderShipments();
     if (pane === 'shipments') {
       doc.title = 'Shipments · Halyard';
-      if (store.get('hly-booking') && !store.get('hly-toasted')) { store.set('hly-toasted', 1); toast('Booking HLY-24132 is in. Flag K is up, and Nurul will call you within the hour.'); }
+      if (store.get('hly-booking') && !store.get('hly-toasted')) { store.set('hly-toasted', 1); toast('Booking HLY-24132 is in. Nurul will call you within the hour.'); }
     }
     if (pane === 'track') renderTrack(r.arg || 'HLY-24117');
     if (pane === 'documents') { renderDocs(); doc.title = 'Documents · Halyard'; }
@@ -1247,8 +1458,9 @@
         store.set('hly-in', 1); var nx = store.get('hly-next'); store.set('hly-next', null); location.hash = nx || '#portal/overview';
       }, reduce ? 0 : 650);
     });
-    $('#sh-filters').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; filterFlag = b.getAttribute('data-f'); renderShipments(); });
-    $('#sh-search').addEventListener('input', renderShipments);
+    $('#sh-filters').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; filterBy = b.getAttribute('data-f'); sift(); });
+    var sift = function () { var tb = $('#sh-table tbody'), was = listState(tb); renderShipments(); $$('#kpis > li').forEach(function (li) { li.setAttribute('data-rv', 'done'); }); listEase(tb, was); };
+    $('#sh-search').addEventListener('input', sift);
     $('#sh-table').addEventListener('click', function (e) { var tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) location.hash = '#portal/track/' + tr.getAttribute('data-id'); });
     $('#doc-list').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-doc]'); if (!b) return;
@@ -1256,7 +1468,7 @@
       toast(b.getAttribute('data-doc') + ' for ' + b.getAttribute('data-sh') + ' would download as a PDF.');
     });
     $('#inv-table').addEventListener('click', function (e) { var b = e.target.closest('[data-pay]'); if (b) payInvoice(b.getAttribute('data-pay')); });
-    $$('[data-signout]').forEach(function (a) { a.addEventListener('click', function () { store.set('hly-in', 0); }); });
+    doc.addEventListener('click', function (e) { if (e.target.closest('[data-signout]')) store.set('hly-in', 0); }, true);
   }
 
   /* ================================================================ THE JOURNEY
@@ -1279,10 +1491,20 @@
   }
   function fixHold(name) {
     store.set('hly-fixed', 1);
-    toast('Got ' + (name || 'the corrected invoice') + '. Flag L is down: HLY-24112 is back on Thursday’s sailing.');
+    toast('Got ' + (name || 'the corrected invoice') + when('. The hold is cleared: HLY-24112 is back on Thursday’s sailing.'));
     refreshPortal();
   }
-  function refreshPortal() { var r = parse(); if (r.name === 'portal') { portal(r); tagReveals(); requestAnimationFrame(observeAll); } }
+  var LISTS = ['#ov-todo', '#ov-inv', '#ov-fleet-key', '#inv-table tbody', '#doc-list', '#sh-table tbody'];
+  function owed() { return INV.reduce(function (n, i) { return n + (i.status === 'paid' ? 0 : invTotal(i)); }, 0); }
+  /* something was paid or cleared: the page stays where it is and only what changed moves */
+  function refreshPortal() {
+    var r = parse(); if (r.name !== 'portal') return;
+    var pane = $('[data-pane]:not([hidden])'), was = LISTS.map(function (q) { var b = $(q); return b && b.offsetWidth ? [b, listState(b)] : null; }).filter(Boolean), sum = owedShown;
+    portal(r); if (reduce) return;
+    tagReveals(); $$('[data-rv]', pane).forEach(function (el) { el.setAttribute('data-rv', 'done'); });
+    was.forEach(function (w) { listEase(w[0], w[1]); });
+    var v = $('#ov-inv-sum'), to = owed(); if (v.offsetWidth && to) countTo(v, sum, to, function (n) { return 'S$ ' + money2(n); });
+  }
   function portalCounts() {
     var unread = msgs().filter(function (m) { return m.unread; }).length;
     var m = $('[data-count="msgs"]'); if (m) m.textContent = unread || '';
@@ -1291,17 +1513,19 @@
 
   /* PayNow: a dialog with the QR and the reference, then the invoice is marked paid */
   var payDlg = null;
+  function shutPay() { if (reduce) { payDlg.close(); return; } if (payDlg.classList.contains('is-out')) return; payDlg.classList.add('is-out'); setTimeout(function () { payDlg.classList.remove('is-out'); payDlg.close(); }, 170); }
   function payInvoice(id) {
     var inv = INV.filter(function (i) { return i.id === id; })[0]; if (!inv) return;
     if (!payDlg) {
       payDlg = doc.createElement('dialog'); payDlg.className = 'pay'; payDlg.setAttribute('aria-labelledby', 'pay-h');
       ($('.pt') || doc.body).appendChild(payDlg);
+      payDlg.addEventListener('cancel', function (e) { if (!reduce) { e.preventDefault(); shutPay(); } });
       payDlg.addEventListener('click', function (e) {
-        if (e.target === payDlg || e.target.closest('[data-pay-close]')) payDlg.close();
+        if (e.target === payDlg || e.target.closest('[data-pay-close]')) shutPay();
         var ok = e.target.closest('[data-pay-ok]'); if (!ok) return;
         var pid = ok.getAttribute('data-pay-ok'), it = INV.filter(function (i) { return i.id === pid; })[0];
         it.status = 'paid'; paidIds.push(pid); store.set('hly-paid', paidIds);
-        payDlg.close(); toast('Payment for ' + pid + ' received. Thank you, a receipt is in Documents.'); refreshPortal();
+        shutPay(); toast('Payment for ' + pid + ' received. Thank you, a receipt is in Documents.'); refreshPortal();
       });
     }
     var qr = '', seed = 7, fin = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="none" stroke="currentColor"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3"/>'; };
@@ -1312,7 +1536,7 @@
     qr += fin(.5, .5) + fin(17.5, .5) + fin(.5, 17.5);
     payDlg.innerHTML = '<div class="pay__in"><p class="pt-ref">PayNow · ' + id + '</p><h2 id="pay-h">S$ ' + money2(invTotal(inv)) + '</h2>' +
       '<svg class="pay__qr" viewBox="-1 -1 27 27" role="img" aria-label="PayNow QR code, sample">' + qr + '</svg>' +
-      '<dl class="pay__dl"><div><dt>Pay to</dt><dd>Halyard Freight Pte. Ltd.</dd></div><div><dt>UEN</dt><dd class="mono">201912345K</dd></div><div><dt>Reference</dt><dd class="mono">' + id + '</dd></div></dl>' +
+      '<dl class="pay__dl"><div><dt>Pay to</dt><dd>Halyard Freight Pte. Ltd.</dd></div><div><dt>UEN</dt><dd>201912345K</dd></div><div><dt>Reference</dt><dd>' + id + '</dd></div></dl>' +
       '<p class="pt-small">Scan with your banking app. Put the invoice number as the reference so it matches on its own.</p>' +
       '<div class="pay__go"><button class="btn btn--ghost btn--sm" type="button" data-pay-close>Later</button><button class="btn btn--blue btn--sm" type="button" data-pay-ok="' + id + '">I have paid</button></div></div>';
     if (payDlg.showModal) payDlg.showModal(); else payDlg.setAttribute('open', '');
@@ -1324,63 +1548,55 @@
     allShipments().forEach(function (s) { if (s.f === 'l') t.push({ k: 'hold', f: 'l', h: s.id + ' to ' + s.to + ' is on hold', p: s.hold, cta: 'Upload invoice' }); });
     INV.forEach(function (i) { if (i.status === 'late') t.push({ k: 'pay', id: i.id, h: i.id + ' is overdue', p: 'S$ ' + money2(invTotal(i)) + ' for ' + i.sh + ', due ' + i.due + '.', cta: 'Pay now' }); });
     if (BK && !BK.done && BK.step > 1) t.push({ k: 'draft', h: 'Finish your booking to ' + DEST[BK.dest].name, p: 'You got to step ' + BK.step + ' of 4. Everything you entered is kept.', cta: 'Continue' });
-    msgs().forEach(function (m) { if (m.unread) t.push({ k: 'msg', h: 'Nurul wrote about ' + (m.sh || 'your shipments'), p: m.t.length > 90 ? m.t.slice(0, 88) + '…' : m.t, cta: 'Read' }); });
+    msgs().forEach(function (m) { if (m.unread && !SH.some(function (s) { return s.hold && s.id === m.sh; })) t.push({ k: 'msg', h: 'Nurul wrote about ' + (m.sh || 'your shipments'), p: m.t.length > 90 ? m.t.slice(0, 88) + '…' : m.t, cta: 'Read' }); });
     return t;
   }
-  function renderOverview() {
-    var now = new Date(), list = allShipments(), live = list.filter(function (s) { return s.f !== 'c'; });
-    $('#ov-date').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' · Lumen Kitchenware';
-    $('#ov-title').textContent = 'Overview';
-    /* open invoices: overdue first, each payable from here */
-    var open = INV.filter(function (i) { return i.status !== 'paid'; }).sort(function (a, b) { return (b.status === 'late') - (a.status === 'late'); });
-    var money = function (n) { return 'S$ ' + n.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-    var oi = $('#ov-inv');
-    if (oi) {
-      oi.innerHTML = open.length ? open.slice(0, 3).map(function (i) {
-        return '<li' + (i.status === 'late' ? ' class="is-late"' : '') + '><div><b>' + esc(i.id) + '</b><span>' + esc(i.sh) + ' · ' + (i.status === 'late' ? 'overdue, ' : 'due ') + esc(i.due) + '</span></div><span class="ov-inv__amt">' + money(i.freight + i.local) + '</span><button class="pt-pay" type="button" data-ovpay="' + i.id + '">Pay</button></li>';
-      }).join('') : '<li class="ov-inv__none"><span>Nothing to pay. Every invoice is settled.</span></li>';
-      var tot = open.reduce(function (n, i) { return n + i.freight + i.local; }, 0);
-      $('#ov-inv-sum').innerHTML = open.length ? '<span>' + open.length + ' open</span><b>' + money(tot) + '</b>' : '';
-      if (!oi.dataset.wired) { oi.dataset.wired = 1; oi.addEventListener('click', function (e) { var b = e.target.closest('[data-ovpay]'); if (b) payInvoice(b.getAttribute('data-ovpay')); }); }
-    }
-    var T = todos();
-    $('#ov-sub').textContent = T.length ? (T.length === 1 ? 'One thing needs you today.' : T.length + ' things need you today.') + ' Everything else is moving.' : 'Nothing needs you today. Every flag is where it should be.';
-    var open = INV.filter(function (i) { return i.status !== 'paid'; }).reduce(function (a, i) { return a + invTotal(i); }, 0);
-    $('#ov-stats').innerHTML = [
-      ['p', live.length, 'Shipments moving'],
-      ['h', list.filter(function (s) { return s.f === 'h' || s.f === 'q'; }).length, 'Arriving this week'],
-      ['c', '96%', 'On time, last 90 days'],
-      ['k', 'S$ ' + Math.round(open).toLocaleString('en-SG'), 'Open invoices']
-    ].map(function (k) { return '<li>' + flag(k[0]) + '<b>' + k[1] + '</b><span>' + k[2] + '</span></li>'; }).join('');
-    $('#ov-todo-n').textContent = T.length ? T.length + ' to do' : '';
-    $('#ov-todo').innerHTML = T.length ? T.map(function (t, i) {
-      var mark = t.f ? flag(t.f) : '<i class="ov-ico ov-ico--' + t.k + '">' + ico(t.k === 'pay' ? 'i-doc' : t.k === 'msg' ? 'i-mail' : 'i-arrow') + '</i>';
-      return '<li>' + mark + '<div><b>' + esc(t.h) + '</b><span>' + esc(t.p) + '</span></div><button class="btn btn--sm ' + (i === 0 ? 'btn--blue' : 'btn--ghost') + '" type="button" data-todo="' + t.k + '"' + (t.id ? ' data-id="' + t.id + '"' : '') + '>' + t.cta + '</button></li>';
-    }).join('') : '<li class="ov-clear">' + flag('c') + '<div><b>All clear</b><span>No holds, nothing overdue, no unread messages.</span></div></li>';
-    renderCuts();
-    var flagOf = { h: 'Arriving', p: 'Departed', q: 'Customs', l: 'On hold', k: 'Booked' };
-    $('#ov-fleet-key').innerHTML = live.map(function (s) {
-      return '<li><a href="#portal/track/' + s.id + '" data-ship="' + s.id + '">' + flag(s.f) + '<span><b>' + s.id + '</b> ' + esc(s.to) + '<small>' + (flagOf[s.f] && flagOf[s.f] !== s.eta ? flagOf[s.f] + ' · ' : '') + esc(s.eta) + '</small></span><i style="--p:' + s.p + '"><b></b></i></a></li>';
-    }).join('');
-    drawFleet3D($('#ov-fleet'), live);
-    var feed = [];
-    list.forEach(function (s) { s.log.slice(0, 2).forEach(function (e, j) { feed.push({ s: s, e: e, j: j }); }); });
-    feed.sort(function (a, b) { return a.j - b.j; });
-    $('#ov-feed').innerHTML = feed.slice(0, 5).map(function (x) {
-      return '<li>' + flag(x.e[0]) + '<div><b>' + esc(x.e[1]) + '</b><span><a href="#portal/track/' + x.s.id + '">' + x.s.id + '</a> · ' + esc(x.e[2]) + '</span></div></li>';
-    }).join('');
+  /* the day it is at the door, as a number to sort by; a hold has no day yet */
+  function doorDay(s) {
+    var m = arrival(s)[1].match(/(\d+) (\w{3})/); if (!m || MONTHS.indexOf(m[2]) < 0) return 1e15;
+    var n = new Date(), d = new Date(n.getFullYear(), MONTHS.indexOf(m[2]), +m[1]); if (d - n < -200 * 864e5) d.setFullYear(d.getFullYear() + 1); return +d;
   }
+  function dayWord(s) {
+    if (s.f === 'l') return ['On hold', '']; var t = doorDay(s); if (t > 9e14) return ['Soon', ''];
+    var n = new Date(), k = Math.round((t - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5), d = new Date(t), dm = d.getDate() + ' ' + MONTHS[d.getMonth()];
+    return [k <= 0 ? 'Today' : k === 1 ? 'Tomorrow' : DAYS[d.getDay()], dm];
+  }
+  function renderOverview() {
+    var list = allShipments(), live = list.filter(function (s) { return s.f !== 'c'; }), T = todos();
+    var hr = new Date(Date.now() + 288e5).getUTCHours();
+    $('#ov-title').textContent = 'Good ' + (hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening') + ', Wei\u00a0Ling';
+    $('#ov-sub').textContent = live.length + ' shipments with us. ' + (T.length ? (T.length === 1 ? 'One thing needs you.' : T.length + ' things need you.') : 'Nothing needs you today.');
+    $('#ov-todo').innerHTML = T.length ? T.map(function (t, i) {
+      return '<li class="is-' + t.k + '"><i class="ov-ico">' + ico(t.k === 'pay' ? 'i-bill' : t.k === 'msg' ? 'i-mail' : t.k === 'hold' ? 'i-doc' : 'i-arrow') + '</i><div><b>' + esc(t.h) + '</b><span>' + esc(t.p) + '</span></div><button class="btn ' + (i === 0 ? 'btn--blue' : 'btn--ghost') + '" type="button" data-todo="' + t.k + '"' + (t.id ? ' data-id="' + t.id + '"' : '') + '>' + t.cta + '</button></li>';
+    }).join('') : '<li class="ov-clear"><i class="ov-ico">' + ico('i-check') + '</i><div><b>All clear</b><span>No holds, and nothing overdue.</span></div></li>';
+    /* what reaches a door next, soonest first */
+    var soon = live.slice().sort(function (x, y) { return (x.f === 'l' ? 2e15 : doorDay(x)) - (y.f === 'l' ? 2e15 : doorDay(y)); }).slice(0, 5);
+    $('#ov-all').textContent = 'All ' + live.length + ' shipments';
+    $('#ov-fleet-key').innerHTML = soon.map(function (s) {
+      var d = dayWord(s); return '<li><a href="#portal/track/' + s.id + '" data-ship="' + s.id + '"><span class="ov-next__d"><b>' + d[0] + '</b>' + d[1] + '</span><span class="ov-next__p"><b>' + esc(s.to) + '</b>' + esc(s.log[0][1].split(/[;:]/)[0]) + '</span>' + ico('i-arrow') + '</a></li>';
+    }).join('');
+    var flt = $('#ov-fleet'); onMap(flt, function () { return { all: true, sel: -1, pad: flt.clientWidth < 560 ? [44, 34, 36, 34] : [62, 60, 44, 60], routes: live.map(wayOf) }; }, function () { drawFleet3D(flt, live); });
+    renderCuts();
+    /* the money, once, with GST in it like everywhere else */
+    var open = INV.filter(function (i) { return i.status !== 'paid'; }).sort(function (x, y) { return (y.status === 'late') - (x.status === 'late') || invDay(x) - invDay(y); });
+    owedShown = owed();
+    $('#ov-inv-sum').textContent = open.length ? 'S$ ' + money2(open.reduce(function (n, i) { return n + invTotal(i); }, 0)) : 'Nothing to pay';
+    $('#ov-inv').innerHTML = open.slice(0, 3).map(function (i) { return '<li' + (i.status === 'late' ? ' class="is-late"' : '') + '><button type="button" data-ovpay="' + i.id + '" aria-label="Pay ' + i.id + ', S$ ' + money2(invTotal(i)) + '"><span>' + (i.status === 'late' ? 'Overdue since ' : 'Due ') + esc(i.due) + '</span><b>S$ ' + money2(invTotal(i)) + '</b><u>Pay</u></button></li>'; }).join('');
+  }
+  var owedShown = 0;
+  function invDay(i) { var p = i.due.split(' '), m = MONTHS.indexOf(p[1]), n = new Date(), y = n.getFullYear(); if (m - n.getMonth() < -6) y++; return +new Date(y, m, +p[0]); }
   var cutTimer = 0;
   function renderCuts() {
     var el = $('#ov-cuts'); if (!el) return;
     var now = new Date();
-    el.innerHTML = LANES_USED.map(function (l) {
+    var cutOf = function (l) { var c = calcQuote(l[0], l[1], MODE[l[1]].def, '').cut; return c ? +c : 1e15; };
+    el.innerHTML = LANES_USED.slice().sort(function (x, y) { return cutOf(x) - cutOf(y); }).slice(0, 3).map(function (l) {
       var d = DEST[l[0]], Q = calcQuote(l[0], l[1], MODE[l[1]].def, ''), soon = Q.cut && Q.cut - now < 864e5;
-      var what = { lcl: 'LCL', f20: '20′ box', f40: '40′ box', air: 'Air', road: 'Truck' }[l[1]];
-      return '<li' + (soon ? ' class="is-soon"' : '') + '><div><b>' + d.name + '</b><span>' + what + ' · ' + (Q.cut ? dateFmt(Q.cut, true) : 'on request') + '</span></div><span class="ov-cuts__t mono">' + (Q.cut ? hm(Q.cut - now) : '—') + '</span><button class="btn btn--ghost btn--sm" type="button" data-lane="' + l[0] + '" data-mode="' + l[1] + '">Book</button></li>';
+      var what = { lcl: 'LCL', f20: '20 ft box', f40: '40 ft box', air: 'Air', road: 'Truck' }[l[1]];
+      return '<li' + (soon ? ' class="is-soon"' : '') + '><div><b>' + d.name + '</b><span>' + what + ' · ' + (Q.cut ? dateFmt(Q.cut, true) : 'on request') + '</span></div><span class="ov-cuts__t">' + (Q.cut ? hm(Q.cut - now) + ' left' : '') + '</span><button class="ov-link" type="button" data-lane="' + l[0] + '" data-mode="' + l[1] + '" aria-label="Book ' + d.name + '">Book</button></li>';
     }).join('');
     clearTimeout(cutTimer);
-    cutTimer = setTimeout(function () { if (!$('[data-pane="overview"]').hidden) renderCuts(); }, 30000);
+    cutTimer = setTimeout(function () { if (!$('[data-pane="overview"]').hidden) { renderCuts(); $$('#ov-cuts > li').forEach(function (li) { li.setAttribute('data-rv', 'done'); }); } }, 30000);
   }
 
   /* the fleet: every live shipment on one navy chart, Singapore at the hub */
@@ -1414,14 +1630,12 @@
       var b = G(d.lon, d.lat), mx = (sg[0] + b[0]) / 2, my = (sg[1] + b[1]) / 2, dx = b[0] - sg[0], dy = b[1] - sg[1], c = [mx + dy * .18, my - dx * .18];
       var road = function (u) { var v = 1 - u; return [v * v * sg[0] + 2 * v * u * c[0] + u * u * b[0], v * v * sg[1] + 2 * v * u * c[1] + u * u * b[1]]; };
       var rp = ''; for (var k = 0; k <= 32; k++) { var r = road(k / 32); rp += (k ? 'L' : 'M') + pt(P(r[0], r[1], 0)); }
-      var dp = P(b[0], b[1], 0), at = road(Math.max(.04, s.p)), g0 = P(at[0], at[1], 0), g1 = P(at[0], at[1], 46), held = s.f === 'l';
-      out.push('<g class="fl-route" data-ship="' + s.id + '"><path d="' + rp + '" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path class="fl-done" d="' + rp + '" pathLength="1" stroke-dasharray="' + s.p.toFixed(3) + ' 1" fill="none" stroke="' + (held ? '#FFC53D' : '#FF6A3D') + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      var dp = P(b[0], b[1], 0), at = road(Math.max(.04, s.p)), g0 = P(at[0], at[1], 0), held = s.f === 'l';
+      out.push('<g class="fl-route" data-ship="' + s.id + '"><path d="' + rp + '" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path class="fl-done" d="' + rp + '" pathLength="1" stroke-dasharray="' + s.p.toFixed(3) + ' 1" fill="none" stroke="' + (held ? '#FFC53D' : '#FF6A3D') + '" stroke-width="5.5" stroke-linecap="round"/>' +
         '<ellipse cx="' + f1(dp.x) + '" cy="' + f1(dp.y) + '" rx="' + f1(5 * dp.s) + '" ry="' + f1(5 * dp.s * Math.cos(tilt)) + '" fill="rgba(255,255,255,.7)"/><text x="' + f1(dp.x + 10 * dp.s) + '" y="' + f1(dp.y + 16 * dp.s) + '" font-size="' + f1(19 * dp.s) + '" fill="rgba(255,255,255,.8)" font-family="Hanken Grotesk, sans-serif">' + esc(s.to) + '</text></g>');
       ships.push({ d: g0.y, html: '<g class="fl-ship" data-ship="' + s.id + '" role="link" tabindex="-1"><ellipse cx="' + f1(g0.x) + '" cy="' + f1(g0.y) + '" rx="' + f1(12 * g0.s) + '" ry="' + f1(12 * g0.s * Math.cos(tilt)) + '" fill="rgba(0,8,20,.5)" filter="url(#' + id + 's)"/>' +
-        '<line x1="' + f1(g0.x) + '" y1="' + f1(g0.y) + '" x2="' + f1(g1.x) + '" y2="' + f1(g1.y) + '" stroke="#fff" stroke-width="' + f1(2.6 * g1.s) + '" stroke-linecap="round"/>' +
-        '<svg x="' + f1(g1.x) + '" y="' + f1(g1.y) + '" width="' + f1(40 * g1.s) + '" height="' + f1(27 * g1.s) + '" viewBox="0 0 30 20"><use href="#f-' + s.f + '"/></svg>' +
-        '<circle cx="' + f1(g0.x) + '" cy="' + f1(g0.y) + '" r="' + f1(7 * g0.s) + '" fill="' + (held ? '#FFC53D' : '#FF6A3D') + '" stroke="#fff" stroke-width="' + f1(2.5 * g0.s) + '"/>' +
-        '<circle class="fl-hit" cx="' + f1(g1.x + 14 * g1.s) + '" cy="' + f1(g1.y + 6 * g1.s) + '" r="' + f1(34 * g1.s) + '"/></g>' });
+        '<circle cx="' + f1(g0.x) + '" cy="' + f1(g0.y) + '" r="' + f1(9 * g0.s) + '" fill="#fff" stroke="' + (held ? '#FFC53D' : '#FF6A3D') + '" stroke-width="' + f1(5 * g0.s) + '"/>' +
+        '<circle class="fl-hit" cx="' + f1(g0.x) + '" cy="' + f1(g0.y) + '" r="' + f1(26 * g0.s) + '"/></g>' });
     });
     var h0 = P(sg[0], sg[1], 0), h1 = P(sg[0], sg[1], 40);
     ships.push({ d: h0.y, html: '<line x1="' + f1(h0.x) + '" y1="' + f1(h0.y) + '" x2="' + f1(h1.x) + '" y2="' + f1(h1.y) + '" stroke="#fff" stroke-width="' + f1(3 * h1.s) + '"/><g transform="translate(' + f1(h1.x) + ' ' + f1(h1.y - 8 * h1.s) + ') scale(' + (h1.s * 1.2).toFixed(3) + ')"><rect x="-58" y="-40" width="116" height="38" rx="19" fill="#fff"/><text y="-15" text-anchor="middle" font-size="19" font-weight="700" font-family="Hanken Grotesk, sans-serif" fill="#0E1116">Singapore</text></g>' });
@@ -1454,7 +1668,7 @@
   function bkQuote() { return calcQuote(BK.dest, BK.mode, BK.qty, BK.ready); }
   function docsFor(m) { return DOCS[m === 'air' ? 'air' : m === 'road' ? 'road' : 'sea']; }
   var YOURS = ['Commercial invoice', 'Packing list'];
-  var UNIT = { lcl: 'cbm', f20: '× 20′ box', f40: '× 40′ box', air: 'kg', road: 'pallets' };
+  var UNIT = { lcl: 'cbm', f20: '× 20 ft box', f40: '× 40 ft box', air: 'kg', road: 'pallets' };
   function drawBooking() {
     var b = BK, Q = bkQuote(), d = DEST[b.dest];
     $('#bk-steps').innerHTML = b.done ? '' : STEPS.map(function (s, i) {
@@ -1466,14 +1680,14 @@
     var err = function (k) { return b.err[k] ? '<span class="fld__err" id="e-' + k + '">' + b.err[k] + '</span>' : ''; };
     var inv = function (k) { return b.err[k] ? ' aria-invalid="true" aria-describedby="e-' + k + '"' : ''; };
     if (b.done) {
-      html = '<div class="bk-done"><div class="bk-done__mast" aria-hidden="true"><i></i><svg class="flag" viewBox="0 0 30 20"><use href="#f-k"/></svg></div>' +
-        '<p class="pt-ref">HLY-24132 · ' + esc(b.modeName) + '</p><h2>Booked. Flag K is up.</h2><p class="bk-done__lead">Singapore to ' + esc(d.name) + ', ' + esc(b.qtyText) + '. Nurul will call you within the hour to confirm the space and the price.</p>' +
+      html = '<div class="bk-done"><span class="line line--lg" style="--p:0" aria-hidden="true"><i></i><b></b></span>' +
+        '<h2>Booked: HLY-24132</h2><p class="bk-done__lead">Singapore to ' + esc(d.name) + ', ' + esc(b.qtyText) + '. Nurul will call you within the hour to confirm the space and the price.</p>' +
         '<ol class="bk-next"><li><i>1</i><div><b>Nurul confirms</b><span>Within the hour, on +65 9123 4567. Nothing is charged before this.</span></div></li>' +
         '<li><i>2</i><div><b>' + (b.pickup === 'penjuru' ? 'Drop the cargo at Penjuru' : 'We collect from ' + esc(ADDR.filter(function (a) { return a.id === b.pickup; })[0].name)) + '</b><span>Before the cut-off, ' + esc(Q.cutText) + '.</span></div></li>' +
-        '<li><i>3</i><div><b>Follow every flag</b><span>Each step lands here, by email and on WhatsApp, as it happens.</span></div></li></ol>' +
+        '<li><i>3</i><div><b>Follow the line</b><span>Each step lands here, by email and on WhatsApp, as it happens.</span></div></li></ol>' +
         '<div class="bk-nav"><a class="btn btn--blue" href="#portal/track/HLY-24132">Track HLY-24132 ' + ico('i-arrow') + '</a><a class="btn btn--ghost" href="#portal/overview">Back to overview</a><button class="btn btn--ghost" type="button" data-again>Book another</button></div></div>';
     } else if (b.step === 1) {
-      var modes = [['lcl', 'Sea LCL', 'Share a box, pay by the cbm'], ['f20', 'Sea 20′', 'A box of your own'], ['f40', 'Sea 40′', 'High cube, a box of your own'], ['air', 'Air', 'Next flight out of Changi'], ['road', 'Road', 'Sealed truck over the Causeway']];
+      var modes = [['lcl', 'Sea LCL', 'Share a box, pay by the cbm'], ['f20', 'Sea 20 ft', 'A box of your own'], ['f40', 'Sea 40 ft', 'High cube, a box of your own'], ['air', 'Air', 'Next flight out of Changi'], ['road', 'Road', 'Sealed truck over the Causeway']];
       html = '<fieldset class="bk-sec"><legend>Where is it going?</legend>' +
         '<label class="fld"><span class="fld__k">Destination</span><select name="dest">' + Object.keys(DEST).map(function (k) { return '<option value="' + k + '"' + (k === b.dest ? ' selected' : '') + '>' + DEST[k].name + (DEST[k].port ? ', ' + DEST[k].port : '') + '</option>'; }).join('') + '</select></label></fieldset>' +
         '<fieldset class="bk-sec"><legend>How should it travel?</legend><div class="bk-modes">' + modes.map(function (m) {
@@ -1483,7 +1697,7 @@
         '<fieldset class="bk-sec bk-two"><legend>When is it ready?</legend><label class="fld"><span class="fld__k">Ready to collect</span><input type="date" name="ready" value="' + b.ready + '"></label>' +
         '<label class="fld"><span class="fld__k">' + MODE[b.mode].unit + '</span><input type="number" name="qty" min="1" step="any" inputmode="decimal" value="' + b.qty + '"' + inv('qty') + '>' + err('qty') + '</label></fieldset>';
     } else if (b.step === 2) {
-      html = (b.fromQuote ? '<p class="bk-note">' + ico('i-check') + 'We carried over your quote: ' + esc(DEST[b.dest].name) + ', ' + { lcl: 'Sea LCL', f20: 'Sea 20′', f40: 'Sea 40′', air: 'Air', road: 'Road' }[b.mode] + '. <button type="button" class="link" data-go="1">Change</button></p>' : '') +
+      html = (b.fromQuote ? '<p class="bk-note">' + ico('i-check') + 'We carried over your quote: ' + esc(DEST[b.dest].name) + ', ' + { lcl: 'Sea LCL', f20: 'Sea 20 ft', f40: 'Sea 40 ft', air: 'Air', road: 'Road' }[b.mode] + '. <button type="button" class="link" data-go="1">Change</button></p>' : '') +
         '<fieldset class="bk-sec"><legend>What are you sending?</legend>' +
         '<label class="fld"><span class="fld__k">Describe the goods</span><input name="desc" value="' + esc(b.desc) + '" placeholder="e.g. Stainless steel cookware, boxed"' + inv('desc') + '>' + err('desc') + '</label>' +
         '<div class="bk-three"><label class="fld"><span class="fld__k">' + MODE[b.mode].unit + '</span><input type="number" name="qty" min="1" step="any" inputmode="decimal" value="' + b.qty + '"' + inv('qty') + '>' + err('qty') + '</label>' +
@@ -1509,7 +1723,7 @@
       var row = function (k, v, step) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd><button type="button" class="link" data-go="' + step + '">Edit</button></div>'; };
       html = '<fieldset class="bk-sec"><legend>Check it over</legend><dl class="bk-review">' +
         row('Route', 'Singapore to ' + esc(d.name) + (d.port ? ', ' + esc(d.port) : ''), 1) +
-        row('Travels', { lcl: 'Sea LCL', f20: 'Sea, 20′ box', f40: 'Sea, 40′ high cube', air: 'Air', road: 'Road' }[b.mode] + ', ready ' + esc(b.ready.split('-').reverse().join('/')), 1) +
+        row('Travels', { lcl: 'Sea LCL', f20: 'Sea, 20 ft box', f40: 'Sea, 40 ft high cube', air: 'Air', road: 'Road' }[b.mode] + ', ready ' + esc(b.ready.split('-').reverse().join('/')), 1) +
         row('Goods', esc(b.desc) + '<small>' + esc(b.qty + ' ' + UNIT[b.mode]) + ' · ' + esc(b.pieces) + ' pieces · ' + esc(b.weight) + ' kg' + (b.dg === 'yes' ? ' · dangerous goods' : '') + '</small>', 2) +
         row('Collect', esc(pk.name) + '<small>' + esc(pk.line) + '</small>', 2) +
         row('Deliver', esc(dl.name) + '<small>' + esc(dl.line) + '</small>', 2) +
@@ -1529,8 +1743,8 @@
     var b = BK, Q = bkQuote(), d = DEST[b.dest];
     var unitShort = UNIT[b.mode], ins = b.insure && +b.value ? Math.max(35, +b.value * .0035) : 0;
     $('#bk-sum').innerHTML = '<p class="pt-ref">Your shipment</p><p class="bk-sum__route"><b>Singapore</b>' + ico('i-arrow') + '<b>' + esc(d.name) + '</b></p>' +
-      '<ul class="bk-sum__chain" aria-label="The flags it will fly">' + Q.chain.split('').map(function (k) { return '<li title="' + FLAG[k] + '">' + flag(k) + '</li>'; }).join('') + '</ul>' +
-      '<dl class="bk-sum__dl"><div><dt>Travels</dt><dd>' + { lcl: 'Sea LCL', f20: 'Sea 20′', f40: 'Sea 40′', air: 'Air', road: 'Road' }[b.mode] + ' · ' + Q.qty + ' ' + unitShort + '</dd></div><div><dt>Door to door</dt><dd>' + Q.days + '</dd></div><div><dt>Next cut-off</dt><dd>' + Q.cutText + '</dd></div>' + (ins ? '<div><dt>Cover</dt><dd>S$ ' + Math.round(ins) + '</dd></div>' : '') + '</dl>' +
+      '<span class="line" style="--p:0" aria-hidden="true"><i></i><b></b></span>' +
+      '<dl class="bk-sum__dl"><div><dt>Travels</dt><dd>' + { lcl: 'Sea LCL', f20: 'Sea 20 ft', f40: 'Sea 40 ft', air: 'Air', road: 'Road' }[b.mode] + ' · ' + Q.qty + ' ' + unitShort + '</dd></div><div><dt>Door to door</dt><dd>' + Q.days + '</dd></div><div><dt>Next cut-off</dt><dd>' + Q.cutText + '</dd></div>' + (ins ? '<div><dt>Cover</dt><dd>S$ ' + Math.round(ins) + '</dd></div>' : '') + '</dl>' +
       '<p class="bk-sum__price"><span>' + Q.price + '</span><small>' + MODE[b.mode].basis + (ins ? ', plus cover' : '') + '</small></p><p class="pt-small">Sample rates. Nurul confirms the final price before anything is charged.</p>';
   }
   function bkRead() {
@@ -1589,12 +1803,12 @@
   function msgs() {
     var m = store.get('hly-msgs');
     if (!m) {
-      m = [
+      m = dated([
         { me: false, t: 'Hi Wei Ling, HLY-24117 has the pilot on board off Tanjung Priok. Customs is booked for Monday morning.', at: 'Sat 21:14', sh: 'HLY-24117' },
         { me: true, t: 'Great, thanks. Can Cikarang take delivery on Tuesday morning?', at: 'Sat 21:30' },
         { me: false, t: 'Yes, they are down for Tue 9 Dec, 09:00 to 12:00. I will send the driver details on Monday.', at: 'Sat 21:41' },
         { me: false, t: 'One more thing: HLY-24112 to Manila is held because the commercial invoice has no unit values. Upload a corrected copy by Wednesday and it sails Thursday.', at: 'Sun 09:05', sh: 'HLY-24112', unread: true }
-      ];
+      ]);
       store.set('hly-msgs', m);
     }
     return m;
@@ -1606,7 +1820,7 @@
     log.innerHTML = m.map(function (x) {
       return '<li class="msg__m' + (x.me ? ' is-me' : '') + '"><p>' + esc(x.t).replace(/(HLY-\d{5})/g, '<a href="#portal/track/$1">$1</a>') + '</p><time>' + esc(x.at) + '</time></li>';
     }).join('');
-    $('#msg-quick').innerHTML = ['Where is HLY-24117 now?', store.get('hly-fixed') ? 'Is HLY-24112 back on?' : 'I have uploaded the corrected invoice', 'Please call me back', 'Can you quote a 40′ to Shanghai?']
+    $('#msg-quick').innerHTML = ['Where is HLY-24117 now?', store.get('hly-fixed') ? 'Is HLY-24112 back on?' : 'I have uploaded the corrected invoice', 'Please call me back', 'Can you quote a 40 ft to Shanghai?']
       .map(function (q) { return '<button type="button" data-q>' + esc(q) + '</button>'; }).join('');
     log.scrollTop = log.scrollHeight;
     portalCounts();
@@ -1614,10 +1828,10 @@
   function replyTo(t) {
     t = t.toLowerCase();
     var s17 = find('HLY-24117');
-    if (/where|24117|jakarta/.test(t)) return 'HLY-24117 is ' + FLAG[s17.f].toLowerCase() + ': ' + s17.log[0][1].toLowerCase() + ', ' + s17.log[0][2] + '. Delivery to Cikarang is set for Tue 9 Dec, 09:00 to 12:00.';
-    if (/invoice|upload|24112|back on/.test(t)) return store.get('hly-fixed') ? 'Got it, thank you. HLY-24112 is back on Thursday’s sailing to Manila, and flag L is down.' : 'I do not see it yet. You can upload it under Documents, next to HLY-24112, or reply to my email with the file.';
+    if (/where|24117|jakarta/.test(t)) return 'HLY-24117 is ' + STATUS[s17.f].toLowerCase() + ': ' + s17.log[0][1].toLowerCase() + ', ' + s17.log[0][2] + when('. Delivery to Cikarang is set for Tue 9 Dec, 09:00 to 12:00.');
+    if (/invoice|upload|24112|back on/.test(t)) return store.get('hly-fixed') ? when('Got it, thank you. The hold is cleared, and HLY-24112 is back on Thursday’s sailing to Manila.') : 'I do not see it yet. You can upload it under Documents, next to HLY-24112, or reply to my email with the file.';
     if (/call/.test(t)) return 'Of course. I will call you on +65 9123 4567 within 15 minutes.';
-    if (/quote|40|shanghai|price|rate/.test(t)) return 'A 40′ high cube to Shanghai is S$ 1,880 plus S$ 320 local charges, sailing Friday, six days at sea. Want me to hold space? You can also book it under New booking.';
+    if (/quote|40|shanghai|price|rate/.test(t)) return 'A 40 ft high cube to Shanghai is S$ 1,880 plus S$ 320 local charges, sailing Friday, six days at sea. Want me to hold space? You can also book it under New booking.';
     if (/thank/.test(t)) return 'Any time. I am here until 23:00.';
     return 'Thanks, I am on it. I will reply here within the hour, usually much sooner.';
   }
@@ -1659,8 +1873,8 @@
       '<section class="pt-card set__sec"><header><h2>Team</h2><p>Who can book, track and pay.</p></header><ul class="set__team">' +
       S.team.map(function (m, i) { return '<li><span class="pt-co__av pt-co__av--b" aria-hidden="true">' + m[0].split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2) + '</span><div><b>' + esc(m[0]) + (i === 0 ? ' <small>you</small>' : '') + '</b><span>' + esc(m[1]) + '</span></div><span class="set__role">' + esc(m[2]) + '</span></li>'; }).join('') +
       '</ul><form class="set__invite" data-set="invite"><label class="fld"><span class="fld__k">Invite by email</span><input type="email" name="email" placeholder="name@lumenkitchen.sg" required></label><label class="fld"><span class="fld__k">Can</span><select name="role"><option>Bookings</option><option>Finance</option><option>View only</option><option>Admin</option></select></label><button class="btn btn--dark btn--sm" type="submit">Send invite</button></form></section>' +
-      '<form class="pt-card set__sec" data-set="notify"><header><h2>Updates</h2><p>Each flag can reach you by email, WhatsApp, or both.</p></header><table class="set__table"><thead><tr><th scope="col">When</th><th scope="col">Email</th><th scope="col">WhatsApp</th></tr></thead><tbody>' +
-      ev.map(function (e) { var v = S.notify[e[0]]; return '<tr><th scope="row"><span class="set__ev">' + (e[0] !== 'inv' ? flag(e[0]) : '<i class="set__ev-gap" aria-hidden="true"></i>') + e[1] + '</span></th>' + [0, 1].map(function (c) { return '<td><label class="sw"><input type="checkbox" name="' + e[0] + '-' + c + '"' + (v[c] ? ' checked' : '') + '><span class="vh">' + e[1] + ' by ' + (c ? 'WhatsApp' : 'email') + '</span><i></i></label></td>'; }).join('') + '</tr>'; }).join('') +
+      '<form class="pt-card set__sec" data-set="notify"><header><h2>Updates</h2><p>Hear about each step by email, WhatsApp, or both.</p></header><table class="set__table"><thead><tr><th scope="col">When</th><th scope="col">Email</th><th scope="col">WhatsApp</th></tr></thead><tbody>' +
+      ev.map(function (e) { var v = S.notify[e[0]]; return '<tr><th scope="row"><span class="set__ev">' + e[1] + '</span></th>' + [0, 1].map(function (c) { return '<td><label class="sw"><input type="checkbox" name="' + e[0] + '-' + c + '"' + (v[c] ? ' checked' : '') + '><span class="vh">' + e[1] + ' by ' + (c ? 'WhatsApp' : 'email') + '</span><i></i></label></td>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table><div class="set__go"><button class="btn btn--dark btn--sm" type="submit">Save updates</button></div></form>' +
       '<section class="pt-card set__sec"><header><h2>Addresses</h2><p>Picked from when you book.</p></header><ul class="set__addr">' +
       ADDR.map(function (a) { return '<li><b>' + esc(a.name) + '</b><span>' + esc(a.line) + '</span><small>' + (a.kind === 'pickup' ? 'Collect from' : 'Deliver to') + '</small></li>'; }).join('') +
@@ -1670,7 +1884,7 @@
     e.preventDefault();
     var f = e.target, k = f.getAttribute('data-set'), S = settings();
     if (k === 'co') { ['name', 'uen', 'bill', 'phone'].forEach(function (n) { S.co[n] = f.elements[n].value; }); toast('Company details saved.'); }
-    if (k === 'notify') { Object.keys(S.notify).forEach(function (n) { S.notify[n] = [f.elements[n + '-0'].checked ? 1 : 0, f.elements[n + '-1'].checked ? 1 : 0]; }); toast('Saved. You will hear about each flag the way you chose.'); }
+    if (k === 'notify') { Object.keys(S.notify).forEach(function (n) { S.notify[n] = [f.elements[n + '-0'].checked ? 1 : 0, f.elements[n + '-1'].checked ? 1 : 0]; }); toast('Saved. You will hear about each step the way you chose.'); }
     if (k === 'invite') { if (!f.email.value || !f.email.checkValidity()) { f.email.setAttribute('aria-invalid', 'true'); f.email.focus(); return; } S.team.push([f.email.value.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }), f.email.value, f.role.value + ' · invited']); toast('Invite sent to ' + f.email.value + '.'); }
     if (k === 'addr') { if (!f.elements.name.value.trim() || !f.line.value.trim()) { (f.elements.name.value.trim() ? f.line : f.elements.name).focus(); return; } ADDR.push({ id: 'a' + ADDR.length, name: f.elements.name.value, line: f.line.value, kind: f.kind.value }); toast('Address added. It is ready to pick when you book.'); }
     store.set('hly-settings', S);
@@ -1689,6 +1903,7 @@
     }
     var l = e.target.closest('[data-lane]');
     if (l) { store.set('hly-draft', { dest: l.getAttribute('data-lane'), mode: l.getAttribute('data-mode'), qty: MODE[l.getAttribute('data-mode')].def }); location.hash = '#portal/book'; }
+    var pb = e.target.closest('[data-ovpay]'); if (pb) payInvoice(pb.getAttribute('data-ovpay'));
     var sh = e.target.closest('.fl-ship'); if (sh) location.hash = '#portal/track/' + sh.getAttribute('data-ship');
   });
   if ($('#ov-fleet-key')) {
@@ -1704,7 +1919,7 @@
     sea: { title: 'Sea freight', f: 'p', pic: 'media/sea.webp', alt: 'Container stacks and gantry cranes at a Singapore terminal, seen from above', where: 'From Pasir Panjang and Tuas',
       lede: 'Full boxes and shared LCL from Singapore to nine ports across Asia and Australia. We consolidate at our own CFS in Penjuru, so your cartons are never waiting on someone else’s warehouse.',
       steps: [['k', 'Book in two minutes', 'Online or with the desk. The price is fixed when you book.'], ['p', 'We collect or you drop', 'Collected from your door, or dropped at Penjuru before the cut-off.'], ['p', 'Packed and sailed', 'Loaded at our CFS, export permit filed on TradeNet, gated in at the terminal.'], ['q', 'Cleared at the other end', 'Our partner brokers clear it the day it lands.'], ['c', 'Delivered to the door', 'With a signed proof of delivery in your portal.']],
-      faqs: [['LCL or a full box?', 'Under about 15 cbm, LCL is usually cheaper. Above it, a 20′ box often costs the same and travels sealed from your door.'], ['What is a cut-off?', 'The last moment your cargo can reach us for a sailing. Miss it and it goes on the next one, usually a week later on LCL.'], ['Can you collect from my warehouse?', 'Yes, anywhere in Singapore. Collection is included in the all-in LCL price.']] },
+      faqs: [['LCL or a full box?', 'Under about 15 cbm, LCL is usually cheaper. Above it, a 20 ft box often costs the same and travels sealed from your door.'], ['What is a cut-off?', 'The last moment your cargo can reach us for a sailing. Miss it and it goes on the next one, usually a week later on LCL.'], ['Can you collect from my warehouse?', 'Yes, anywhere in Singapore. Collection is included in the all-in LCL price.']] },
     air: { title: 'Air freight', f: 'h', pic: 'media/air.webp', alt: 'Netted air cargo pallets on dollies on an airport apron', where: 'From Changi Airfreight Centre',
       lede: 'When it cannot wait for a ship. Next flight out or consolidated with other shippers, booked and screened at Changi Airfreight Centre, and delivered the next day across most of the region.',
       steps: [['k', 'Book by 16:00', 'For the evening flights. Earlier for Hong Kong.'], ['p', 'Screened and built', 'Security screened and built onto a pallet at Changi.'], ['p', 'Flown', 'On the next direct flight with space.'], ['q', 'Cleared on arrival', 'Papers filed while it is in the air.'], ['c', 'Delivered next day', 'To the door, most cities.']],
@@ -1724,12 +1939,14 @@
   };
   /* ---------- the service page below its hero: numbered chapters, like the home page */
   var NUMW = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
-  function spHead(n, kicker, title) { return '<header class="sp-head"><p class="ch__stamp"><span class="mono">0' + n + '</span>' + kicker + '</p><h2 class="sp-h2">' + title + '</h2></header>'; }
+  /* pictures of Halyard's own world, taken from the same model as the home page */
+  var ALT = { sea: 'A model of the quay at Penjuru: a crane loads a container ship while trucks wait', air: 'A model freighter crossing the sea with its shadow below', road: 'A model truck with a blue container leaving the quay', customs: 'A model customs gate across the port road', storage: 'A model of the Halyard warehouse with the mark on its roof', track: 'A model container ship under way, an orange line behind it' };
+  function spHead(title) { return '<header class="sp-head"><h2 class="sp-h2">' + title + '</h2></header>'; }
   function spRates(k) {
     var cutTxt = function (c) { return c ? c.map(function (x) { return DAYS[x[0]]; }).join(', ') + ' ' + String(c[0][1]).padStart(2, '0') + ':00' : ''; };
     var rows = [], head = [], max = 1, lane = true;
     if (k === 'sea') {
-      head = ['Destination', 'LCL', '20′ box', '40′ box', 'At sea', 'Cut-off'];
+      head = ['Destination', 'LCL', '20 ft box', '40 ft box', 'At sea', 'Cut-off'];
       Object.keys(DEST).filter(function (d) { return DEST[d].lcl; }).forEach(function (d) { var x = DEST[d]; max = Math.max(max, x.sea);
         rows.push({ n: x.name, sub: x.port, p: 'S$ ' + x.lcl, u: 'per cbm', c: ['S$ ' + x.f20.toLocaleString('en-SG'), 'S$ ' + x.f40.toLocaleString('en-SG')], d: x.sea, dt: x.sea + (x.sea === 1 ? ' day' : ' days'), cut: cutTxt(x.cut), dk: d, m: 'lcl' }); });
     } else if (k === 'air') {
@@ -1760,58 +1977,67 @@
     return '<div class="sp-rates"><div class="pt-table-wrap"><table class="sp-table' + (lane ? '' : ' sp-table--svc') + '"><thead><tr>' + head.map(function (h, i) { return '<th scope="col">' + (h || '<span class="vh">Book this lane</span>') + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
       '<p class="sp-note">Sample rates from Singapore, before duties and destination charges. Your price is fixed when you book.</p></div>';
   }
+  /* the opening panel of each service: price and time as the prototype already states them */
+  var TOP = { sea: ['From S$32', 'a cbm', '1 to 9 days', 'at sea', 'Full boxes and shared LCL from Singapore to nine ports across Asia and Australia.'], air: ['From S$2.90', 'a kg', '2 to 3 days', 'to the door', 'When it cannot wait for a ship: the next flight out, or a shared one for less.'], road: ['From S$180', 'a pallet', 'Same day', 'to Johor, KL next morning', 'Sealed trucks to Johor, the Klang Valley and Penang, every night.'], customs: ['S$45', 'a permit', 'Within the hour', 'for most permits', 'TradeNet permits, HS codes, GST and certificates of origin, in one place.'], storage: ['S$9', 'a pallet, a week', 'Same day', 'in and out', 'Keep stock in Singapore under bond and pay GST only on what you release.'] };
   function serviceBody(k, S) {
     var docs = k === 'customs' || k === 'storage' ? ['Commercial invoice', 'Packing list', 'Import or export permit'] : docsFor(k === 'air' ? 'air' : k === 'road' ? 'road' : 'lcl');
     var mine = docs.filter(function (n) { return YOURS.indexOf(n) > -1; }), ours = docs.filter(function (n) { return YOURS.indexOf(n) < 0; });
     var lane = { sea: ['jakarta', 'lcl'], air: ['jakarta', 'air'], road: ['kl', 'road'] }[k], Q = lane ? calcQuote(lane[0], lane[1], MODE[lane[1]].def, '') : null;
     var next = Q && Q.cut ? 'Next ' + { sea: 'Jakarta LCL sailing', air: 'flight out of Changi', road: 'truck to Kuala Lumpur' }[k] + ' closes ' + Q.cutText : k === 'customs' ? 'Most permits come back within the hour, 07:00 to 23:00' : 'Pallets in and out the same day, Monday to Saturday';
     var n = S.steps.length;
-    return '<div class="sp">' +
-      '<section class="wrap sp-sec">' + spHead(1, 'How it works', NUMW[n] + ' steps, ' + NUMW[n].toLowerCase() + ' flags') +
-        '<ol class="sp-route" style="--n:' + n + '">' + S.steps.map(function (s, i) {
-          return '<li><span class="sp-route__mast" aria-hidden="true"><i></i>' + flag(s[0]) + '</span><span class="sp-route__dot" aria-hidden="true"></span><span class="sp-route__n mono">0' + (i + 1) + '</span><b>' + esc(s[1]) + '</b><p>' + esc(s[2]) + '</p></li>';
-        }).join('') + '</ol></section>' +
-      '<section class="wrap sp-sec">' + spHead(2, k === 'customs' || k === 'storage' ? 'What it costs' : 'Lanes and rates', k === 'customs' || k === 'storage' ? 'Priced per item, with nothing hidden' : 'Every lane, its price and its cut-off') + spRates(k) + '</section>' +
-      '<section class="wrap sp-sec">' + spHead(3, 'Papers', NUMW[mine.length] + ' from you. We prepare the rest') +
-        '<div class="sp-papers"><div class="sp-papers__col"><p class="sp-papers__h">From you <span class="mono">' + mine.length + '</span></p><ul>' + mine.map(function (d) { return '<li>' + ico('i-doc') + '<span><b>' + esc(d) + '</b><small>Upload it in the portal, or reply to our email</small></span></li>'; }).join('') + '</ul></div>' +
-        '<div class="sp-papers__col sp-papers__col--ours"><p class="sp-papers__h">We prepare <span class="mono">' + ours.length + '</span></p><ul>' + ours.map(function (d) { return '<li>' + ico('i-check') + '<span><b>' + esc(d) + '</b><small>Filed by our declarants, copied to your portal</small></span></li>'; }).join('') + '</ul></div></div></section>' +
-      '<section class="wrap sp-sec sp-qa">' + '<div class="sp-qa__side">' + spHead(4, 'Questions', 'What shippers ask first') +
-        '<div class="sp-coord"><span class="pt-co__av pt-co__av--b" aria-hidden="true">NH</span><div><b>Nurul Huda</b><small>Coordinator · replies within the hour, 07:00 to 23:00</small></div>' +
+    return '<section class="w-steps" style="--n:' + n + '" aria-labelledby="how-h2"><div class="w-pin"><div class="wrap w-dock"><h2 id="how-h2" class="w-dock__h">How it works, in ' + NUMW[n].toLowerCase() + ' steps</h2><div class="w-how"><div class="w-how__seg" aria-hidden="true">' + S.steps.map(function () { return '<span><i></i></span>'; }).join('') + '</div><div class="w-how__row"><span class="w-how__on" aria-hidden="true"></span><ol>' + S.steps.map(function (s, i) { return '<li' + (i ? '' : ' class="is-now"') + '><button type="button"' + (i ? '' : ' aria-current="step"') + '><b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span><i aria-hidden="true"></i></button></li>'; }).join('') + '</ol></div></div></div></div></section>' +
+      (k === 'storage' ? '<section class="w-calc" aria-labelledby="kp-h2"><div class="w-panel"><div class="w-panel__in w-calc__in"><h2 id="kp-h2">Fill the racks, see the price</h2><label class="kp"><span>How much<output id="kp-po" for="kp-p"></output></span><input id="kp-p" type="range" min="1" max="120" value="' + keep.p + '"></label><label class="kp"><span>How long<output id="kp-wo" for="kp-w"></output></span><input id="kp-w" type="range" min="1" max="26" value="' + keep.w + '"></label></div><div class="w-base"><div class="kp-t" aria-live="polite"><b id="kp-t"></b><dl><div><dt>Storage</dt><dd id="kp-s"></dd></div><div><dt>Handling, in and out</dt><dd id="kp-h"></dd></div></dl></div><p class="kp-n">Sample rates, before GST on what you release.</p><a class="btn btn--blue" href="#contact" data-ask="storage" data-ask-keep>Ask for this space ' + ico('i-arrow') + '</a></div></div></section>' : '') +
+      '<div class="sp">' +
+      '<section class="wrap sp-sec">' + spHead(k === 'customs' || k === 'storage' ? 'Priced per item, with nothing hidden' : 'Every lane, its price and its cut-off') + spRates(k) + '</section>' +
+      '<section class="wrap sp-sec">' + spHead(NUMW[mine.length] + ' from you. We prepare the rest') +
+        '<div class="sp-papers"><div class="sp-papers__col"><p class="sp-papers__h">From you <span>' + mine.length + '</span></p><ul>' + mine.map(function (d) { return '<li>' + ico('i-doc') + '<span><b>' + esc(d) + '</b><small>Upload it in the portal, or reply to our email</small></span></li>'; }).join('') + '</ul></div>' +
+        '<div class="sp-papers__col sp-papers__col--ours"><p class="sp-papers__h">We prepare <span>' + ours.length + '</span></p><ul>' + ours.map(function (d) { return '<li>' + ico('i-check') + '<span><b>' + esc(d) + '</b><small>Filed by our declarants, copied to your portal</small></span></li>'; }).join('') + '</ul></div></div></section>' +
+      '<section class="wrap sp-sec sp-qa">' + '<div class="sp-qa__side">' + spHead('What shippers ask first') +
+        '<div class="sp-coord"><img class="pt-co__av pt-co__av--b" src="media/nurul.webp" width="44" height="44" alt="" decoding="async"><div><b>Nurul Huda</b><small>Coordinator · replies within the hour, 07:00 to 23:00</small></div>' +
         '<div class="sp-coord__go"><a class="btn btn--dark btn--sm" href="tel:+6560184720">Call +65 6018 4720</a><a class="btn btn--ghost btn--sm" href="#contact">Write to the desk</a></div></div></div>' +
-        '<div class="sp-faq">' + S.faqs.map(function (q, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary><span class="mono">0' + (i + 1) + '</span>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div></section>' +
-      '<section class="wrap sp-sec"><div class="sp-band"><div class="sp-band__copy"><ul class="sp-band__flags" aria-hidden="true">' + S.steps.map(function (s) { return '<li>' + flag(s[0]) + '</li>'; }).join('') + '</ul>' +
-        '<h2>Ready when your cargo is</h2><p>' + esc(next) + '.</p></div><div class="sp-band__go"><a class="btn btn--blue" href="#quote">Get a price ' + ico('i-arrow') + '</a><a class="btn btn--light" href="#portal">Shipper log in</a></div></div></section>' +
+        '<div class="sp-faq">' + S.faqs.map(function (q, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(q[0]) + '</summary><div class="sp-faq__a"><p>' + esc(q[1]) + '</p></div></details>'; }).join('') + '</div></section>' +
+      '<section class="wrap sp-sec"><div class="sp-band"><div class="sp-band__copy"><h2>Ready when your cargo is</h2><p>' + esc(next) + '.</p></div><div class="sp-band__go"><a class="btn btn--blue" href="#quote">Get a price ' + ico('i-arrow') + '</a><a class="btn btn--light" href="#portal">Shipper log in</a></div></div></section>' +
       '<section class="wrap sp-sec sp-sec--last"><p class="sp-more__h">Also from the desk</p><ul class="sp-more">' + Object.keys(SERV).filter(function (x) { return x !== k; }).map(function (x) {
-        return '<li><a href="#service/' + x + '"><span class="sp-more__pic"><img src="media/svc-' + x + '-card.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><span class="sp-more__t">' + flag(SERV[x].f) + '<b>' + SERV[x].title + '</b>' + ico('i-arrow') + '</span></a></li>';
+        return '<li><a href="#service/' + x + '"><span class="sp-more__pic"><img src="media/w-' + x + '.webp" width="1500" height="1200" alt="" loading="lazy" decoding="async"></span><span class="sp-more__t"><b>' + SERV[x].title + '</b>' + ico('i-arrow') + '</span></a></li>';
       }).join('') + '</ul></section></div>';
   }
-  function pgHero(o) {
-    return '<section class="pg-hero' + (o.vid ? ' pg-hero--pic' : '') + '"><div class="hero__mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
-      '<div class="wrap pg-hero__in"><div class="pg-hero__copy"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a>' + (o.crumb ? '<span>/</span>' + o.crumb : '') + '<span>/</span><span aria-current="page">' + esc(o.here) + '</span></nav>' +
-      (o.stamp ? '<p class="ch__stamp">' + o.stamp + '</p>' : '') + '<h1 class="display pg-h1">' + o.title + '</h1>' + (o.lede ? '<p class="lead">' + o.lede + '</p>' : '') + (o.cta || '') + '</div>' +
-      (o.vid ? '<figure class="pg-hero__pic pg-hero__pic--vid"><video class="pg-vid" muted loop playsinline preload="metadata" poster="media/svc-' + o.vid + '-poster.webp" aria-label="' + esc(o.alt || '') + '"><source src="media/svc-' + o.vid + '.mp4" type="video/mp4"></video>' +
-        '<button class="pass__play pg-vid__btn" type="button" aria-label="Pause the video" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 5v14m6-14v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button></figure>' : '') + '</div></section>';
+  /* the arrival, big: the date at the door, or why there is not one yet */
+  function arrBlock(s, over) {
+    var a = arrival(s), now = s.f === 'l' ? s.hold : STATUS[s.f] + ': ' + s.log[0][1];
+    return '<div class="arr' + (s.f === 'l' ? ' is-held' : '') + '"><p class="arr__k">' + esc(over ? over + ', ' + a[0].toLowerCase() : a[0]) + '</p><p class="arr__v">' + esc(a[1]) + '</p>' + (over ? lineOf(s) + '<p class="arr__s">' + esc(now) + '</p>' : '') + '</div>';
   }
+  function pgHero(o) {
+    return '<section class="pg-hero' + (o.vid ? ' pg-hero--pic' : '') + '">' +
+      '<div class="wrap pg-hero__in"><div class="pg-hero__copy"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a>' + (o.crumb ? '<span>/</span>' + o.crumb : '') + '<span>/</span><span aria-current="page">' + esc(o.here) + '</span></nav>' +
+      '<h1 class="display pg-h1">' + o.title + '</h1>' + (o.lede ? '<p class="lead">' + o.lede + '</p>' : '') + (o.where ? '<p class="pg-where">' + ico('i-pin') + esc(o.where) + '</p>' : '') + (o.cta || '') + '</div>' +
+      (o.vid ? '<figure class="pg-hero__pic"><img src="media/w-' + o.vid + '.webp" width="1500" height="1200" alt="' + esc(ALT[o.vid]) + '" decoding="async"></figure>' : '') + '</div></section>';
+  }
+  var NOREF = 'No shipment with that reference. Check it, or call the desk on +65 6018 4720.';
   function renderPage(r) {
     var el = $('#page'), html = '';
     if (r.name === 'service') {
       var k = SERV[r.sub] ? r.sub : 'sea', S = SERV[k];
-      html = pgHero({ here: S.title, crumb: '<a href="#services">Services</a>', stamp: flag(S.f) + esc(S.where), title: S.title, lede: S.lede, pic: S.pic, alt: S.alt,
-        vid: k, cta: '<div class="pg-cta"><a class="btn btn--blue" href="#quote">Get a price ' + ico('i-arrow') + '</a><a class="btn btn--ghost" href="#contact">Talk to the desk</a></div>' }) +
+      html = '<section class="w-top"><div class="w-panel"><div class="w-panel__in"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#services">Services</a><span>/</span><span aria-current="page">' + esc(S.title) + '</span></nav><h1>' + S.title + '</h1><p class="lead">' + TOP[k][4] + '</p><div class="pg-cta"><a class="btn btn--blue" href="' + (k === 'storage' ? '#contact" data-ask="storage">Ask for space ' : '#quote">Get a price ') + ico('i-arrow') + '</a><a class="btn btn--ghost" href="' + (k === 'storage' ? 'tel:+6560184720">Call the desk' : '#contact">Talk to the desk') + '</a></div></div><div class="w-base"><dl><div><dt>' + TOP[k][1] + '</dt><dd>' + TOP[k][0] + '</dd></div><div><dt>' + TOP[k][3] + '</dt><dd>' + TOP[k][2] + '</dd></div></dl><p>' + ico('i-pin') + esc(S.where) + '</p></div></div></section>' +
         serviceBody(k, S);
       doc.title = S.title + ' · Halyard';
     }
     if (r.name === 'track') {
       var ref = decodeURIComponent(r.sub || '').toUpperCase(), s = find(ref);
-      html = pgHero({ here: 'Track a shipment', title: 'Track a shipment', lede: 'Every Halyard shipment flies a flag for the step it is on. No account needed.',
-        vid: 'track', alt: 'A time lapse of orange gantry cranes over a container ship at its berth, as dusk turns to night',
-        cta: '<form class="pg-trackf" id="pg-trackf" novalidate><label class="fld"><span class="vh">Booking reference or container number</span><span class="trackf__box">' + ico('i-search') + '<input name="ref" value="' + esc(ref || 'HLY-24117') + '" autocomplete="off" spellcheck="false" aria-describedby="pg-track-msg"></span></label><button class="btn btn--blue" type="submit">Find</button><p class="pg-trackf__msg" id="pg-track-msg" role="status">' + (ref && !s ? 'No shipment with that reference. Check it, or call the desk on +65 6018 4720.' : '') + '</p></form>' });
-      if (s) {
-        html += '<section class="wrap pg-sec"><div class="pg-track"><div class="pt-card pg-track__main"><header class="pg-track__head"><div><p class="pt-ref">' + s.id + ' · ' + esc(s.mode) + '</p><h2>Singapore to ' + esc(s.to) + '</h2></div><span class="status">' + flag(s.f) + FLAG[s.f] + '</span></header>' +
-          '<div class="pg-track__map" id="pg-map"></div><div class="pt-prog pg-track__prog"><span>' + Math.round(s.p * 100) + '% of the way</span><i style="--p:' + s.p + '"><b></b></i><span>' + esc(s.eta) + '</span></div></div>' +
-          '<div class="pg-track__side"><ol class="pt-card pt-log">' + s.next.slice().reverse().map(function (e) { return '<li class="is-next">' + flag(e[0]) + '<div><b>' + esc(e[1]) + '</b><span>Expected ' + esc(e[2]) + '</span></div></li>'; }).join('') +
-          s.log.map(function (e, i) { return '<li' + (i === 0 ? ' class="is-now"' : '') + '>' + flag(e[0]) + '<div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></div></li>'; }).join('') + '</ol>' +
-          '<div class="pt-card pg-track__more"><b>Is this your shipment?</b><p>Sign in for its documents and invoices, and to message your coordinator.</p><a class="btn btn--dark btn--sm" href="#portal/track/' + s.id + '">Open in the portal ' + ico('i-arrow') + '</a></div></div></div></section>';
+      var ask = '<form class="w-ans__f" id="pg-trackf" novalidate><label for="pg-ref">' + (s ? 'Find another' : 'Booking reference or container number') + '</label><div><input id="pg-ref" name="ref" value="' + (s ? '' : esc(ref)) + '" placeholder="' + (s ? 'Booking or container no.' : 'e.g. HLY-24117') + '" autocomplete="off" spellcheck="false" aria-describedby="pg-track-msg"' + (ref && !s ? ' aria-invalid="true"' : '') + '><button class="btn btn--blue" type="submit">Find</button></div><p class="t-msg" id="pg-track-msg" role="status">' + (ref && !s ? NOREF : '') + '</p></form>';
+      html = '<section class="t-live"><div class="wrap w-dock"><h1 class="w-dock__h">Track a shipment</h1>';
+      if (!s) html += '<div class="w-ans t-ans t-ans--ask"><p class="t-lede">See where it is and when it reaches the door. No account needed.</p>' + ask + '</div></div></section>';
+      else {
+        var A = arrival(s), nx = s.next[0], held = s.f === 'l', OR = ['k', 'p', 'h', 'q', 'c'], cu = held ? 1 : OR.indexOf(s.f);
+        html += '<div class="w-ans t-ans' + (held ? ' is-held' : '') + '"><div class="w-ans__now"><p class="w-ans__k">' + s.id + ' to ' + esc(s.to) + '</p><p class="w-ans__v">' + esc(s.log[0][1]) + '</p><p class="w-ans__s">' + (held ? esc(s.hold) : nx ? 'Next: ' + esc(nx[1]) + ', ' + esc(nx[2]) : 'Signed for ' + esc(s.log[0][2])) + '</p></div>' +
+          '<div class="w-ans__eta"><p class="w-ans__k">' + (held ? 'At the door' : esc(A[0])) + '</p><p class="w-ans__v">' + (held ? 'Needs you first' : esc(A[1])) + '</p><p class="w-ans__s"><a href="#portal/track/' + s.id + '">' + (held ? 'Fix it in the portal' : 'Open in the portal') + '</a></p></div>' + ask +
+          '<ol>' + OR.map(function (f, i) {
+            var done = s.log.filter(function (e) { return e[0] === f; }), fut = s.next.filter(function (e) { return e[0] === f; })[0], stop = held && i === 1, w = stop ? '' : done.length ? (f === 'k' ? done[done.length - 1] : done[0])[2].replace(/ \d\d:\d\d$/, '') : fut ? fut[2] : '';
+            return '<li class="' + (stop ? 'is-now is-stop' : i < cu || s.f === 'c' ? 'is-past' : i === cu ? 'is-now' : '') + '"' + (i === cu ? ' aria-current="step"' : '') + '><div><i></i><b>' + (stop ? 'On hold' : STATUS[f].replace('Clearing ', '<em>Clearing </em>')) + '</b><span>' + esc(w).replace(/^(\w+ )(?=\d)/, '<em>$1</em>') + '</span></div></li>';
+          }).join('') + '</ol></div></div></section>' +
+          '<section class="wrap pg-sec t-more"><div class="t-route"><header><h2>Singapore to ' + esc(s.to) + '</h2><p>' + esc(s.mode) + (/^(Sails|Awaiting|Next|To be)/.test(s.vessel) ? '' : ', ' + esc(s.vessel.replace(/ · .*$/, ''))) + '</p></header><div class="pg-track__map" id="pg-map"></div></div>' +
+          '<div class="t-log"><h2>Step by step</h2><ol class="pt-log knots">' + s.next.slice().reverse().map(function (e) { return '<li class="is-next">' + KNOT + '<div><b>' + esc(e[1]) + '</b><span>Expected ' + esc(e[2]) + '</span></div></li>'; }).join('') +
+          s.log.map(function (e, i) { return '<li' + (i === 0 ? ' class="is-now' + (e[0] === 'l' ? ' is-held' : '') + '"' : '') + '>' + KNOT + '<div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></div></li>'; }).join('') + '</ol></div>' +
+          '<div class="t-yours"><p><b>Is this your shipment?</b> Sign in for its documents and invoices, and to message your coordinator.</p><a class="btn btn--dark" href="#portal/track/' + s.id + '">Open in the portal ' + ico('i-arrow') + '</a></div></section>';
       }
       doc.title = (s ? s.id + ' · ' : '') + 'Track a shipment · Halyard';
     }
@@ -1829,14 +2055,16 @@
       doc.title = L.t + ' · Halyard';
     }
     el.innerHTML = html;
+    if (r.name === 'service') { mountWorld(k); var how = $('.w-how', el); how.addEventListener('click', function (e) { var b = e.target.closest('li button, .w-how__seg span'); if (!b) return; var n = b.tagName === 'BUTTON' ? $$('li button', how).indexOf(b) : $$('.w-how__seg span', how).indexOf(b), st = $('.w-steps'), N = $$('li', how).length; window.scrollTo({ top: st.getBoundingClientRect().top + window.scrollY + (st.offsetHeight - window.innerHeight) * (n + .5) / N, behavior: 'instant' }); }); $$('.kp input', el).forEach(function (x) { x.addEventListener('input', calcKeep); }); calcKeep(); } else { liveK = ''; liveT = null; }
     if (r.name === 'track') {
+      mountTrack(s);
       var pm = $('#pg-map'), ts = find(decodeURIComponent(r.sub || '').toUpperCase());
-      if (pm && ts) drawRoute3D(pm, ts, { onView: true });
+      if (pm && ts) onMap(pm, function () { return { sel: 0, pad: pm.clientWidth < 560 ? [66, 44, 54, 44] : [74, 80, 60, 80], routes: [wayOf(ts)] }; }, function () { drawRoute3D(pm, ts, { onView: true }); });
       $('#pg-trackf').addEventListener('submit', function (e) {
         e.preventDefault();
         var v = this.ref.value.trim().toUpperCase().replace(/\s+/g, ''); if (/^\d{5}$/.test(v)) v = 'HLY-' + v;
         var hit = allShipments().filter(function (x) { return x.id === v || x.box.replace(/\s+/g, '') === v; })[0];
-        if (!hit) { $('#pg-track-msg').textContent = 'No shipment with that reference. Check it, or call the desk on +65 6018 4720.'; this.ref.setAttribute('aria-invalid', 'true'); this.ref.focus(); return; }
+        if (!hit) { $('#pg-track-msg').textContent = v ? NOREF : 'Enter a reference, like HLY-24117.'; this.ref.setAttribute('aria-invalid', 'true'); this.ref.focus(); return; }
         location.hash = '#track/' + hit.id;
       });
     }

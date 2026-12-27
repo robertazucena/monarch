@@ -3,7 +3,7 @@
    ph: the two phones · at: where the device stands in the hero, in the phone photo and, if needed, in the wide photo (%), so a phone's narrow crop keeps it
    long, wide, still: what the wide screen and the two industry photos show */
 window.PAGES = {
-  halyard: { n: "Halyard", h: "A freight website where every shipment flies a flag.", alt: "Halyard’s home page on a desktop computer, with shipment tracking on the phone beside it" },
+  halyard: { n: "Halyard", h: "A freight website built as one small 3D port.", alt: "Halyard’s home page on a desktop computer, with shipment tracking on the phone beside it" },
   pelorus: { n: "Pelorus",
     h: "Book freight in one message.",
     p: ["Pelorus is a concept freight forwarder in Singapore where the whole service is a conversation.", "A shipper writes what’s moving the way they’d tell a colleague. Pelorus reads the cargo, the lane and the deadline, then prices it across 41 carriers."],

@@ -40,20 +40,19 @@
   }
 
   function halyard() {
-    /* live tracking: the steps of the prototype's own shipment HLY-24117, and how far along the route each one is */
-    const STEPS = [["Booked", "Lumen Kitchenware, Singapore", 0], ["Departed", "Sailed from Pasir Panjang", 38], ["Arriving", "Pilot boarded off Tanjung Priok", 78], ["Clearing customs", "Indonesian customs clearance", 100], ["Delivered", "PT Dapur Lumen, Cikarang", 100]];
+    /* live tracking: the steps of the prototype's own shipment HLY-24117 in order */
+    const STEPS = [["Booked", "Packed at our Penjuru warehouse"], ["Departed", "Sailed from Pasir Panjang"], ["Arriving", "Pilot boarded off Tanjung Priok"], ["Clearing customs", "Indonesian customs clearance"], ["Delivered", "PT Dapur Lumen, Cikarang"]];
     const sail = $("#sail"); let step = 2;
     if (!still) setInterval(() => {
       if (document.hidden) return;
-      step = (step + 1) % STEPS.length; const [name, line, way] = STEPS[step];
-      sail.classList.toggle("back", !step);   /* the next voyage starts in Singapore; the ship does not sail home */
-      sail.style.setProperty("--p", way);
-      $$("#flags li").forEach(e => e.classList.toggle("on", +e.dataset.f === step));   /* the flag flying on the map */
+      step = (step + 1) % STEPS.length; const [name, line] = STEPS[step];
+      $$("img", sail).forEach((e, i) => e.classList.toggle("on", i === step));   /* the view travels with the shipment */
+      $$("#flags li").forEach(e => e.classList.toggle("on", +e.dataset.f === step));   /* the same step's mark on the line */
       $$("use", sail).forEach(u => u.setAttribute("href", "#f" + step)); $("b", sail).textContent = name; $("small", sail).textContent = line;
     }, 2600);
 
     /* the instant quote: the prototype's own sample prices for Singapore to Jakarta */
-    const QUOTES = [["Volume, cbm", "6", "4 to 5 days", "all in, to the door", 440, 510], ["Boxes, 20′", "1", "4 to 5 days", "per shipment, to the door", 1000, 1160], ["Boxes, 40′", "1", "4 to 5 days", "per shipment, to the door", 1365, 1580], ["Weight, kg", "120", "2 to 3 days", "all in, to the door", 495, 575]];
+    const QUOTES = [["Volume, cbm", "6", "4 to 5 days", "all in, to the door", 440, 510], ["Boxes, 20 ft", "1", "4 to 5 days", "per shipment, to the door", 1000, 1160], ["Boxes, 40 ft", "1", "4 to 5 days", "per shipment, to the door", 1365, 1580], ["Weight, kg", "120", "2 to 3 days", "all in, to the door", 495, 575]];
     const quote = $("#quote"), nums = $$("[data-n]", quote); let mode = 0;
     if (!still) setInterval(() => {
       if (document.hidden) return;
