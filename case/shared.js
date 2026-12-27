@@ -66,6 +66,8 @@
     e.preventDefault(); if (going || flying) return;
     leave(a, () => { if ("step" in a.dataset && history.length > 1) history.back(); else location.href = a.href; });
   });
+  /* the project being left, however it is left: a service opens at its block (place, preload.js) */
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("ml-last", JSON.stringify({ id: location.pathname.split("/")[2], t: Date.now() })); } catch {} });
   /* kept by the browser for Back: put away as it leaves, so it returns as a plain page */
   addEventListener("pagehide", () => { if (going) { going = false; pre.className = "pre snap done gone"; root.classList.remove("pg-out"); } });
   addEventListener("pageshow", e => { if (e.persisted && flying) location.reload(); });   /* Back: not the page as the slide left it */

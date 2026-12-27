@@ -60,6 +60,7 @@
     const lift = () => {
       const soft = root.classList.contains("soft");
       pre.classList.add("done"); if (soft) pre.classList.add("snap", "gone");
+      if (soft) place();                                    /* before anything fades in, so what fades in is what is on screen */
       arrive(soft);
       root.classList.remove("soft");
       ready();
@@ -329,11 +330,24 @@
   /* every page opens at its top: on a refresh (or coming back to the tab) the browser must not put back where the visitor
      was, and moving to another view starts that view from the top too (studio.js resets its own panel on ml:view) */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* except a service come back to from a project: it opens where the visitor left it (ml-pos, work.js) or, when the project is not the
+     one opened there, with that project's block in the middle (ml-last, case/shared.js). Used once: a refresh starts at the top */
+  let placed = false;
+  function place() {
+    placed = false;
+    let last, pos; try { last = JSON.parse(sessionStorage.getItem("ml-last")); pos = JSON.parse(sessionStorage.getItem("ml-pos")); sessionStorage.removeItem("ml-last"); } catch {}
+    const sc = document.querySelector(".work-scroll"), c = last && document.getElementById("c-" + last.id);
+    if (!sc || !c || Date.now() - last.t > 15000) return;
+    if (pos && pos.id === last.id && pos.path === location.pathname) sc.scrollTop = pos.y;
+    else { const r = c.getBoundingClientRect(), s = sc.getBoundingClientRect(); sc.scrollTop += r.top - s.top - Math.max(0, (s.height - r.height) / 2); }
+    placed = true;
+  }
   const toTop = () => {
+    if (placed) return;
     window.scrollTo(0, 0);
     document.querySelectorAll("main.studio,.work-scroll,.s-scroll").forEach(el => { el.scrollTop = 0; });
   };
-  addEventListener("pageshow", toTop);
+  addEventListener("pageshow", e => { if (e.persisted) place(); toTop(); });
   addEventListener("load", () => requestAnimationFrame(toTop));
   document.addEventListener("ml:view", () => window.scrollTo(0, 0));
   setView(viewOf(MLRoute.now()));

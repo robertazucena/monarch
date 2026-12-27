@@ -624,11 +624,11 @@ window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!
   t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
   document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
 ["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
-<script src="/preload.js?v=35" defer></script>
+<script src="/preload.js?v=36" defer></script>
 <script src="/hero.js?v=12" defer></script>
 <script src="/living.js?v=11" defer></script>
 <script src="/cards.js?v=11" defer></script>
-<script src="/work.js?v=38" defer></script>
+<script src="/work.js?v=39" defer></script>
 <script src="/studio.js?v=12" defer></script>
 <script src="/contact.js?v=7" defer></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

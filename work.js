@@ -685,7 +685,7 @@
   const unfold = id => { clearTimeout(reveal); if (proj === id && mini && split.matches) reveal = setTimeout(() => { if (proj === id && mini) minimise(false); }, 3000); };
   /* a project is a page of its own (/work/<id>/, written by build.py from case/): the panel covers, the browser goes there, and the
      page lifts the same panel (ml-in). If the page never answers, the panel lifts again here */
-  const toProject = id => { page(() => { try { sessionStorage.setItem("ml-in", Date.now()); } catch {} MLPre.carry(); const t = setInterval(MLPre.carry, 60); addEventListener("pagehide", () => clearInterval(t), { once: true }); location.href = MLRoute.path("p-" + id); }, () => new Promise(() => {}), true); };
+  const toProject = id => { const y = scroll.scrollTop; page(() => { try { sessionStorage.setItem("ml-pos", JSON.stringify({ id, y, path: MLRoute.path("work-" + slug(cur)) })); sessionStorage.setItem("ml-in", Date.now()); } catch {} MLPre.carry(); const t = setInterval(MLPre.carry, 60); addEventListener("pagehide", () => clearInterval(t), { once: true }); location.href = MLRoute.path("p-" + id); }, () => new Promise(() => {}), true); };
   const toGrid = back => {
     const was = proj;
     page(() => {
