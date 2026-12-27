@@ -27,6 +27,8 @@
   const fly = async a => {
     if (flying) return; flying = true;
     const pg = $("#pg"), hold = e => e.preventDefault(); ["wheel", "touchmove"].forEach(t => addEventListener(t, hold, { passive: false }));
+    /* the project being left goes at the click, so only the next one is on screen while it slides */
+    [...a.parentElement.children].forEach(x => x === a || x.animate({ opacity: [getComputedStyle(x).opacity, 0] }, { duration: 260, easing: "ease-out", fill: "both" }));
     await reach(pg, a);
     const ease = { duration: 820, easing: "cubic-bezier(.65,0,.15,1)", fill: "both" };
     const fr = document.createElement("div"); $(".try-foot").classList.add("off"); fr.className = "nx-fly"; fr.inert = true; fr.innerHTML = `<div class="nx-in"><div class="wrap">${opening(a.dataset.next)}</div></div>`;
