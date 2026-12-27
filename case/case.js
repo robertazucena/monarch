@@ -8,7 +8,7 @@
   const from = document.referrer && new URL(document.referrer), svc = from && from.origin === location.origin && from.pathname.match(/^\/services\/(\w+)\/$/), back = $(".p-back");
   if (svc) {
     back.href = svc[0]; $("b", back).textContent = svc[1][0].toUpperCase() + svc[1].slice(1);
-    back.addEventListener("click", e => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || history.length < 2) return; e.preventDefault(); history.back(); });
+    back.dataset.step = "";   /* shared.js goes there */
   }
 
   document.documentElement.classList.add("js");

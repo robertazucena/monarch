@@ -33,8 +33,11 @@
   window.MLRoute={path:path,
     key:function(a){return a.origin===location.origin&&!a.target?of(a.pathname):""},
     now:function(){var h=location.hash.slice(1);if(V[h]||/^work-\w+$/.test(h))history.replaceState(history.state,"",path(h)+location.search);return of(location.pathname)||"home"}};
-  var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"))})();</script>
-<link rel="stylesheet" href="/styles.css?v=67">
+  var v=MLRoute.now();document.documentElement.classList.add("v-"+(V[v]?v:"home"));
+  /* a service reached from a project page, or with Back: no panel, its content fades in (html.soft, preload.js) */
+  var s=0;try{s=Date.now()-sessionStorage.getItem("ml-soft")<15000;sessionStorage.removeItem("ml-soft")}catch(e){}
+  var n=performance.getEntriesByType("navigation")[0];if(/^work-/.test(v)&&(s||n&&n.type==="back_forward"))document.documentElement.classList.add("soft")})();</script>
+<link rel="stylesheet" href="/styles.css?v=68">
 <link rel="stylesheet" href="/studio.css?v=33">
 <link rel="stylesheet" href="/living.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500&family=Nunito:wght@700&display=swap&text=TiongBahruKlPyLps-.%20123">
@@ -549,11 +552,11 @@ window.MLMount=function(){var t=document.querySelectorAll("template.later");if(!
   t.forEach(function(x){var v=x.content.querySelector("main");n.push(v);x.replaceWith(x.content)});
   document.dispatchEvent(new CustomEvent("ml:mount",{detail:n}))};
 ["pointermove","pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,function(){if(document.readyState!=="loading")MLMount()},{once:true,passive:true,capture:true})});</script>
-<script src="/preload.js?v=34" defer></script>
+<script src="/preload.js?v=35" defer></script>
 <script src="/hero.js?v=12" defer></script>
 <script src="/living.js?v=11" defer></script>
 <script src="/cards.js?v=11" defer></script>
-<script src="/work.js?v=36" defer></script>
+<script src="/work.js?v=37" defer></script>
 <script src="/studio.js?v=12" defer></script>
 <script src="/contact.js?v=7" defer></script>
 <script data-goatcounter="https://monarch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

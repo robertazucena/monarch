@@ -8,6 +8,8 @@
 .p-back:hover{background:#f1f1f0}.p-back b{font-weight:inherit}
 .pg{position:fixed;inset:var(--frame);overflow:hidden auto;overscroll-behavior:contain;border-radius:var(--radius);background:#F3F6FA;box-shadow:0 40px 90px -40px rgba(0,0,0,.28);scrollbar-width:none;outline:0}
 .pg::-webkit-scrollbar{display:none}
+/* on the way to a service: the project fades out, and the service fades in over the same background (shared.js) */
+.pg-out :is(.pg,.try-foot,.aura){opacity:0;transition:opacity .28s ease}
 .pg :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .pg :is(h1,h2,h3,p,dl,dd,figure){margin:0;padding:0}
 .pg a.btn{color:#fff;text-decoration:none;cursor:pointer}

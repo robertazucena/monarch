@@ -45,6 +45,27 @@
     if (!a || still || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); fly(a);
   });
+  /* leaving for the rest of the site, which is another document: a service comes back the quick way (fade out here, fade in there: ml-soft,
+     index.html), everything else goes under the site's panel, which rises here and is still up when the next page arrives */
+  const pre = $("#pre"); let going = false;
+  const leave = (a, on) => {
+    going = true;
+    if (still) { on(); return; }
+    if (/^\/services\//.test(a.pathname)) { try { sessionStorage.setItem("ml-soft", Date.now()); } catch {} root.classList.add("pg-out"); setTimeout(on, 280); return; }
+    pre.firstElementChild.innerHTML = PreRest;
+    pre.className = "pre snap from-below done"; void pre.offsetWidth;
+    pre.classList.remove("snap"); pre.classList.add("leave");
+    requestAnimationFrame(() => pre.classList.remove("from-below", "done"));
+    setTimeout(on, 760);
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.matches(".next,[data-view]") || a.origin !== location.origin || (a.pathname === location.pathname && a.hash)) return;
+    e.preventDefault(); if (going || flying) return;
+    leave(a, () => { if ("step" in a.dataset && history.length > 1) history.back(); else location.href = a.href; });
+  });
+  /* kept by the browser for Back: put away as it leaves, so it returns as a plain page */
+  addEventListener("pagehide", () => { if (going) { going = false; pre.className = "pre snap done gone"; root.classList.remove("pg-out"); } });
   addEventListener("pageshow", e => { if (e.persisted && flying) location.reload(); });   /* Back: not the page as the slide left it */
 
   /* the site's menu, as in preload.js */

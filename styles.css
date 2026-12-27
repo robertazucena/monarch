@@ -217,6 +217,10 @@ html.work-open :is(.hero,.side,.cols){opacity:0;visibility:hidden;transition:opa
 /* a soft change of page (home to a service, a service to a project and back): the content fades out, is swapped,
    and fades back in over the same background */
 html.w-fade :is(.work-in,.work-top>*,.hero,.side){opacity:0!important;transition:opacity .28s ease!important;transition-delay:0s!important}
+/* a service reached from a project page, or with Back: no panel; held until work.js has opened it, then it fades in (preload.js) */
+.soft .pre{display:none}
+.soft .bar .mark{--m0:#e0368f;--m1:#ff6a3d;--m2:#7a45ff;--m3:#ff4f9e;--m4:#3f5bff}.soft .bar .mark .sym{fill:transparent}   /* the logo keeps the colours it had on the project page until preload.js gives it the service's */
+.soft :is(.hero,.side,.cols,.work-in){opacity:0!important;transition:none!important}
 /* the study column's fades were painted in the old white: on the coloured sheet they become a soft mask instead */
 .work .s-fade{display:none}
 @media (min-width:1000px){.work .s-scroll{-webkit-mask:linear-gradient(#000 calc(100% - 72px),transparent);mask:linear-gradient(#000 calc(100% - 72px),transparent)}}

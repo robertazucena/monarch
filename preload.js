@@ -58,14 +58,16 @@
     root.classList.add("direct");
     name.textContent = WORD; num.hidden = true;
     const lift = () => {
-      pre.classList.add("done");
-      arrive();
+      const soft = root.classList.contains("soft");
+      pre.classList.add("done"); if (soft) pre.classList.add("snap", "gone");
+      arrive(soft);
+      root.classList.remove("soft");
       ready();
       goneT = setTimeout(() => { pre.classList.add("gone"); root.classList.remove("direct"); }, still ? 50 : 1500);
     };
     const drawn = document.readyState === "loading" || document.readyState === "interactive" ? new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true })) : Promise.resolve();   /* work.js has opened the view by then */
     Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))])
-      .then(() => drawn).then(() => setTimeout(lift, still ? 0 : 250));
+      .then(() => drawn).then(() => setTimeout(lift, still || root.classList.contains("soft") ? 0 : 250));
   }
   if (!still && !direct) {
     root.classList.add("pre-intro", "mark-wait");
@@ -122,14 +124,14 @@
 
   const PARTS = ".menu,.bar-t,.sysb,.bar .btn,.side,.word,.desc,.hero .see," +
     ".bar .work-menu,.b-bench,.s-four button,.s-tab,.s-min";
-  const arrive = () => {
+  const arrive = soft => {                                  /* soft: no panel to wait for, and the bar was already there on the last page */
     if (still) return;
     const workOpen = root.classList.contains("work-open"), box = workOpen ? document.querySelector(".work-scroll") : [...document.querySelectorAll("main.studio[data-v]")].find(b => b.clientHeight), seen = [];
-    document.querySelectorAll(PARTS).forEach(el => {
+    if (!soft) document.querySelectorAll(PARTS).forEach(el => {
       if (pre.contains(el) || el.classList.contains("pc") || (!el.closest(".bar") && !!el.closest(".work") !== workOpen) || seen.some(s => s.contains(el)) || !shows(el)) return;
       seen.push(el);
     });
-    play(box || root, LIFT, seen);
+    play(box || root, soft ? 60 : LIFT, seen);
     if (!workOpen) document.querySelectorAll(".cols i").forEach((el, n) =>
       el.animate([{ scale: "1 0", transformOrigin: "50% 100%" }, { transformOrigin: "50% 100%" }], { duration: 800, delay: 350 + n * 50, easing: "cubic-bezier(.65,0,.25,1)", fill: "backwards" }));
     if (!workOpen && window.MLLiving) MLLiving.enter(LIFT + 120);   /* the glass, right after the word */
@@ -206,8 +208,11 @@
      from below exactly as for a link, task() draws the new view under it, the name decodes and the percentage
      counts up while wait() (the project's live page) loads, at least MIN, at most MAX, then the panel lifts
      off as on arrival */
+  let drop = null;   /* takes a running page change away at once (pagehide, below) */
   const cover = (task, wait, max = MAX) => new Promise(res => {
     if (still) { task(); res(); return; }
+    let dead = false;
+    drop = () => { dead = true; drop = null; pre.className = "pre snap done gone"; res(); };
     clearTimeout(goneT);   /* a page change right after another: the last one must not take the panel away now */
     root.classList.remove("direct");
     pre.classList.remove("gone", "leave", "done");
@@ -224,6 +229,7 @@
       const s0 = performance.now();
       Promise.race([Promise.resolve(wait ? wait() : null), new Promise(r => setTimeout(r, max))]).then(() => { ok = true; });
       const step = now => {
+        if (dead) return;
         const t = now - s0, done = (ok && t >= TURN) || t >= max;
         const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
         shown += (target - shown) * (done ? 0.2 : 0.09);
@@ -233,6 +239,8 @@
         if (shown < 1) { requestAnimationFrame(step); return; }
         decode(1);
         setTimeout(() => {
+          if (dead) return;
+          drop = null;
           pre.classList.remove("leave");
           pre.classList.add("done");
           arrive();
@@ -243,7 +251,14 @@
       requestAnimationFrame(step);
     }, 760);
   });
-  window.MLPre = { cover, tone };
+  /* going to a project page, which is another document: what the panel shows is written down as it changes, and that page's
+     panel starts from it (ml-core, case/page.html) */
+  const carry = () => {
+    const on = wings.querySelector("i.on"), core = pre.querySelector(".pre-core").cloneNode(true), x = on && flowOf(on), i = core.querySelector(".pre-wings i.on");
+    if (x && i) i.style.animationDelay = -Math.round(x.currentTime) + "ms";   /* the colours carry on from where they were */
+    try { sessionStorage.setItem("ml-core", core.innerHTML); } catch {}
+  };
+  window.MLPre = { cover, tone, carry };
 
   /* Systems: the bar's Design System link opens the view; there the bar carries the clip's own control, Skip intro while
      the clip plays and Replay once it has ended. system.html (framed in the view) says which, and takes the order back */
@@ -374,8 +389,11 @@
   };
   addEventListener("popstate", sync);
 
-  /* back/forward from the page cache: lift the panel again instead of staying covered */
-  addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-below"); pre.classList.add("done"); } });
+  /* kept by the browser for Back while the panel was up (on the way to a project page): the panel and its count are put away as
+     the page leaves, so it comes back as a plain page whose content fades in, and nothing plays a second time */
+  const inner = document.querySelector(".work-in"); let away = false;
+  addEventListener("pagehide", e => { if (e.persisted && drop) { drop(); away = true; if (inner) inner.style.cssText = "opacity:0;transition:none"; } });
+  addEventListener("pageshow", e => { if (e.persisted && away) { away = false; if (inner) { inner.style.cssText = ""; if (!still) inner.animate([{ opacity: 0 }, {}], { duration: 350, easing: "ease" }); } } });
 })();
 
 /* the boot readout under the name: while the panel is up, Monarch's six services come online one after another. Each
