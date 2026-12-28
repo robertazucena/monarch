@@ -23,7 +23,7 @@ window.UI = (() => {
     ${BILL.map(([, n, s], i) => `<g ${at(i)}>${T(40, 354, s, "big")}${T(360, 354, n + " panels", "end med")}</g>`).join("")}${T(40, 380, "saved a month, estimated", "soft")}`;
 
   /* Cipher: three decisions, and nothing moves until you approve it */
-  const ASK = [["Approve the Q1 launch", "date: 3 March", "Operations"], ["Grant Technology access", "to the production server", "Technology"], ["Choose a direction for the", "studio brand refresh", "Creative Studio"]];
+  const ASK = [["Approve the Q1 launch", "date: 3 March", "Operations"], ["Grant Technology access", "to the production server", "Technology"], ["Take Route B for the", "studio brand refresh", "Creative Studio"]];
   const cipher = `${["Three decisions await you", "Two decisions await you", "One decision awaits you", "No decisions await you"].map((s, i) => `<g data-at="${i < 3 ? `${2 * i} ${2 * i + 1}` : 6}">${T(200, 64, s, "mid med")}</g>`).join("")}
     <path class="ci-ok" pathLength="1" d="M168 214l24 24 44-50" ${from(6)}/>
     ${[2, 1, 0].map(i => `<g class="ci-card" data-gone="${2 * i + 2}" style="--i:${i}"><rect x="42" y="100" width="316" height="212" rx="5.5"/>${T(66, 140, ASK[i][2], "soft")}${T(66, 176, ASK[i][0], "ci-h")}${T(66, 202, ASK[i][1], "ci-h")}<g class="ci-btn" data-at="${2 * i + 1}"><rect x="66" y="244" width="124" height="44" rx="5.5"/>${T(128, 271, "Approve", "mid")}</g></g>`).join("")}`;

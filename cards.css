@@ -237,7 +237,7 @@
 .he-isl .lit{opacity:.35;animation:he-noon 14s linear infinite both}
 
 /* ---------- Cipher: 12s; the wheel's parts are separate layers so only turning and fading happens ---------- */
-.x-cipher{background:radial-gradient(75% 60% at 88% 14%,#4a22b8,transparent),radial-gradient(70% 50% at 0% 92%,#33197f,transparent),#130e31;color:#fff}
+.x-cipher{background:#130e31;color:#fff}
 .cp-wheel{position:absolute;left:6cqw;top:3cqw;width:88cqw;height:88cqw;translate:calc(var(--mx)*-1cqw) calc(var(--my)*-1cqw);transition:translate .9s var(--ease)}
 .cp-wheel svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
 .cp-wheel text{fill:#c9b5ff;text-anchor:middle;font:500 22px/1 var(--sans)}.cp-wheel .num{fill:#fff;font-size:26px}
@@ -249,7 +249,7 @@
 @keyframes cp-a{0%,30%{opacity:0;scale:1.08}33%,92%{opacity:1;scale:1}97%,100%{opacity:0;scale:1}}
 @keyframes cp-b{0%,39%{opacity:0;scale:1.08}42%,92%{opacity:1;scale:1}97%,100%{opacity:0;scale:1}}
 @keyframes cp-c{0%,43%{opacity:0}47%,92%{opacity:1}97%,100%{opacity:0}}
-.cp-core{stroke:#fff;stroke-width:38;stroke-linecap:butt!important;rotate:30deg;animation:cp-core 12s infinite both}.cp-core circle{fill:#fff;stroke:none}
+.cp-core{stroke:#fff;stroke-width:38;stroke-linecap:butt!important;rotate:30deg;animation:cp-core 12s infinite both}.cp-core circle{fill:#fff;stroke:none}.cp-ring .disc{fill:#21185a;stroke:none}
 @keyframes cp-core{0%,14%{rotate:-90deg;animation-timing-function:cubic-bezier(.5,0,.15,1)}32%,36%{rotate:330deg;animation-timing-function:cubic-bezier(.5,0,.15,1)}42%,92%{rotate:390deg;animation-timing-function:ease-in-out}100%{rotate:270deg}}
 .cp-card{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;min-height:23cqw;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:1.8cqw 3cqw;padding:3.6cqw 4.6cqw;border-radius:4cqw}
 .cp-card small{grid-column:1/-1;font:500 max(11px,3.4cqw)/1.2 var(--sans)}.cp-card b{font:600 max(14px,5.2cqw)/1.15 var(--display);letter-spacing:-.03em;white-space:nowrap}

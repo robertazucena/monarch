@@ -70,7 +70,7 @@
   const at = (r, d) => [r * Math.cos(d * Math.PI / 180), r * Math.sin(d * Math.PI / 180)].map(n => n.toFixed(1)).join(" ");
   const arc = (i, c) => `<path class="${c}" d="M${at(262, 60 * i - 116)}A262 262 0 0 1 ${at(262, 60 * i - 64)}"/>`;
   const dial = (c, s) => `<svg class="${c}" viewBox="-330 -330 660 660">${s}</svg>`;
-  const cipher = `<span class="cp-wheel">${dial("cp-ring", each(6, i => arc(i, "seg")) + each(72, i => `<path class="tick" d="M${at(224, i * 5 - 87.5)}L${at(242, i * 5 - 87.5)}"/>`) + each(6, i => { const [x, y] = at(300, 60 * i - 90).split(" "); return `<text class="num" x="${x}" y="${+y + 10}">0${i + 1}</text>`; }))}
+  const cipher = `<span class="cp-wheel">${dial("cp-ring", `<circle class="disc" r="172"/>` + each(6, i => arc(i, "seg")) + each(72, i => `<path class="tick" d="M${at(224, i * 5 - 87.5)}L${at(242, i * 5 - 87.5)}"/>`) )}
       ${dial("cp-letters", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l, i) => { const d = i * 360 / 26; return `<text transform="rotate(${d.toFixed(2)}) translate(0 -193)">${l}</text>`; }).join(""))}
       ${dial("cp-lit a", arc(1, "lit"))}${dial("cp-lit b", arc(2, "lit"))}${dial("cp-lit c", `<path class="link" d="M${at(214, -30)}Q110 0 ${at(214, 30)}"/>`)}
       ${dial("cp-core", `<path d="M${at(86, -40)}A86 86 0 1 0 ${at(86, 40)}"/><circle r="24"/><circle cx="132" r="7"/>`)}</span>
