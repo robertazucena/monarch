@@ -7,7 +7,7 @@
   /* the service a project belongs to first; case.js puts the one the visitor came from in its place */
   const HOME = { "helion-energy": "Strategy", cipher: "Strategy", nowhere: "Strategy" }, home = id => HOME[id] || "Experience";
   const cover = id => { const p = PAGES[id]; return `<figure class="cover c-hero c-photo"><img src="/case/img/${id}-hero.webp" alt="${p.alt || `${p.n}’s home page on a computer`}"${p.at ? ` style="object-position:${p.at[0]}% 50%"` : ""} decoding="sync"></figure>`; };
-  const START = { cipher: "index.html#control", sentron: "index.html?theme=light#overview" };   /* where work.js starts them */
+  const START = { cipher: "index.html#control" };   /* where work.js starts them */
   const live = id => `<a class="try" href="/prototype/${id}/${START[id] || "index.html"}" data-view="${PAGES[id].n}" target="_blank" rel="noopener">View live prototype</a>`;
   const opening = id => `<header class="top name"><a class="p-back" href="/services/${home(id).toLowerCase()}/"><span aria-hidden="true">←</span> <b>${home(id)}</b></a><h1>${PAGES[id].n}</h1><div class="name-row"><p>${PAGES[id].h}</p>${live(id)}</div></header>${cover(id)}`;
   const next = id => { const n = ORDER[(ORDER.indexOf(id) + 1) % ORDER.length]; return `<a class="next" href="${link(n)}" data-next="${n}"><p class="nl">Next case study</p><h2>${PAGES[n].n} <i aria-hidden="true">→</i></h2>${cover(n)}</a>`; };

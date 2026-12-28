@@ -1,0 +1,40 @@
+/* the building drawing: greys, one problem colour, one crew colour */
+.cut{--g0:#fff;--g1:#e6eaea;--g2:#d3dada;--g3:#b4bfc0;--g4:#8d9b9d;--slab:#5d6b6e;--room:#fafbfb;--earth:#dfe4e3;--hot:#d6361f;--crew:#0b5f73;display:block;width:100%;height:100%;overflow:visible}
+.cut .g0{fill:var(--g0)}.cut .g1{fill:var(--g1)}.cut .g2{fill:var(--g2)}.cut .g3{fill:var(--g3)}.cut .g4{fill:var(--g4)}
+.cut .l2,.cut .l3{fill:none;stroke:var(--g3);stroke-width:1.6}.cut .l3{stroke:var(--g4);stroke-width:2}
+.cut .room{fill:var(--room)}.cut .slab{fill:var(--slab)}.cut .wall,.cut .street{fill:var(--g3)}.cut .shaft{fill:var(--g1)}.cut .earth{fill:var(--earth)}
+.cut .roofl{fill:none;stroke:var(--slab);stroke-width:4;stroke-linejoin:round}
+.cut .t1{fill:#cfd8d4}.cut .t2{fill:#b3beb9}
+.cut .ceil{fill:none;stroke:var(--g2);stroke-width:1.5}
+.cut .duct,.cut .ubox,.cut .pbox{fill:var(--g1);stroke:var(--g4);stroke-width:1.2}.cut .fan0{fill:var(--g0);stroke:var(--g4);stroke-width:1.2}.cut .fan1{fill:none;stroke:var(--g4);stroke-width:1.4}
+.cut .pipe{fill:none;stroke-width:3;stroke:var(--g4)}.cut .pipe.r{stroke:var(--g3)}
+.cut .air{fill:none;stroke:var(--g3);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:5 13;animation:air 2.6s linear infinite}
+.cut .rt{font:600 var(--ts,14px)/1 var(--f);fill:#3d4a4d}.cut .rv{font:600 var(--ts,14px)/1 var(--f);fill:#5d6b6e}
+.cut .lamp{fill:var(--g4)}
+.cut .h0{stop-color:var(--hot);stop-opacity:.3}.cut .h1{stop-color:var(--hot);stop-opacity:.07}.cut .heat{fill:url(#heatG)}
+.cut .hot .air{stroke:var(--hot);opacity:.75}.cut .hot .ubox{fill:var(--hot);stroke:var(--hot)}.cut .hot .fan0{stroke:var(--hot)}.cut .hot .fan1{stroke:var(--hot)}.cut .hot .ubox~.fan1{stroke:#fff}.cut .hot .duct{fill:#f3c2b9;stroke:var(--hot)}
+.cut .hot .rt,.cut .hot .rv{fill:#a32412}
+.cut .rm{cursor:pointer;outline:0}.cut .rm:hover>.room{fill:#f0f4f4}.cut .rm:focus-visible>.room{stroke:var(--crew);stroke-width:4}
+.cut .vb{fill:var(--crew)}.cut .vw{fill:#26343a;stroke:#fff;stroke-width:2}.cut .van{color:#fff}
+.cut .drop{fill:var(--hot);animation:drop 1.4s ease-in infinite}.cut .pool{fill:var(--hot);opacity:.35}
+.cut .rm .fan{animation:spin 3s linear infinite}
+@keyframes air{to{stroke-dashoffset:-18}}@keyframes spin{to{rotate:360deg}}@keyframes shake{50%{translate:1px -1.2px}}@keyframes drop{from{transform:none}to{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){.cut *{animation:none!important}}
+
+/* richer drawing: quiet colour for glass, floors and trees; still no red or teal unless it means something */
+.cut{--room:#f8faf9;--earth:#d9dcd6;--g2:#ccd6d7}
+.cut .glass{fill:#dcebf0}.cut .mull{fill:#c7d6da}.cut .view{fill:#c3d3d8}.cut .view2{fill:#b2c5cb}.cut .door{fill:#e5dfd3}.cut .flo{fill:#e3ddd1}.cut .lite{fill:#fbe9b0;stroke:#d9c98d;stroke-width:.6}
+.cut .sk1{fill:#e2e9ea}.cut .sk2{fill:#d9e2e4}.cut .sk3{fill:#c5d1d3}.cut .skw{fill:#eaf0f1}.cut .strat{fill:#cfd2cb}
+.cut .t1{fill:#b7c9b5}.cut .t2{fill:#a89c89}
+.cut .seam{fill:none;stroke:var(--g4);stroke-width:1}.cut .pipe{stroke-width:4;stroke:#7fa3ae}.cut .pipe.r{stroke:#c2b49c}
+.cut .flow{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:3 11;stroke-linecap:round;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
+.cut .steam{fill:#fff;opacity:0;animation:steam 3.2s ease-out infinite}@keyframes steam{0%{opacity:0;transform:none}25%{opacity:.8}100%{opacity:0;transform:translate(10px,-26px)}}
+.cut .lad{fill:none;stroke:#8a7b62;stroke-width:2;stroke-linecap:round}.cut .who,.cut .arm2{fill:var(--crew)}.cut .arm2{fill:none;stroke:var(--crew);stroke-width:1.6}.cut .arm{fill:none;stroke:var(--crew);stroke-width:4;stroke-linecap:round}.cut .hat{fill:#f2c230}.cut .tech__m{animation:work 1.3s ease-in-out infinite alternate}@keyframes work{to{transform:translateY(-1.6px)}}
+.cut .lv{font:600 14px/1 var(--f);fill:#54646a}
+.cut .bar{display:none}.cut .bar0{fill:#dbe1e1}.cut .bar1{fill:#8d9b9d;transition:width .5s}.cut .bar1.near{fill:#3d4a4d}.cut .bar1.out{fill:var(--hot)}
+.m-dp .cut .bar,.m-vib .cut .bar{display:inline}
+@media(prefers-reduced-motion:reduce){.cut .steam{display:none}}
+.cut .k-dp .air{opacity:.3}
+.cut .k-vib .unit{animation:shake .16s linear infinite}
+.heal .cut .k-vib .unit{animation:none}
+@media(prefers-reduced-motion:reduce){.cut .k-vib .unit{animation:none}}

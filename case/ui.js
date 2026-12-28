@@ -38,11 +38,20 @@ window.UI = (() => {
   /* DFA: what time it is at the post, right now */
   const dfa = [["Tokyo", "Asia/Tokyo"], ["Dubai", "Asia/Dubai"], ["London", "Europe/London"], ["New York", "America/New_York"]].map(([n, z], i) => `<g transform="translate(${110 + i % 2 * 180} ${92 + (i >> 1) * 188})" data-zone="${z}"><circle r="58" class="df-dial"/>${each(12, k => `<path d="M0-50V${k % 3 ? -46 : -41}" transform="rotate(${k * 30})"/>`)}<path class="df-h" d="M0 0V-29"/><path class="df-m" d="M0 0V-43"/><path class="df-s" d="M0 10V-46"/><circle r="3.500" fill="#C8102E"/>${T(0, 84, n, "mid med")}<text y="104" class="mid soft df-t"></text></g>`).join("");
 
-  /* Sentron: a real fault from its log, as the sensor saw it. Hours run 10:00 to 14:12, the limit is 2 °C over the setpoint */
-  const X = h => 30 + (h - 10) * 81, Y = c => 250 - (c - 12) * 34, LOG = [["10:42", "Supply air at 16.4 °C", X(10.7)], ["10:47", "Alarm raised", X(10.78)], ["12:15", "Crew 03 on site", X(12.25)], ["14:02", "Fixed, report signed", X(14.03)]];
-  const sentron = `<rect x="30" y="${Y(15)}" width="340" height="${Y(13) - Y(15)}" fill="#e6f3f3"/><path d="M30 ${Y(15)}H370" class="se-lim"/>${T(370, Y(15) - 9, "Limit 15 °C", "end se-l")}${T(370, Y(13) + 20, "Setpoint 13 °C", "end soft se-l")}
-    <g clip-path="url(#se-c)"><path class="se-line" d="M30 ${Y(13.1)}L50 ${Y(12.9)}L66 ${Y(13.3)}L78 ${Y(14.9)}L${X(10.7)} ${Y(16.4)}L112 ${Y(16.2)}L136 ${Y(16.5)}L160 ${Y(16.3)}L186 ${Y(16.5)}L${X(12.25)} ${Y(16.4)}L250 ${Y(16.2)}L276 ${Y(15.4)}L304 ${Y(13.9)}L${X(13.75)} ${Y(13.1)}L${X(14.03)} ${Y(13)}"/></g><clipPath id="se-c"><rect class="se-c" x="0" y="0" width="360" height="300"/></clipPath>
-    ${LOG.map(([t, s, x], i) => `<circle class="se-dot${i > 0 && i < 3 ? " hot" : ""}" cx="${x}" cy="${Y([16.4, 16.36, 16.4, 13][i])}" r="7" ${at(i)}/><g ${at(i)}>${T(30, 336, s, "big sm")}${T(30, 366, t + ", Raffles Hospital", "soft")}</g>`).join("")}`;
+  /* Sentron: one job from its reports (R-2611), as the building shows it: the room goes red, the van arrives, the room goes back to normal */
+  const LOG = [["10:47", "Operating theatres too warm"], ["10:51", "Crew 03 sent"], ["12:15", "Crew 03 on site"], ["14:02", "Fixed, report signed"]], LV = [54, 110, 166, 222];
+  const man = (x, y, c = "#8b999c") => `<g transform="translate(${x} ${y})" fill="${c}"><circle cy="-27" r="4"/><path d="M-4.500-21h9V-10h-2V0h-2V-10h-1V0h-2V-10h-2z"/></g>`, bed = (x, y) => `<path d="M${x} ${y}V${y - 11}M${x + 30} ${y}V${y - 6}M${x} ${y - 6}H${x + 30}" stroke="#a9b6b8" stroke-width="2.500" fill="none"/><rect x="${x + 3}" y="${y - 11}" width="24" height="5" rx="2.500" fill="#c3cecf"/>`;
+  const unit = (x, y, w, hot = "") => `<g class="se-u ${hot}"><path d="M${x + 24} ${y + 10}H${x + w}"/><rect x="${x}" y="${y + 4}" width="26" height="12" rx="2"/><g class="se-air">${each(Math.floor((w - 34) / 22), i => `<path d="M${x + 38 + i * 22} ${y + 16}v14"/>`)}</g></g>`;
+  const room = (x, y, w, art) => `<rect x="${x}" y="${y}" width="${w}" height="52" fill="#f7f9f9"/>${unit(x + 6, y, w - 14)}${art}`;
+  const sentron = `<path d="M0 278H400" stroke="#c5cfd0" stroke-width="2"/><rect x="0" y="279" width="400" height="55" fill="#e4e8e6"/><g fill="#dfe7e8"><rect x="4" y="150" width="46" height="127"/><rect x="354" y="118" width="42" height="159"/></g>
+    <rect x="80" y="34" width="44" height="16" fill="#c3cecf"/><path d="M102 37v10M97 42h10" stroke="#fff" stroke-width="3"/>
+    <rect x="66" y="50" width="280" height="280" fill="#5c6b6e"/>${room(70, 54, 272, bed(120, 106) + bed(180, 106) + man(228, 106) + bed(256, 106))}${room(70, 110, 272, bed(120, 162) + man(168, 162) + bed(196, 162) + bed(256, 162))}
+    ${room(70, 166, 134, "")}${room(208, 166, 134, bed(238, 218) + bed(290, 218))}${room(70, 222, 134, bed(100, 274) + man(148, 274))}${room(208, 222, 134, `<path d="M236 274V256H268V274z" fill="#c3cecf"/>` + man(252, 256) + man(300, 274))}
+    <rect x="70" y="278" width="272" height="48" fill="#f7f9f9"/>${each(3, i => `<g fill="#dbe3e4" stroke="#a9b6b8" stroke-width="1.500"><rect x="${96 + i * 68}" y="306" width="50" height="15" rx="7"/><rect x="${101 + i * 68}" y="293" width="40" height="12" rx="6"/></g>`)}
+    <g data-at="0 1 2"><rect x="70" y="166" width="134" height="52" class="se-hot"/>${unit(76, 166, 120, "bad")}</g><path d="M112 206h44M134 206v12" stroke="#8b999c" stroke-width="4"/>${man(98, 218)}${man(172, 218)}
+    <g ${at(2)}><path d="M184 218l5-40M198 218l-5-40M186 208h10M187 198h8M188 188h6" stroke="#8a7b62" stroke-width="2" fill="none"/>${man(191, 204, "#0b5f73")}<path d="M186.500 177a4.500 4.500 0 0 1 9 0z" fill="#f2c230"/></g>
+    <g class="se-van" ${from(1)}><path d="M0 0V-24H30l12 11V0z" fill="#0b5f73"/><path d="M31-20l8 8H31z" fill="#dcebf0"/><g fill="#22292b" stroke="#fff" stroke-width="2"><circle cx="10" cy="1" r="5"/><circle cx="32" cy="1" r="5"/></g></g>
+    ${LOG.map(([t, s], i) => `<g ${at(i)}>${T(30, 368, s, "big sm")}${T(30, 396, t + ", Raffles Hospital", "soft")}</g>`).join("")}`;
 
   /* Capture: the iris closes on one picture and opens on the next */
   const capture = `<clipPath id="ca-c"><circle cx="200" cy="176" r="140"/></clipPath><g clip-path="url(#ca-c)">${["w4c", "cw2", "ce1"].map((f, i) => `<g class="ca-ph" data-at="${2 * i} ${2 * i + 1}">${img(`capture/media/${f}.webp`, 60, 36, 280, 280, 'preserveAspectRatio="xMidYMid slice"')}</g>`).join("")}
@@ -90,7 +99,7 @@ window.UI = (() => {
       const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone: g.dataset.zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now).split(":").map(Number);
       g.style.setProperty("--h", (h % 12 + m / 60) * 30 + "deg"); g.style.setProperty("--mi", m * 6 + "deg"); g.style.setProperty("--s", Math.floor(now / 1000) % 86400 * 6 + "deg");
       g.querySelector(".df-t").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; }); } },
-    sentron: { say: "A supply air reading climbs to 16.4 °C, raises an alarm, a crew fixes it and the report is signed", n: 4, ms: i => i ? 2600 : 1800, art: sentron, css: i => ({ "--w": LOG[i][2] / 360 }) },
+    sentron: { say: "A room in Raffles Hospital turns red, a crew is sent, a technician works on the unit, and the room goes back to normal", n: 4, ms: i => i === 1 ? 2200 : 2800, art: sentron, css: i => ({ "--v": ["-70px", "-34px", "14px", "14px"][i] }) },
     capture: { say: "A camera iris closes and opens on three photographs", n: 6, rest: 0, ms: i => i % 2 ? 750 : 2600, art: capture, css: i => ({ "--o": (i % 2 ? 0 : 150) + "px", "--t": (i % 2 ? 0 : 38) + "deg" }) },
     dost: { say: "Eighteen agencies sit around DOST: six service institutes, three councils, seven research institutes and two advisory bodies", n: 4, ms: 2400, art: dost },
     deped: { say: "Thirteen steps rise from Kindergarten to Grade 12", n: 13, ms: i => i === 12 ? 2800 : 620, art: deped, css: i => ({ "--x": 43 + i * 26 + "px", "--y": 256 - i * 17 + "px" }) },

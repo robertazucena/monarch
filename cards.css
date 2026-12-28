@@ -159,18 +159,16 @@
 @keyframes ct-u2{0%,51%{opacity:0}53%,94%{opacity:1}96%,100%{opacity:0}}
 
 /* ---------- Sentron Ops ---------- */
-.x-sentron{background:radial-gradient(70% 90% at 92% 0%,#a9dfe7,transparent 60%),radial-gradient(60% 80% at 0% 100%,#cfeaee,transparent 70%),#eef6f7}
-.sn-win{position:absolute;left:9%;top:10%;width:165%;overflow:hidden;border-radius:1.4cqw 0 0 0;background:#fff;box-shadow:0 4cqw 8cqw -3cqw rgba(8,60,70,.45);translate:calc(var(--mx)*-.7cqw) calc(var(--my)*-.7cqw);transition:translate .9s var(--ease);animation:sn-in 1.4s cubic-bezier(.16,1,.3,1) both}
-@keyframes sn-in{from{translate:0 16%;opacity:0}}
-.sn-win>i{display:block;height:2.6cqw;border-bottom:1px solid rgba(16,24,29,.08);background:radial-gradient(circle at 1.5cqw 50%,#c9d4d7 .4cqw,transparent .45cqw),radial-gradient(circle at 3cqw 50%,#c9d4d7 .4cqw,transparent .45cqw),radial-gradient(circle at 4.5cqw 50%,#c9d4d7 .4cqw,transparent .45cqw),#fbfcfc}
-.sn-win img{width:100%;height:auto}
-.sn-scan{position:absolute;inset:0 auto 0 0;width:18%;background:linear-gradient(90deg,transparent,rgba(20,178,196,.16) 92%,rgba(20,178,196,.7));opacity:0;animation:sn-scan 9s linear infinite both}
-@keyframes sn-scan{0%,12%{left:-18%;opacity:0}16%{opacity:1}44%{opacity:1}50%,100%{left:100%;opacity:0}}
-.sn-feed{position:absolute;z-index:3;right:7cqw;bottom:7cqw;width:56cqw;display:grid;gap:2.2cqw}
-.sn-feed>span{display:grid;grid-template-columns:auto 1fr;column-gap:3cqw;row-gap:1.3cqw;align-items:center;padding:3.2cqw 3.6cqw;border-radius:2.6cqw;background:#0c2a33;color:#fff;box-shadow:0 4cqw 7cqw -3cqw rgba(8,40,50,.7);animation:sn-ev 9s infinite both;animation-delay:calc(.8s + var(--i)*1.5s)}
-.sn-feed b{font:600 4cqw/1 var(--display);letter-spacing:-.02em}.sn-feed small{grid-column:2;font:400 max(11px,3cqw)/1.2 var(--sans);color:#b9d3d9}
-.sn-feed i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#ff6b4a}.sn-feed .b i{background:#ffc53d}.sn-feed .c i{background:#36d399}
-@keyframes sn-ev{0%{translate:118% 0;opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}9%,62%{translate:0 0;opacity:1;animation-timing-function:ease-in}70%,100%{translate:0 -30%;opacity:0}}
+.x-sentron{background:#d9dcd6}
+.sn-win{position:absolute;inset:-17% -2% 13%;translate:calc(var(--mx)*-.7cqw) calc(var(--my)*-.7cqw);transition:translate .9s var(--ease);animation:sn-in 1.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes sn-in{from{opacity:0}}
+.sn-win img{width:100%;height:100%;object-fit:cover}
+.sn-feed{position:absolute;z-index:3;left:6cqw;right:6cqw;bottom:6cqw;display:grid}
+.sn-feed>span{grid-area:1/1;display:grid;grid-template-columns:auto 1fr;column-gap:3cqw;row-gap:1.3cqw;align-items:center;padding:3.2cqw 3.6cqw;border-radius:8px;background:#fff;color:#1d2729;box-shadow:0 0 0 1px rgba(29,39,41,.1),0 4cqw 7cqw -4cqw rgba(29,39,41,.5);animation:sn-ev 9s infinite both;animation-delay:calc(.6s + var(--i)*3s)}
+.sn-feed b{font:600 4cqw/1 var(--display);letter-spacing:-.02em}.sn-feed small{grid-column:2;font:400 max(11px,3cqw)/1.2 var(--sans);color:#54646a}
+.sn-feed i{width:2.4cqw;height:2.4cqw;border-radius:.6cqw;background:#d6361f}.sn-feed :is(.b,.c) i{background:#0b5f73}
+@media (prefers-reduced-motion:reduce){.sn-feed :is(.b,.c){display:none}}
+@keyframes sn-ev{0%{translate:0 30%;opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}5%,29%{translate:0 0;opacity:1;animation-timing-function:ease-in}32%,100%{translate:0 -12%;opacity:0}}
 
 /* ---------- DOST: --lx/--ly is the lens' centre; the picture inside moves the other way, 1.7 times as big ---------- */
 @property --lx{syntax:"<number>";inherits:true;initial-value:56}

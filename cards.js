@@ -44,9 +44,9 @@
     <span class="ct-ball"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/><path d="M1 20H39M20 1V39M6.500 6.500Q18 20 6.500 33.500M33.500 6.500Q22 20 33.500 33.500"/></svg></span></span>
     <span class="ct-slot"><b>7:00 PM</b><em><u>Open</u><u>Booked</u></em></span>`;
 
-  /* Sentron Ops: the console, one number lifted out, the jobs coming in */
-  const sentron = `<span class="sn-win"><i></i><img src="/work/sentron-0.webp" alt="" loading="lazy" decoding="async"><span class="sn-scan"></span></span>
-    <span class="sn-feed">${[["Alarm", "Chiller 2, high pressure", "a"], ["Crew sent", "On site in 24 min", "b"], ["Restored", "Report signed", "c"]].map(([t, s, c], i) => `<span class="${c}" style="--i:${i}"><i></i><b>${t}</b><small>${s}</small></span>`).join("")}</span>`;
+  /* Sentron Ops: the building with one red room, and the three moments of the job in front of it */
+  const sentron = `<span class="sn-win"><img src="/work/sentron-card.webp" alt="" loading="lazy" decoding="async"></span>
+    <span class="sn-feed">${[["Food court is too warm", "Changi Airport Terminal 4", "a"], ["Crew 03 is on its way", "Sent at 07:51", "b"], ["Crew 03 is on site", "Since 08:30", "c"]].map(([t, s, c], i) => `<span class="${c}" style="--i:${i}"><i></i><b>${t}</b><small>${s}</small></span>`).join("")}</span>`;
 
   /* DOST: a lens over the lab */
   const dost = `${pic("do-lab", "do-base")}<span class="do-lens"><span class="do-in">${pic("do-lab")}</span></span><span class="do-rim"><svg class="do-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" pathLength="120"/></svg></span>`;
@@ -106,7 +106,7 @@
     pelorus: ["tall", pelorus, "Book freight in one message. It prices, books and tracks in the same thread."],
     courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps."],
     capture: ["wide", capture, "A photography studio where the pictures do the talking."],
-    sentron: ["square", sentron, "Live jobs, dispatch and signed reports in one console."],
+    sentron: ["square", sentron, "See which room has the problem, and send the right crew."],
     dfa: ["tall", dfa, "Passports, visas and help abroad, without the guesswork."],
     steady: ["wide", steady, "Your health in one calm view that follows the time of day."],
     dost: ["tall", dost, "Scholarships, grants and weather warnings in one place."],
