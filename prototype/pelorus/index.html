@@ -8,13 +8,10 @@
 <meta name="description" content="Pelorus is a freight platform you talk to. Say what's moving and where; it prices 41 carriers, books the best one, files the permits and keeps you posted in the same thread.">
 <meta property="og:title" content="Pelorus · Book freight in one message">
 <meta property="og:description" content="Freight by conversation, out of Singapore. Quote, book and track in one thread.">
-<meta property="og:image" content="media/hero-1400.webp">
+<meta property="og:image" content="media/hero-poster.webp">
 <meta name="theme-color" content="#EFF3F7">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/hero-1400.webp" imagesrcset="media/hero-1400.webp 1400w, media/hero.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js','is-loading')</script>
 </head>
@@ -29,9 +26,9 @@
       <g class="loader__ticks"><line y1="-50" y2="-41"/><line x1="50" x2="43"/><line y1="50" y2="43"/><line x1="-50" x2="-43"/></g>
       <g class="loader__needle"><line class="loader__n-n" y1="0" y2="-40"/><line class="loader__n-s" y1="0" y2="18"/><circle r="3.6"/></g>
     </svg>
-    <span class="loader__north mono">N</span>
+    <span class="loader__north">N</span>
   </div>
-  <p class="loader__lbl mono"><span data-loader-deg>000°</span><i></i><span data-loader-to>Pelorus</span></p>
+  <p class="loader__lbl"><span data-loader-deg>000°</span><i></i><span data-loader-to>Pelorus</span></p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -66,12 +63,12 @@
   <nav class="nav" aria-label="Main">
     <a href="#/" data-nav="home">Platform</a>
     <a href="#/ask" data-nav="ask">Ask Pelorus</a>
-    <a href="#/sectors" data-nav="sectors">Sectors</a>
+    <a href="#/what-moves" data-nav="moves">What we move</a>
     <a href="#/track" data-nav="track">Track</a>
     <a href="#/pricing" data-nav="pricing">Pricing</a>
   </nav>
   <div class="top__r">
-    <span class="live"><i></i><b class="mono" data-live-count>214</b> shipments on bearing</span>
+    <span class="live"><i></i><b data-live-count>214</b> shipments moving</span>
     <a class="btn btn--light" href="#/ask">Open Pelorus <svg><use href="#i-ne"/></svg></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><svg><use href="#i-menu"/></svg></button>
   </div>
@@ -84,50 +81,21 @@
 
   <div class="hero">
     <div class="hero__frame">
-      <picture>
-        <img class="hero__img" src="media/hero-1400.webp" srcset="media/hero-1400.webp 1400w, media/hero.webp 2400w" sizes="100vw" alt="A container ship seen from directly above, crossing deep blue water">
-      </picture>
-      <div class="hero__shade" aria-hidden="true"></div>
-
-      <!-- Bearing rings, centred on the ship -->
-      <div class="bearing" aria-hidden="true">
-        <svg viewBox="-500 -500 1000 1000">
-          <g class="bearing__rings">
-            <circle r="150"/><circle r="290"/><circle r="470"/>
-          </g>
-          <g class="bearing__ticks" data-ticks></g>
-          <g class="bearing__labels">
-            <text y="-300" text-anchor="middle">000</text>
-            <text x="304" y="4" text-anchor="start">090</text>
-            <text y="312" text-anchor="middle">180</text>
-            <text x="-304" y="4" text-anchor="end">270</text>
-          </g>
-          <path class="bearing__sweep" d="M0 0 L0 -470 A470 470 0 0 1 332 -332 Z"/>
-          <line class="bearing__heading" x1="0" y1="0" x2="-470" y2="0"/>
-        </svg>
-      </div>
-      <i class="hair hair--x" aria-hidden="true"></i><i class="hair hair--y" aria-hidden="true"></i>
-
-      <div class="hero__tag" aria-hidden="true">
-        <span class="hero__tagdot"></span>
-        <span class="mono">PLR-4471</span>
-        <span>Sea LCL to Jakarta</span>
-        <span class="mono hero__tagsub">161° · 482 nm · lands Thu</span>
-      </div>
+      <video class="hero__img" data-hero-video muted loop playsinline preload="auto" poster="media/hero-poster.webp" aria-label="A loaded container ship under way on open blue water"></video>
 
       <div class="hero__copy">
-        <p class="eyebrow mono">Freight by conversation · Singapore 1°16′N 103°50′E</p>
-        <h1 class="display">Book freight<br>in one message.</h1>
+        <h1 class="display">Book freight in one message.</h1>
+        <p class="hero__lede">Say what's moving and where. Pelorus prices it, books it, files the permits and keeps you posted in the same thread.</p>
       </div>
-      <p class="hero__lede">Tell Pelorus what's moving and where. It prices 41 carriers, books the best one, files the permits and keeps you posted in the same thread, on the web, WhatsApp or email.</p>
 
       <form class="composer composer--hero" data-composer action="#/ask">
         <div class="composer__row">
           <svg class="composer__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
           <label class="sr" for="hero-ask">Tell Pelorus what you're shipping</label>
-          <input id="hero-ask" name="q" autocomplete="off" placeholder="6 pallets of skincare, Tuas to Jakarta, before the 18th" data-typer>
+          <input id="hero-ask" name="q" autocomplete="off" placeholder="6 pallets of skincare, Tuas to Jakarta" data-typer>
           <button class="send" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button>
         </div>
+        <a class="live-q" data-live-q href="#/ask" aria-live="off"></a>
         <div class="chips">
           <button type="button" class="chip" data-ask="Quote 2 x 40ft from Singapore to Rotterdam, early January">2 × 40′ to Rotterdam</button>
           <button type="button" class="chip" data-ask="Where is PLR-4471?">Where is PLR-4471?</button>
@@ -135,11 +103,6 @@
         </div>
       </form>
 
-      <dl class="hero__stats">
-        <div><dt>Average quote</dt><dd class="cond">38<small>s</small></dd></div>
-        <div><dt>Carriers, one thread</dt><dd class="cond">41</dd></div>
-        <div><dt>A person on the desk</dt><dd class="cond">24/7</dd></div>
-      </dl>
     </div>
   </div>
 
@@ -147,8 +110,7 @@
   <section class="sec thread" data-reveal>
     <div class="wrap thread__grid">
       <div class="thread__copy">
-        <p class="kicker mono"><span>01</span> The thread</p>
-        <h2 class="h2">No portal to learn. <span class="soft">One conversation per shipment.</span></h2>
+        <h2 class="h2">No portal to learn. One conversation per shipment.</h2>
         <p class="lede">Most freight software asks you to fill in forty fields. Pelorus asks what you're sending. Everything after that, the quote, the booking, the permit, the proof of delivery, lands in the same thread you started.</p>
         <ul class="points">
           <li><b>Prices that answer back.</b> Ask "anything faster?" or "what if it's 8 pallets?" and the options redraw in seconds.</li>
@@ -158,20 +120,20 @@
       </div>
 
       <div class="demo" aria-label="Example conversation">
-        <div class="demo__bar"><span class="mono">PLR-4471</span><span>Tuas → Jakarta</span><span class="pill pill--ok">On bearing</span></div>
+        <div class="demo__bar"><span>PLR-4471</span><span>Tuas → Jakarta</span><span class="pill pill--ok">On time</span></div>
         <div class="demo__body" data-demo>
-          <div class="msg msg--me" style="--d:0"><p>6 pallets of skincare, Tuas to Jakarta. Has to land before the 18th.</p></div>
+          <div class="msg msg--me" style="--d:0"><p>6 pallets of skincare, Tuas to Jakarta. Has to land by <span data-d="9">next week</span>.</p></div>
           <div class="msg msg--bot" style="--d:1">
-            <p>About 7.2 cbm and 1.8 t. Three ways to make the 18th:</p>
+            <p>About 7.2 cbm and 1.8 t. Three ways to make it:</p>
             <div class="opts">
-              <div class="opt opt--best"><svg><use href="#i-ship"/></svg><span><b>Sea LCL</b><small>Lands Tue 16 Dec</small></span><b class="opt__p">S$ 486</b></div>
-              <div class="opt"><svg><use href="#i-ship"/></svg><span><b>Sea express</b><small>Lands Sat 13 Dec</small></span><b class="opt__p">S$ 620</b></div>
-              <div class="opt"><svg><use href="#i-plane"/></svg><span><b>Air</b><small>Lands Thu 11 Dec</small></span><b class="opt__p">S$ 2,140</b></div>
+              <div class="opt opt--best"><svg><use href="#i-ship"/></svg><span><b>Sea LCL</b><small>Lands <span data-d="8">Tuesday</span></small></span><b class="opt__p">S$ 478</b></div>
+              <div class="opt"><svg><use href="#i-ship"/></svg><span><b>Sea express</b><small>Lands <span data-d="5">Saturday</span></small></span><b class="opt__p">S$ 611</b></div>
+              <div class="opt"><svg><use href="#i-plane"/></svg><span><b>Air</b><small>Lands <span data-d="4">Thursday</span></small></span><b class="opt__p">S$ 3,688</b></div>
             </div>
           </div>
           <div class="msg msg--me" style="--d:2"><p>Sea LCL. Book it.</p></div>
           <div class="msg msg--bot" style="--d:3">
-            <p>Booked as <b class="mono">PLR-4471</b>. Pickup Wed 10 Dec, 9 to 12 at Tuas. I've drafted the invoice and the BPOM permit; just confirm the HS codes.</p>
+            <p>Booked as <b>PLR-4471</b>. Pickup <span data-d="2">Wednesday</span>, 9 to 12 at Tuas. I've drafted the invoice and the BPOM permit; just confirm the HS codes.</p>
             <div class="docs"><span class="doc"><svg><use href="#i-doc"/></svg>Commercial invoice</span><span class="doc"><svg><use href="#i-doc"/></svg>BPOM permit</span><span class="doc doc--todo"><svg><use href="#i-doc"/></svg>HS codes · 2 to confirm</span></div>
           </div>
         </div>
@@ -185,58 +147,43 @@
     <div class="wrap">
       <div class="chapter">
         <div class="chapter__panel">
-          <span class="chapter__letter" aria-hidden="true">P</span>
-          <div class="chapter__text">
-            <p class="kicker mono"><span>02</span> The desk</p>
-            <h2 class="chapter__h">Behind the chat,<br>a real desk.</h2>
-          </div>
-          <dl class="chapter__meta">
-            <div><dt>Desk</dt><dd>Jurong East, Singapore</dd></div>
-            <div><dt>Licensed</dt><dd>Customs agent · IATA</dd></div>
-          </dl>
-          <a class="go" href="#/desk">Meet the desk <svg><use href="#i-arrow"/></svg></a>
+          <h2 class="h2">Behind the chat, a real desk.</h2>
+          <p>Pelorus isn't a chatbot bolted onto a website. It's a forwarder that answers in sentences, with its own contracts with 41 carriers, its own customs licence and nine coordinators in Jurong East.</p>
+          <p>They read every thread the assistant isn't sure about, and usually reply within four minutes.</p>
+          <a class="btn btn--line" href="#/desk">Meet the desk <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="chapter__photo">
           <video data-bgvideo autoplay muted loop playsinline preload="metadata" poster="media/desk-poster.webp" aria-hidden="true"><source src="media/desk.mp4" type="video/mp4"></video>
-          <div class="chapter__over">
-            <p>Pelorus isn't a chatbot bolted onto a website. It's a forwarder that answers in sentences: our own contracts with 41 carriers, our own customs licence, and nine coordinators who read every thread the assistant isn't sure about.</p>
-            <dl class="chapter__nums">
-              <div><dt>Lanes priced live</dt><dd class="cond">212</dd></div>
-              <div><dt>Handled without a human</dt><dd class="cond">86%</dd></div>
-              <div><dt>Median human reply</dt><dd class="cond">4 min</dd></div>
-            </dl>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sectors -->
-  <section class="sec" data-reveal>
+  <!-- What moves -->
+  <section class="sec" id="what-moves" data-reveal>
     <div class="wrap">
       <div class="sec__head">
-        <p class="kicker mono"><span>03</span> What moves</p>
-        <h2 class="h2">Every kind of cargo, <span class="soft">one way of asking.</span></h2>
+        <h2 class="h2">Every kind of cargo, one way of asking.</h2>
       </div>
       <div class="panels" data-panels>
         <a class="panel is-on" href="#/ask?q=Two%2040ft%20containers%20to%20Rotterdam%2C%20first%20week%20of%20January" style="--img:url(media/sea.webp)">
-          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Sea</span><span class="panel__t">Full boxes and shared LCL</span>
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Sea</span><span class="panel__t">Full boxes and<br>shared LCL</span><span class="panel__f">212 lanes priced live, 9 sailings a week to Jakarta</span>
           <span class="panel__q">"Two 40-footers to Rotterdam, first week of January."</span>
         </a>
         <a class="panel" href="#/ask?q=180%20kg%20of%20spare%20parts%20by%20air%20to%20Sydney%2C%20urgent" style="--img:url(media/air.webp)">
-          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Air</span><span class="panel__t">Next-flight-out and consolidated</span>
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Air</span><span class="panel__t">Next-flight-out<br>and consolidated</span><span class="panel__f">38 direct airports, 2 days door to door in Asia</span>
           <span class="panel__q">"180 kg of spare parts to Sydney. Urgent."</span>
         </a>
         <a class="panel" href="#/ask?q=10%20pallets%20by%20truck%20from%20Tuas%20to%20Kuala%20Lumpur%20on%20Thursday" style="--img:url(media/road.webp)">
-          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Road</span><span class="panel__t">Cross-border to Malaysia and Thailand</span>
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Road</span><span class="panel__t">Cross-border to<br>Malaysia and Thailand</span><span class="panel__f">Daily trucks to KL and Penang</span>
           <span class="panel__q">"10 pallets by truck to KL on Thursday."</span>
         </a>
         <a class="panel" href="#/ask?q=12%20pallets%20of%20frozen%20seafood%20from%20Batam%20to%20Jurong%20at%20-18%C2%B0C%2C%20Friday" style="--img:url(media/cold.webp)">
-          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Cold chain</span><span class="panel__t">Reefers logged every five minutes</span>
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Cold chain</span><span class="panel__t">Reefers logged<br>every five minutes</span><span class="panel__f">−25 to +8°C, certified for pharma</span>
           <span class="panel__q">"Frozen seafood, Batam to Jurong, −18°C."</span>
         </a>
         <a class="panel" href="#/ask?q=What%20permits%20do%20I%20need%20to%20send%20cosmetics%20to%20Indonesia%3F" style="--img:url(media/port.webp)">
-          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Customs</span><span class="panel__t">Permits, HS codes and duties</span>
+          <span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">Customs</span><span class="panel__t">Permits, HS codes<br>and duties</span><span class="panel__f">TradeNet approval in 11 minutes, on average</span>
           <span class="panel__q">"Which permits for cosmetics to Indonesia?"</span>
         </a>
       </div>
@@ -247,8 +194,7 @@
   <section class="sec sec--tight" data-reveal>
     <div class="wrap channels">
       <div>
-        <p class="kicker mono"><span>04</span> Where you ask</p>
-        <h2 class="h3">The same thread, wherever you already work.</h2>
+        <h2 class="h2">The same thread, wherever you already work.</h2>
       </div>
       <ul class="channels__list">
         <li><svg><use href="#i-web"/></svg><b>Web</b><span>pelorus.sg</span></li>
@@ -268,8 +214,7 @@
           <source src="media/horizon.mp4" type="video/mp4">
         </video>
         <div class="cta__shade" aria-hidden="true"></div>
-        <p class="kicker mono"><span>05</span> Start</p>
-        <h2 class="h2">Your next shipment <span class="soft">is one message away.</span></h2>
+        <h2 class="h2">Your next shipment is one message away.</h2>
         <form class="composer composer--cta" data-composer action="#/ask">
           <div class="composer__row">
             <svg class="composer__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
@@ -316,7 +261,7 @@
 
     <aside class="side" aria-label="Shipment details">
       <div class="radar">
-        <div class="radar__head"><b>Bearing from Singapore</b><span class="mono" data-radar-read>—</span></div>
+        <div class="radar__head"><b>Bearing from Singapore</b><span data-radar-read>—</span></div>
         <svg class="radar__svg" viewBox="-200 -200 400 400" data-radar role="img" aria-label="Your shipments plotted by bearing and distance from Singapore">
           <g class="radar__rings"><circle r="60"/><circle r="120"/><circle r="180"/></g>
           <g class="radar__cross"><line x1="-190" x2="190"/><line y1="-190" y2="190"/></g>
@@ -332,25 +277,13 @@
   </div>
 </section>
 
-<!-- ============ SECTORS ============ -->
-<section class="view" data-view="sectors" aria-label="Sectors" hidden>
-  <div class="wrap sectors">
-    <div class="sectors__rail">
-      <p class="kicker mono"><span>S</span> Sectors</p>
-      <h1 class="h1">What moves through Pelorus</h1>
-      <ul class="sectors__list" data-sector-list></ul>
-    </div>
-    <div class="sectors__stage" data-sector-stage></div>
-  </div>
-  <div class="wrap sector-detail" data-sector-detail></div>
-</section>
+
 
 <!-- ============ PRICING ============ -->
 <section class="view" data-view="pricing" aria-label="Pricing" hidden>
   <div class="wrap pricing">
     <div class="pricing__head">
-      <p class="kicker mono"><span>$</span> Pricing</p>
-      <h1 class="h1">Pay for freight, <span class="soft">not for seats.</span></h1>
+      <h1 class="h1">Pay for freight, not for seats.</h1>
       <p class="lede">Every quote is the all-in price: freight, handling, customs filing and the coordinator who answers. The plans only change how many people can ask and where.</p>
     </div>
     <div class="plans">
@@ -361,7 +294,7 @@
         <a class="btn btn--line" href="#/ask">Start a thread</a>
       </article>
       <article class="plan plan--on">
-        <span class="plan__flag mono">Most teams</span>
+        <span class="plan__flag">Most teams</span>
         <h2>Team</h2><p class="plan__p"><b class="cond">S$ 290</b><span>/ month</span></p>
         <p>For companies shipping every week, with more than one person asking.</p>
         <ul><li>Everything in Open</li><li>Unlimited users and approvals</li><li>Slack, Teams and shared inbox</li><li>Contract rates after 20 boxes</li><li>Named coordinator</li></ul>
@@ -375,20 +308,30 @@
       </article>
     </div>
 
+    <div class="split-head calc__head">
+      <h2 class="h2">What does a sentence cost?</h2>
+      <p class="lede">Change the shipment and the price follows, from the same engine the assistant uses.</p>
+    </div>
     <div class="calc" data-calc>
       <div class="calc__l">
-        <h2 class="h3">What does a sentence cost?</h2>
-        <p>Pick a lane and a size. This is the same engine the assistant uses, with this week's sample rates.</p>
-        <div class="calc__f">
-          <label>To<select data-c-to></select></label>
-          <label>Pallets<input type="range" min="1" max="24" value="6" data-c-qty><output class="mono" data-c-qtyv>6</output></label>
+        <p class="calc__say" data-c-say aria-live="polite"></p>
+        <div class="calc__row">
+          <label for="c-qty">Pallets</label>
+          <button class="calc__step" type="button" data-c-step="-1" aria-label="One pallet less">−</button>
+          <input id="c-qty" type="range" min="1" max="24" value="6" data-c-qty>
+          <button class="calc__step" type="button" data-c-step="1" aria-label="One pallet more">+</button>
         </div>
+        <fieldset class="calc__to" data-c-to><legend>Going to</legend></fieldset>
       </div>
-      <div class="calc__r" data-c-out></div>
+      <div class="calc__r">
+        <p class="calc__info" data-c-info></p>
+        <div class="calc__o" data-c-out role="radiogroup" aria-label="Ways to ship it"></div>
+        <a class="btn btn--acc calc__go" data-c-go href="#/ask"><span data-c-gol>Book it</span> <b data-c-gop></b> <svg><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
 
     <div class="faq">
-      <h2 class="h3">Fair questions</h2>
+      <h2 class="h2">Fair questions</h2>
       <details><summary>Is the assistant actually booking, or just collecting a request?</summary><p>Booking. Quotes come from our live carrier contracts and the space is held when you say yes. If a rate can't be guaranteed, it says so and a coordinator confirms within the hour.</p></details>
       <details><summary>What happens when it gets something wrong?</summary><p>Anything outside its confidence (dangerous goods, unusual HS codes, oversized cargo) goes to a person before it's filed. You'll see "checking with the desk" in the thread when that happens.</p></details>
       <details><summary>Can I still call someone?</summary><p>Always. Type "call me" in any thread, or ring +65 6100 4471. The coordinator sees the full thread before they pick up.</p></details>
@@ -401,9 +344,10 @@
 <!-- ============ TRACK ============ -->
 <section class="view" data-view="track" aria-label="Track a shipment" hidden>
   <div class="wrap page">
-    <div class="page__head">
-      <p class="kicker mono"><span>T</span> Track</p>
-      <h1 class="h1">Where is it now? <span class="soft">One reference, no login.</span></h1>
+    <div class="track__top">
+      <div class="track__find">
+      <h1 class="h1">Where is it now?</h1>
+      <p class="lede">Type a reference to see where your freight is, when it lands and which papers are still open. No login needed.</p>
       <form class="track__form" data-track-form>
         <div class="composer__row">
           <svg class="composer__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
@@ -411,6 +355,7 @@
           <input id="track-ref" name="ref" autocomplete="off" spellcheck="false" placeholder="Reference, like PLR-4471">
           <button class="send" type="submit" aria-label="Track"><svg><use href="#i-arrow"/></svg></button>
         </div>
+        <p class="track__try">Try a sample shipment</p>
         <div class="chips chips--light">
           <button type="button" class="chip" data-track="PLR-4471">PLR-4471 · Jakarta</button>
           <button type="button" class="chip" data-track="PLR-4462">PLR-4462 · Rotterdam</button>
@@ -418,6 +363,8 @@
           <button type="button" class="chip" data-track="PLR-4458">PLR-4458 · Batam</button>
         </div>
       </form>
+      </div>
+      <div class="track__map" data-track-map></div>
     </div>
     <div class="track__out" data-track-out aria-live="polite"></div>
   </div>
@@ -427,14 +374,13 @@
 <section class="view" data-view="desk" aria-label="The desk" hidden>
   <div class="wrap page">
     <div class="page__head">
-      <p class="kicker mono"><span>D</span> The desk</p>
-      <h1 class="h1">Nine people <span class="soft">reading every thread.</span></h1>
+      <h1 class="h1">Nine people reading every thread.</h1>
       <p class="lede">The assistant handles the routine: quotes, bookings, permits and updates. When it isn't sure, a coordinator in Jurong East takes the thread with the whole conversation in front of them. You never repeat yourself.</p>
     </div>
     <ol class="handoff">
-      <li><span class="mono">01</span><h2>You ask</h2><p>In a sentence, on the web, WhatsApp, Slack or email. No forms, no portal.</p></li>
-      <li><span class="mono">02</span><h2>The assistant answers</h2><p>Most messages end here: prices from 41 carriers, bookings, permits and tracking, in under a minute.</p><b class="cond">86%</b></li>
-      <li><span class="mono">03</span><h2>Or the desk does</h2><p>Dangerous goods, unusual HS codes, out-of-gauge cargo or anything it's unsure of goes to a person first.</p><b class="cond">4 min</b></li>
+      <li><h2>You ask</h2><p>In a sentence, on the web, WhatsApp, Slack or email. No forms, no portal.</p></li>
+      <li><h2>The assistant answers</h2><p>Most messages end here: prices from 41 carriers, bookings, permits and tracking, in under a minute.</p><b class="cond">86%</b></li>
+      <li><h2>Or the desk does</h2><p>Dangerous goods, unusual HS codes, out-of-gauge cargo or anything it's unsure of goes to a person first.</p><b class="cond">4 min</b></li>
     </ol>
 
     <div class="sec__in" data-reveal>
@@ -464,7 +410,6 @@
       </dl>
       <div class="office">
         <div>
-          <p class="kicker mono kicker--light"><span>1°20′N</span> 103°44′E</p>
           <h2 class="h2">Come and see the desk.</h2>
           <p>21 Jurong Gateway Road, #08-02, Singapore 608546. Ten minutes from Jurong East MRT. Drop in Monday to Friday, 9:00 to 18:00.</p>
         </div>
@@ -478,15 +423,14 @@
 <section class="view" data-view="contact" aria-label="Contact" hidden>
   <div class="wrap page">
     <div class="page__head">
-      <p class="kicker mono"><span>C</span> Contact</p>
-      <h1 class="h1">Talk to a person, <span class="soft">or just start the thread.</span></h1>
+      <h1 class="h1">Talk to a person, or just start the thread.</h1>
       <p class="lede">The fastest answer is a message to Pelorus. If you'd rather talk, the desk picks up around the clock.</p>
     </div>
     <div class="contact">
       <ul class="ways">
         <li><svg><use href="#mark"/></svg><div><h2>Start a thread</h2><p>Fastest. A priced quote in under a minute.</p></div><a class="btn btn--acc btn--sm" href="#/ask">Ask Pelorus</a></li>
-        <li><svg><use href="#i-phone"/></svg><div><h2>Call the desk</h2><p><a href="tel:+6561004471" class="mono">+65 6100 4471</a> · 24/7, three shifts</p></div></li>
-        <li><svg><use href="#i-wa"/></svg><div><h2>WhatsApp</h2><p><a href="https://wa.me/6581004471" class="mono">+65 8100 4471</a> · the same thread as the web</p></div></li>
+        <li><svg><use href="#i-phone"/></svg><div><h2>Call the desk</h2><p><a href="tel:+6561004471">+65 6100 4471</a> · 24/7, three shifts</p></div></li>
+        <li><svg><use href="#i-wa"/></svg><div><h2>WhatsApp</h2><p><a href="https://wa.me/6581004471">+65 8100 4471</a> · the same thread as the web</p></div></li>
         <li><svg><use href="#i-pin"/></svg><div><h2>Visit</h2><p>21 Jurong Gateway Road, #08-02, Singapore 608546 · Mon to Fri, 9:00 to 18:00</p></div></li>
       </ul>
       <form class="note-form" data-note-form>
@@ -515,16 +459,15 @@
 <section class="view" data-view="legal" aria-label="Terms and privacy" hidden>
   <div class="wrap page">
     <div class="page__head">
-      <p class="kicker mono"><span>§</span> Legal</p>
-      <h1 class="h1">The small print, <span class="soft">in plain words.</span></h1>
-      <p class="legal__flag mono">Concept placeholder. Pelorus is a fictional company and these are not real terms.</p>
+      <h1 class="h1">The small print, in plain words.</h1>
+      <p class="legal__flag">Concept placeholder. Pelorus is a fictional company and these are not real terms.</p>
     </div>
     <div class="legal">
       <nav class="legal__nav" aria-label="On this page"><a href="#/terms" data-legal="terms">Terms of service</a><a href="#/privacy" data-legal="privacy">Privacy</a></nav>
       <div class="legal__body">
         <article id="terms">
           <h2 class="h3">Terms of service</h2>
-          <p class="mono legal__date">Last updated 1 December 2026</p>
+          <p class="legal__date">Last updated 1 December 2026</p>
           <h3>Quotes and bookings</h3>
           <p>A quote in a thread is valid for 48 hours unless it says otherwise. Space is held when you say yes, and the booking is confirmed in the same thread with a PLR reference.</p>
           <h3>What we handle</h3>
@@ -536,7 +479,7 @@
         </article>
         <article id="privacy">
           <h2 class="h3">Privacy</h2>
-          <p class="mono legal__date">Last updated 1 December 2026</p>
+          <p class="legal__date">Last updated 1 December 2026</p>
           <h3>What we keep</h3>
           <p>Your threads, shipment documents, and the contact details you give us. We use them to move your freight, file permits and answer you, and nothing else.</p>
           <h3>Who sees it</h3>
@@ -561,11 +504,11 @@
         <p>Freight by conversation. 21 Jurong Gateway Road, Singapore 608546.</p>
         <a class="btn btn--acc btn--sm" href="#/ask">Open Pelorus <svg><use href="#i-ne"/></svg></a>
       </div>
-      <nav aria-label="Product"><h2>Product</h2><a href="#/">Platform</a><a href="#/ask">Ask Pelorus</a><a href="#/track">Track</a><a href="#/sectors">Sectors</a><a href="#/pricing">Pricing</a></nav>
+      <nav aria-label="Product"><h2>Product</h2><a href="#/">Platform</a><a href="#/ask">Ask Pelorus</a><a href="#/track">Track</a><a href="#/what-moves">What we move</a><a href="#/pricing">Pricing</a></nav>
       <nav aria-label="Company"><h2>Company</h2><a href="#/desk">The desk</a><a href="#/contact">Contact</a><a href="tel:+6561004471">+65 6100 4471</a></nav>
       <nav aria-label="Legal"><h2>Legal</h2><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></nav>
     </div>
-    <div class="foot__bar"><p>© 2026 Pelorus Freight Pte. Ltd.</p><p class="mono foot__small">Concept by Monarch · Fictional company</p></div>
+    <div class="foot__bar"><p>© 2026 Pelorus Freight Pte. Ltd.</p><p class="foot__small">Concept by Monarch · Fictional company</p></div>
   </div>
 </footer>
 

@@ -63,14 +63,14 @@
 .pl-hoist::before{content:"";position:absolute;left:14%;right:14%;top:-100cqw;height:134cqw;border:solid rgba(255,255,255,.75);border-width:0 1.5px}
 @keyframes pl-down{0%,26%{translate:0 -130%;animation-timing-function:cubic-bezier(.2,.8,.2,1)}44%,90%{translate:0 0;animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{translate:0 -130%}}
 @keyframes pl-sway{0%,32%{rotate:0deg}38%{rotate:2.2deg}46%{rotate:-1.5deg}54%{rotate:.8deg}62%,100%{rotate:0deg}}
-.pl-quote{position:relative;display:grid;gap:1.8cqw;padding:5cqw 4cqw 4cqw;border-radius:3cqw;background:#fff;color:#3f4f59;font:500 max(11px,3.3cqw)/1.2 var(--sans);box-shadow:0 7cqw 10cqw -5cqw rgba(10,27,38,.6)}
+.pl-quote{position:relative;display:grid;gap:1.8cqw;padding:5cqw 4cqw 4cqw;border-radius:2.4cqw;background:#fff;color:#3f4f59;font:500 max(11px,3.3cqw)/1.2 var(--sans);box-shadow:0 7cqw 10cqw -5cqw rgba(10,27,38,.6)}
 .pl-quote::before{content:"";position:absolute;left:8%;right:8%;top:-1.8cqw;height:1.8cqw;border-radius:1cqw 1cqw 0 0;background:#ffc83d}
 .pl-quote em{justify-self:start;padding:1cqw 2cqw;border-radius:1.5cqw;background:#ffc83d;color:#0a1b26;font-weight:600}
 .pl-quote b{font:600 8.4cqw/1 var(--display);letter-spacing:-.03em;color:#0a1b26}
-.pl-ask{position:absolute;z-index:2;left:5%;right:5%;bottom:4%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1.8cqw 1.8cqw 1.8cqw 4.6cqw;border-radius:99px;background:#fff;color:#0a1b26;font:500 clamp(11px,3.6cqw,16px)/1.25 var(--sans);white-space:nowrap;box-shadow:0 5cqw 10cqw -4cqw rgba(10,27,38,.6)}
-.pl-ask u{display:block;animation:pl-type 11s steps(32) infinite both}
+.pl-ask{position:absolute;z-index:2;left:5%;right:5%;bottom:4%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1.8cqw 1.8cqw 1.8cqw 4.6cqw;border-radius:2.8cqw;background:#fff;color:#0a1b26;font:500 clamp(11px,3.6cqw,16px)/1.25 var(--sans);white-space:nowrap;box-shadow:0 5cqw 10cqw -4cqw rgba(10,27,38,.6)}
+.pl-ask u{display:block;animation:pl-type 11s steps(28) infinite both}
 @keyframes pl-type{0%,3%{clip-path:inset(0 100% 0 0)}22%,94%{clip-path:inset(0 0 0 0)}95%,100%{clip-path:inset(0 100% 0 0)}}
-.pl-ask i{flex:none;display:grid;place-items:center;width:9.2cqw;height:9.2cqw;border-radius:50%;background:#ffc83d;animation:pl-send 11s infinite both}
+.pl-ask i{flex:none;display:grid;place-items:center;width:9.2cqw;height:9.2cqw;border-radius:1.6cqw;background:#ffc83d;animation:pl-send 11s infinite both}
 @keyframes pl-send{0%,23%,29%,100%{scale:1}26%{scale:.8}}
 .pl-ask svg{width:42%;fill:none;stroke:#0a1b26;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 

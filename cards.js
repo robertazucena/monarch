@@ -20,8 +20,8 @@
 
   /* Pelorus: one message in, the quote comes down on the crane */
   const pelorus = `<img class="pl-ph" src="/work/lg-pelorus.webp" alt="" loading="lazy" decoding="async">
-    <span class="pl-hoist"><span class="pl-quote"><em>Best fit</em><span>Sea LCL</span><b>S$ 486</b><span>Tuas → Jakarta</span><span>Lands 16 Dec</span></span></span>
-    <span class="pl-ask"><span><u>6 pallets to Jakarta by the 18th</u></span><i><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></i></span>`;
+    <span class="pl-hoist"><span class="pl-quote"><em>Best fit</em><span>Sea LCL</span><b>S$ 478</b><span>Tuas → Jakarta</span><span>Lands in 6 days</span></span></span>
+    <span class="pl-ask"><span><u>6 pallets, Tuas to Jakarta</u></span><i><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></i></span>`;
 
   /* The American Club: the founding year, with the club's photographs passing inside the numbers (as on its own site).
      The white sheet with black numbers is screened over the photographs, so only the numbers show them. */

@@ -59,7 +59,7 @@ function readShipment(t){
   }
   s.sg=sgName(t);
   // containers
-  let m=t.match(/(\d+|one|two|three|four|five|six|a)\s*(?:x\s*)?(40|20)\s*(?:-?\s*(?:ft|foot|footers?|′|'|hc|hq))/i)||t.match(/(\d+|one|two|three|four|five|six)\s*(?:x\s*)?(40|20)\b/i);
+  let m=t.match(/(\d+|one|two|three|four|five|six|a)\s*(?:[x×]\s*)?(40|20)\s*(?:-?\s*(?:ft|foot|footers?|′|'|hc|hq))/i)||t.match(/(\d+|one|two|three|four|five|six)\s*(?:[x×]\s*)?(40|20)\b/i);
   if(m){s.boxes=num(m[1]);s.box=m[2]}
   else if((m=t.match(/\b(40|20)\s*(?:ft|foot|footer|′|')/i))){s.boxes=1;s.box=m[1]}
   // loose cargo
@@ -141,15 +141,15 @@ const P=n=>PLACES.find(p=>p.name===n);
 const D=n=>fmt(addDays(TODAY,n));
 
 const THREADS=[
-  {id:'t1',ref:'PLR-4471',facts:[['Cargo','Skincare · 6 pallets · 1.82 t'],['Route','Pasir Panjang → Tanjung Priok'],['Sails','Thu, weekly LCL'],['All in','S$ 486']],title:'Tuas → Jakarta',kind:'sea',ic:'i-ship',place:P('Jakarta'),mode:'Sea LCL · 6 pallets',status:['On bearing','ok'],step:2,eta:addDays(TODAY,8),
+  {id:'t1',ref:'PLR-4471',facts:[['Cargo','Skincare · 6 pallets · 1.82 t'],['Route','Pasir Panjang → Tanjung Priok'],['Sails','Thu, weekly LCL'],['All in','S$ 478']],title:'Tuas → Jakarta',kind:'sea',ic:'i-ship',place:P('Jakarta'),mode:'Sea LCL · 6 pallets',status:['On time','ok'],step:2,eta:addDays(TODAY,8),
    docs:[['Commercial invoice',1],['Packing list',1],['TradeNet export permit',1],['BPOM import permit',1],['HS codes',1]],
    msgs:[
-    ['me','6 pallets of skincare, Tuas to Jakarta. Has to land before the 18th.'],
-    ['bot',`<p>About 7.2 cbm and 1.8 t. Three ways to make the 18th:</p><div class="opts"><button class="opt opt--best is-picked" disabled><svg><use href="#i-ship"/></svg><span><b>Sea LCL</b><small>Lands ${D(8)}</small></span><b class="opt__p">S$ 486</b></button><button class="opt" disabled><svg><use href="#i-ship"/></svg><span><b>Sea express</b><small>Lands ${D(5)}</small></span><b class="opt__p">S$ 620</b></button><button class="opt" disabled><svg><use href="#i-plane"/></svg><span><b>Air</b><small>Lands ${D(3)}</small></span><b class="opt__p">S$ 2,140</b></button></div>`],
+    ['me','6 pallets of skincare, Tuas to Jakarta. Has to land by '+D(9)+'.'],
+    ['bot',`<p>About 7.2 cbm and 1.8 t. Three ways to make it:</p><div class="opts"><button class="opt opt--best is-picked" disabled><svg><use href="#i-ship"/></svg><span><b>Sea LCL</b><small>Lands ${D(8)}</small></span><b class="opt__p">S$ 478</b></button><button class="opt" disabled><svg><use href="#i-ship"/></svg><span><b>Sea express</b><small>Lands ${D(5)}</small></span><b class="opt__p">S$ 611</b></button><button class="opt" disabled><svg><use href="#i-plane"/></svg><span><b>Air</b><small>Lands ${D(3)}</small></span><b class="opt__p">S$ 3,688</b></button></div>`],
     ['me','Sea LCL. Book it.'],
-    ['bot',`<p>Booked as <b class="mono">PLR-4471</b>. Pickup ${D(2)}, 9 to 12 at Tuas. I've drafted the invoice and the BPOM permit; just confirm the HS codes.</p>`],
+    ['bot',`<p>Booked as <b>PLR-4471</b>. Pickup ${D(-1)}, 9 to 12 at Tuas. I've drafted the invoice and the BPOM permit; just confirm the HS codes.</p>`],
     ['me','HS codes are 3304.99 for all of it.'],
-    ['bot',`<p>Done, all six lines on 3304.99 and both permits filed. Picked up this morning at 10:42: six pallets, 1.82 t on the scale. They're at Pasir Panjang and sail on Thursday.</p>`]
+    ['bot',`<p>Done, all six lines on 3304.99 and both permits filed. Picked up yesterday at 10:42: six pallets, 1.82 t on the scale. They're at Pasir Panjang and sail on Thursday.</p>`]
    ]},
   {id:'t2',ref:'PLR-4462',facts:[['Cargo','Furniture · 2 × 40′ high cube'],['Route','Colombo, then Suez'],['Discharge','Maasvlakte, Rotterdam'],['All in','S$ 6,940']],title:'Singapore → Rotterdam',kind:'sea',ic:'i-ship',place:P('Rotterdam'),mode:'Sea · 2 × 40′',status:['At sea','sea'],step:3,eta:addDays(TODAY,26),
    docs:[['Bill of lading',1],['Commercial invoice',1],['EUR export declaration',1],['Certificate of origin',1]],
@@ -169,7 +169,7 @@ const THREADS=[
   {id:'t4',ref:'PLR-4458',facts:[['Cargo','Frozen seafood · 12 pallets'],['Setpoint','−18°C, logged every 5 min'],['Signed by','A. Rahman, 07:18'],['All in','S$ 1,180']],title:'Batam → Jurong',kind:'ferry',ic:'i-snow',place:P('Batam'),mode:'Reefer · 12 pallets · −18°C',status:['Delivered','done'],step:5,eta:addDays(TODAY,-2),imp:1,
    docs:[['Health certificate',1],['Import permit',1],['Temperature log',1],['Proof of delivery',1]],
    msgs:[
-    ['bot',`<p>Delivered to your Jurong cold room at 07:18, signed by A. Rahman. The box held between −18.4°C and −17.6°C the whole way.</p><div class="card"><div class="card__h">Temperature log <span class="mono">every 5 min</span></div><div class="card__b"><div class="temp">${Array.from({length:36},(_,i)=>`<i style="height:${40+Math.round(Math.sin(i*.7)*6+Math.cos(i*.31)*5)}%"></i>`).join('')}</div><dl class="kv"><dt>Lowest</dt><dd class="mono">−18.4°C</dd><dt>Highest</dt><dd class="mono">−17.6°C</dd><dt>Door opened</dt><dd class="mono">Once, at customs, 4 min</dd></dl></div></div>`]
+    ['bot',`<p>Delivered to your Jurong cold room at 07:18, signed by A. Rahman. The box held between −18.4°C and −17.6°C the whole way.</p><div class="card"><div class="card__h">Temperature log <span>every 5 min</span></div><div class="card__b"><div class="temp">${Array.from({length:36},(_,i)=>`<i style="height:${40+Math.round(Math.sin(i*.7)*6+Math.cos(i*.31)*5)}%"></i>`).join('')}</div><dl class="kv"><dt>Lowest</dt><dd>−18.4°C</dd><dt>Highest</dt><dd>−17.6°C</dd><dt>Door opened</dt><dd>Once, at customs, 4 min</dd></dl></div></div>`]
    ]}
 ];
 let seq=4472;
@@ -184,7 +184,7 @@ function renderThreads(filter=''){
   ul.innerHTML=THREADS.filter(t=>!f||(t.title+t.ref+t.mode).toLowerCase().includes(f)).map(t=>`
     <li><button class="th${t===active?' is-on':''}${t.fresh?' is-new':''}" data-th="${t.id}">
       <span class="th__ic"><svg><use href="#${t.ic}"/></svg></span>
-      <span class="th__t">${esc(t.title)}</span><span class="th__ref mono">${t.ref||'New'}</span>
+      <span class="th__t">${esc(t.title)}</span><span class="th__ref">${t.ref||'New'}</span>
       <span class="th__s ${t.status[1]}"><i></i>${esc(t.status[0])} · ${esc(t.mode)}</span>
     </button></li>`).join('');
   THREADS.forEach(t=>t.fresh=false);
@@ -194,8 +194,8 @@ function stepsFor(t){return STEPS[t.kind]||STEPS.sea}
 
 function renderHead(){
   const h=$('[data-chathead]');
-  if(!active.ref){h.innerHTML=`<h1>New shipment</h1><span class="mono">Not booked yet</span><span class="pill">Draft</span>`;return}
-  h.innerHTML=`<h1>${esc(active.title)}</h1><span class="mono">${active.ref} · ${esc(active.mode)}</span><span class="pill pill--${active.status[1]}">${esc(active.status[0])}</span>`;
+  if(!active.ref){h.innerHTML=`<h1>New shipment</h1><span>Not booked yet</span><span class="pill">Draft</span>`;return}
+  h.innerHTML=`<h1>${esc(active.title)}</h1><span>${active.ref} · ${esc(active.mode)}</span><span class="pill pill--${active.status[1]}">${esc(active.status[0])}</span>`;
 }
 
 function renderDetail(){
@@ -207,9 +207,9 @@ function renderDetail(){
       try{const q=quote(readShipment('6 pallets from Tuas to '+n));const o=q.opts.find(x=>x.best);return {n,o}}catch(e){return null}
     }).filter(Boolean);
     el.innerHTML=`<p class="detail__empty">Start with what's moving. It lands on the plot above as soon as it's quoted.</p>
-      <h3>On bearing now</h3>
-      <ul class="fleet">${live.map(t=>`<li><button type="button" data-th="${t.id}"><span class="fleet__dot ${t.status[1]}"></span><span class="fleet__t"><b>${esc(t.place.name)}</b><small>${esc(t.status[0])} · ${t.ref}</small></span><span class="mono fleet__b">${String(t.place.brg).padStart(3,'0')}° · ${t.place.nm.toLocaleString()} nm</span></button></li>`).join('')}</ul>
-      ${lanes.length?`<h3>This week from Tuas · 6 pallets</h3><ul class="fleet fleet--lanes">${lanes.map(({n,o})=>`<li><button type="button" data-say="6 pallets from Tuas to ${n}"><span class="fleet__t"><b>${n}</b><small>${esc(o.name)} · lands ${fmt(o.land)}</small></span><span class="mono fleet__b">${money(o.price)}</span></button></li>`).join('')}</ul>`:''}
+      <h3>Moving now</h3>
+      <ul class="fleet">${live.map(t=>`<li><button type="button" data-th="${t.id}"><span class="fleet__dot ${t.status[1]}"></span><span class="fleet__t"><b>${esc(t.place.name)}</b><small>${esc(t.status[0])} · ${t.ref}</small></span><span class="fleet__b">${String(t.place.brg).padStart(3,'0')}° · ${t.place.nm.toLocaleString()} nm</span></button></li>`).join('')}</ul>
+      ${lanes.length?`<h3>This week from Tuas · 6 pallets</h3><ul class="fleet fleet--lanes">${lanes.map(({n,o})=>`<li><button type="button" data-say="6 pallets from Tuas to ${n}"><span class="fleet__t"><b>${n}</b><small>${esc(o.name)} · lands ${fmt(o.land)}</small></span><span class="fleet__b">${money(o.price)}</span></button></li>`).join('')}</ul>`:''}
       ${desk()}`;
     return;
   }
@@ -217,7 +217,7 @@ function renderDetail(){
     const q=active.state.q,p=q.s.place;
     el.innerHTML=`<div class="detail__route">${esc(q.s.import?p.name:q.s.sg)} <svg><use href="#i-arrow"/></svg> ${esc(q.s.import?q.s.sg:p.name)}</div>
       <p class="detail__sub">Quoted, not booked · ${q.opts.length} options</p>
-      <h3>Best fit</h3><dl class="kv"><dt>Mode</dt><dd>${esc(q.opts.find(o=>o.best).name)}</dd><dt>All in</dt><dd class="mono">${money(q.opts.find(o=>o.best).price)}</dd><dt>Lands</dt><dd>${fmt(q.opts.find(o=>o.best).land)}</dd><dt>Bearing</dt><dd class="mono">${p.brg}° · ${p.nm.toLocaleString()} nm</dd></dl>
+      <h3>Best fit</h3><dl class="kv"><dt>Mode</dt><dd>${esc(q.opts.find(o=>o.best).name)}</dd><dt>All in</dt><dd>${money(q.opts.find(o=>o.best).price)}</dd><dt>Lands</dt><dd>${fmt(q.opts.find(o=>o.best).land)}</dd><dt>Bearing</dt><dd>${p.brg}° · ${p.nm.toLocaleString()} nm</dd></dl>
       ${desk()}`;
     return;
   }
@@ -257,7 +257,7 @@ function setSuggest(list){
   $('[data-suggest]').innerHTML=list.map(s=>`<button type="button" class="chip" data-say="${esc(s)}">${esc(s)}</button>`).join('');
 }
 function suggestFor(){
-  if(!active.ref&&!active.state.q)return setSuggest(['6 pallets to Jakarta, before the 18th','Frozen seafood, Batam to Jurong, Friday','180 kg to Sydney, urgent']);
+  if(!active.ref&&!active.state.q)return setSuggest(['6 pallets of skincare to Jakarta','Frozen seafood, Batam to Jurong, Friday','180 kg to Sydney, urgent']);
   if(!active.ref)return setSuggest(['Book the best fit','Anything cheaper?','What if it\'s 10 pallets?']);
   if(active.status[1]==='warn')return setSuggest(['Sign the declaration','What do they need it for?','Call me']);
   if(active.step>=5)return setSuggest(['Send me the proof of delivery','Book the same again for next week']);
@@ -376,13 +376,13 @@ async function doBook(i){
   active.docs=[['Commercial invoice',0],['Packing list',0],...permits.map(x=>[x,0])];
   active.fresh=0;active.pop=1;
   const body=`<p>Booked as ${ref}. ${o.days===0?'Same-day crossing':'Pickup'} ${fmt(q.pick)}, 9 to 12, lands ${fmt(o.land)} at ${money(o.price)} all in.</p>
-    <div class="card"><div class="card__h"><svg><use href="#${o.ic}"/></svg>${esc(active.title)} <span class="mono">${ref}</span></div>
-    <div class="card__b"><dl class="kv"><dt>Mode</dt><dd>${esc(o.name)}</dd><dt>Pickup</dt><dd>${fmt(q.pick)}, 09:00–12:00</dd><dt>Lands</dt><dd>${fmt(o.land)}</dd><dt>Bearing</dt><dd class="mono">${p.brg}° · ${p.nm.toLocaleString()} nm</dd></dl></div>
+    <div class="card"><div class="card__h"><svg><use href="#${o.ic}"/></svg>${esc(active.title)} <span>${ref}</span></div>
+    <div class="card__b"><dl class="kv"><dt>Mode</dt><dd>${esc(o.name)}</dd><dt>Pickup</dt><dd>${fmt(q.pick)}, 09:00–12:00</dd><dt>Lands</dt><dd>${fmt(o.land)}</dd><dt>Bearing</dt><dd>${p.brg}° · ${p.nm.toLocaleString()} nm</dd></dl></div>
     <div class="card__f"><button class="btn btn--ink" type="button" data-say="Which documents are still open?">See documents</button><button class="btn btn--line" type="button" data-toast="Added to your calendar">Add pickup to calendar</button></div></div>
     <p>I've drafted the commercial invoice and packing list from this thread, plus ${permits.length>1?'the '+permits.join(' and '):'the '+permits[0]} for ${esc(dest)}. Upload your supplier invoice and I'll check the HS codes.</p>`;
   await botSay(body,{delay:1100});
   renderThreads($('[data-search]').value);renderHead();renderDetail();renderRadar();suggestFor();
-  toast(`${ref} booked · on the bearing plot`);
+  toast(`${ref} booked and added to your dial`);
   bumpLive();
 }
 function permitsFor(s){
@@ -401,9 +401,9 @@ function permitsFor(s){
 function trackCard(t){
   const steps=stepsFor(t);
   const pct=Math.round((t.step/(steps.length-1))*100);
-  return `<div class="card"><div class="card__h"><svg><use href="#${t.ic}"/></svg>${esc(t.title)} <span class="mono">${t.ref}</span></div><div class="card__b">
+  return `<div class="card"><div class="card__h"><svg><use href="#${t.ic}"/></svg>${esc(t.title)} <span>${t.ref}</span></div><div class="card__b">
     <div class="bar"><i style="width:${Math.max(6,pct)}%"></i></div>
-    <ol class="steps" style="margin-top:8px">${steps.map((s,i)=>`<li class="${i<t.step?'done':i===t.step?'now':''}"><span>${s}</span>${i===t.step?`<span class="mono">now</span>`:''}</li>`).join('')}</ol></div></div>`;
+    <ol class="steps" style="margin-top:8px">${steps.map((s,i)=>`<li class="${i<t.step?'done':i===t.step?'now':''}"><span>${s}</span>${i===t.step?`<span>now</span>`:''}</li>`).join('')}</ol></div></div>`;
 }
 
 async function respond(text){
@@ -508,75 +508,81 @@ function toast(msg){const t=$('[data-toaster]');t.textContent=msg;t.classList.ad
 function bumpLive(){const el=$('[data-live-count]');el.textContent=+el.textContent+1}
 
 /* ---------------- home ---------------- */
-function buildTicks(){
-  const g=$('[data-ticks]');if(!g)return;
-  let h='';
-  for(let a=0;a<360;a+=5){
-    const r1=290,r2=a%30===0?272:a%10===0?280:285;
-    const rad=a*Math.PI/180;
-    h+=`<line x1="${(r1*Math.sin(rad)).toFixed(1)}" y1="${(-r1*Math.cos(rad)).toFixed(1)}" x2="${(r2*Math.sin(rad)).toFixed(1)}" y2="${(-r2*Math.cos(rad)).toFixed(1)}"/>`;
-  }
-  g.innerHTML=h;
+// the hero answers while you type: the same reader and rate engine the assistant uses
+function liveQuote(text){
+  const el=$('[data-live-q]');if(!el)return;
+  const s=readShipment(text),ref=(text.match(/PLR-?\s?(\d{4})/i)||[])[1],t=ref&&THREADS.find(x=>x.ref==='PLR-'+ref);
+  let html,go='#/ask?q='+encodeURIComponent(text);
+  if(t){go='#/track?ref='+t.ref;html=`<svg><use href="#${t.ic}"/></svg><span><b>${esc(t.title)}</b> ${esc(t.status[0])}, ${t.step>=stepsFor(t).length-1?'arrived':'lands'} ${fmt(t.eta)}</span><b class="live-q__go">Track it</b>`}
+  else if(s.place&&(s.boxes||s.cbm||s.kg||s.reefer)){
+    const o=quote(s).opts.find(x=>x.best);
+    html=`<svg><use href="#${o.ic}"/></svg><span><b>${esc(o.name)}</b> ${s.import?'from':'to'} ${esc(s.place.name)}, lands ${fmt(o.land)}</span><b class="live-q__go">${money(o.price)}</b>`;
+  }else if(text.trim())html=`<span class="live-q__wait">${s.place?`${esc(s.place.name)}. How much is moving?`:'Reading your message. Add a place and an amount for a price.'}</span>`;
+  else{go='#/ask';html='<span class="live-q__wait">Say what’s moving and where, and the price appears here.</span>'}
+  if(el.dataset.h===html)return;
+  el.dataset.h=html;el.href=go;el.innerHTML=html;
 }
 function typer(){
-  const inp=$('[data-typer]');if(!inp||reduce)return;
-  const lines=['6 pallets of skincare, Tuas to Jakarta, before the 18th','2 × 40′ to Rotterdam, first week of January','Frozen seafood, Batam to Jurong at −18°C','Where is PLR-4471?','180 kg of spare parts to Sydney, urgent'];
-  let li=0,ci=0,dir=1,hold=0;
+  const inp=$('[data-typer]');if(!inp)return;
+  const lines=['6 pallets of skincare, Tuas to Jakarta','2 × 40′ to Rotterdam, first week of January','12 pallets of frozen seafood, Batam to Jurong','Where is PLR-4471?','180 kg of spare parts to Sydney, urgent'];
+  inp.addEventListener('input',()=>liveQuote(inp.value));
+  inp.addEventListener('focus',()=>{if(!inp.value){inp.placeholder='What’s moving, from where, to where?';liveQuote('')}});
+  if(reduce){inp.placeholder=lines[0];liveQuote(lines[0]);return}
+  let li=0,ci=0,hold=0;
   setInterval(()=>{
-    if(document.activeElement===inp||inp.value)return;
-    if(hold>0){hold--;return}
-    const L=lines[li];
-    ci+=dir;
-    if(ci>=L.length){dir=-1;hold=38}
-    if(ci<=0){dir=1;li=(li+1)%lines.length;hold=4}
-    inp.placeholder=L.slice(0,Math.max(0,ci))||' ';
+    if(document.activeElement===inp||inp.value||document.hidden)return;
+    if(hold>0){if(--hold===0){li=(li+1)%lines.length;ci=0;liveQuote('')}return}
+    const L=lines[li];ci++;
+    inp.placeholder=L.slice(0,ci);
+    if(ci>=L.length){hold=95;liveQuote(L)}
   },42);
+  liveQuote('');
+}
+// hero film: sharp on big screens, light on phones; the still stays for reduced motion and data saver
+function heroFilm(){
+  const v=$('[data-hero-video]');if(!v)return;
+  const phone=matchMedia('(max-width:700px)').matches,wide=innerWidth*devicePixelRatio>2100;
+  if(phone)v.poster='media/hero-poster-phone.webp';
+  if(reduce||navigator.connection?.saveData)return;
+  v.src=phone?'media/hero-phone.mp4':wide?'media/hero-1440.mp4':'media/hero-1080.mp4';
+  new IntersectionObserver(([en])=>{en.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.05}).observe(v);
 }
 
-/* sectors */
-const SECTORS=[
-  {id:'sea',tag:'Sea',img:'media/sea.webp',t:'Full boxes and shared LCL',f:[['212','lanes priced live'],['9','sailings a week to Jakarta'],['Thu','weekly LCL cut-off, 12:00']],q:'Two 40-footers to Rotterdam, first week of January.'},
-  {id:'air',tag:'Air',img:'media/air.webp',t:'Next flight out, or consolidated',f:[['6 h','Changi cut-off to wheels up'],['38','direct airports'],['2 days','median door to door in Asia']],q:'180 kg of spare parts to Sydney. Urgent.'},
-  {id:'road',tag:'Road',img:'media/road.webp',t:'Cross-border to Malaysia and Thailand',f:[['Daily','trucks to KL and Penang'],['40 min','median Woodlands crossing'],['K1','forms filed before the truck leaves']],q:'10 pallets by truck to Kuala Lumpur on Thursday.'},
-  {id:'cold',tag:'Cold chain',img:'media/cold.webp',t:'Reefers logged every five minutes',f:[['−25 to +8','°C setpoints'],['5 min','temperature readings in the thread'],['GDP','certified for pharma']],q:'12 pallets of frozen seafood from Batam to Jurong at −18°C, Friday.'},
-  {id:'customs',tag:'Customs',img:'media/port.webp',t:'Permits, HS codes and duties',f:[['1,900','permits filed last month'],['11 min','median TradeNet approval'],['0','permits you fill in yourself']],q:'What permits do I need to send cosmetics to Indonesia?'}
-];
-let sectorOn=0,sectorsBuilt=false,detailT;
-function detailHTML(s){return s.f.map(([b,t])=>`<div class="fact"><b class="cond">${b}</b><span>${t}</span></div>`).join('')+`<div class="fact fact--ask"><p>"${s.q}"</p><a class="btn btn--acc" href="#/ask?q=${encodeURIComponent(s.q)}">Ask Pelorus <svg><use href="#i-arrow"/></svg></a></div>`}
-function renderSectors(){
-  if(sectorsBuilt)return setSector(sectorOn,true);
-  sectorsBuilt=true;
-  $('[data-sector-list]').innerHTML=SECTORS.map((s,i)=>`<li><button type="button" class="${i===sectorOn?'is-on':''}" data-sector="${i}" aria-pressed="${i===sectorOn}"><span class="mono">0${i+1}</span>${s.tag}</button></li>`).join('');
-  $('[data-sector-stage]').innerHTML=SECTORS.map((s,i)=>`<div class="panel${i===sectorOn?' is-on':''}" data-sector="${i}" style="--img:url(${s.img})" role="button" tabindex="0" aria-label="${s.tag}" aria-pressed="${i===sectorOn}"><span class="panel__bg" aria-hidden="true"></span><span class="panel__tag">${s.tag}</span><span class="panel__t">${s.t}</span><span class="panel__q">"${s.q}"</span></div>`).join('');
-  $('[data-sector-detail]').innerHTML=detailHTML(SECTORS[sectorOn]);
-  // hover previews a panel after a short pause, so sweeping the pointer across doesn't make the row jitter
-  let hoverT;
-  $$('[data-sector-stage] .panel').forEach(p=>{
-    p.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(hoverT);hoverT=setTimeout(()=>setSector(+p.dataset.sector),140)});
-    p.addEventListener('pointerleave',()=>clearTimeout(hoverT));
-  });
-}
-function setSector(i,force){
-  if(i===sectorOn&&!force)return;
-  sectorOn=i;
-  $$('[data-sector-list] button,[data-sector-stage] .panel').forEach(el=>{const on=+el.dataset.sector===i;el.classList.toggle('is-on',on);el.setAttribute('aria-pressed',on)});
-  const d=$('[data-sector-detail]');
-  d.classList.add('is-swap');clearTimeout(detailT);
-  detailT=setTimeout(()=>{d.innerHTML=detailHTML(SECTORS[i]);d.classList.remove('is-swap')},reduce?0:180);
+// back on Home: the film starts from its first frame, the same picture that sits behind it, and the panel waits for it
+function filmReady(){
+  const v=$('[data-hero-video]');if(reduce||!v||!v.src)return;
+  const shown=new Promise(r=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(r):v.addEventListener('seeked',r,{once:true}));
+  v.currentTime=0;v.play().catch(()=>{});
+  return Promise.race([shown,sleep(900)]);
 }
 
 /* pricing calc */
 function initCalc(){
-  const sel=$('[data-c-to]');if(!sel)return;
+  const to=$('[data-c-to]');if(!to)return;
   const pick=['Jakarta','Kuala Lumpur','Batam','Bangkok','Ho Chi Minh City','Manila','Sydney','Shanghai','Rotterdam'];
-  sel.innerHTML=pick.map(n=>`<option>${n}</option>`).join('');
-  const run=()=>{
-    const n=+$('[data-c-qty]').value;$('[data-c-qtyv]').textContent=n;
-    const s={place:P(sel.value),sg:'Tuas',pallets:n,cbm:n*1.2,kg:n*300};
-    const q=quote(s);
-    $('[data-c-out]').innerHTML=q.opts.map(o=>`<div class="opt${o.best?' opt--best':''}"><svg><use href="#${o.ic}"/></svg><span><b>${esc(o.name)}</b><small>${o.days===0?'Same day':o.days+' days'} · lands ${fmt(o.land)}</small></span><b class="opt__p">${money(o.price)}</b></div>`).join('');
+  to.insertAdjacentHTML('beforeend','<div>'+pick.map((n,k)=>`<label><input class="sr" type="radio" name="c-to" value="${n}"${k?'':' checked'}><span>${n}</span></label>`).join('')+'</div>');
+  const out=$('[data-c-out]'),go=$('[data-c-go]'),qty=$('[data-c-qty]'),steps=$$('[data-c-step]');
+  const city=()=>$('input:checked',to).value,words=()=>`${qty.value} pallet${qty.value>1?'s':''}, Tuas to ${city()}`;
+  let chosen=null,q;                 // the visitor's pick is kept while they change the lane or size; until then the best fit leads
+  const mark=()=>{
+    const k=Math.max(0,q.opts.findIndex(o=>chosen?o.id===chosen:o.best)),o=q.opts[k];
+    $$('input',out).forEach((el,n)=>{el.checked=n===k});
+    go.href='#/ask?q='+encodeURIComponent(words())+'&book='+o.id;
+    $('[data-c-gol]').textContent=`Book ${o.name}`;$('[data-c-gop]').textContent=money(o.price);
   };
-  sel.addEventListener('change',run);$('[data-c-qty]').addEventListener('input',run);run();
+  const run=()=>{
+    const n=+qty.value;
+    qty.style.setProperty('--p',(n-1)/23);steps[0].disabled=n===1;steps[1].disabled=n===24;
+    $('[data-c-say]').textContent=words()+'.';
+    q=quote({place:P(city()),sg:'Tuas',pallets:n,cbm:n*1.2,kg:n*300});
+    $('[data-c-info]').innerHTML=`<b>Picked up ${fmt(q.pick)}</b><span>About ${+(n*1.2).toFixed(1)} cbm, ${+(n*.3).toFixed(1)} t</span>`;
+    if(chosen&&!q.opts.some(o=>o.id===chosen))chosen=null;
+    out.innerHTML=q.opts.map(o=>`<label class="opt${o.best?' opt--best':''}"><input class="sr" type="radio" name="c-opt" value="${o.id}"><svg><use href="#${o.ic}"/></svg><span><b>${esc(o.name)}</b><small>${o.days===0?'Same day':o.days+(o.days===1?' day':' days')} · lands ${fmt(o.land)}</small></span><b class="opt__p">${money(o.price)}</b></label>`).join('');
+    mark();
+  };
+  out.addEventListener('change',ev=>{chosen=ev.target.value;mark()});
+  steps.forEach(b=>b.addEventListener('click',()=>{qty.value=+qty.value+ +b.dataset.cStep;run()}));
+  to.addEventListener('change',run);qty.addEventListener('input',run);run();
 }
 
 /* ---------------- router ---------------- */
@@ -585,17 +591,23 @@ function parse(){
   const [path,qs]=h.split('?');
   const params=new URLSearchParams(qs||'');
   if(path==='terms'||path==='privacy')return {view:'legal',params,anchor:path};
-  return {view:['ask','sectors','pricing','track','desk','contact'].includes(path)?path:'home',params};
+  if(path==='what-moves'||path==='sectors')return {view:'home',params,anchor:'what-moves'};
+  return {view:['ask','pricing','track','desk','contact'].includes(path)?path:'home',params};
 }
 let appBooted=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function toSpot(){
+  const {anchor}=parse(),el=anchor==='what-moves'&&document.getElementById(anchor);
+  window.scrollTo({top:el?el.getBoundingClientRect().top+scrollY+(innerWidth>700?20:-12):0,behavior:'instant'});
+}
 function route(){
   const {view,params,anchor}=parse();
   $$('.view').forEach(v=>v.hidden=v.dataset.view!==view);
-  $$('[data-nav]').forEach(a=>a.classList.toggle('is-on',a.dataset.nav===view));
+  $$('[data-nav]').forEach(a=>a.classList.toggle('is-on',a.dataset.nav===(anchor==='what-moves'?'moves':view)));
   document.body.classList.toggle('is-app',view==='ask');
   document.body.dataset.view=view;
   $('#top').classList.remove('is-open');
-  window.scrollTo(0,0);
+  toSpot();
   onScroll();
   if(view==='ask'){
     if(!appBooted){appBooted=true;openThread(THREADS[0])}
@@ -603,17 +615,23 @@ function route(){
     if(q){
       history.replaceState(null,'','#/ask');
       if(active.msgs.length||active.ref)newThread();
-      say(q);
+      const pre=params.get('book');
+      say(q).then(()=>{                // came from the price calculator with an option already chosen
+        const k=pre&&active.state.q?active.state.q.opts.findIndex(o=>o.id===pre):-1;
+        if(k<0||busy)return;
+        const line=`Book the ${active.state.q.opts[k].name}.`;
+        busy=true;active.msgs.push(['me',line]);log().insertAdjacentHTML('beforeend',bubble('me',line));log().scrollTop=log().scrollHeight;
+        doBook(k).finally(()=>busy=false);
+      });
     }
     setTimeout(()=>$('#app-ask')?.focus({preventScroll:true}),300);
   }
-  if(view==='sectors')renderSectors();
   if(view==='track')renderTrack(params.get('ref'));
   if(view==='legal'){
     $$('[data-legal]').forEach(l=>l.classList.toggle('is-on',l.dataset.legal===anchor));
     const t=document.getElementById(anchor);if(t&&anchor==='privacy')window.scrollTo(0,t.getBoundingClientRect().top+scrollY-110);
   }
-  document.title=({home:'Pelorus · Book freight in one message',ask:'Ask Pelorus',sectors:'Sectors · Pelorus',pricing:'Pricing · Pelorus',track:'Track a shipment · Pelorus',desk:'The desk · Pelorus',contact:'Contact · Pelorus',legal:(anchor==='privacy'?'Privacy':'Terms')+' · Pelorus'})[view];
+  document.title=({home:'Pelorus · Book freight in one message',ask:'Ask Pelorus',pricing:'Pricing · Pelorus',track:'Track a shipment · Pelorus',desk:'The desk · Pelorus',contact:'Contact · Pelorus',legal:(anchor==='privacy'?'Privacy':'Terms')+' · Pelorus'})[view];
 }
 function onScroll(){
   const home=document.body.dataset.view==='home';
@@ -624,36 +642,39 @@ function onScroll(){
 
 /* ---------------- track ---------------- */
 const TIMES=['09:12','10:42','16:20','06:10','05:55','07:18'];
-function trackMap(t,prog){
-  // Singapore at the centre, the other port on its real bearing, distance on a log scale
-  const p=t.place,r=46+140*Math.min(1,Math.log10(Math.max(p.nm,10)/10)/3);
-  const rad=p.brg*Math.PI/180,x=Math.sin(rad)*r,y=-Math.cos(rad)*r;
-  const [ax,ay,bx,by]=t.imp?[x,y,0,0]:[0,0,x,y];
-  const len=Math.hypot(bx-ax,by-ay),sx=ax+(bx-ax)*prog,sy=ay+(by-ay)*prog;
-  // far ports get their label on the inner side so it stays inside the frame; near ones sit outside the dot
-  const inward=Math.abs(x)>90,right=inward?x<0:x>=0;
-  const lx=x+(right?10:-10),anchor=right?'start':'end',ly=y+(inward?(y>0?22:-10):4);
-  const sgRight=x<0,sgX=sgRight?10:-10,sgA=sgRight?'start':'end';
-  return `<svg viewBox="-200 -175 400 350" role="img" aria-label="Route from ${esc(t.imp?p.name:'Singapore')} to ${esc(t.imp?'Singapore':p.name)}, ${p.brg} degrees, ${p.nm.toLocaleString()} nautical miles">
-    <line class="axis" x1="-200" y1="0" x2="200" y2="0"/><line class="axis" x1="0" y1="-175" x2="0" y2="175"/>
-    <circle class="ring" r="60"/><circle class="ring" r="120"/><circle class="ring" r="180"/>
-    <text x="4" y="-163">000</text>
-    <line class="route" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>
-    <line class="done" x1="${ax}" y1="${ay}" x2="${sx}" y2="${sy}" style="--len:${(len*prog).toFixed(1)}"/>
-    <circle class="pt" r="4"/><circle class="pt" cx="${x}" cy="${y}" r="4"/>
-    <circle class="ship" cx="${sx}" cy="${sy}" r="6.5"/>
-    <text class="big" x="${sgX}" y="${y>0?-10:18}" text-anchor="${sgA}">Singapore</text>
-    <text class="big" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(p.name)}</text>
-    <text x="-192" y="166">${String(p.brg).padStart(3,'0')}° · ${p.nm.toLocaleString()} nm</text>
+// the dial: Singapore at the centre, every shipment on its real bearing, distance on a log scale
+const RINGS=[[100,'100 nm'],[1000,'1,000'],[10000,'10,000']];
+const dist=nm=>54+176*Math.min(1,Math.log10(Math.max(nm,10)/10)/3);
+function trackMap(sel){
+  const at=t=>{const r=dist(t.place.nm),a=t.place.brg*Math.PI/180;return [Math.sin(a)*r,-Math.cos(a)*r]};
+  let ticks='';
+  for(let a=0;a<360;a+=5)ticks+=`<line y1="-250" y2="${a%30?-244:-238}" transform="rotate(${a})"/>`;
+  const line=t=>{
+    const [x,y]=at(t),on=t===sel,p=t.step<3?0:t.step===3?.5:1,k=t.imp?1-p:p;
+    const sx=x*k,sy=y*k,[ax,ay]=t.imp?[x,y]:[0,0],len=Math.hypot(sx-ax,sy-ay);
+    const right=x>=0,far=Math.hypot(x,y)>150;
+    return `<g class="dl${on?' is-on':''}" data-track="${t.ref}"><line class="hit" x2="${x}" y2="${y}"/><line class="route" x2="${x}" y2="${y}"/>
+      ${on?`<line class="done" x1="${ax}" y1="${ay}" x2="${sx}" y2="${sy}" style="--len:${len.toFixed(1)}"/>`:''}
+      <circle class="pt" cx="${x}" cy="${y}" r="5"/>${on?`<circle class="ship" cx="${sx}" cy="${sy}" r="9"/>`:''}
+      <text class="big" x="${x+(far?0:right?14:-14)}" y="${y+(far?(y>0?26:-14):5)}" text-anchor="${far?'middle':right?'start':'end'}">${esc(t.place.name)}</text></g>`;
+  };
+  const list=THREADS.filter(t=>t.ref&&t.place);
+  return `<svg viewBox="-280 -280 560 560" role="img" aria-label="${sel?`${esc(sel.title)}, bearing ${sel.place.brg} degrees, ${sel.place.nm.toLocaleString()} nautical miles`:'Shipments by direction and distance from Singapore'}">
+    <circle class="face" r="250"/><g class="ticks">${ticks}</g>
+    ${RINGS.map(([n,l])=>`<circle class="ring" r="${dist(n).toFixed(1)}"/><text class="rl" y="${(-dist(n)-5).toFixed(1)}" text-anchor="middle">${l}</text>`).join('')}
+    ${[['N',0,-262],['E',266,5],['S',0,274],['W',-266,5]].map(([c,x,y])=>`<text class="card-pt" x="${x}" y="${y}" text-anchor="middle">${c}</text>`).join('')}
+    ${list.filter(t=>t!==sel).map(line).join('')}${sel&&sel.place?line(sel):''}
+    <circle class="home" r="6"/><text class="big" x="-14" y="5" text-anchor="end">Singapore</text>
   </svg>`;
 }
 function renderTrack(ref){
+  ref=ref||'PLR-4471';              // never an empty page: open on the sample shipment
   const out=$('[data-track-out]'),inp=$('#track-ref');
   const key=(ref||'').toUpperCase().replace(/\s+/g,'');
   inp.value=ref?key:'';
-  $$('[data-track]').forEach(c=>c.classList.toggle('is-on',c.dataset.track===key));
-  if(!ref){out.innerHTML='';return}
-  const t=THREADS.find(x=>x.ref===key||x.ref.replace('PLR-','')===key);
+  $$('.track__form [data-track]').forEach(c=>c.classList.toggle('is-on',c.dataset.track===key));
+  const t=THREADS.find(x=>x.ref&&(x.ref===key||x.ref.replace('PLR-','')===key));
+  $('[data-track-map]').innerHTML=trackMap(t);
   if(!t){
     out.innerHTML=`<div class="trk__none"><h2 class="h3">Nothing on ${esc(key)} yet.</h2><p>References start with PLR- and four digits. You'll find yours at the top of the thread and on every document. Still stuck? <a href="#/ask?q=${encodeURIComponent('I can\'t find my shipment '+key)}">Ask Pelorus</a>.</p></div>`;
     return;
@@ -664,15 +685,16 @@ function renderTrack(ref){
   const [a,b]=t.title.split('→').map(x=>x.trim());
   out.innerHTML=`<article class="trk">
     <div class="trk__main">
-      <div class="trk__top"><span class="pill pill--${t.status[1]}">${esc(t.status[0])}</span><span class="mono trk__ref">${t.ref}</span></div>
+      <div class="trk__top"><span class="pill pill--${t.status[1]}">${esc(t.status[0])}</span><span class="trk__ref">${t.ref}</span></div>
       <h2 class="trk__route">${esc(a)} <svg><use href="#i-arrow"/></svg> ${esc(b)}</h2>
       <p class="trk__mode">${esc(t.mode)}</p>
       <div class="trk__eta"><span>${t.step>=last?'Delivered':'Lands'}</span><b class="cond">${fmt(t.eta)}</b></div>
       <div class="trk__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(prog*100)}" aria-label="Journey progress"><i style="width:${(prog*100).toFixed(0)}%"></i></div>
-      <ol class="trk__ev">${steps.map((st,i)=>`<li class="${i<t.step?'done':i===t.step?'now':''}"><span>${esc(st)}</span><time class="mono">${when(i)}</time></li>`).join('')}</ol>
+      <ol class="trk__ev">${steps.map((st,i)=>`<li class="${i<t.step?'done':i===t.step?'now':''}"><span>${esc(st)}</span><time>${when(i)}</time></li>`).join('')}</ol>
     </div>
     <aside class="trk__side">
-      <div class="trk__map">${trackMap(t,prog)}</div>
+      <h3>Shipment</h3>
+      <dl class="trk__facts">${(t.facts||[]).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <h3>Documents</h3>
       <div class="docs">${t.docs.map(([n,ok])=>`<span class="doc${ok?'':' doc--todo'}"><svg><use href="#${ok?'i-check':'i-doc'}"/></svg>${esc(n)}</span>`).join('')}</div>
       <a class="btn btn--line" href="#/ask?q=${encodeURIComponent('Where is '+t.ref+'?')}">Ask about this shipment <svg><use href="#i-arrow"/></svg></a>
@@ -686,7 +708,6 @@ document.addEventListener('submit',e=>{
     const v=f.ref.value.trim();
     if(!v){f.ref.focus();return}
     location.hash='#/track?ref='+encodeURIComponent(v);
-    setTimeout(()=>playIn([...document.querySelectorAll('.trk__main,.trk__side,.trk__none')]),30);
   }
   if(f.matches('[data-note-form]')){
     e.preventDefault();
@@ -696,7 +717,7 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-track]');
-  if(c){location.hash='#/track?ref='+c.dataset.track;setTimeout(()=>playIn([...document.querySelectorAll('.trk__main,.trk__side')]),30)}
+  if(c){location.hash='#/track?ref='+c.dataset.track;}
 });
 
 /* ---------------- wiring ---------------- */
@@ -728,12 +749,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-new]')&&!busy){if(active.msgs.length||active.ref)newThread();$('#app-ask').focus();return}
   if(e.target.closest('[data-attach]')){toast('supplier-invoice.pdf attached');if(!busy)say('Here is the supplier invoice.');return}
   const tt=e.target.closest('[data-toast]');if(tt){toast(tt.dataset.toast);return}
-  const sc=e.target.closest('[data-sector]');
-  if(sc){setSector(+sc.dataset.sector);return}
   if(e.target.closest('[data-menu]')){const t=$('#top');t.classList.toggle('is-open');e.target.closest('[data-menu]').setAttribute('aria-expanded',t.classList.contains('is-open'));}
-});
-document.addEventListener('keydown',e=>{
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.panel[data-sector]')){e.preventDefault();setSector(+e.target.dataset.sector)}
 });
 $('[data-search]')?.addEventListener('input',e=>renderThreads(e.target.value));
 
@@ -744,7 +760,7 @@ $$('[data-panels] .panel').forEach(p=>{
 });
 
 // scroll reveal: each section's components arrive one by one, left to right, like the page entrance
-const REVEAL='.kicker,.h2,.h3,.lede,.points li,.demo,.demo__go,.chapter__letter,.chapter__h,.chapter__meta>div,.chapter__photo,.chapter__nums>div,.panel,.channels__list>li,.composer--cta,.cta__small,.split-head>*,.crew>li,.facts>div,.office';
+const REVEAL='.h2,.h3,.lede,.points li,.demo,.demo__go,.chapter__panel p,.chapter__panel .btn,.chapter__photo,.panel,.channels__list>li,.composer--cta,.cta__small,.split-head>*,.crew>li,.facts>div,.office';
 const io=new IntersectionObserver(es=>es.forEach(en=>{
   if(!en.isIntersecting)return;
   const sec=en.target;io.unobserve(sec);
@@ -755,11 +771,29 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{
 $$('[data-reveal]').forEach(el=>io.observe(el));
 
 addEventListener('scroll',onScroll,{passive:true});
-buildTicks();typer();initCalc();route();
+$$('[data-d]').forEach(el=>{el.textContent=D(+el.dataset.d)});
+typer();heroFilm();
+// questions: the height eases open and shut, and turns round cleanly if clicked midway
+$$('.faq details').forEach(d=>{
+  const sum=$('summary',d);let an,open=d.open;
+  sum.addEventListener('click',e=>{
+    if(reduce)return;
+    e.preventDefault();
+    const from=d.offsetHeight;an?.cancel();
+    open=!open;d.open=true;d.classList.toggle('is-open',open);
+    const cs=getComputedStyle(d),edge=d.offsetHeight-d.clientHeight;
+    const to=edge+(open?d.scrollHeight:sum.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom));
+    d.style.overflow='hidden';
+    an=d.animate({height:[from+'px',to+'px']},{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+    an.onfinish=()=>{d.open=open;d.style.overflow='';an=null};
+  });
+  d.addEventListener('toggle',()=>{if(!an){open=d.open;d.classList.toggle('is-open',open)}});   // opened by the browser, e.g. find in page
+});
+initCalc();route();
 
 // preloader: on load, refresh and every page change the needle takes a bearing, settles on north, then the panel lifts
 const loader=$('[data-loader]'),needle=$('.loader__needle',loader);
-const PAGE={home:'Platform',ask:'Ask Pelorus',sectors:'Sectors',pricing:'Pricing',track:'Track',desk:'The desk',contact:'Contact',legal:'Legal'};
+const PAGE={home:'Platform',ask:'Ask Pelorus',pricing:'Pricing',track:'Track',desk:'The desk',contact:'Contact',legal:'Legal'};
 function takeBearing(){
   // needle and readout share one easing: a quick swing, a small overshoot past north, then settle
   const from=(Math.random()<.5?-1:1)*(120+Math.random()*150),deg=$('[data-loader-deg]'),t0=performance.now(),D=1050;
@@ -774,36 +808,39 @@ function takeBearing(){
 // what enters, per page; sorted by position so they arrive one by one from left to right
 const STAGGER={
   all:'.top .brand,.top .nav a,.top__r>.live,.top__r>.btn',
-  home:'.hero__copy .eyebrow,.hero__copy .display,.hero__stats>div,.bearing,.hero__tag,.hero__lede,.composer--hero .composer__row,.composer--hero .chip',
+  home:'.hero__copy .display,.hero__lede,.composer--hero',
   ask:'.threads,.chat,.side',
-  sectors:'.sectors__rail .kicker,.sectors__rail .h1,.sectors__list li,.sectors__stage>*',
-  pricing:'[data-view=pricing] .kicker,[data-view=pricing] .h1,[data-view=pricing] .lede,.plans>*',
-  track:'[data-view=track] .kicker,[data-view=track] .h1,.track__form .composer__row,.track__form .chip,.trk__main,.trk__side,.trk__none',
-  desk:'[data-view=desk] .kicker,[data-view=desk] .h1,[data-view=desk] .page__head .lede,.handoff>li',
-  contact:'[data-view=contact] .kicker,[data-view=contact] .h1,[data-view=contact] .lede,.ways>li,.note-form',
-  legal:'[data-view=legal] .kicker,[data-view=legal] .h1,.legal__flag,.legal__nav,.legal__body'
+  pricing:'[data-view=pricing] .h1,[data-view=pricing] .lede,.plans>*',
+  track:'[data-view=track] .h1,[data-view=track] .lede,.track__map,.track__form .composer__row,.track__form .chip,.trk__main,.trk__side,.trk__none',
+  desk:'[data-view=desk] .h1,[data-view=desk] .page__head .lede,.handoff>li',
+  contact:'[data-view=contact] .h1,[data-view=contact] .lede,.ways>li,.note-form',
+  legal:'[data-view=legal] .h1,.legal__flag,.legal__nav,.legal__body'
 };
 const STEP=120;                       // gap between one component and the next
 function playIn(els,start=0){
   if(reduce)return;
   els.map(el=>({el,r:el.getBoundingClientRect()})).filter(o=>o.r.width)
-    .sort((a,b)=>Math.round(a.r.left/60)-Math.round(b.r.left/60)||a.r.top-b.r.top)
+    .sort((a,b)=>(document.body.dataset.view==='home'?0:Math.round(a.r.left/60)-Math.round(b.r.left/60))||a.r.top-b.r.top)
     .forEach(({el},i)=>el.animate(
       {opacity:[0,1],translate:['-32px 0','0 0']},
       {duration:850,delay:start+i*STEP,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}
     ));
 }
+let first=true;                       // the menu bar enters once, on load; it stays put between pages
 function stagger(){
   const view=document.body.dataset.view;
-  playIn([...document.querySelectorAll(STAGGER.all+','+STAGGER[view])].filter(el=>{
+  const sel=(first?STAGGER.all+',':'')+STAGGER[view];first=false;
+  playIn([...document.querySelectorAll(sel)].filter(el=>{
     const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;
   }),220);
 }
+let clearT;
 function lift(){
+  if(first)toSpot();
   stagger();
   loader.classList.add('is-out');
   document.documentElement.classList.remove('is-loading');
-  setTimeout(()=>{loader.classList.add('no-tr');loader.classList.remove('is-on','is-out');loader.getBoundingClientRect();loader.classList.remove('no-tr')},750);
+  clearT=setTimeout(()=>{loader.classList.add('no-tr');loader.classList.remove('is-on','is-out');loader.getBoundingClientRect();loader.classList.remove('no-tr')},750);
 }
 if(reduce){setTimeout(lift,350)}
 else{
@@ -811,17 +848,20 @@ else{
   const minShow=sleep(1250),loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
   Promise.race([Promise.all([minShow,loaded]),sleep(3200)]).then(lift);
 }
+// the page only ever changes behind a closed panel; the latest click wins
 let curView=parse().view,going=0;
 addEventListener('hashchange',async()=>{
-  const v=parse().view;
-  if(v===curView||loader.classList.contains('is-on')){curView=v;route();return}
+  const v=parse().view,shut=loader.classList.contains('is-on')&&!loader.classList.contains('is-out');
+  if(v===curView&&!(v==='home'&&!shut)){if(!shut)route();return}
   curView=v;const me=++going;
   $('[data-loader-to]').textContent=PAGE[v];
-  loader.classList.add('is-on');
-  if(!reduce)takeBearing();
+  clearTimeout(clearT);
+  loader.classList.remove('is-out');loader.classList.add('is-on');
+  if(!reduce&&!shut)takeBearing();
   await sleep(reduce?260:820);
-  route();
-  await sleep(reduce?60:420);
+  if(me!==going)return;
+  try{route()}catch(err){console.error(err)}   // whatever happens on a page, the panel still opens
+  await Promise.all([sleep(reduce?60:420),v==='home'?filmReady():0]);
   if(me===going)lift();
 });
 
@@ -831,6 +871,4 @@ $$('[data-bgvideo]').forEach(v=>{
   new IntersectionObserver(([en])=>{en.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.05}).observe(v);
 });
 
-// the live counter drifts like a real fleet
-setInterval(()=>{const el=$('[data-live-count]');el.textContent=+el.textContent+(Math.random()<.5?1:-1)},7000);
 })();
