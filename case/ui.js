@@ -17,9 +17,9 @@ window.UI = (() => {
   const club = `${[["Ordinary", "$32,530", "#00205B"], ["Service", "$19,057.50", "#8E1F33"], ["Term", "$10,286", "#3D5E8C"], ["Corporate", "From $54,500", "#17181C"]].map(([n, p, c], i) => `<g class="cl-card" ${at(i)}><rect x="42" y="66" width="316" height="196" rx="5.5" fill="${c}"/>${img("american-club/media/eagle.webp", 52, 78, 116, 78, 'preserveAspectRatio="xMidYMid meet"')}${T(64, 216, n, "cl-n")}${T(64, 240, "The American Club Singapore", "cl-s")}</g><g ${at(i)}>${T(200, 326, p, "big mid")}</g>`).join("")}${T(200, 354, "Singapore dollars, GST included", "mid soft")}`;
 
   /* Helio: a bigger bill, more panels on the roof */
-  const BILL = [["₱4,000", 4, "₱2,800"], ["₱8,000", 8, "₱5,570"], ["₱12,000", 12, "₱8,400"], ["₱20,000", 20, "₱14,000"]];
+  const BILL = [["₱5,000", 4, "₱3,500"], ["₱10,000", 8, "₱7,000"], ["₱15,000", 12, "₱10,440"], ["₱20,000", 16, "₱13,970"]];
   const helio = `${T(40, 56, "Monthly bill", "soft")}${BILL.map(([b], i) => T(360, 56, b, "end med", at(i))).join("")}<path d="M44 82H356" class="he-rail"/><circle class="he-knob" cx="44" cy="82" r="11"/>
-    ${each(20, i => `<g transform="translate(${40 + i % 5 * 65} ${118 + (i / 5 | 0) * 46})"><rect width="60" height="41" rx="4" fill="#e9eef0"/><g class="he-pan" style="--d:${i % 5 * 70}ms" ${from(BILL.findIndex(b => b[1] > i))}><rect width="60" height="41" rx="4" fill="#12395c"/><path d="M20 0V41M40 0V41M0 20.500H60" stroke="#4d7ea8"/></g></g>`)}
+    ${each(16, i => `<g transform="translate(${40 + i % 4 * 81.5} ${118 + (i / 4 | 0) * 46})"><rect width="75.500" height="41" rx="4" fill="#e9eef0"/><g class="he-pan" style="--d:${i % 4 * 70}ms" ${from(BILL.findIndex(b => b[1] > i))}><rect width="75.500" height="41" rx="4" fill="#12395c"/><path d="M25 0V41M50.500 0V41M0 20.500H75.500" stroke="#4d7ea8"/></g></g>`)}
     ${BILL.map(([, n, s], i) => `<g ${at(i)}>${T(40, 354, s, "big")}${T(360, 354, n + " panels", "end med")}</g>`).join("")}${T(40, 380, "saved a month, estimated", "soft")}`;
 
   /* Cipher: three decisions, and nothing moves until you approve it */
@@ -92,7 +92,7 @@ window.UI = (() => {
   return {
     pelorus: { say: "A bearing plot turns from Singapore to Jakarta, Manila, Shanghai and Rotterdam", n: 4, ms: 2800, art: pelorus, css: i => ({ "--b": [161, 52, 30, -55][i] + "deg", "--r": -far(PORT[i][2]) + "px" }) },
     "american-club": { say: "A membership card turns to Ordinary, Service, Term and Corporate, each with its price", n: 4, ms: 2800, art: club },
-    "helion-energy": { say: "Solar panels fill a roof as the monthly bill goes up: a ₱20,000 bill needs 20 panels and saves ₱14,000 a month, estimated", n: 4, ms: 2600, art: helio, css: i => ({ "--x": [0, 78, 156, 312][i] + "px" }) },
+    "helion-energy": { say: "Solar panels fill a roof as the monthly bill goes up: a ₱20,000 bill needs 16 panels and saves ₱13,970 a month, estimated", n: 4, ms: 2600, art: helio, css: i => ({ "--x": [0, 104, 208, 312][i] + "px" }) },
     cipher: { say: "Three decisions wait on cards and leave one by one as each is approved", n: 7, rest: 0, ms: i => i === 6 ? 2400 : i % 2 ? 700 : 1900, art: cipher },
     howely: { say: "A parcel crosses the warehouse plan, from the inbound dock to the outbound dock", n: 6, ms: 1700, art: howely, css: i => { const [x, y, w, h] = Z[WAY[i]]; return { "--x": (x + w / 2) * u + "px", "--y": (y + h / 2) * u + 4 + "px" }; } },
     dfa: { say: "Four clocks show the time now in Tokyo, Dubai, London and New York", n: 1, ms: 1000, art: dfa, tick: fig => { const now = new Date(); fig.querySelectorAll("[data-zone]").forEach(g => {

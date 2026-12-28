@@ -12,14 +12,14 @@
   var LOAD_MS = reduce ? 150 : 1400;
   /* sequence, identical on first load and every route: the mesh gradient shows as one field, the sun and count play,
      then the boxes animate as they release, then the content reveals one by one. Entrances wait for the release. */
-  function cover(cb, instant) {
+  function cover(cb) {
     if (io) io.disconnect();
     loader.classList.remove('is-on'); void loader.offsetWidth;
-    /* from the open menu the mesh is already on screen, so the loader takes over at full strength (no fade, no gap) */
-    loader.classList.add('is-on'); if (instant) loader.classList.add('is-first');
+    loader.classList.add('is-on');
+    doc.documentElement.classList.add('is-leaving'); /* whatever is on screen fades out before anything new shows */
     setTimeout(cb, LOAD_MS);
   }
-  function uncover() { loader.classList.remove('is-on', 'is-first'); setTimeout(reveal, reduce ? 0 : 380); }
+  function uncover() { loader.classList.remove('is-on', 'is-first'); doc.documentElement.classList.remove('is-leaving'); setTimeout(reveal, reduce ? 0 : 380); }
 
   /* ---------- router: #pagename, one data-view per page ---------- */
   var views = $$('[data-view]');
@@ -32,8 +32,8 @@
     $$('.menu__links a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    doc.title = name === 'home' ? 'Helio Energy · Solar energy for homes and businesses'
-      : (($('[data-view="' + name + '"] h1') || {}).textContent || 'Helio Energy') + ' · Helio Energy';
+    doc.title = name === 'home' ? 'Helio Energy: solar for homes and businesses'
+      : (($('[data-view="' + name + '"] h1') || {}).textContent || 'Helio Energy') + ' | Helio Energy';
     current = name;
     body.classList.toggle('is-sub', name !== 'home');
     if (!first) window.scrollTo(0, 0);
@@ -48,8 +48,7 @@
     if (first) { show(name, true); setTimeout(uncover, LOAD_MS); return; }
     if (name === current && routeParam()) { enter(name); return; }
     if (name === current) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
-    cover(function () { show(name); uncover(); $('#main').focus({ preventScroll: true }); }, fromMenu);
-    if (fromMenu) menuState(false); /* swaps underneath the loader, out of sight */
+    cover(function () { if (fromMenu) menuState(false); show(name); uncover(); $('#main').focus({ preventScroll: true }); });
   }
   window.addEventListener('hashchange', function () { go(false); });
 
@@ -99,6 +98,59 @@
     var h = a.getAttribute('href') || '', r = h.charAt(0) === '#' ? h.slice(1).split('/')[0] : '';
     if (r && names.indexOf(r) > -1 && r !== current) return;
     closeMenu();
+  });
+
+  /* ---------- dropdowns: our own list over the real <select>, which keeps the value for the forms ---------- */
+  $$('select').forEach(function (sel) {
+    var id = sel.id, label = $('label[for="' + id + '"]'), opts = Array.prototype.slice.call(sel.options), at = sel.selectedIndex, open = false, typed = '', timer;
+    var box = doc.createElement('div'), btn = doc.createElement('button'), list = doc.createElement('ul');
+    function icon(o) { var n = o.getAttribute('data-icon'); return n ? '<svg class="drop__ic" aria-hidden="true"><use href="#' + n + '"/></svg>' : ''; }
+    box.className = 'drop'; label.id = id + '-label'; label.htmlFor = id + '-btn';
+    btn.type = 'button'; btn.className = 'drop__btn'; btn.id = id + '-btn';
+    btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id + '-list'); btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-val');
+    list.className = 'drop__list'; list.id = id + '-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-labelledby', label.id);
+    list.innerHTML = opts.map(function (o, i) {
+      var note = o.getAttribute('data-note');
+      return '<li class="drop__opt" role="option" id="' + id + '-o' + i + '">' + icon(o) + '<span class="drop__txt">' + o.text + (note ? '<small>' + note + '</small>' : '') + '</span><svg class="drop__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>';
+    }).join('');
+    sel.parentNode.insertBefore(box, sel); box.appendChild(btn); box.appendChild(list); box.appendChild(sel);
+    sel.hidden = true; sel.tabIndex = -1;
+    var items = $$('.drop__opt', list);
+    function paint() {
+      var o = sel.options[sel.selectedIndex];
+      btn.innerHTML = icon(o) + '<span id="' + id + '-val">' + o.text + '</span><svg class="drop__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
+      items.forEach(function (li, i) { li.setAttribute('aria-selected', String(i === sel.selectedIndex)); });
+    }
+    function point(i) { at = Math.max(0, Math.min(opts.length - 1, i)); items.forEach(function (li, k) { li.classList.toggle('is-at', k === at); }); btn.setAttribute('aria-activedescendant', items[at].id); }
+    function set(on) {
+      if (on === open) return; open = on;
+      if (on) { var r = btn.getBoundingClientRect(), n = list.offsetHeight + 16; box.classList.toggle('is-up', window.innerHeight - r.bottom < n && r.top > n); point(sel.selectedIndex); }
+      else btn.removeAttribute('aria-activedescendant');
+      box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on));
+    }
+    function choose(i) { var was = sel.selectedIndex; sel.selectedIndex = i; paint(); set(false); if (was !== i) sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    btn.addEventListener('click', function () { btn.focus(); set(!open); }); /* Safari does not focus a clicked button by itself */
+    label.addEventListener('click', function (e) { e.preventDefault(); btn.focus(); });
+    btn.addEventListener('blur', function () { set(false); });
+    list.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    items.forEach(function (li, i) { li.addEventListener('click', function () { choose(i); }); li.addEventListener('pointermove', function () { if (at !== i) point(i); }); });
+    btn.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'Tab') { if (open) choose(at); return; }
+      if (k === 'Escape') { if (open) { e.preventDefault(); e.stopPropagation(); set(false); } return; }
+      if (k === 'Enter' || (k === ' ' && !typed)) { e.preventDefault(); if (open) choose(at); else set(true); return; }
+      if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Home' || k === 'End') {
+        e.preventDefault(); if (!open) { set(true); if (k === 'ArrowDown' || k === 'ArrowUp') return; }
+        point(k === 'Home' ? 0 : k === 'End' ? opts.length - 1 : at + (k === 'ArrowDown' ? 1 : -1)); return;
+      }
+      if (k.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault(); clearTimeout(timer); typed += k.toLowerCase(); timer = setTimeout(function () { typed = ''; }, 600); set(true);
+        for (var i = 0; i < opts.length; i++) if (opts[i].text.toLowerCase().indexOf(typed) === 0) { point(i); break; }
+      }
+    });
+    if (sel.form) sel.form.addEventListener('reset', function () { setTimeout(paint, 0); });
+    paint();
   });
 
   /* ---------- entrances: heading, then text, then picture ---------- */
@@ -248,12 +300,14 @@
   var peel = $('.peel'), range = $('#peel');
   if (peel && range) {
     var setX = function (v) { peel.style.setProperty('--x', v + '%'); };
-    range.addEventListener('input', function () { setX(range.value); });
+    var held = false; /* once someone drags, the opening sweep stops */
+    range.addEventListener('input', function () { held = true; setX(range.value); });
     if (!reduce && io) {
       new IntersectionObserver(function (en, ob) {
         if (!en[0].isIntersecting) return; ob.disconnect();
         var t0 = null, from = 92, to = +range.value;
         (function tickPeel(t) {
+          if (held) return;
           if (t0 === null) t0 = t;
           var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
           setX(from + (to - from) * e);
@@ -264,7 +318,8 @@
   }
 
   /* ---------- G. savings estimate (illustrative) ---------- */
-  var A = { rate: 12, psh: 4.5, pr: 0.8, cover: { home: 0.7, commercial: 0.8, industrial: 0.85 } };
+  /* home: Meralco household rate, December 2026 */
+  var A = { rate: { home: 15.59, commercial: 12, industrial: 12 }, psh: 4.5, pr: 0.8, cover: { home: 0.7, commercial: 0.8, industrial: 0.85 } };
   var YIELD = A.psh * 30 * A.pr; // kWh per kWp per month
   var form = $('#calc');
   var peso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
@@ -286,20 +341,21 @@
     if (form.kwh.value && !(kwhIn > 0)) { setErr(form.kwh, 'Enter kWh as a number above 0, or leave it blank.'); ok = false; }
     else setErr(form.kwh, '');
     if (!ok) return false;
-    var kwh = kwhIn > 0 ? kwhIn : bill / A.rate, rate = bill / kwh, share = A.cover[type];
+    var kwh = kwhIn > 0 ? kwhIn : bill / A.rate[form.ptype.value], rate = bill / kwh, share = A.cover[type];
     var size = Math.max(1, Math.round((kwh * share / YIELD) * 10) / 10);
     var save = Math.min(size * YIELD * rate, bill * share);
     put('out-save', peso.format(Math.round(save / 10) * 10));
     put('out-size', size.toFixed(1) + ' kWp');
     put('out-year', peso.format(Math.round(save * 12 / 100) * 100));
     doc.getElementById('out-assume').textContent =
-      'Assumes ' + (kwhIn > 0 ? 'your rate of ' + peso.format(rate) + ' per kWh' : 'an average rate of ₱' + A.rate + ' per kWh') +
-      ', ' + A.psh + ' peak sun hours a day, 80% system performance, and solar covering about ' +
+      'Assumes ' + (kwhIn > 0 ? 'your rate of ' + peso.format(rate) + ' per kWh' : (type === 'home' ? 'Meralco’s December 2026 household rate, ₱' : 'a rate of ₱') + A.rate[type] + ' per kWh') +
+      ', ' + A.psh + ' hours of full sun a day, a system that delivers 80% of its rating, and solar covering about ' +
       Math.round(share * 100) + '% of the ' + form.ptype.options[form.ptype.selectedIndex].text.toLowerCase() + '’s use.';
     return true;
   }
   if (form) {
     form.addEventListener('input', function () { calc(false); });
+    form.ptype.addEventListener('change', function () { calc(false); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (calc(true)) $('#out-save').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
@@ -335,12 +391,12 @@
 
   /* SOLUTIONS: tabs light up the energy-flow diagram */
   var SV = {
-    residential: { t: 'Residential solar', l: 'Panel systems designed around your household’s energy use, with room for a battery later.', inc: ['Roof survey and bill review', 'Panels, inverter and mounting', 'Net-metering paperwork', 'Handover and monitoring app'], f: 'Families paying ₱3,000 or more a month, with a roof that sees the sun from mid-morning to mid-afternoon.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Home' },
-    commercial: { t: 'Commercial solar', l: 'Rooftop systems for offices, shops and warehouses, sized from a consumption assessment.', inc: ['Energy audit of your daytime load', 'Custom system and roof layout', 'Installation planned around opening hours', 'Long-term cost planning'], f: 'Businesses that use most of their power in daylight: offices, clinics, malls, cold storage.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Business' },
-    industrial: { t: 'Industrial solar', l: 'Large-scale rooftop and ground systems for plants and facilities, planned as part of your infrastructure.', inc: ['Load profiling across shifts', 'Rooftop or ground-mounted arrays', 'Grid connection studies', 'Energy optimisation'], f: 'Plants, mills and processing sites with heavy daytime demand and space for a large array.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Plant' },
-    battery: { t: 'Battery storage', l: 'Keep the daytime sun for evenings and outages, and decide when to draw on the grid.', inc: ['Battery sizing from your evening use', 'Hybrid inverter set-up', 'Backup circuits for essentials', 'Energy management settings'], f: 'Homes and businesses with evening demand or frequent brownouts.', nodes: ['sun', 'pv', 'inv', 'bat', 'load'], links: ['sun-pv', 'pv-inv', 'inv-bat', 'inv-load'], load: 'Home' },
-    design: { t: 'Design and consultation', l: 'Site assessment and usage analysis before any recommendation is made.', inc: ['Twelve months of bills reviewed', 'Shading and roof structure check', 'System options with costs and payback', 'Project plan and permit timeline'], f: 'Anyone who wants clear numbers before deciding, including owners comparing quotes.', nodes: ['sun', 'pv', 'inv', 'bat', 'load', 'grid'], links: [], load: 'Building' },
-    care: { t: 'Maintenance and support', l: 'Inspections and monitoring that keep a system producing as designed.', inc: ['Scheduled inspections and cleaning', 'Performance monitoring and alerts', 'Inverter and wiring checks', 'Post-typhoon inspections'], f: 'Existing system owners, including systems we did not install.', nodes: ['sun', 'pv', 'inv', 'bat', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-bat', 'inv-load', 'inv-grid'], load: 'Building' }
+    residential: { t: 'Residential solar', l: 'Panels sized to what your household uses, with room for a battery later.', inc: ['Roof survey and bill review', 'Panels, inverter and mounting', 'Net-metering paperwork', 'Handover and monitoring app'], f: 'Families paying ₱3,000 or more a month, with a roof that sees the sun from mid-morning to mid-afternoon.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Home' },
+    commercial: { t: 'Commercial solar', l: 'Rooftop systems for offices, shops and warehouses, sized from what you use in a working day.', inc: ['A check of your daytime use', 'System and roof layout', 'Installation planned around opening hours', 'Costs over 25 years'], f: 'Businesses that use most of their power in daylight: offices, clinics, malls, cold storage.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Business' },
+    industrial: { t: 'Industrial solar', l: 'Large systems for plants and mills, on the roof or on the ground.', inc: ['A check of your use, shift by shift', 'Roof or ground panels', 'Grid connection studies', 'Output matched to your shifts'], f: 'Plants, mills and processing sites with heavy daytime demand and space for a large array.', nodes: ['sun', 'pv', 'inv', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-load', 'inv-grid'], load: 'Plant' },
+    battery: { t: 'Battery storage', l: 'Keep the daytime sun for evenings and outages, and decide when to draw on the grid.', inc: ['Battery sizing from your evening use', 'Hybrid inverter set-up', 'Backup circuits for essentials', 'Settings for when to use it'], f: 'Homes and businesses with evening demand or frequent brownouts.', nodes: ['sun', 'pv', 'inv', 'bat', 'load'], links: ['sun-pv', 'pv-inv', 'inv-bat', 'inv-load'], load: 'Home' },
+    design: { t: 'Design and consultation', l: 'We check the site and a year of bills before we recommend anything.', inc: ['Twelve months of bills reviewed', 'Shading and roof structure check', 'System options with costs and payback', 'Project plan and permit timeline'], f: 'Anyone who wants clear numbers before deciding, including owners comparing quotes.', nodes: ['sun', 'pv', 'inv', 'bat', 'load', 'grid'], links: [], load: 'Building' },
+    care: { t: 'Maintenance and support', l: 'Regular checks and cleaning, so the panels keep making what they should.', inc: ['Scheduled inspections and cleaning', 'Performance monitoring and alerts', 'Inverter and wiring checks', 'Post-typhoon inspections'], f: 'Existing system owners, including systems we did not install.', nodes: ['sun', 'pv', 'inv', 'bat', 'load', 'grid'], links: ['sun-pv', 'pv-inv', 'inv-bat', 'inv-load', 'inv-grid'], load: 'Building' }
   };
   var svTabs = $$('.explorer__tab'), svPanel = $('#sv-panel'), svKey = 'residential';
   function svSelect(key, focus) {
@@ -421,7 +477,7 @@
   /* CALCULATOR: live estimate, cost range and a 25-year payback runway */
   var lab = $('#lab');
   if (lab) {
-    var LC = { rate: 12, yield: 4.5 * 30 * 0.8, panel: 0.55, degr: 0.005, co2: 0.7,
+    var LC = { rate: { home: 15.59, commercial: 12, industrial: 12 }, yield: 4.5 * 30 * 0.8, panel: 0.55, degr: 0.005, co2: 0.7,
       cover: { home: 0.7, commercial: 0.8, industrial: 0.85 },
       cost: { home: [60000, 75000], commercial: [50000, 62000], industrial: [42000, 52000] }, bat: [30000, 38000] };
     var run = $('#runway');
@@ -432,8 +488,8 @@
       var bill = +lab.bill.value, type = lab.querySelector('[name=ptype]:checked').value, bat = lab.battery.checked;
       lab.bill.style.setProperty('--p', ((bill - lab.bill.min) / (lab.bill.max - lab.bill.min) * 100).toFixed(1) + '%');
       $('#lab-bill-out').textContent = peso.format(bill);
-      var kwh = bill / LC.rate, size = Math.max(1, Math.round(kwh * LC.cover[type] / LC.yield * 10) / 10);
-      var panels = Math.ceil(size / LC.panel), save = Math.min(size * LC.yield * LC.rate, bill * LC.cover[type]);
+      var rate = LC.rate[type], kwh = bill / rate, size = Math.max(1, Math.round(kwh * LC.cover[type] / LC.yield * 10) / 10);
+      var panels = Math.ceil(size / LC.panel), save = Math.min(size * LC.yield * rate, bill * LC.cover[type]);
       var batKwh = bat ? Math.max(5, Math.round(size * 1.2 / 5) * 5) : 0;
       var lo = size * LC.cost[type][0] + batKwh * LC.bat[0], hi = size * LC.cost[type][1] + batKwh * LC.bat[1], mid = (lo + hi) / 2;
       var cum = 0, series = [], payYear = 0;
@@ -448,8 +504,8 @@
       put('lb-pay', payYear ? 'about ' + payYear + (payYear === 1 ? ' year' : ' years') : 'over 25 years');
       put('lb-total', short(cum));
       put('lb-co2', Math.round(size * LC.yield * 12 * 25 * (1 - .06) * LC.co2 / 1000) + ' t');
-      $('#lb-notes').textContent = 'Illustrative only, not a quotation. Assumes ₱' + LC.rate + ' per kWh, ' + LC.yield + ' kWh per kWp a month, solar covering about ' + Math.round(LC.cover[type] * 100) +
-        '% of use, 550 W panels, 0.5% panel ageing a year and no change in electricity prices' + (bat ? ', plus a ' + batKwh + ' kWh battery' : '') + '. A site assessment gives you real figures.';
+      $('#lb-notes').textContent = 'This is an estimate, not a quote. It assumes ' + (type === 'home' ? 'Meralco’s December 2026 household rate, ₱' : 'a rate of ₱') + rate + ' per kWh, ' + LC.yield + ' kWh per kWp a month, solar covering about ' + Math.round(LC.cover[type] * 100) +
+        '% of use, 550 W panels, 0.5% panel ageing a year and no change in electricity prices' + (bat ? ', plus a ' + batKwh + ' kWh battery' : '') + '. A free site visit gives you exact figures.';
     };
     lab.addEventListener('input', labCalc);
     lab.addEventListener('change', labCalc);
@@ -491,7 +547,7 @@
       /* prototype: no backend yet, the request is summarised on screen */
       suns.forEach(function (s) { s.classList.add('is-on'); });
       $('#wz-who').textContent = wz.name.value.trim().split(' ')[0];
-      $('#wz-sum').textContent = 'We have your request for ' + wz.querySelector('[name=kind]:checked').value.toLowerCase() + ' in ' + wz.city.value.trim() + '. A specialist will reach you by ' + wz.querySelector('[name=via]:checked').value + ' to book your free site assessment.';
+      $('#wz-sum').textContent = 'We have your request for ' + (wz.querySelector('[name=kind]:checked').value === 'Industrial site' ? 'an ' : 'a ') + wz.querySelector('[name=kind]:checked').value.toLowerCase() + ' in ' + wz.city.value.trim() + '. A specialist will reach you by ' + wz.querySelector('[name=via]:checked').value + ' to book your free site assessment.';
       wz.classList.add('is-done'); var done = $('#wz-done'); done.hidden = false; done.focus();
     });
     back.addEventListener('click', function () { go2(step - 1, -1); });
