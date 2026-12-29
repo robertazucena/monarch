@@ -86,15 +86,15 @@ window.Flow = (() => {
       { t: "Signed report", to: [0, 1], m: [0, 1], art: fill(0, 0, 168, 112, 0) + box(36, 7, 96, 98, 1) + key(43, 13, 7, 7) + text(104, 14, 21, 4) + P("M43 25H125", "wl2") + text(43, 31, 46, 6) + P("M46 47V77", "wl2") + many(3, i => O(46, 47 + i * 15, 2.800, "wk") + text(54, 45 + i * 15, 46, 3.500) + text(54, 51 + i * 15, 30, 2.500)) + P("M44 95q6-10 10 0t10-4 8 2", "wk2") + P("M43 99H90", "wl") }],
     links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0, "Next problem"]] };
 
-  const app = fill(0, 0, 32, 112, 0) + key(6, 8, 8, 8) + many(5, i => (i ? text : key)(6, 26 + i * 11, 20, 4));
-  const courtly = { say: "User flow. From the dashboard a player either opens a court, picks a slot and pays, or joins a game that is already on. Both end with a game to play.", cta: "#178446", cols: 5,
+  const app = key(8, 6, 22, 5) + many(4, i => text(58 + i * 15, 7, 11, 3)) + O(156, 8.5, 4, "wt") + P("M0 17H168", "wl");
+  const courtly = { say: "User flow. From the home page a player either opens a court, picks a time, chooses who is playing and pays, or joins a game that is already on. Both end with a game to play.", cta: "#0a7a4a", cols: 5,
     nodes: [
-      { t: "Dashboard", to: [0, 0], m: [0, 0], art: app + text(40, 9, 44, 6) + many(4, i => (i ? box : key)(40 + i * 19, 21, 16, 7, 3)) + many(6, i => pic(40 + i % 3 * 27, 34 + (i / 3 | 0) * 36, 24, 20) + text(40 + i % 3 * 27, 57 + (i / 3 | 0) * 36, 18, 3)) + fill(125, 21, 35, 28) + box(125, 54, 35, 46) },
-      { t: "The court", to: [1, 0], m: [1, 0], art: app + pic(40, 9, 78, 52) + text(40, 68, 48, 6) + many(4, i => box(40 + i * 20, 81, 17, 9, 3)) + lines(40, 97, 62, 2, 6) + box(124, 9, 36, 92) + lines(129, 17, 26, 5, 10) + key(129, 84, 26, 10) },
-      { t: "Pick a slot", to: [2, 0], m: [1, 1], art: app + text(40, 10, 50, 6) + many(7, i => (i === 3 ? key : box)(40 + i * 17, 24, 14, 17)) + many(12, i => (i === 6 ? key : [1, 4, 9].includes(i) ? fill : box)(40 + i % 4 * 30, 50 + (i / 4 | 0) * 18, 26, 13)) },
-      { t: "Join a game", to: [1, 1], m: [0, 1], art: app + many(3, i => box(40 + i * 41, 9, 37, 20) + text(45 + i * 41, 16, 16, 6)) + many(3, i => box(40 + i * 41, 38, 37, 64) + text(45 + i * 41, 45, 24, 4) + lines(45 + i * 41, 55, 24, 2) + many(3, j => O(49 + i * 41 + j * 7, 77, 4, "wd")) + (i ? box : key)(45 + i * 41, 88, 27, 9)) },
-      { t: "Game on", to: [4, 0], m: [0, 2], art: app + box(56, 18, 88, 76) + O(100, 38, 11, "wk") + P("M94 38l4 5 9-10", "ww2") + text(74, 58, 52, 7) + lines(78, 72, 44, 2) },
-      { t: "Confirm and pay", to: [3, 0], m: [1, 2], art: app + many(4, i => O(48 + i * 20, 16, 5, i < 3 ? "wk" : "wt") + (i < 3 ? P(`M${54 + i * 20} 16h8`, "wl2") : "")) + box(40, 30, 72, 70) + lines(47, 39, 54, 5, 11) + box(118, 30, 42, 70) + lines(124, 39, 30, 3, 9) + key(124, 80, 30, 11) }],
+      { t: "Home", to: [0, 0], m: [0, 0], art: app + pic(0, 17, 168, 48) + text(10, 46, 46, 7) + box(10, 58, 148, 14, 1) + many(4, i => (i ? box : key)(84 + i * 18, 61, 15, 8, 2)) + many(3, i => pic(10 + i * 51, 80, 46, 20) + text(10 + i * 51, 103, 28, 3)) },
+      { t: "The court", to: [1, 0], m: [1, 0], art: app + pic(10, 24, 96, 44) + text(10, 75, 58, 6) + many(4, i => box(10 + i * 25, 88, 21, 12, 3)) + box(114, 24, 44, 78) + lines(120, 32, 30, 5, 9) + key(120, 86, 32, 10) },
+      { t: "Pick a time", to: [2, 0], m: [1, 1], art: app + text(10, 25, 50, 6) + many(7, i => (i === 2 ? key : box)(10 + i * 21.500, 37, 18, 17)) + many(12, i => (i === 9 ? key : [1, 4, 10].includes(i) ? fill : box)(10 + i % 4 * 38, 61 + (i / 4 | 0) * 16, 34, 12)) },
+      { t: "Join a game", to: [1, 1], m: [0, 1], art: app + text(10, 25, 44, 7) + many(4, i => pic(10 + i % 2 * 76, 39 + (i / 2 | 0) * 34, 24, 28) + box(34 + i % 2 * 76, 39 + (i / 2 | 0) * 34, 48, 28, 1) + text(39 + i % 2 * 76, 44 + (i / 2 | 0) * 34, 30, 4) + many(3, k => O(42 + i % 2 * 76 + k * 7, 59 + (i / 2 | 0) * 34, 3.500, "wd"))) },
+      { t: "Game on", to: [4, 0], m: [0, 2], art: app + box(46, 26, 88, 76) + O(90, 46, 11, "wk") + P("M84 46l4 5 9-10", "ww2") + text(64, 66, 52, 7) + lines(68, 80, 44, 2) },
+      { t: "Players and payment", to: [3, 0], m: [1, 2], art: app + text(10, 24, 46, 6) + box(10, 36, 92, 66) + many(5, i => O(22 + i * 16, 50, 6, i < 3 ? "wk" : "wd")) + text(16, 64, 40, 4) + key(82, 62, 14, 8) + lines(16, 78, 70, 2, 10) + box(110, 24, 48, 78) + lines(116, 33, 34, 4, 9) + key(116, 84, 36, 11) }],
     links: [[0, 1], [1, 2], [2, 5], [5, 4], [0, 3], [3, 4]] };
 
   const red = fill(0, 0, 168, 14, 0) + text(8, 5, 18, 5) + text(74, 5.500, 56, 3.5) + key(138, 3, 22, 8), dish = (x, y, r) => ring(x, y, r) + ring(x, y, r * .62);

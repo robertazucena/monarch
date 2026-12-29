@@ -104,7 +104,7 @@
     jollibee: ["tall", jollibee, "A menu you can almost smell, and an order in a few taps."],
     "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen."],
     pelorus: ["tall", pelorus, "Book freight in one message. It prices, books and tracks in the same thread."],
-    courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps."],
+    courtly: ["square", courtly, "Book a court, bring your friends, or join a game that needs players."],
     capture: ["wide", capture, "A photography studio where the pictures do the talking."],
     sentron: ["square", sentron, "See which room has the problem, and send the right crew."],
     dfa: ["tall", dfa, "Passports, visas and help abroad, without the guesswork."],

@@ -77,9 +77,9 @@ window.UI = (() => {
     <circle cx="66" cy="178" r="29" fill="#1E1C1A"/><path d="M54 178l12-11 12 11M58 176v12h16v-12" class="no-home"/><g ${from(3)}>${T(40, 354, "7.0 hours a week", "big sm")}${T(40, 380, "on the road from Toa Payoh", "soft")}</g><g data-at="0 1 2">${T(40, 354, "Your week from here", "big sm")}</g>`;
 
   /* Courtly: a game fills up, player by player */
-  const courtly = `${T(200, 62, "Basketball Game Tonight", "mid med")}${T(200, 86, "Downtown Sports Center, 7:00 PM", "mid soft")}
-    ${each(10, i => `<g transform="translate(${56 + i % 5 * 72} ${152 + (i / 5 | 0) * 86})"><circle r="30" class="co-seat"/><g class="co-in" ${from(i + 1)}><circle r="31" fill="${i < 5 ? "#178446" : "#14231b"}"/><path d="M-9-15Q0-7 9-15L15-12 13 0V15H-13V0L-15-12Z" fill="#fff"/>${T(0, 10, [4, 7, 11, 23, 8, 5, 10, 14, 21, 9][i], "mid co-n")}</g></g>`)}
-    ${each(11, i => T(200, 338, i + "/10", "big mid", at(i)))}${T(200, 366, "joined, all levels welcome", "mid soft", `data-at="${each(10, i => i + " ").trim()}"`)}${T(200, 366, "Game on", "mid med co-on", at(10))}`;
+  const courtly = `${T(200, 62, "Friendly basketball", "mid med")}${T(200, 86, "Harbor Hoops Club, 7:00 PM", "mid soft")}
+    ${each(10, i => `<g transform="translate(${56 + i % 5 * 72} ${152 + (i / 5 | 0) * 86})"><circle r="30" class="co-seat"/><g class="co-in" ${from(i + 1)}><circle r="31" fill="${i < 5 ? "#0a7a4a" : "#053b1f"}"/><path d="M-9-15Q0-7 9-15L15-12 13 0V15H-13V0L-15-12Z" fill="#fff"/>${T(0, 10, [4, 7, 11, 23, 8, 5, 10, 14, 21, 9][i], "mid co-n")}</g></g>`)}
+    ${each(11, i => T(200, 338, i + "/10", "big mid", at(i)))}${T(200, 366, "playing, all levels welcome", "mid soft", `data-at="${each(10, i => i + " ").trim()}"`)}${T(200, 366, "Game on", "mid med co-on", at(10))}`;
 
   /* Jollibee: the order lands dish by dish, then the bill splits five ways */
   const jollibee = `${[["m/bucket", 38, 22, 160, "1"], ["m/spag", 206, 40, 156, "2"], ["menu/rice", 44, 172, 142, "5"], ["menu/drink", 214, 164, 142, "5"]].map(([f, x, y, w, n], i) => `<g class="jo-dish" ${from(i)}>${img(`jollibee/media/${f}.webp`, x, y, w)}<circle cx="${x + w - 16}" cy="${y + 26}" r="17" fill="#FFC72C"/>${T(x + w - 16, y + 31.500, n + "×", "mid jo-n")}</g>`).join("")}

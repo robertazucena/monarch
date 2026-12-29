@@ -5,132 +5,87 @@
 <script src="frame-top.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Courtly — Edit Profile</title>
-<link rel="stylesheet" href="styles.css">
+<title>Courtly — Edit profile</title>
+<link rel="icon" href="logo-icon.svg?v=51" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo-icon.png?v=51">
+<link rel="stylesheet" href="styles.css?v=51">
 </head>
-<body>
+<body data-page="edit-profile">
 
 <noscript><style>.preloader{display:none !important;} .sidebar,.main-panel{opacity:1 !important; transform:none !important;}</style></noscript>
 
 <!-- Preloader -->
-<div class="preloader" id="preloader">
-  <div class="preloader-brand">
-    <div class="brand-mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 0 20M2 12h20M4 6.5c2.5 2 5 3 8 3s5.5-1 8-3M4 17.5c2.5-2 5-3 8-3s5.5 1 8 3"/></svg>
-    </div>
-    <span class="brand-name">Courtly</span>
-  </div>
-  <div class="preloader-icons">
-    <div class="preloader-icon-circle" title="Basketball">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 0 20M2 12h20M4 6.5c2.5 2 5 3 8 3s5.5-1 8-3M4 17.5c2.5-2 5-3 8-3s5.5 1 8 3"/></svg>
-    </div>
-    <div class="preloader-icon-circle" title="Volleyball">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M6 4c2 4 2 12 0 16M18 4c-2 4-2 12 0 16"/></svg>
-    </div>
-    <div class="preloader-icon-circle" title="Tennis Ball">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M4 7c3 2 3 8 0 10M20 7c-3 2-3 8 0 10"/></svg>
-    </div>
-    <div class="preloader-icon-circle" title="Badminton">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M9.5 7L5 20h14L14.5 7z"/><path d="M7.6 13.5h8.8M6.6 16.5h10.8"/></svg>
-    </div>
-    <div class="preloader-icon-circle" title="Futsal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-    </div>
-  </div>
-  <div class="preloader-status">
-    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
-    <p>Opening editor...</p>
-  </div>
+<script>try{sessionStorage.getItem("courtly:seen")==="1"&&document.documentElement.classList.add("again")}catch{}</script>
+<div class="preloader" id="preloader" role="status" aria-label="Courtly is loading">
+  <svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="98"/><circle class="done" pathLength="1" r="98" transform="rotate(-90)"/></svg>
+  <svg class="shot-logo" viewBox="24 22 1315 256" aria-hidden="true"><defs><path id="lt-c" d="M230.67 177.36L178.00 177.36C168.80 157.91 150.11 150.87 128.87 150.87C100.15 150.87 76.05 164.95 76.05 193.02C76.05 221.70 101.26 235.70 127.45 235.70C148.55 235.70 167.70 229.51 177.89 209.57L230.69 209.57C220.55 260.56 174.67 277.15 127.58 277.15C72.61 277.15 24.12 251.35 24.12 193.74C24.12 138.08 72.57 108.89 128.54 108.89C173.04 108.89 223.10 127.55 230.67 177.36Z" fill-rule="evenodd"/><clipPath id="in-c"><circle cx="127" cy="109" r="300"/></clipPath><path id="lt-o" d="M351.15 108.88C403.45 108.88 453.90 133.39 453.90 194.53C453.90 249.12 404.15 277.15 349.58 277.15C293.71 277.15 243.66 252.18 243.66 193.68C243.66 136.70 292.75 108.88 351.15 108.88ZM296.09 190.61C296.09 223.20 321.94 235.64 348.33 235.64C374.79 235.64 401.44 220.93 401.44 195.87C401.44 164.31 377.83 150.85 350.50 150.85C321.30 150.85 296.09 165.30 296.09 190.61Z" fill-rule="evenodd"/><clipPath id="in-o"><circle cx="349" cy="109" r="300"/></clipPath><path id="lt-u" d="M468.23 112.04L516.60 112.04L516.60 218.49C516.60 234.38 540.79 237.81 556.48 237.81C581.54 237.81 600.93 226.67 600.93 206.10L600.93 112.05L649.01 112.05L649.01 204.45C649.01 250.53 607.81 277.52 557.88 277.52C505.45 277.52 468.23 258.67 468.23 210.57L468.23 112.04Z" fill-rule="evenodd"/><clipPath id="in-u"><circle cx="559" cy="112" r="300"/></clipPath><path id="lt-r" d="M666.70 112.05L762.85 112.05C795.59 112.05 832.20 130.48 832.20 169.88C832.20 197.92 817.98 215.00 792.03 224.28L837.88 273.96L779.02 273.96L738.65 228.83L715.16 228.83L715.16 273.94L666.70 273.94L666.70 112.05ZM715.15 151.22L715.15 191.43L761.50 191.43C771.74 191.43 783.81 183.93 783.81 171.60C783.81 158.19 771.75 151.22 760.56 151.22L715.15 151.22Z" fill-rule="evenodd"/><clipPath id="in-r"><circle cx="752" cy="112" r="300"/></clipPath><path id="lt-t" d="M841.26 112.05L1008.08 112.05L1008.08 152.12L948.44 152.12L948.44 273.96L900.11 273.96L900.11 152.11L841.26 152.11L841.26 112.05Z" fill-rule="evenodd"/><clipPath id="in-t"><circle cx="925" cy="112" r="300"/></clipPath><path id="lt-l" d="M1027.85 112.05L1076.87 112.05L1076.87 233.41L1172.03 233.41L1172.03 273.95L1027.85 273.95L1027.85 112.05Z" fill-rule="evenodd"/><clipPath id="in-l"><circle cx="1080" cy="112" r="300"/></clipPath><path id="lt-y" d="M1126.43 112.06L1183.23 112.06L1221.49 158.99L1200.29 183.62C1199.68 184.34 1195.03 192.86 1194.33 193.95L1126.43 112.06ZM1281.06 112.09L1338.71 112.09L1257.65 201.72C1254.55 205.14 1250.33 216.19 1250.33 221.70L1250.33 273.93L1201.75 273.93L1201.75 217.66C1201.75 211.66 1207.79 194.50 1211.69 190.12L1281.06 112.09Z" fill-rule="evenodd"/><clipPath id="in-y"><circle cx="1285" cy="112" r="300"/></clipPath><clipPath id="in-trail"><rect x="780" y="0" width="500" height="120"/></clipPath></defs><g clip-path="url(#in-trail)"><path class="trail" d="M1257.49 34.58C1249.88 43.88 1246.28 53.85 1246.28 65.54C1246.28 74.50 1248.77 81.49 1251.39 89.96L1228.47 77.50C1191.37 57.33 1109.09 50.41 1051.78 50.41C993.11 50.41 910.61 60.10 857.42 75.21L795.35 92.84L828.62 78.88C916.66 41.95 1031.15 22.44 1122.00 22.44C1145.83 22.44 1192.44 24.08 1209.83 26.89L1257.49 34.58Z"/></g><g class="fx"><g class="fy"><circle class="halo" cx="1299.98" cy="62.93" r="53"/></g></g><g class="lt lt-c"><use href="#lt-c" class="pale"/><g clip-path="url(#in-c)"><use href="#lt-c"/></g></g><g class="lt lt-o"><use href="#lt-o" class="pale"/><g clip-path="url(#in-o)"><use href="#lt-o"/></g></g><g class="lt lt-u"><use href="#lt-u" class="pale"/><g clip-path="url(#in-u)"><use href="#lt-u"/></g></g><g class="lt lt-r"><use href="#lt-r" class="pale"/><g clip-path="url(#in-r)"><use href="#lt-r"/></g></g><g class="lt lt-t"><use href="#lt-t" class="pale"/><g clip-path="url(#in-t)"><use href="#lt-t"/></g></g><g class="lt lt-l"><use href="#lt-l" class="pale"/><g clip-path="url(#in-l)"><use href="#lt-l"/></g></g><g class="lt lt-y"><use href="#lt-y" class="pale"/><g clip-path="url(#in-y)"><use href="#lt-y"/></g></g><g class="fx"><g class="fy"><circle class="ball" cx="1299.98" cy="62.93" r="38.76"/></g></g><circle class="rip" cx="127" cy="109" r="60"/><circle class="rip" cx="349" cy="109" r="60"/><circle class="rip" cx="559" cy="112" r="60"/><circle class="rip" cx="752" cy="112" r="60"/><circle class="rip" cx="1285" cy="112" r="60"/></svg>
+  <p class="calls" aria-hidden="true"><span>Basketball</span><span>Volleyball</span><span>Badminton</span><span>Tennis</span><span>Futsal</span></p>
 </div>
 
-<div class="sidebar-overlay" data-menu-close></div>
+<div class="sidebar-overlay"></div>
 
-<button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+<button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
   <span class="menu-toggle-bar"></span>
   <span class="menu-toggle-bar"></span>
   <span class="menu-toggle-bar"></span>
 </button>
 
 <div class="mobile-topbar">
-  <div class="brand">
-    <div class="brand-mark"><span style="font-weight:800;font-size:16px;">C</span></div>
-    <span class="brand-name">Courtly</span>
-  </div>
+  <a class="brand" href="index.html" aria-label="Courtly, home"><img class="logo" src="logo.svg?v=51" alt="" width="1315" height="255"></a>
+  <button type="button" class="bell" data-bell aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
 </div>
 
 <div class="app">
-  <aside class="sidebar">
+  <header class="sidebar">
     <div class="sidebar-top">
-      <div class="brand">
-        <div class="brand-mark"><span style="font-weight:800;font-size:16px;">C</span></div>
-        <span class="brand-name">Courtly</span>
-      </div>
-      <nav class="nav-list">
-        <a href="index.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Home
-        </a>
-        <a href="court-details.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          Search
-        </a>
-        <a href="booking.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Bookings
-        </a>
-        <a href="community.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Community
-        </a>
-        <a href="profile.html" class="nav-item active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Profile
-          <span class="active-bar"></span>
-        </a>
+      <a class="brand" href="index.html" aria-label="Courtly, home"><img class="logo" src="logo.svg?v=51" alt="" width="1315" height="255"></a>
+      <nav class="nav-list" aria-label="Main">
+        <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+        <a href="bookings.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Bookings</a>
+        <a href="community.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community</a>
+        <a href="profile.html" class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
       </nav>
     </div>
-    <div class="sidebar-user-footer">
-      <img src="photos/d256b9799c_photo-1580051706353-f037886dedac.webp" alt="Richard Young">
-      <div>
-        <p class="name">Richard Young</p>
-        <p class="role">Premium Member</p>
-      </div>
-    </div>
-  </aside>
+    <button type="button" class="bell" data-bell aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <a class="sidebar-user-footer" href="profile.html">
+      <img data-me="photo" src="photos/31111b16e0_photo-1580051706353-f037886dedac.webp" alt="" width="200" height="200">
+      <span><span class="name" data-me="name">Richard Young</span><span class="role">Premium member</span></span>
+    </a>
+  </header>
 
   <div class="main-panel">
-    <div class="profile-body">
-
+    <main class="profile-body">
       <form id="edit-profile-form">
         <div class="edit-header-row">
           <div>
             <div class="breadcrumb">
               <a href="profile.html" class="muted">Profile</a>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-              <span class="current" style="color:var(--green-600);">Edit</span>
+              <span class="current" >Edit</span>
             </div>
-            <h1>Edit Profile</h1>
+            <h1>Edit profile</h1>
           </div>
           <div class="edit-header-actions">
             <a href="profile.html" class="btn btn-outline btn-cancel">Cancel</a>
-            <button type="submit" class="btn btn-primary btn-save">Save Changes</button>
+            <button type="submit" class="btn btn-primary btn-save">Save</button>
           </div>
         </div>
 
+        <div class="edit-col">
         <div class="profile-section-card">
-          <h2>Profile Photo</h2>
+          <h2>Your photo</h2>
           <p class="section-sub">This is how other players will recognize you</p>
           <div class="avatar-edit-row">
             <div class="avatar-edit-preview-wrap">
               <img class="avatar-edit-preview" id="avatar-preview" src="photos/31111b16e0_photo-1580051706353-f037886dedac.webp" alt="Richard Young">
-              <div class="avatar-edit-camera" id="avatar-camera-btn">
+              <button type="button" class="avatar-edit-camera" id="avatar-camera-btn" aria-label="Change photo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </div>
+              </button>
             </div>
             <div class="avatar-edit-meta">
-              <p class="hint">JPG or PNG. Square images look best. Max 5MB.</p>
+              <p class="hint">JPG or PNG. Square pictures look best.</p>
               <div class="avatar-edit-buttons">
-                <button type="button" class="btn btn-outline btn-change-photo" id="change-photo-btn">Change Photo</button>
+                <button type="button" class="btn btn-outline btn-change-photo" id="change-photo-btn">Change photo</button>
                 <button type="button" class="btn btn-outline btn-remove-photo">Remove</button>
               </div>
               <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
@@ -139,13 +94,13 @@
         </div>
 
         <div class="profile-section-card">
-          <h2>Personal Information</h2>
-          <p class="section-sub">Update your basic account details</p>
+          <h2>Your details</h2>
+          <p class="section-sub">How courts and players reach you</p>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="full-name">Full Name</label>
-              <input class="form-input" type="text" id="full-name" value="Richard Young">
+              <label class="form-label" for="full-name">Full name</label>
+              <input class="form-input" type="text" required autocomplete="name" id="full-name" value="Richard Young">
             </div>
             <div class="form-group">
               <label class="form-label" for="username">Username</label>
@@ -155,18 +110,18 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="email">Email Address</label>
-              <input class="form-input" type="email" id="email" value="richard.young@email.com">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" required autocomplete="email" id="email" value="richard.young@email.com">
             </div>
             <div class="form-group">
-              <label class="form-label" for="phone">Phone Number</label>
+              <label class="form-label" for="phone">Phone</label>
               <input class="form-input" type="tel" id="phone" value="+1 (555) 012-3456">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="district">Home District</label>
+              <label class="form-label" for="district">Home district</label>
               <select class="form-select" id="district">
                 <option>Downtown District</option>
                 <option>Green Valley</option>
@@ -176,13 +131,13 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="skill">Skill Level</label>
+              <label class="form-label" for="skill">Level</label>
               <select class="form-select" id="skill">
                 <option>Beginner</option>
-                <option selected>Amateur</option>
+                
                 <option>Intermediate</option>
                 <option>Advanced</option>
-                <option>Pro</option>
+                
               </select>
             </div>
           </div>
@@ -194,36 +149,12 @@
           </div>
         </div>
 
+        </div>
+        <div class="edit-col">
         <div class="profile-section-card">
-          <h2>Favorite Sports</h2>
-          <p class="section-sub">Choose the sports you'd like recommendations for</p>
-          <div class="sport-select-grid">
-            <div class="sport-select-pill selected" data-sport>
-              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 0 20M2 12h20M4 6.5c2.5 2 5 3 8 3s5.5-1 8-3M4 17.5c2.5-2 5-3 8-3s5.5 1 8 3"/></svg>
-              Basketball
-            </div>
-            <div class="sport-select-pill selected" data-sport>
-              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M6 4c2 4 2 12 0 16M18 4c-2 4-2 12 0 16"/></svg>
-              Volleyball
-            </div>
-            <div class="sport-select-pill" data-sport>
-              <span class="check-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-              Futsal
-            </div>
-            <div class="sport-select-pill" data-sport>
-              <span class="check-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M9.5 7L5 20h14L14.5 7z"/><path d="M7.6 13.5h8.8M6.6 16.5h10.8"/></svg>
-              Badminton
-            </div>
-            <div class="sport-select-pill" data-sport>
-              <span class="check-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M4 7c3 2 3 8 0 10M20 7c-3 2-3 8 0 10"/></svg>
-              Tennis
-            </div>
-          </div>
+          <h2>Your sports</h2>
+          <p class="section-sub">We’ll tell you when a game needs players</p>
+          <div class="sport-select-grid"><button type="button" class="sport-select-pill" data-fav="basketball" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 0 20M2 12h20M4 6.5c2.5 2 5 3 8 3s5.5-1 8-3M4 17.5c2.5-2 5-3 8-3s5.5 1 8 3"/></svg>Basketball</button><button type="button" class="sport-select-pill" data-fav="volleyball" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M6 4c2 4 2 12 0 16M18 4c-2 4-2 12 0 16"/></svg>Volleyball</button><button type="button" class="sport-select-pill" data-fav="futsal" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Futsal</button><button type="button" class="sport-select-pill" data-fav="badminton" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M9.5 7L5 20h14L14.5 7z"/><path d="M7.6 13.5h8.8M6.6 16.5h10.8"/></svg>Badminton</button><button type="button" class="sport-select-pill" data-fav="tennis" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M4 7c3 2 3 8 0 10M20 7c-3 2-3 8 0 10"/></svg>Tennis</button></div>
         </div>
 
         <div class="profile-section-card">
@@ -234,46 +165,39 @@
               <p class="t-label">Show my profile in Community</p>
               <p class="t-sub">Let other players find and invite you to games</p>
             </div>
-            <button type="button" class="toggle-switch on"></button>
+            <button type="button" class="toggle-switch" role="switch" aria-checked="false" aria-label="Show my profile in Community" data-pref="show"></button>
           </div>
           <div class="toggle-row">
             <div>
               <p class="t-label">Show booking history</p>
-              <p class="t-sub">Visible to players you've matched with</p>
+              <p class="t-sub">Visible to players you’ve played with</p>
             </div>
-            <button type="button" class="toggle-switch"></button>
+            <button type="button" class="toggle-switch" role="switch" aria-checked="false" aria-label="Show booking history" data-pref="history"></button>
           </div>
         </div>
 
-        <div class="profile-section-card danger-zone">
-          <h2>Danger Zone</h2>
-          <p class="section-sub">Irreversible account actions</p>
+        <div class="profile-section-card">
+          <h2>Pause your account</h2>
+          <p class="section-sub">Take a break whenever you need one</p>
           <div class="danger-row">
-            <p>Deactivating your account will hide your profile and cancel any upcoming bookings. You can reactivate anytime by logging back in.</p>
-            <button type="button" class="btn btn-danger">Deactivate Account</button>
+            <p>This hides your profile and cancels coming bookings. Log in again any time to come back.</p>
+            <button type="button" class="btn btn-outline" id="deactivate">Pause account</button>
           </div>
         </div>
+        </div>
       </form>
-    </div>
+    </main>
 
     <footer class="site-footer">
       <div class="footer-content">
         <p>© 2026 Courtly. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Help Center</a>
-        </div>
+        <div class="footer-links"><a href="help.html">Help</a><a href="help.html#privacy">Privacy</a><a href="help.html#terms">Terms</a></div>
       </div>
     </footer>
   </div>
 </div>
 
-<div class="save-toast" id="save-toast">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-  <span>Profile updated successfully</span>
-</div>
-
-<script src="script.js"></script>
+<script src="courts.js?v=51"></script>
+<script src="script.js?v=51"></script>
 </body>
 </html>
